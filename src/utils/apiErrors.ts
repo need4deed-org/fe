@@ -1,12 +1,14 @@
 import axios from "axios";
 import { TFunction } from "i18next";
 import { ApiVolunteerApplicationEmailError, ApplicationEmailFailureReason } from "need4deed-sdk";
+import { CONTACT_EMAIL, LOGIN_ERROR_KEYS } from "@/config/constants";
 
 type ApiErrorBody = { error?: string; message?: string };
 
 const ERROR_CLASS_KEYS: Record<string, string> = {
   AlreadyUsedTokenError: "message.apiErrors.alreadyUsedToken",
   PersonAlreadyRegisteredError: "message.apiErrors.personAlreadyRegistered",
+  AccountDeactivatedError: "message.apiErrors.accountDeactivated",
   InvalidOrganizationEmailError: "agentRegistration.errors.invalidOrganizationEmail",
   EmailAlreadySentError: "message.apiErrors.emailAlreadySent",
 };
@@ -107,7 +109,7 @@ export function getLocalizedErrorMessage(error: unknown, t: TFunction): string {
   const message = body?.message ?? (typeof data === "string" ? data : undefined);
 
   const key = body?.error ? ERROR_CLASS_KEYS[body.error] : undefined;
-  if (key) return t(key);
+  if (key) return t(key, { email: CONTACT_EMAIL });
   if (status === 429) return t("message.apiErrors.tooManyRequests");
   if (!status || status >= 500) return t("message.errorGeneric");
 
@@ -123,4 +125,18 @@ export function getLocalizedErrorMessage(error: unknown, t: TFunction): string {
   }
 
   return message || t("message.errorGeneric");
+}
+
+export function getAccountDeactivatedKey(errorClass: string | undefined): string | undefined {
+  return errorClass === "AccountDeactivatedError" ? ERROR_CLASS_KEYS[errorClass] : undefined;
+}
+
+export function getLoginErrorKey(error: unknown): string | undefined {
+  if (!axios.isAxiosError(error)) return undefined;
+  const data: unknown = error.response?.data;
+  const errorClass = typeof data === "object" && data !== null ? (data as ApiErrorBody).error : undefined;
+  const deactivatedKey = getAccountDeactivatedKey(errorClass);
+  if (deactivatedKey) return deactivatedKey;
+  const status = error.response?.status;
+  return status ? LOGIN_ERROR_KEYS[status] : undefined;
 }
