@@ -3436,7 +3436,7 @@
       "tooManyRequests": "Too many attempts. Please wait a few minutes and try again.",
       "alreadyUsedToken": "This link has already been used.",
       "personAlreadyRegistered": "An account with this email already exists. Please log in instead.",
-      "accountDeactivated": "This account has been deactivated. Please contact us if you'd like to use it again.",
+      "accountDeactivated": "This account has been deactivated. Please contact us at {{email}} if you'd like to use it again.",
       "emailNoteNotSent": "The status was saved, but the email with your note was not sent.",
       "emailAlreadySent": "That email was already sent for this match. Nothing was saved; remove the note to continue.",
       "emailNotePlaceholder": "The note can't contain {{ … }}. Please remove it and try again."
