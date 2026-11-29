@@ -1,6 +1,7 @@
 "use client";
 
 import { CONTACT_EMAIL } from "@/config/constants";
+import { getAccountDeactivatedKey } from "@/utils/apiErrors";
 import { ACCOUNT_READY_NOTICE, getCookie, rememberNotice } from "@/utils/helpers";
 import { ApiUserVerifyEmail } from "need4deed-sdk";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
@@ -10,7 +11,7 @@ import { useTranslation } from "react-i18next";
 export default function Page() {
   const [verified, setVerified] = useState(false);
   const [verifying, setVerifying] = useState(true);
-  const [deactivated, setDeactivated] = useState(false);
+  const [deactivatedKey, setDeactivatedKey] = useState<string>();
   const { t } = useTranslation();
   const { token, lang } = useParams<{ token: string; lang: string }>();
   const searchParams = useSearchParams();
@@ -19,7 +20,6 @@ export default function Page() {
   const requested = useRef(false);
 
   useEffect(() => {
-    setVerifying(true);
     if (!token || requested.current) return;
     requested.current = true;
 
@@ -37,8 +37,9 @@ export default function Page() {
       .then(async (res) => {
         if (res.status === 409) {
           const { error } = (await res.json().catch(() => ({}))) as { error?: string };
-          if (error === "AccountDeactivatedError") {
-            setDeactivated(true);
+          const key = getAccountDeactivatedKey(error);
+          if (key) {
+            setDeactivatedKey(key);
             setVerifying(false);
             return;
           }
@@ -91,8 +92,8 @@ export default function Page() {
         "Verifying..."
       ) : (
         <p>
-          {deactivated
-            ? t("message.apiErrors.accountDeactivated", { email: CONTACT_EMAIL })
+          {deactivatedKey
+            ? t(deactivatedKey, { email: CONTACT_EMAIL })
             : verified
               ? "Redirecting…"
               : "Verification failed. Please try again."}

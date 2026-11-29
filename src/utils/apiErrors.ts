@@ -127,11 +127,16 @@ export function getLocalizedErrorMessage(error: unknown, t: TFunction): string {
   return message || t("message.errorGeneric");
 }
 
+export function getAccountDeactivatedKey(errorClass: string | undefined): string | undefined {
+  return errorClass === "AccountDeactivatedError" ? ERROR_CLASS_KEYS[errorClass] : undefined;
+}
+
 export function getLoginErrorKey(error: unknown): string | undefined {
   if (!axios.isAxiosError(error)) return undefined;
   const data: unknown = error.response?.data;
   const errorClass = typeof data === "object" && data !== null ? (data as ApiErrorBody).error : undefined;
-  if (errorClass === "AccountDeactivatedError") return ERROR_CLASS_KEYS[errorClass];
+  const deactivatedKey = getAccountDeactivatedKey(errorClass);
+  if (deactivatedKey) return deactivatedKey;
   const status = error.response?.status;
   return status ? LOGIN_ERROR_KEYS[status] : undefined;
 }
