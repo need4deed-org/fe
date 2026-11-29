@@ -145,6 +145,7 @@ export const LOGIN_ERROR_KEYS: Record<number, string> = {
   401: "dashboard.login.errors.wrongCredentials",
   403: "dashboard.login.errors.inactive",
   404: "dashboard.login.errors.unknownEmail",
+  409: "message.apiErrors.accountDeactivated",
 };
 
 export const LOGIN_ERROR_TOAST_ID = "login-error";

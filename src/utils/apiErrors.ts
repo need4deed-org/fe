@@ -7,6 +7,7 @@ type ApiErrorBody = { error?: string; message?: string };
 const ERROR_CLASS_KEYS: Record<string, string> = {
   AlreadyUsedTokenError: "message.apiErrors.alreadyUsedToken",
   PersonAlreadyRegisteredError: "message.apiErrors.personAlreadyRegistered",
+  AccountDeactivatedError: "message.apiErrors.accountDeactivated",
   InvalidOrganizationEmailError: "agentRegistration.errors.invalidOrganizationEmail",
   EmailAlreadySentError: "message.apiErrors.emailAlreadySent",
 };
