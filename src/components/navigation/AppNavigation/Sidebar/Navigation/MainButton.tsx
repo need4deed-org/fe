@@ -1,12 +1,10 @@
 "use client";
 import styled from "styled-components";
 import { Icon } from "@phosphor-icons/react";
-import { Ref } from "react";
 
 type MainButtonProps = {
   breakpoint: number;
   selected: boolean;
-  ref: Ref<HTMLButtonElement>;
   aria: {
     current: boolean;
     expanded: boolean;
@@ -19,9 +17,8 @@ type MainButtonProps = {
 
 export const MainButton = ({
   breakpoint,
-  selected,
-  ref,
   aria: { current, expanded, controls },
+  selected,
   Icon,
   label,
   onClick,
@@ -31,7 +28,6 @@ export const MainButton = ({
       type="button"
       $breakpoint={breakpoint}
       $selected={selected}
-      ref={ref}
       aria-current={current}
       aria-expanded={expanded}
       aria-controls={controls}

@@ -8,20 +8,14 @@ type MenuLinkButtonProps = {
   href: string;
   Icon: Icon;
   label: string;
-  onClick?: () => void;
 };
 
-export const MenuLinkButton = ({ href, Icon, label, onClick }: MenuLinkButtonProps) => {
+export const MenuLinkButton = ({ href, Icon, label }: MenuLinkButtonProps) => {
   const pathname = usePathname();
   const selected = pathname.startsWith(href);
 
   return (
-    <Button
-      href={href}
-      aria-controls={selected ? "page" : undefined}
-      $selected={selected}
-      onClick={() => onClick && onClick()}
-    >
+    <Button href={href} aria-controls={selected ? "page" : undefined} $selected={selected}>
       <Icon aria-hidden weight="bold" />
       {label}
     </Button>

@@ -3,7 +3,7 @@ import styled from "styled-components";
 import { useTranslation } from "react-i18next";
 import NextLink from "next/link";
 import { ROUTES } from "@/constants/routes";
-import { InlineNeed4DeedLogo } from "@/components/svg/Need4DeedLogo";
+import { InlineNeed4DeedLogo } from "@/components/svg/InlineNeed4DeedLogo";
 import { Navigation } from "./Navigation";
 
 export const Header = () => {

@@ -1,12 +1,27 @@
 import styled from "styled-components";
 import { useTranslation } from "react-i18next";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
-import { MoreButton } from "./MoreButton";
 import { MainLinkButton } from "./MainLinkButton";
-import { useAppNavigation } from "@/hooks/useAppNavigation";
+import { useAppNavigation, MainItem, List as ListType } from "@/hooks/useAppNavigation";
+import { MainButton } from "./MainButton";
+import { ListIcon } from "@phosphor-icons/react";
+import { useState, useId } from "react";
+import { usePathname } from "next/navigation";
+import { MoreMenu } from "@/components/navigation/MoreMenu";
+import { Menu } from "./Menu";
 
 type NavigationProps = {
   breakpoint: number;
+};
+
+const getMoreSelected = (items: MainItem[], lists: ListType[], pathname: string): boolean => {
+  const currentItem = items.find(({ route }) => pathname.includes(route));
+  if (currentItem) return true;
+  for (const list of lists) {
+    const currentItem = list.find((item) => (item.type === "link" ? pathname.includes(item.route) : false));
+    if (currentItem) return true;
+  }
+  return false;
 };
 
 export const Navigation = ({ breakpoint }: NavigationProps) => {
@@ -16,10 +31,14 @@ export const Navigation = ({ breakpoint }: NavigationProps) => {
   } = useTranslation();
   const user = useCurrentUser();
   const { main, lists } = useAppNavigation({ t, language, user });
+  const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const listId = useId();
   const MAX_MOBILE_ITEMS = 5;
   const MAX_MAIN_LINKS = MAX_MOBILE_ITEMS - 1; // Remove 1 to make room for the more button
   const barItems = main.length > MAX_MAIN_LINKS ? main.slice(0, MAX_MAIN_LINKS) : main;
   const menuItems = main.length > MAX_MAIN_LINKS ? main.slice(MAX_MAIN_LINKS) : [];
+  const moreSelected = getMoreSelected(menuItems, lists, pathname);
 
   return (
     <Background $breakpoint={breakpoint} aria-label={t("website.header.mainNavigation")}>
@@ -31,7 +50,23 @@ export const Navigation = ({ breakpoint }: NavigationProps) => {
             </ListItem>
           );
         })}
-        <MoreButton breakpoint={breakpoint} links={menuItems} lists={lists} />
+        <MoreButtonListItem>
+          <MainButton
+            breakpoint={breakpoint}
+            aria={{
+              current: moreSelected,
+              expanded: menuOpen,
+              controls: listId,
+            }}
+            selected={moreSelected}
+            Icon={ListIcon}
+            label={t("dashboard.home.sidebar.more")}
+            onClick={() => setMenuOpen(true)}
+          />
+          <MoreMenu breakpoint={breakpoint} open={menuOpen} onRequestClose={() => setMenuOpen(false)}>
+            <Menu breakpoint={breakpoint} items={menuItems} lists={lists} />
+          </MoreMenu>
+        </MoreButtonListItem>
       </List>
     </Background>
   );
@@ -42,7 +77,7 @@ const Background = styled.nav<{ $breakpoint: number }>`
   display: flex;
   align-items: center;
   gap: var(--medium-spacing);
-  height: 100%;
+  min-height: 100%;
 `;
 
 const List = styled.ul<{ $breakpoint: number }>`
@@ -70,4 +105,8 @@ const ListItem = styled.li<{ $breakpoint: number }>`
   @media screen and (max-width: ${({ $breakpoint }) => $breakpoint}px) {
     padding: 0;
   }
+`;
+
+const MoreButtonListItem = styled.li`
+  flex: 1;
 `;

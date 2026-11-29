@@ -51,7 +51,6 @@
   ); /* Outer border radius of the containing surface behind the fields */
   --header-logo-height: 32px;
   --mobile-menu-width: 320px;
-  --mobile-menu-logo-height: 24px;
   --mobile-footer-menu-height: 86px;
   --mobile-menu-font-size: 10px;
   --notification-badge-size: 24px; /* For notification badges on app navigation sidebar items */
