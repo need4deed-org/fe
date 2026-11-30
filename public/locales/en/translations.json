@@ -1407,6 +1407,8 @@
       }
     },
     "appreciationSection": {
+      "forOpportunity": "For which opportunity? (optional)",
+      "forOpportunityRequired": "For which opportunity?*",
       "title": "Appreciation",
       "addNew": "+ Add appreciation",
       "emptyState": "This volunteer hasn't received any appreciation yet",

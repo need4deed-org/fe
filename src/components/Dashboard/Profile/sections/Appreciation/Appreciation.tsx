@@ -29,17 +29,24 @@ import { formatDate } from "../shared/utils/formatDate";
 import { getAppreciationTypeLabel } from "./utils/translations";
 import { EMPTY_PLACEHOLDER_VALUE } from "@/config/constants";
 import { createAppreciationStatusLabelMap } from "./constants";
+import { AppreciationOpportunity } from "./utils/ngoAppreciation";
 
 type Props = {
   volunteer: ApiVolunteerGet;
   canEdit: boolean;
+  canEditEntry?: (entry: ApiAppreciationGet) => boolean;
+  opportunityOptions?: AppreciationOpportunity[];
+  isOpportunityRequired?: boolean;
 };
 
 export type AppreciationRef = {
   handleAddNew: () => void;
 };
 
-export const Appreciation = forwardRef<AppreciationRef, Props>(function Appreciation({ volunteer, canEdit }, ref) {
+export const Appreciation = forwardRef<AppreciationRef, Props>(function Appreciation(
+  { volunteer, canEdit, canEditEntry, opportunityOptions, isOpportunityRequired },
+  ref,
+) {
   const { t } = useTranslation();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingEntry, setEditingEntry] = useState<ApiAppreciationGet | undefined>(undefined);
@@ -82,6 +89,7 @@ export const Appreciation = forwardRef<AppreciationRef, Props>(function Apprecia
     dateDue: Date | null;
     dateDelivery: Date | null;
     status: AppreciationStatusType;
+    opportunityId?: number;
   }) => {
     if (data.id) {
       const payload: ApiAppreciationPatch = {
@@ -89,6 +97,7 @@ export const Appreciation = forwardRef<AppreciationRef, Props>(function Apprecia
         dateDue: data.dateDue,
         dateDelivery: data.dateDelivery,
         status: data.status,
+        ...(data.opportunityId ? { opportunityId: data.opportunityId } : {}),
       };
       updateAppreciation({ id: data.id, data: payload }, { onSuccess: () => setIsDialogOpen(false) });
     } else {
@@ -97,6 +106,7 @@ export const Appreciation = forwardRef<AppreciationRef, Props>(function Apprecia
         dateDue: data.dateDue,
         dateDelivery: data.dateDelivery ?? undefined,
         status: data.status,
+        ...(data.opportunityId ? { opportunityId: data.opportunityId } : {}),
       };
       createAppreciation(payload, { onSuccess: () => setIsDialogOpen(false) });
     }
@@ -154,7 +164,13 @@ export const Appreciation = forwardRef<AppreciationRef, Props>(function Apprecia
                   <TableCell $width="146px" $noWrap>
                     {entry.dateDelivery ? formatDate(entry.dateDelivery) : <EmptyPlaceholder />}
                   </TableCell>
-                  {canEdit && (
+                  {canEdit && !(canEditEntry?.(entry) ?? true) && (
+                    <>
+                      <ActionCell />
+                      <ActionCell />
+                    </>
+                  )}
+                  {canEdit && (canEditEntry?.(entry) ?? true) && (
                     <>
                       <ActionCell>
                         <ActionButton onClick={() => handleEdit(entry)} data-testid={`edit-button-${entry.id}`}>
@@ -180,6 +196,8 @@ export const Appreciation = forwardRef<AppreciationRef, Props>(function Apprecia
         onClose={() => setIsDialogOpen(false)}
         onSave={handleSave}
         initialData={editingEntry}
+        opportunityOptions={opportunityOptions}
+        isOpportunityRequired={isOpportunityRequired}
       />
 
       {deleteConfirmEntry && (

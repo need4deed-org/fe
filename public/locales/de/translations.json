@@ -1419,6 +1419,8 @@
       }
     },
     "appreciationSection": {
+      "forOpportunity": "Für welche Möglichkeit? (optional)",
+      "forOpportunityRequired": "Für welche Möglichkeit?*",
       "title": "Anerkennung",
       "addNew": "+ Anerkennung hinzufügen",
       "emptyState": "Dieser Freiwillige hat noch keine Anerkennung erhalten",
