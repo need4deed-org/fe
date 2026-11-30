@@ -27,9 +27,11 @@ export const MoreMenu = ({ breakpoint, open, onRequestClose, children }: MoreMen
       openButtonRef.current = document.activeElement as HTMLButtonElement;
       setAnimating(true);
       closeButtonRef.current?.focus();
+      document.body.style.overflow = "hidden";
     } else {
       openButtonRef.current?.focus();
       openButtonRef.current = null;
+      document.body.style.overflow = "scroll";
     }
   }, [open]);
 

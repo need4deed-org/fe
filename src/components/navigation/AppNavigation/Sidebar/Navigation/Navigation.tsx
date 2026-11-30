@@ -80,6 +80,11 @@ const Background = styled.nav<{ $breakpoint: number }>`
   align-items: center;
   gap: var(--medium-spacing);
   min-height: 100%;
+
+  @media screen and (max-width: ${({ $breakpoint }) => $breakpoint}px) {
+    display: block;
+    height: 100%;
+  }
 `;
 
 const List = styled.ul<{ $breakpoint: number }>`
@@ -88,6 +93,7 @@ const List = styled.ul<{ $breakpoint: number }>`
   flex-direction: column;
   gap: var(--small-spacing);
   width: 100%;
+  height: 100%;
   padding-top: var(--medium-spacing);
 
   @media screen and (max-width: ${({ $breakpoint }) => $breakpoint}px) {
@@ -111,4 +117,5 @@ const ListItem = styled.li<{ $breakpoint: number }>`
 
 const MoreButtonListItem = styled.li`
   flex: 1;
+  height: 100%;
 `;
