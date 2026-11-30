@@ -36,11 +36,15 @@ import {
   UserRole,
 } from "need4deed-sdk";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "./useAuth";
 import { VolunteerActivityLog } from "@/components/Dashboard/Profile/sections/VolunteerActivityLog";
 import { LeadFrom } from "@/components/Dashboard/Profile/sections/LeadFrom/LeadFrom";
+import {
+  appreciableOpportunities,
+  canNgoAppreciate,
+} from "@/components/Dashboard/Profile/sections/Appreciation/utils/ngoAppreciation";
 
 export const useVolunteerProfileSections = (volunteer: ApiVolunteerGet | undefined) => {
   const { t, i18n } = useTranslation();
@@ -63,16 +67,24 @@ export const useVolunteerProfileSections = (volunteer: ApiVolunteerGet | undefin
   const { allLinkedOpportunities, isLoading: isOwnOpportunitiesLoading } = useGetMultiOpportunityLinked(
     isAgent ? agentIds : [],
   );
-  const ownOpportunityIds = (allLinkedOpportunities as ApiOpportunityGetList[]).map(({ id }) => Number(id));
+  const ownOpportunityIds = useMemo(
+    () => (allLinkedOpportunities as ApiOpportunityGetList[]).map(({ id }) => Number(id)),
+    [allLinkedOpportunities],
+  );
   const isListRestricted = !currentUser || isAgent;
   const isListableLoading = isCurrentUserLoading || (isAgent && (isAgentLoading || isOwnOpportunitiesLoading));
   const { data: volunteerMatches = [], isLoading: isMatchesLoading } = useGetQuery<ApiOpportunityVolunteerGet[]>({
     queryKey: ["volunteer-opportunities", String(volunteer?.id)],
     apiPath: `${apiPathVolunteer}/${volunteer?.id}/opportunity-linked`,
     staleTime: cacheTTL,
-    enabled: ownsVolunteer,
+    enabled: isAgent && Boolean(volunteer),
   });
   const linkedOpportunityIds = volunteerMatches.map(({ opportunityId }) => Number(opportunityId));
+  const appreciationOpportunities = useMemo(
+    () => (isAgent ? appreciableOpportunities(volunteerMatches, ownOpportunityIds) : []),
+    [isAgent, volunteerMatches, ownOpportunityIds],
+  );
+  const canAddAppreciation = isAuthorized || (isAgent && canNgoAppreciate(ownsVolunteer, appreciationOpportunities));
   const [pendingSuggestion, setPendingSuggestion] = useState<Pick<ApiOpportunityGetList, "id" | "title">>();
 
   const contactDetailsRef = useRef<EditableSectionRef>(null);
@@ -255,11 +267,20 @@ export const useVolunteerProfileSections = (volunteer: ApiVolunteerGet | undefin
       {
         iconName: IconName.Gift,
         title: t("dashboard.appreciationSection.title"),
-        ...(isAuthorized && {
+        ...(canAddAppreciation && {
           headerButtonName: t("dashboard.appreciationSection.addNew"),
           onHeaderButtonClick: () => appreciationRef.current?.handleAddNew(),
         }),
-        subComponent: <Appreciation ref={appreciationRef} volunteer={volunteer} canEdit={isAuthorized} />,
+        subComponent: (
+          <Appreciation
+            ref={appreciationRef}
+            volunteer={volunteer}
+            canEdit={canAddAppreciation}
+            canEditEntry={isAuthorized ? undefined : (entry) => entry.userId === currentUser?.id}
+            opportunityOptions={isAgent ? appreciationOpportunities : undefined}
+            isOpportunityRequired={isAgent && !ownsVolunteer}
+          />
+        ),
       },
       ...(isAuthorized
         ? [
