@@ -2052,7 +2052,12 @@
         "empty": "No sign-ups yet",
         "people": "People",
         "volunteer": "Volunteers with refugees",
-        "attended": "Attended"
+        "attended": "Attended",
+        "delete": "Delete",
+        "deleteAria": "Delete the sign-up of {{name}}",
+        "deleteTitle": "Delete sign-up?",
+        "deleteMessage": "{{name}} will be removed from this event's sign-ups. This can't be undone.",
+        "deleted": "Sign-up deleted"
       }
     },
     "newOpportunity": {

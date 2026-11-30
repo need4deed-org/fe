@@ -1,5 +1,7 @@
 import { Checkbox } from "@/components/core/button/Checkbox/Checkbox";
+import { ConfirmationDialog } from "@/components/core/common/ConfirmationDialog";
 import {
+  ActionCell,
   Table,
   TableBody,
   TableCell,
@@ -10,11 +12,19 @@ import {
   WrappedText,
 } from "@/components/core/common/Table";
 import { Modal } from "@/components/core/modal/Modal";
+import { ActionButtonWithTooltip } from "@/components/Dashboard/common/ActionButtonWithTooltip";
 import { Heading3, Paragraph } from "@/components/styled/text";
 import { DashboardRoutes } from "@/config/constants";
-import { useEventRegistrations, useExportEventRegistrations, useSetAttended } from "@/hooks/useEventRegistrations";
+import {
+  useDeleteRegistration,
+  useEventRegistrations,
+  useExportEventRegistrations,
+  useSetAttended,
+} from "@/hooks/useEventRegistrations";
+import { TrashIcon } from "@phosphor-icons/react";
 import type { ApiEventN4DGetList, ApiEventN4DRegistrationGet } from "need4deed-sdk";
 import Link from "next/link";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 
@@ -44,6 +54,8 @@ export function EventRegistrationsDialog({ event, onClose }: Props) {
   const { data, isLoading } = useEventRegistrations(event.id);
   const { mutate: setAttended, isPending: isSavingAttended } = useSetAttended();
   const { mutate: exportCsv, isPending: isExporting } = useExportEventRegistrations(event.id);
+  const { mutate: deleteRegistration, isPending: isDeleting } = useDeleteRegistration();
+  const [toDelete, setToDelete] = useState<ApiEventN4DRegistrationGet | null>(null);
   const registrations = data?.registrations ?? [];
   const signUpQuestion = event.signUpQuestion?.trim();
 
@@ -86,6 +98,7 @@ export function EventRegistrationsDialog({ event, onClose }: Props) {
               {signUpQuestion && <TableHeaderCell>{signUpQuestion}</TableHeaderCell>}
               <TableHeaderCell>{t("dashboard.calendar.registrations.volunteer")}</TableHeaderCell>
               <TableHeaderCell $width="96px">{t("dashboard.calendar.registrations.attended")}</TableHeaderCell>
+              <TableHeaderCell $width="56px" />
             </TableHeader>
             <TableBody>
               {registrations.map((registration, index) => (
@@ -113,11 +126,31 @@ export function EventRegistrationsDialog({ event, onClose }: Props) {
                       }
                     />
                   </TableCell>
+                  <ActionCell>
+                    <ActionButtonWithTooltip
+                      tooltipText={t("dashboard.calendar.registrations.delete")}
+                      ariaLabel={t("dashboard.calendar.registrations.deleteAria", { name: registration.fullName })}
+                      onClick={() => setToDelete(registration)}
+                    >
+                      <TrashIcon size={20} />
+                    </ActionButtonWithTooltip>
+                  </ActionCell>
                 </TableRow>
               ))}
             </TableBody>
           </Table>
         </TableContainer>
+      )}
+      {toDelete && (
+        <ConfirmationDialog
+          title={t("dashboard.calendar.registrations.deleteTitle")}
+          message={t("dashboard.calendar.registrations.deleteMessage", { name: toDelete.fullName })}
+          confirmText={t("dashboard.calendar.registrations.delete")}
+          onCancel={() => setToDelete(null)}
+          onConfirm={() => deleteRegistration(toDelete.id, { onSettled: () => setToDelete(null) })}
+          cancelDisabled={isDeleting}
+          confirmDisabled={isDeleting}
+        />
       )}
     </Modal>
   );
