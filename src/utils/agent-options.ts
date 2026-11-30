@@ -22,3 +22,7 @@ export function resolveProjectId({ requested, agentIds, isAgent, isLoading, trae
   if (!isAgent || agentIds.length < 2 || !agentIds.includes(id)) return undefined;
   return isLoading || traegerId ? id : undefined;
 }
+
+export function exportAgentId(projectId: number | undefined, agentIds: number[]): number | undefined {
+  return projectId ?? agentIds[0];
+}
