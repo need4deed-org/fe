@@ -1,8 +1,8 @@
-import { ApiOptionLists, OpportunityStatusType, QueryParamsKeys } from "need4deed-sdk";
+import { ApiOptionLists, OpportunitySortField, OpportunityStatusType, QueryParamsKeys, SortOrder } from "need4deed-sdk";
 
 import { STATUS_PARAM, VOLUNTEER_OPPORTUNITY_STATUSES } from "./Filters/constants";
 import { OpportunityCardsFilter } from "./Filters/types";
-import { serializeOpportunityFilters } from "./helpers";
+import { isAppointmentSort, serializeOpportunityFilters } from "./helpers";
 
 type OpportunityListFilterInput = {
   filter: OpportunityCardsFilter;
@@ -40,4 +40,15 @@ export function buildOpportunityListFilter({
     defaultStatuses.forEach((defaultStatus) => listFilter.append(STATUS_PARAM, defaultStatus));
   }
   return listFilter;
+}
+
+export function opportunityExportSort(sort: string): {
+  sortOrder: SortOrder;
+  sortBy?: OpportunitySortField;
+} {
+  if (!isAppointmentSort(sort)) return { sortOrder: sort as SortOrder };
+  return {
+    sortBy: OpportunitySortField.START_DATE,
+    sortOrder: sort === "appointment-proximal" ? SortOrder.OldToNew : SortOrder.NewToOld,
+  };
 }
