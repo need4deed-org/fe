@@ -1097,7 +1097,8 @@
         "confirmTitle": "Dieses Profil löschen?",
         "confirmMessage": "Dadurch wird das Profil von \"{{name}}\" dauerhaft gelöscht. Dies kann nicht rückgängig gemacht werden.",
         "deleteSuccess": "Freiwillige:r erfolgreich gelöscht"
-      }
+      },
+      "ownerMovedAway": "Die Person gehört jetzt zu einer anderen Einrichtung. Ihr Profil ist für need4deed nicht mehr sichtbar."
     },
     "agents": {
       "agents": "Einrichtungs-/Projektverzeichnis",
@@ -1346,7 +1347,8 @@
           "district": "Bezirk",
           "createdAt": "Erstellt am"
         }
-      }
+      },
+      "otherNgoVolunteer": "Ehrenamtliche*r einer anderen Einrichtung"
     },
     "documentSection": {
       "title": "Dokumente",
@@ -2308,6 +2310,19 @@
             "registered": "E-Mail gehört zu einem registrierten Konto",
             "otherPerson": "E-Mail gehört zu einer anderen Person"
           }
+        },
+        "owner": {
+          "title": "Ehrenamtliche*n zuordnen",
+          "helper": "Gib die ID einer*s Ehrenamtlichen ein, um sie dieser Einrichtung zuzuordnen oder die Zuordnung zu entfernen. Das Profil musst Du dafür nicht öffnen.",
+          "volunteerId": "ID der*des Ehrenamtlichen",
+          "assign": "{{title}} zuordnen",
+          "clear": "Keiner Einrichtung zuordnen",
+          "saved": "Zuordnung gespeichert",
+          "confirmAssignTitle": "Ehrenamtliche*n #{{id}} {{title}} zuordnen?",
+          "confirmClearTitle": "Zuordnung von Ehrenamtlicher*m #{{id}} entfernen?",
+          "confirmMessage": "Prüfe die ID. Gehört die Person danach zu einer Einrichtung, ist ihr Profil für need4deed nicht mehr sichtbar.",
+          "confirm": "Speichern",
+          "cancel": "Abbrechen"
         }
       },
       "accounts": {
