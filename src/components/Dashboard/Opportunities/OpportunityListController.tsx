@@ -13,11 +13,11 @@ import {
   UserRole,
 } from "need4deed-sdk";
 import { OpportunityCardsFilter } from "./Filters/types";
-import { AppointmentSort, isAppointmentSort, serializeOpportunityFilters } from "./helpers";
+import { buildOpportunityListFilter } from "./buildOpportunityListFilter";
+import { AppointmentSort, isAppointmentSort } from "./helpers";
 import { OpportunityCardList } from "./OpportunityCardList";
 import { ViewMode } from "../common/types";
 import { OpportunityTableList } from "./OpportunityTableList";
-import { STATUS_PARAM, VOLUNTEER_OPPORTUNITY_STATUSES } from "./Filters/constants";
 import { createOpportunityFilterSections } from "./Filters/helpers";
 import { getSectionItems } from "../common/CardsFilter/selectionFilters";
 import { useTranslation } from "react-i18next";
@@ -89,26 +89,14 @@ function OpportunityListControllerContent({
     isMapView && (Boolean(filter.search) || hasUnsupportedDistrictMapFilter(filter.district));
   const limit = isListView ? TABLE_LIMIT : isMapView ? 1 : CARD_LIMIT;
 
-  const serializedFilter = serializeOpportunityFilters(filter, undefined, false, {
-    serializeToIDs: true,
+  const serializedFilter = buildOpportunityListFilter({
+    filter,
     apiFilterOptions,
-    commuteSourceId: volunteerId,
+    volunteerId,
+    agentId,
+    isVolunteer,
+    defaultStatuses,
   });
-
-  if (volunteerId) {
-    serializedFilter.set("volunteer", volunteerId);
-  }
-
-  if (agentId) {
-    serializedFilter.set(QueryParamsKeys.AGENT, String(agentId));
-  }
-
-  if (isVolunteer) {
-    serializedFilter.delete(STATUS_PARAM);
-    VOLUNTEER_OPPORTUNITY_STATUSES.forEach((status) => serializedFilter.append(STATUS_PARAM, status));
-  } else if (!serializedFilter.has(STATUS_PARAM)) {
-    defaultStatuses.forEach((defaultStatus) => serializedFilter.append(STATUS_PARAM, defaultStatus));
-  }
 
   const backendSortOrder = isAppointmentSort(sortOrder) ? SortOrder.NewToOld : (sortOrder as SortOrder);
 

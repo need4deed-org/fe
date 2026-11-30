@@ -12,7 +12,8 @@ import {
   VolunteerStateEngagementType,
 } from "need4deed-sdk";
 import { VolunteerCardsFilter } from "./Filters/types";
-import { getCheckedOptionIds, serializeFilters } from "./helpers";
+import { buildVolunteerListFilter } from "./buildVolunteerListFilter";
+import { getCheckedOptionIds } from "./helpers";
 import { VolunteerCardList } from "./VolunteerCardList";
 import { VolunteerTableList } from "./VolunteerTableList";
 import { ViewMode } from "../common/types";
@@ -64,11 +65,13 @@ function VolunteerListControllerContent({
   const limit = isListView ? TABLE_LIMIT : isMapView ? 1 : CARD_LIMIT;
   const { currentPage, setCurrentPage } = usePageParam();
   const { t, i18n } = useTranslation();
-  const serializedFilter = serializeFilters(filter, undefined, false, {
-    serializeToIDs: true,
+  const { listFilter: serializedFilter, emailsFilter } = buildVolunteerListFilter({
+    filter,
     apiFilterOptions,
-    commuteSourceId: opportunityId,
-  }) as URLSearchParams;
+    opportunityId,
+    ownerAgents,
+    defaultEngagements,
+  });
   const filterSections = createVolunteerFilterSections(filter, setFilter, t);
   const dropdownFilters = {
     typeFilters: getSectionItems(filterSections, "type"),
@@ -80,20 +83,6 @@ function VolunteerListControllerContent({
   };
 
   const selectedDistrictIds = getCheckedOptionIds(dropdownFilters.districtFilters, apiFilterOptions?.district);
-
-  if (opportunityId) {
-    serializedFilter.set("opportunity", opportunityId);
-  }
-
-  ownerAgents?.forEach((owner) => serializedFilter.append(QueryParamsKeys.OWNER_AGENT, owner));
-
-  const emailsFilter = new URLSearchParams(serializedFilter);
-
-  if (!serializedFilter.has(QueryParamsKeys.ENGAGEMENT)) {
-    defaultEngagements.forEach((defaultEngagement) =>
-      serializedFilter.append(QueryParamsKeys.ENGAGEMENT, defaultEngagement.replace(/^vol-/, "")),
-    );
-  }
 
   const params = {
     limit,
