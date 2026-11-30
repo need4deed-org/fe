@@ -13,14 +13,11 @@ import {
 } from "@/components/core/common/Table";
 import { Modal } from "@/components/core/modal/Modal";
 import { ActionButtonWithTooltip } from "@/components/Dashboard/common/ActionButtonWithTooltip";
+import { CsvExportButton } from "@/components/Dashboard/common/CsvExportButton";
 import { Heading3, Paragraph } from "@/components/styled/text";
-import { DashboardRoutes } from "@/config/constants";
-import {
-  useDeleteRegistration,
-  useEventRegistrations,
-  useExportEventRegistrations,
-  useSetAttended,
-} from "@/hooks/useEventRegistrations";
+import { apiPathEvent, DashboardRoutes } from "@/config/constants";
+import { useCsvExport } from "@/hooks/useCsvExport";
+import { useDeleteRegistration, useEventRegistrations, useSetAttended } from "@/hooks/useEventRegistrations";
 import { TrashIcon } from "@phosphor-icons/react";
 import type { ApiEventN4DGetList, ApiEventN4DRegistrationGet } from "need4deed-sdk";
 import Link from "next/link";
@@ -33,15 +30,6 @@ type Props = {
   onClose: () => void;
 };
 
-const ExportButton = styled.button`
-  background: none;
-  border: none;
-  padding: 0;
-  color: inherit;
-  text-decoration: underline;
-  cursor: pointer;
-`;
-
 const Summary = styled.div`
   display: flex;
   justify-content: space-between;
@@ -53,7 +41,7 @@ export function EventRegistrationsDialog({ event, onClose }: Props) {
   const { t, i18n } = useTranslation();
   const { data, isLoading } = useEventRegistrations(event.id);
   const { mutate: setAttended, isPending: isSavingAttended } = useSetAttended();
-  const { mutate: exportCsv, isPending: isExporting } = useExportEventRegistrations(event.id);
+  const { mutate: exportCsv, isPending: isExporting } = useCsvExport();
   const { mutate: deleteRegistration, isPending: isDeleting } = useDeleteRegistration();
   const [toDelete, setToDelete] = useState<ApiEventN4DRegistrationGet | null>(null);
   const registrations = data?.registrations ?? [];
@@ -80,9 +68,15 @@ export function EventRegistrationsDialog({ event, onClose }: Props) {
             people: data?.totalPeople ?? 0,
           })}
         </Paragraph>
-        <ExportButton type="button" onClick={() => exportCsv()} disabled={isExporting}>
-          {t("dashboard.calendar.registrations.export")}
-        </ExportButton>
+        <CsvExportButton
+          onClick={() =>
+            exportCsv({
+              apiPath: `${apiPathEvent}/${event.id}/registrations/export`,
+              filename: `registrations-event-${event.id}.csv`,
+            })
+          }
+          disabled={isExporting}
+        />
       </Summary>
       {isLoading ? (
         <Paragraph>{t("dashboard.home.content.loading")}</Paragraph>

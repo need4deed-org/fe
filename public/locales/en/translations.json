@@ -506,6 +506,7 @@
       "placeholder": "This text is added to the email."
     },
     "common": {
+      "csvExport": "Export CSV",
       "loading": "Loading...",
       "selectOption": "Select option...",
       "selectOptions": "Select options...",
@@ -2048,7 +2049,6 @@
         "title": "Sign-ups: {{title}}",
         "summary_one": "{{count}} sign-up, {{people}} people",
         "summary_other": "{{count}} sign-ups, {{people}} people",
-        "export": "Export CSV",
         "empty": "No sign-ups yet",
         "people": "People",
         "volunteer": "Volunteers with refugees",

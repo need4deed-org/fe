@@ -512,6 +512,7 @@
       "placeholder": "Dieser Text wird der E-Mail hinzugefügt."
     },
     "common": {
+      "csvExport": "CSV exportieren",
       "loading": "Wird geladen...",
       "selectOption": "Option auswählen...",
       "selectOptions": "Optionen auswählen...",
@@ -2060,7 +2061,6 @@
         "title": "Anmeldungen: {{title}}",
         "summary_one": "{{count}} Anmeldung, {{people}} Personen",
         "summary_other": "{{count}} Anmeldungen, {{people}} Personen",
-        "export": "CSV exportieren",
         "empty": "Noch keine Anmeldungen",
         "people": "Personen",
         "volunteer": "Ehrenamtlich mit Geflüchteten",
