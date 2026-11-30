@@ -2,10 +2,12 @@
 
 import { Button } from "@/components/core/button";
 import { FormInput } from "@/components/core/common";
+import { ConfirmationDialog } from "@/components/core/common/ConfirmationDialog";
 import { Heading4, Paragraph } from "@/components/styled/text";
 import { useAssignVolunteerOwner } from "@/hooks/useAssignVolunteerOwner";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { toast } from "react-toastify";
 import styled from "styled-components";
 import { InputWrapper, Section } from "./styles";
 
@@ -15,11 +17,24 @@ export function OwnerAssign({ agentId, agentTitle }: { agentId: number; agentTit
   const { t } = useTranslation();
   const [volunteerIdInput, setVolunteerIdInput] = useState("");
   const { mutate: assignOwner, isPending } = useAssignVolunteerOwner();
-  const volunteerId = Number(volunteerIdInput.trim());
-  const isValidId = Number.isInteger(volunteerId) && volunteerId > 0;
+  const [pendingOwner, setPendingOwner] = useState<number | null | undefined>(undefined);
+  const trimmedId = volunteerIdInput.trim();
+  const volunteerId = Number(trimmedId);
+  const isValidId = /^\d+$/.test(trimmedId) && volunteerId > 0;
 
-  const assign = (ownerAgentId: number | null) =>
-    assignOwner({ volunteerId, ownerAgentId }, { onSuccess: () => setVolunteerIdInput("") });
+  const confirmAssign = () => {
+    if (pendingOwner === undefined) return;
+    assignOwner(
+      { volunteerId, ownerAgentId: pendingOwner },
+      {
+        onSuccess: () => {
+          toast.success(t(`${i18nPrefix}.saved`));
+          setVolunteerIdInput("");
+        },
+      },
+    );
+    setPendingOwner(undefined);
+  };
 
   return (
     <Section>
@@ -37,15 +52,28 @@ export function OwnerAssign({ agentId, agentTitle }: { agentId: number; agentTit
           text={t(`${i18nPrefix}.assign`, { title: agentTitle })}
           width="auto"
           disabled={!isValidId || isPending}
-          onClick={() => assign(agentId)}
+          onClick={() => setPendingOwner(agentId)}
         />
         <Button
           text={t(`${i18nPrefix}.clear`)}
           width="auto"
           disabled={!isValidId || isPending}
-          onClick={() => assign(null)}
+          onClick={() => setPendingOwner(null)}
         />
       </Actions>
+      {pendingOwner !== undefined && (
+        <ConfirmationDialog
+          title={t(pendingOwner === null ? `${i18nPrefix}.confirmClearTitle` : `${i18nPrefix}.confirmAssignTitle`, {
+            id: volunteerId,
+            title: agentTitle,
+          })}
+          message={t(`${i18nPrefix}.confirmMessage`)}
+          confirmText={t(`${i18nPrefix}.confirm`)}
+          cancelText={t(`${i18nPrefix}.cancel`)}
+          onCancel={() => setPendingOwner(undefined)}
+          onConfirm={confirmAssign}
+        />
+      )}
     </Section>
   );
 }

@@ -2317,7 +2317,12 @@
           "volunteerId": "ID der*des Ehrenamtlichen",
           "assign": "{{title}} zuordnen",
           "clear": "Keiner Einrichtung zuordnen",
-          "saved": "Zuordnung gespeichert"
+          "saved": "Zuordnung gespeichert",
+          "confirmAssignTitle": "Ehrenamtliche*n #{{id}} {{title}} zuordnen?",
+          "confirmClearTitle": "Zuordnung von Ehrenamtlicher*m #{{id}} entfernen?",
+          "confirmMessage": "Prüfe die ID. Gehört die Person danach zu einer Einrichtung, ist ihr Profil für need4deed nicht mehr sichtbar.",
+          "confirm": "Speichern",
+          "cancel": "Abbrechen"
         }
       },
       "accounts": {

@@ -4,7 +4,7 @@ import { Heading4 } from "@/components/styled/text";
 import { defaultAvatarVolunteerProfile } from "@/config/constants";
 import { getImageUrl } from "@/utils";
 import { useActivityLog } from "@/hooks/useActivityLog";
-import { ApiVolunteerOpportunityGet, OpportunityVolunteerStatusType } from "need4deed-sdk";
+import { ApiVolunteerOpportunityGet, OpportunityVolunteerStatusType, UserRole } from "need4deed-sdk";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -18,6 +18,7 @@ import { getDatePrefixKey } from "../shared/getDatePrefixKey";
 import { AvatarImg } from "./styles";
 import VolunteerDetail from "./VolunteerDetail";
 import { isMaskedName } from "@/utils/masked-name";
+import { useCurrentUser } from "@/hooks/useCurrentUser";
 
 type Props = {
   volunteer: ApiVolunteerOpportunityGet;
@@ -61,7 +62,9 @@ export const AccordionVolunteer = ({
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const { volunteerId, name, avatarUrl, engagement, volunteeringType, communication } = volunteer;
 
-  const isHidden = isMaskedName(name);
+  const viewer = useCurrentUser();
+  const isStaffViewer = viewer?.role === UserRole.COORDINATOR || viewer?.role === UserRole.ADMIN;
+  const isHidden = isStaffViewer && isMaskedName(name);
   const displayName = isHidden ? t("dashboard.opportunities.otherNgoVolunteer") : name;
   const canAddEntry = !isHidden && hasEditingRights && currentStatus === OpportunityVolunteerStatusType.ACTIVE;
   const showBriefedCheck = isBriefedAccompanying(volunteeringType, communication);
@@ -70,7 +73,7 @@ export const AccordionVolunteer = ({
     router.push(`/${i18n.language}/dashboard/volunteers/${volunteerId}`);
   };
 
-  const resolvedAvatarUrl = getImageUrl(avatarUrl || defaultAvatarVolunteerProfile);
+  const resolvedAvatarUrl = getImageUrl((!isHidden && avatarUrl) || defaultAvatarVolunteerProfile);
 
   const headerLeft = (
     <>

@@ -1,15 +1,25 @@
 import { apiPathVolunteer } from "@/config/constants";
-import axios from "axios";
+import { useQueryClient } from "@tanstack/react-query";
+import { ApiVolunteerGet } from "need4deed-sdk";
 
-import { useMutationQuery } from "./useMutationQuery";
+import { mutateData, useMutationQuery } from "./useMutationQuery";
 
 type AssignVolunteerOwner = { volunteerId: number; ownerAgentId: number | null };
+type AssignVolunteerOwnerResponse = { message: string; data?: ApiVolunteerGet };
 
 export function useAssignVolunteerOwner() {
-  return useMutationQuery<AssignVolunteerOwner, unknown>({
+  const queryClient = useQueryClient();
+  return useMutationQuery<AssignVolunteerOwner, AssignVolunteerOwnerResponse>({
     mutationFn: ({ volunteerId, ownerAgentId }) =>
-      axios.patch(`${apiPathVolunteer}/${volunteerId}`, { ownerAgentId }).then((res) => res.data),
-    successMessage: "dashboard.admin.ngoVolunteers.owner.saved",
-    queryKeyToInvalidate: ["volunteer"],
+      mutateData<{ ownerAgentId: number | null }, AssignVolunteerOwnerResponse>(
+        `${apiPathVolunteer}/${volunteerId}`,
+        "patch",
+        { ownerAgentId },
+      ),
+    onSuccessCallback: () => {
+      queryClient.invalidateQueries({ queryKey: ["volunteers"] });
+      queryClient.invalidateQueries({ queryKey: ["opportunity-volunteers"] });
+    },
+    noToast: true,
   });
 }

@@ -3,7 +3,7 @@ import { CirclePic } from "@/components/styled/img";
 import { Heading4 } from "@/components/styled/text";
 import { defaultAvatarURL } from "@/config/constants";
 import { getImageUrl } from "@/utils";
-import { OpportunityVolunteerStatusType } from "need4deed-sdk";
+import { OpportunityVolunteerStatusType, UserRole } from "need4deed-sdk";
 import { useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import { ProfileStatusBadge } from "../ProfileHeader/common";
@@ -12,6 +12,7 @@ import { getDatePrefixKey } from "../shared/getDatePrefixKey";
 import { createEngagementStatusLabelMap, createStatusLabelMap, MappedVolunteerAgent } from "./types";
 import { VolunteerDetail } from "./VolunteerDetail";
 import { isMaskedName } from "@/utils/masked-name";
+import { useCurrentUser } from "@/hooks/useCurrentUser";
 
 type Props = {
   volunteer: MappedVolunteerAgent;
@@ -39,13 +40,15 @@ export const AccordionVolunteer = ({
     router.push(`/${i18n.language}/dashboard/volunteers/${volunteer.volunteerId}`);
   };
 
-  const isHidden = isMaskedName(volunteer?.name);
+  const viewer = useCurrentUser();
+  const isStaffViewer = viewer?.role === UserRole.COORDINATOR || viewer?.role === UserRole.ADMIN;
+  const isHidden = isStaffViewer && isMaskedName(volunteer?.name);
   const engagementStatusLabels = createEngagementStatusLabelMap(t);
   const statusLabels = createStatusLabelMap(t);
 
   const headerLeft = (
     <>
-      <CirclePic src={getImageUrl(volunteer?.avatarUrl || defaultAvatarURL)} size="40px" />
+      <CirclePic src={getImageUrl((!isHidden && volunteer?.avatarUrl) || defaultAvatarURL)} size="40px" />
       <Heading4 margin={0} color="var(--color-midnight)">
         {isHidden ? t("dashboard.opportunities.otherNgoVolunteer") : volunteer?.name}
       </Heading4>

@@ -2305,7 +2305,12 @@
           "volunteerId": "Volunteer ID",
           "assign": "Assign to {{title}}",
           "clear": "Assign to no organisation",
-          "saved": "Assignment saved"
+          "saved": "Assignment saved",
+          "confirmAssignTitle": "Assign volunteer #{{id}} to {{title}}?",
+          "confirmClearTitle": "Remove the assignment of volunteer #{{id}}?",
+          "confirmMessage": "Check the ID. Once the volunteer belongs to an organisation, their profile is no longer visible to need4deed.",
+          "confirm": "Save",
+          "cancel": "Cancel"
         }
       },
       "accounts": {
