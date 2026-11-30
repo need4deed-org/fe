@@ -11,6 +11,7 @@ import { Accordion } from "../shared/Accordion";
 import { getDatePrefixKey } from "../shared/getDatePrefixKey";
 import { createEngagementStatusLabelMap, createStatusLabelMap, MappedVolunteerAgent } from "./types";
 import { VolunteerDetail } from "./VolunteerDetail";
+import { isMaskedName } from "@/utils/masked-name";
 
 type Props = {
   volunteer: MappedVolunteerAgent;
@@ -38,6 +39,7 @@ export const AccordionVolunteer = ({
     router.push(`/${i18n.language}/dashboard/volunteers/${volunteer.volunteerId}`);
   };
 
+  const isHidden = isMaskedName(volunteer?.name);
   const engagementStatusLabels = createEngagementStatusLabelMap(t);
   const statusLabels = createStatusLabelMap(t);
 
@@ -45,7 +47,7 @@ export const AccordionVolunteer = ({
     <>
       <CirclePic src={getImageUrl(volunteer?.avatarUrl || defaultAvatarURL)} size="40px" />
       <Heading4 margin={0} color="var(--color-midnight)">
-        {volunteer?.name}
+        {isHidden ? t("dashboard.opportunities.otherNgoVolunteer") : volunteer?.name}
       </Heading4>
       <ProfileStatusBadge status={volunteer?.engagement} label={engagementStatusLabels[volunteer?.engagement]} />
       <ProfileStatusBadge status={volunteer?.volunteeringType} label={statusLabels[volunteer?.volunteeringType]} />
@@ -57,17 +59,19 @@ export const AccordionVolunteer = ({
       data-testid="volunteer-accordion"
       headerLeft={headerLeft}
       subtitle={`${t(getDatePrefixKey(currentStatus))} ${new Date(volunteer.updatedAt).toLocaleDateString("de-DE")}`}
-      onGoToProfile={handleGoToProfile}
+      onGoToProfile={isHidden ? undefined : handleGoToProfile}
     >
-      <VolunteerDetail
-        volunteer={volunteer}
-        currentStatus={currentStatus}
-        onMatch={onMatch}
-        emailNote={emailNote}
-        onNotAMatch={onNotAMatch}
-        onMarkAsActive={onMarkAsActive}
-        onMarkAsPast={onMarkAsPast}
-      />
+      {!isHidden && (
+        <VolunteerDetail
+          volunteer={volunteer}
+          currentStatus={currentStatus}
+          onMatch={onMatch}
+          emailNote={emailNote}
+          onNotAMatch={onNotAMatch}
+          onMarkAsActive={onMarkAsActive}
+          onMarkAsPast={onMarkAsPast}
+        />
+      )}
     </Accordion>
   );
 };

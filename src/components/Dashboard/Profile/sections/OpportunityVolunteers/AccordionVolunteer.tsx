@@ -17,6 +17,7 @@ import { Accordion } from "../shared/Accordion";
 import { getDatePrefixKey } from "../shared/getDatePrefixKey";
 import { AvatarImg } from "./styles";
 import VolunteerDetail from "./VolunteerDetail";
+import { isMaskedName } from "@/utils/masked-name";
 
 type Props = {
   volunteer: ApiVolunteerOpportunityGet;
@@ -60,7 +61,9 @@ export const AccordionVolunteer = ({
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const { volunteerId, name, avatarUrl, engagement, volunteeringType, communication } = volunteer;
 
-  const canAddEntry = hasEditingRights && currentStatus === OpportunityVolunteerStatusType.ACTIVE;
+  const isHidden = isMaskedName(name);
+  const displayName = isHidden ? t("dashboard.opportunities.otherNgoVolunteer") : name;
+  const canAddEntry = !isHidden && hasEditingRights && currentStatus === OpportunityVolunteerStatusType.ACTIVE;
   const showBriefedCheck = isBriefedAccompanying(volunteeringType, communication);
 
   const handleGoToProfile = () => {
@@ -71,9 +74,9 @@ export const AccordionVolunteer = ({
 
   const headerLeft = (
     <>
-      <AvatarImg src={resolvedAvatarUrl} alt={name} />
+      <AvatarImg src={resolvedAvatarUrl} alt={displayName} />
       <Heading4 margin={0} color="var(--color-midnight)">
-        {name}
+        {displayName}
       </Heading4>
       <StatusBadge status={engagement} />
       <StatusBadge status={volunteeringType} />
@@ -95,18 +98,20 @@ export const AccordionVolunteer = ({
           )
         }
         subtitle={`${t(getDatePrefixKey(currentStatus))} ${new Date(volunteer.updatedAt).toLocaleDateString("de-DE")}`}
-        onGoToProfile={handleGoToProfile}
+        onGoToProfile={isHidden ? undefined : handleGoToProfile}
       >
-        <VolunteerDetail
-          volunteer={volunteer}
-          currentStatus={currentStatus}
-          hasEditingRights={hasEditingRights}
-          onMatch={onMatch}
-          emailNote={emailNote}
-          onNotAMatch={onNotAMatch}
-          onMarkAsActive={onMarkAsActive}
-          onMarkAsPast={onMarkAsPast}
-        />
+        {!isHidden && (
+          <VolunteerDetail
+            volunteer={volunteer}
+            currentStatus={currentStatus}
+            hasEditingRights={hasEditingRights}
+            onMatch={onMatch}
+            emailNote={emailNote}
+            onNotAMatch={onNotAMatch}
+            onMarkAsActive={onMarkAsActive}
+            onMarkAsPast={onMarkAsPast}
+          />
+        )}
       </Accordion>
       {canAddEntry && isDialogOpen && (
         <AddActivityLogDialog opportunityVolunteerId={volunteer.id} onClose={() => setIsDialogOpen(false)} />
