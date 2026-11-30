@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { SelectableOption } from "../shared/SelectableOption";
 import { DialogButtonGroup, DialogForm } from "../shared/styles";
-import { AppreciationOpportunity } from "./utils/ngoAppreciation";
+import { AppreciationOpportunity } from "./utils/ngo-appreciation";
 import {
   DateFieldWrapper,
   DialogTitle,
@@ -154,6 +154,7 @@ export function AppreciationDialog({
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
   const [selectedOpportunityId, setSelectedOpportunityId] = useState<number | undefined>(undefined);
   const singleOpportunityId = opportunityOptions.length === 1 ? opportunityOptions[0].id : undefined;
+  const canClearOpportunity = !isOpportunityRequired && !initialData?.opportunityId;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -173,7 +174,13 @@ export function AppreciationDialog({
       setSelectedType(undefined);
       setDeliveryStatus(undefined);
       setSelectedDate(undefined);
-      setSelectedOpportunityId(singleOpportunityId);
+      setSelectedOpportunityId(undefined);
+    }
+  }, [isOpen, initialData]);
+
+  useEffect(() => {
+    if (isOpen && !initialData && singleOpportunityId) {
+      setSelectedOpportunityId((current) => current ?? singleOpportunityId);
     }
   }, [isOpen, initialData, singleOpportunityId]);
 
@@ -285,7 +292,7 @@ export function AppreciationDialog({
                 label={option.title}
                 onClick={() =>
                   setSelectedOpportunityId(
-                    selectedOpportunityId === option.id && !isOpportunityRequired ? undefined : option.id,
+                    selectedOpportunityId === option.id && canClearOpportunity ? undefined : option.id,
                   )
                 }
                 data-testid={`opportunity-option-${option.id}`}

@@ -44,7 +44,7 @@ import { LeadFrom } from "@/components/Dashboard/Profile/sections/LeadFrom/LeadF
 import {
   appreciableOpportunities,
   canNgoAppreciate,
-} from "@/components/Dashboard/Profile/sections/Appreciation/utils/ngoAppreciation";
+} from "@/components/Dashboard/Profile/sections/Appreciation/utils/ngo-appreciation";
 
 export const useVolunteerProfileSections = (volunteer: ApiVolunteerGet | undefined) => {
   const { t, i18n } = useTranslation();

@@ -29,7 +29,7 @@ import { formatDate } from "../shared/utils/formatDate";
 import { getAppreciationTypeLabel } from "./utils/translations";
 import { EMPTY_PLACEHOLDER_VALUE } from "@/config/constants";
 import { createAppreciationStatusLabelMap } from "./constants";
-import { AppreciationOpportunity } from "./utils/ngoAppreciation";
+import { AppreciationOpportunity } from "./utils/ngo-appreciation";
 
 type Props = {
   volunteer: ApiVolunteerGet;

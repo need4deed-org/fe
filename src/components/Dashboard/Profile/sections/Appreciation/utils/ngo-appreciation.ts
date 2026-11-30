@@ -1,4 +1,4 @@
-import { OpportunityVolunteerStatusType } from "need4deed-sdk";
+import { ApiOpportunityGetList, ApiOpportunityVolunteerGet, OpportunityVolunteerStatusType } from "need4deed-sdk";
 
 const APPRECIABLE_MATCH_STATUSES: OpportunityVolunteerStatusType[] = [
   OpportunityVolunteerStatusType.MATCHED,
@@ -6,9 +6,9 @@ const APPRECIABLE_MATCH_STATUSES: OpportunityVolunteerStatusType[] = [
   OpportunityVolunteerStatusType.PAST,
 ];
 
-export type AppreciationOpportunity = { id: number; title: string };
+export type AppreciationOpportunity = Pick<ApiOpportunityGetList, "title"> & { id: number };
 
-type Match = { opportunityId: number | string; status: OpportunityVolunteerStatusType; title: string };
+type Match = Pick<ApiOpportunityVolunteerGet, "opportunityId" | "status" | "title">;
 
 export function appreciableOpportunities(matches: Match[], ownOpportunityIds: number[]): AppreciationOpportunity[] {
   return matches

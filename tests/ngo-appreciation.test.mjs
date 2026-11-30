@@ -3,7 +3,7 @@ import test from "node:test";
 import { loadModule } from "./helpers/load-module.mjs";
 
 const { appreciableOpportunities, canNgoAppreciate } = loadModule(
-  "src/components/Dashboard/Profile/sections/Appreciation/utils/ngoAppreciation.ts",
+  "src/components/Dashboard/Profile/sections/Appreciation/utils/ngo-appreciation.ts",
 );
 
 const matches = [
