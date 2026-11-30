@@ -90,7 +90,7 @@ export const useAppNavigation = ({ t, language, user }: Props): Items => {
         route: ROUTES.organizations(language),
         Icon: BuildingsIcon,
         label: t("dashboard.home.sidebar.organizations"),
-        roles: [UserRole.USER, UserRole.COORDINATOR, UserRole.ADMIN],
+        roles: [UserRole.AGENT, UserRole.USER, UserRole.COORDINATOR, UserRole.ADMIN],
       },
       {
         type: "link",
