@@ -1,4 +1,4 @@
-export const N4DLogoIcon = ({ ...props }) => {
+export const Need4DeedLogoIcon = ({ ...props }) => {
   return (
     <svg {...props} viewBox="0 0 124 162" xmlns="http://www.w3.org/2000/svg">
       <g clipPath="url(#clip0_2049_20950)">

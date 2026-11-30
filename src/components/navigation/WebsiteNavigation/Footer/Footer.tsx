@@ -5,7 +5,7 @@ import { LinkList } from "./LinkList";
 import { Link } from "@/types/Link";
 import { useTranslation } from "react-i18next";
 import { ROUTES } from "@/constants/routes";
-import { N4DLogoIcon } from "@/components/svg/N4DLogoIcon";
+import { Need4DeedLogoIcon } from "@/components/svg/Need4DeedLogoIcon";
 import { Contact } from "./Contact";
 import { Socials } from "./Socials";
 
@@ -83,7 +83,7 @@ const LinksContainer = styled.div`
   }
 `;
 
-const Logo = styled(N4DLogoIcon)`
+const Logo = styled(Need4DeedLogoIcon)`
   grid-area: logo;
   width: 70px;
   fill: var(--misty-lavender);

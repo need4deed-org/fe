@@ -50,23 +50,25 @@ export const Navigation = ({ breakpoint }: NavigationProps) => {
             </ListItem>
           );
         })}
-        <MoreButtonListItem>
-          <MainButton
-            breakpoint={breakpoint}
-            aria={{
-              current: moreSelected,
-              expanded: menuOpen,
-              controls: listId,
-            }}
-            selected={moreSelected}
-            Icon={ListIcon}
-            label={t("dashboard.home.sidebar.more")}
-            onClick={() => setMenuOpen(true)}
-          />
-          <MoreMenu breakpoint={breakpoint} open={menuOpen} onRequestClose={() => setMenuOpen(false)}>
-            <Menu breakpoint={breakpoint} items={menuItems} lists={lists} />
-          </MoreMenu>
-        </MoreButtonListItem>
+        {menuItems.length || lists.length ? (
+          <MoreButtonListItem>
+            <MainButton
+              breakpoint={breakpoint}
+              aria={{
+                current: moreSelected,
+                expanded: menuOpen,
+                controls: listId,
+              }}
+              selected={moreSelected}
+              Icon={ListIcon}
+              label={t("dashboard.home.sidebar.more")}
+              onClick={() => setMenuOpen(true)}
+            />
+            <MoreMenu breakpoint={breakpoint} open={menuOpen} onRequestClose={() => setMenuOpen(false)}>
+              <Menu breakpoint={breakpoint} items={menuItems} lists={lists} />
+            </MoreMenu>
+          </MoreButtonListItem>
+        ) : null}
       </List>
     </Background>
   );

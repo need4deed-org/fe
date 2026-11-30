@@ -18,34 +18,65 @@ export const MoreMenu = ({ breakpoint, open, onRequestClose, children }: MoreMen
   const [animating, setAnimating] = useState(false);
   const { t } = useTranslation();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const openButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setInternalOpen(open);
     if (open) {
+      openButtonRef.current = document.activeElement as HTMLButtonElement;
       setAnimating(true);
       closeButtonRef.current?.focus();
+    } else {
+      openButtonRef.current?.focus();
+      openButtonRef.current = null;
     }
   }, [open]);
 
   useEffect(() => {
+    if (!open) return;
+    const focusableSelector =
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
     const handleKeyDown = (evt: KeyboardEvent) => {
-      if (evt.key === "Escape") onRequestClose();
+      if (evt.key === "Escape") {
+        handleRequestClose();
+        return;
+      }
+      if (evt.key !== "Tab" || !containerRef.current) return;
+
+      const focusables = Array.from(containerRef.current.querySelectorAll<HTMLElement>(focusableSelector));
+      if (focusables.length === 0) return;
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+      const focusIsOutside = !containerRef.current.contains(active);
+
+      if (evt.shiftKey && (active === first || focusIsOutside)) {
+        evt.preventDefault();
+        last.focus();
+      } else if (!evt.shiftKey && (active === last || focusIsOutside)) {
+        evt.preventDefault();
+        first.focus();
+      }
     };
 
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, []);
+  }, [open, onRequestClose]);
 
-  const handleCloseClick = () => {
+  const handleRequestClose = () => {
     setAnimating(true);
     onRequestClose();
   };
 
   return (
     <Container $breakpoint={breakpoint} $open={internalOpen}>
-      <OverlayCloseButton tabIndex={-1} $breakpoint={breakpoint} onClick={handleCloseClick} />
+      <OverlayCloseButton tabIndex={-1} $breakpoint={breakpoint} onClick={handleRequestClose} />
       <Background
         $breakpoint={breakpoint}
+        ref={containerRef}
         $open={internalOpen}
         $animating={animating}
         onTransitionEnd={() => setAnimating(false)}
@@ -57,11 +88,11 @@ export const MoreMenu = ({ breakpoint, open, onRequestClose, children }: MoreMen
             }}
             ref={closeButtonRef}
             Icon={XIcon}
-            onClick={handleCloseClick}
+            onClick={handleRequestClose}
           />
           <InlineNeed4DeedLogo />
         </Header>
-        <ContentContainer>{children}</ContentContainer>
+        <ContentContainer $breakpoint={breakpoint}>{children}</ContentContainer>
       </Background>
     </Container>
   );
@@ -133,9 +164,12 @@ const Header = styled.header<{ $breakpoint: number }>`
   }
 `;
 
-const ContentContainer = styled.div`
+const ContentContainer = styled.div<{ $breakpoint: number }>`
   flex: 1;
   width: 100%;
   height: 100%;
-  overflow: scroll;
+
+  @media screen and (max-width: ${({ $breakpoint }) => $breakpoint}px) {
+    overflow-y: scroll;
+  }
 `;
