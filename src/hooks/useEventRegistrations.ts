@@ -34,6 +34,14 @@ export function useSetAttended() {
   });
 }
 
+export function useDeleteRegistration() {
+  return useMutationQuery<number, unknown>({
+    mutationFn: (registrationId) => mutateData(`${apiPathEventRegistration}/${registrationId}`, "delete", undefined),
+    successMessage: "dashboard.calendar.registrations.deleted",
+    queryKeyToInvalidate: REGISTRATIONS_QUERY_KEY,
+  });
+}
+
 export function useExportEventRegistrations(eventId: number) {
   return useMutationQuery<void, unknown>({
     mutationFn: async () => {

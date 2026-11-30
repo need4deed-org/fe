@@ -2064,7 +2064,12 @@
         "empty": "Noch keine Anmeldungen",
         "people": "Personen",
         "volunteer": "Ehrenamtlich mit Geflüchteten",
-        "attended": "Teilgenommen"
+        "attended": "Teilgenommen",
+        "delete": "Löschen",
+        "deleteAria": "Anmeldung von {{name}} löschen",
+        "deleteTitle": "Anmeldung löschen?",
+        "deleteMessage": "{{name}} wird aus den Anmeldungen zu dieser Veranstaltung entfernt. Das kann nicht rückgängig gemacht werden.",
+        "deleted": "Anmeldung gelöscht"
       }
     },
     "newOpportunity": {
