@@ -912,7 +912,16 @@
         "cancel": "Abbrechen",
         "success": "Vorschlag erfolgreich gesendet",
         "ngoSuggestTitle": "{{volunteer}} für {{opportunity}} vorschlagen?",
-        "ngoSuggestDescription": "Die freiwillige Person sieht den Vorschlag als offen."
+        "ngoSuggestDescription": "Die freiwillige Person sieht den Vorschlag als offen.",
+        "ngoLinkTitle": "{{volunteer}} mit {{opportunity}} verknüpfen",
+        "ngoLinkDescription": "Die Person gehört zu Deiner Einrichtung. Schlag sie vor oder trag sie direkt als vermittelt oder aktiv ein.",
+        "linkConfirm": "Verknüpfen",
+        "linkSuccess": "Ehrenamtliche*r erfolgreich verknüpft",
+        "linkAs": {
+          "opp-pending": "Vorschlagen (offen)",
+          "opp-matched": "Als vermittelt eintragen",
+          "opp-active": "Als aktiv eintragen"
+        }
       },
       "activities": "Aktivitäten",
       "volunteerHeader": {

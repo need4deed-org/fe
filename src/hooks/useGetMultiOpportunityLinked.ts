@@ -27,9 +27,17 @@ export const useGetMultiOpportunityLinked = (agentIds: number[]) => {
   });
 
   const allLinkedOpportunities = oppLinkedQueries.flatMap((q) => q.data?.data).filter((q) => Boolean(q));
+  const opportunityAgentIds = new Map<number, number>(
+    agentIds.flatMap((agentId, index) =>
+      ((oppLinkedQueries[index]?.data?.data ?? []) as { id: number | string }[]).map(
+        ({ id }) => [Number(id), agentId] as [number, number],
+      ),
+    ),
+  );
 
   return {
     allLinkedOpportunities,
+    opportunityAgentIds,
     isLoading: oppLinkedQueries.some((q) => q.isLoading),
   };
 };
