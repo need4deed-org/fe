@@ -906,7 +906,16 @@
         "cancel": "Cancel",
         "success": "Suggestion sent successfully",
         "ngoSuggestTitle": "Suggest {{volunteer}} for {{opportunity}}?",
-        "ngoSuggestDescription": "The volunteer will see the suggestion as pending."
+        "ngoSuggestDescription": "The volunteer will see the suggestion as pending.",
+        "ngoLinkTitle": "Link {{volunteer}} to {{opportunity}}",
+        "ngoLinkDescription": "This volunteer belongs to your organisation. Suggest them, or add them straight away as matched or active.",
+        "linkConfirm": "Link",
+        "linkSuccess": "Volunteer linked successfully",
+        "linkAs": {
+          "opp-pending": "Suggest (open)",
+          "opp-matched": "Add as matched",
+          "opp-active": "Add as active"
+        }
       },
       "activities": "Activities",
       "volunteerHeader": {

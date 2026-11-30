@@ -9,6 +9,8 @@ import {
 import { ContactDetails } from "@/components/Dashboard/Profile/sections/ContactDetails";
 import { ProfileHeader } from "@/components/Dashboard/Profile/sections/ProfileHeader";
 import { ConfirmationDialog } from "@/components/core/common/ConfirmationDialog";
+import { SelectableOption } from "@/components/Dashboard/Profile/sections/shared/SelectableOption";
+import { ngoLinkStatuses } from "@/utils/ngo-link-statuses";
 import { DangerZoneButtonRow } from "@/components/Dashboard/Profile/sections/shared/DangerZoneButtonRow";
 import { EditableSectionRef } from "@/components/Dashboard/Profile/sections/shared/types";
 import { RequestSuggestMenu } from "@/components/Dashboard/Profile/sections/VolunteerOpportunities/RequestSuggestMenu";
@@ -45,6 +47,7 @@ import {
   appreciableOpportunities,
   canNgoAppreciate,
 } from "@/components/Dashboard/Profile/sections/Appreciation/utils/ngo-appreciation";
+import styled from "styled-components";
 
 export const useVolunteerProfileSections = (volunteer: ApiVolunteerGet | undefined) => {
   const { t, i18n } = useTranslation();
@@ -86,6 +89,7 @@ export const useVolunteerProfileSections = (volunteer: ApiVolunteerGet | undefin
   );
   const canAddAppreciation = isAuthorized || (isAgent && canNgoAppreciate(ownsVolunteer, appreciationOpportunities));
   const [pendingSuggestion, setPendingSuggestion] = useState<Pick<ApiOpportunityGetList, "id" | "title">>();
+  const [linkStatus, setLinkStatus] = useState(OpportunityVolunteerStatusType.PENDING);
 
   const contactDetailsRef = useRef<EditableSectionRef>(null);
   const volunteerProfileRef = useRef<VolunteerProfileRef>(null);
@@ -112,6 +116,11 @@ export const useVolunteerProfileSections = (volunteer: ApiVolunteerGet | undefin
     "volunteer-opportunities",
     String(volunteer?.id),
   ]);
+  const { mutate: ngoLink, isPending: isNgoLinking } = useSuggestVolunteerOpportunity(
+    undefined,
+    ["volunteer-opportunities", String(volunteer?.id)],
+    "dashboard.volunteerProfile.suggestDialog.linkSuccess",
+  );
 
   const {
     requestSuggestion,
@@ -133,6 +142,7 @@ export const useVolunteerProfileSections = (volunteer: ApiVolunteerGet | undefin
 
   const handleRequestSelect = (opportunity: Pick<ApiOpportunityGetList, "id" | "title">) => {
     if (ownsVolunteer) {
+      setLinkStatus(OpportunityVolunteerStatusType.PENDING);
       setPendingSuggestion(opportunity);
       return;
     }
@@ -143,13 +153,21 @@ export const useVolunteerProfileSections = (volunteer: ApiVolunteerGet | undefin
     requestSuggestion(opportunity.title);
   };
 
+  const pendingLinkStatuses = pendingSuggestion
+    ? ngoLinkStatuses(
+        (allLinkedOpportunities as ApiOpportunityGetList[]).find(
+          ({ id }) => Number(id) === Number(pendingSuggestion.id),
+        )?.agentId,
+        volunteer.ownerAgentId,
+      )
+    : [];
+  const canLinkDirectly = pendingLinkStatuses.length > 1;
+
   const handleNgoSuggestConfirm = () => {
     if (!pendingSuggestion) return;
-    ngoSuggest({
-      opportunityId: Number(pendingSuggestion.id),
-      volunteerId: volunteer.id,
-      status: OpportunityVolunteerStatusType.PENDING,
-    });
+    const status = canLinkDirectly ? linkStatus : OpportunityVolunteerStatusType.PENDING;
+    const link = status === OpportunityVolunteerStatusType.PENDING ? ngoSuggest : ngoLink;
+    link({ opportunityId: Number(pendingSuggestion.id), volunteerId: volunteer.id, status });
     setPendingSuggestion(undefined);
   };
 
@@ -197,7 +215,7 @@ export const useVolunteerProfileSections = (volunteer: ApiVolunteerGet | undefin
           : t("dashboard.volunteerProfile.requestSuggest.button"),
         headerButtonDisabled:
           !requestMode ||
-          (requestMode === "own" && (isNgoSuggesting || isMatchesLoading)) ||
+          (requestMode === "own" && (isNgoSuggesting || isNgoLinking || isMatchesLoading)) ||
           (requestMode === "other" && isOwnerRequestPending) ||
           (requestMode === "platform" && (isContactLoading || isRequestPending)),
         onHeaderButtonClick: () => setIsRequestMenuOpen(true),
@@ -216,14 +234,40 @@ export const useVolunteerProfileSections = (volunteer: ApiVolunteerGet | undefin
           )}
           {pendingSuggestion && (
             <ConfirmationDialog
-              title={t("dashboard.volunteerProfile.suggestDialog.ngoSuggestTitle", {
-                volunteer: volunteerFullName,
-                opportunity: pendingSuggestion.title,
-              })}
-              message={t("dashboard.volunteerProfile.suggestDialog.ngoSuggestDescription")}
+              title={t(
+                canLinkDirectly
+                  ? "dashboard.volunteerProfile.suggestDialog.ngoLinkTitle"
+                  : "dashboard.volunteerProfile.suggestDialog.ngoSuggestTitle",
+                { volunteer: volunteerFullName, opportunity: pendingSuggestion.title },
+              )}
+              message={t(
+                canLinkDirectly
+                  ? "dashboard.volunteerProfile.suggestDialog.ngoLinkDescription"
+                  : "dashboard.volunteerProfile.suggestDialog.ngoSuggestDescription",
+              )}
+              confirmText={t(
+                canLinkDirectly && linkStatus !== OpportunityVolunteerStatusType.PENDING
+                  ? "dashboard.volunteerProfile.suggestDialog.linkConfirm"
+                  : "dashboard.volunteerProfile.suggestDialog.confirm",
+              )}
+              cancelText={t("dashboard.volunteerProfile.suggestDialog.cancel")}
               onCancel={() => setPendingSuggestion(undefined)}
               onConfirm={handleNgoSuggestConfirm}
-            />
+            >
+              {canLinkDirectly && (
+                <LinkStatusOptions data-testid="link-status-options">
+                  {pendingLinkStatuses.map((status) => (
+                    <SelectableOption
+                      key={status}
+                      isSelected={linkStatus === status}
+                      label={t(`dashboard.volunteerProfile.suggestDialog.linkAs.${status}`)}
+                      onClick={() => setLinkStatus(status)}
+                      data-testid={`link-status-${status}`}
+                    />
+                  ))}
+                </LinkStatusOptions>
+              )}
+            </ConfirmationDialog>
           )}
           <VolunteerOpportunities
             volunteerId={volunteer.id}
@@ -359,3 +403,9 @@ export const useVolunteerProfileSections = (volunteer: ApiVolunteerGet | undefin
     header: <ProfileHeader volunteer={volunteer} />,
   };
 };
+
+const LinkStatusOptions = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+`;
