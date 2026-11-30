@@ -13,8 +13,17 @@ import {
 import { PlusIcon } from "@phosphor-icons/react";
 import { getReducedFilter, useGetVolunteer, useGetQuery } from "@/hooks";
 import { useCsvExport } from "@/hooks/useCsvExport";
-import { exportAgentId } from "@/utils/agent-options";
-import { ApiOptionLists, LangProficiency, QueryParamsKeys, UserRole } from "need4deed-sdk";
+import { useGetCurrentAgent } from "@/hooks/useGetCurrentAgent";
+import { exportAgentIds } from "@/utils/agent-options";
+import {
+  ApiAgentOpportunityExportQuery,
+  ApiOpportunityListFilter,
+  ApiOptionLists,
+  Lang,
+  LangProficiency,
+  QueryParamsKeys,
+  UserRole,
+} from "need4deed-sdk";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Filters from "../common/CardsFilter/Filters";
 import CardsHeader from "../common/CardsHeader/CardsHeader";
@@ -64,7 +73,8 @@ export function Opportunities() {
   const user = useCurrentUser(true);
   const screenType = useScreenType();
   const { t, i18n } = useTranslation();
-  const { mutate: exportCsv, isPending: isExporting } = useCsvExport();
+  const { mutate: exportCsv, isPending: isExporting } = useCsvExport<ApiAgentOpportunityExportQuery>();
+  const { traegerId } = useGetCurrentAgent();
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
   const [numOfOpps, setNumOfOpps] = useState(0);
   const { data: apiFilterOptions } = useGetQuery<ApiOptionLists>({ queryKey: ["options"], apiPath: apiPathOption });
@@ -119,12 +129,12 @@ export function Opportunities() {
     isReady: Boolean(user),
   });
 
-  const exportAgent = exportAgentId(
+  const exportAgents = exportAgentIds(
     projectId,
     (user?.agentMemberships ?? []).map(({ agentId }) => agentId),
+    traegerId,
   );
   const handleExport = () => {
-    if (!exportAgent) return;
     const listFilter = buildOpportunityListFilter({
       filter: cardsFilter,
       apiFilterOptions,
@@ -133,11 +143,17 @@ export function Opportunities() {
       isVolunteer,
       defaultStatuses,
     });
-    exportCsv({
-      apiPath: `${apiPathAgent}/${exportAgent}/opportunity/export`,
-      filename: `opportunities-agent-${exportAgent}.csv`,
-      params: { ...opportunityExportSort(sortOrder), language: i18n.language, filter: getReducedFilter(listFilter) },
-    });
+    exportAgents.forEach((agentId) =>
+      exportCsv({
+        apiPath: `${apiPathAgent}/${agentId}/opportunity/export`,
+        filename: `opportunities-agent-${agentId}.csv`,
+        params: {
+          ...opportunityExportSort(sortOrder),
+          language: i18n.language as Lang,
+          filter: getReducedFilter(listFilter) as ApiOpportunityListFilter,
+        },
+      }),
+    );
   };
 
   useEffect(() => {
@@ -279,7 +295,7 @@ export function Opportunities() {
           <ToolbarRow>
             {!isMapView && <ProjectPicker />}
             <ExportSlot>
-              <CsvExportButton onClick={handleExport} disabled={isExporting || !exportAgent} />
+              <CsvExportButton onClick={handleExport} disabled={isExporting || exportAgents.length === 0} />
             </ExportSlot>
           </ToolbarRow>
         )}

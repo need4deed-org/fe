@@ -14,9 +14,13 @@ import {
 } from "@/config/constants";
 import { getReducedFilter, useGetOpportunity, useGetQuery } from "@/hooks";
 import { useCsvExport } from "@/hooks/useCsvExport";
-import { exportAgentId } from "@/utils/agent-options";
+import { useGetCurrentAgent } from "@/hooks/useGetCurrentAgent";
+import { exportAgentIds } from "@/utils/agent-options";
 import {
+  ApiAgentVolunteerExportQuery,
   ApiOptionLists,
+  ApiVolunteerListFilter,
+  Lang,
   LangPurpose,
   ProfileVolunteeringType,
   QueryParamsKeys,
@@ -74,7 +78,8 @@ export function Volunteers() {
   const isAgent = user?.role === UserRole.AGENT;
   const screenType = useScreenType();
   const { t, i18n } = useTranslation();
-  const { mutate: exportCsv, isPending: isExporting } = useCsvExport();
+  const { mutate: exportCsv, isPending: isExporting } = useCsvExport<ApiAgentVolunteerExportQuery>();
+  const { traegerId } = useGetCurrentAgent();
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
   const [numOfVols, setNumOfVols] = useState(0);
   const [sortOrder, setSortOrder] = useState(SortOrder.NewToOld);
@@ -124,12 +129,12 @@ export function Volunteers() {
     isReady: Boolean(user),
   });
 
-  const exportAgent = exportAgentId(
+  const exportAgents = exportAgentIds(
     projectId,
     (user?.agentMemberships ?? []).map(({ agentId }) => agentId),
+    traegerId,
   );
   const handleExport = () => {
-    if (!exportAgent) return;
     const { listFilter } = buildVolunteerListFilter({
       filter: cardsFilter,
       apiFilterOptions,
@@ -137,11 +142,17 @@ export function Volunteers() {
       ownerAgents,
       defaultEngagements,
     });
-    exportCsv({
-      apiPath: `${apiPathAgent}/${exportAgent}/volunteer/export`,
-      filename: `volunteers-agent-${exportAgent}.csv`,
-      params: { sortOrder, language: i18n.language, filter: getReducedFilter(listFilter) },
-    });
+    exportAgents.forEach((agentId) =>
+      exportCsv({
+        apiPath: `${apiPathAgent}/${agentId}/volunteer/export`,
+        filename: `volunteers-agent-${agentId}.csv`,
+        params: {
+          sortOrder,
+          language: i18n.language as Lang,
+          filter: getReducedFilter(listFilter) as ApiVolunteerListFilter,
+        },
+      }),
+    );
   };
 
   const tabs = !user
@@ -331,7 +342,7 @@ export function Volunteers() {
           <ToolbarRow>
             {!isMapView && <ProjectPicker />}
             <ExportSlot>
-              <CsvExportButton onClick={handleExport} disabled={isExporting || !exportAgent} />
+              <CsvExportButton onClick={handleExport} disabled={isExporting || exportAgents.length === 0} />
             </ExportSlot>
           </ToolbarRow>
         )}

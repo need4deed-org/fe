@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { loadModule } from "./helpers/load-module.mjs";
 
-const { exportAgentId, resolveProjectId, sortAgentOptions } = loadModule("src/utils/agent-options.ts");
+const { exportAgentIds, resolveProjectId, sortAgentOptions } = loadModule("src/utils/agent-options.ts");
 
 test("sortAgentOptions sorts by title and falls back to the id while an NGO loads", () => {
   const options = sortAgentOptions([3, 1, 2], [{ id: 1, title: "Beta" }, undefined, { id: 3, title: "Alpha" }]);
@@ -34,8 +34,9 @@ test("resolveProjectId ignores foreign, missing and single-NGO ids", () => {
   assert.equal(resolveProjectId({ ...base, isAgent: false }), undefined);
 });
 
-test("exportAgentId exports the picked project, else the user's first NGO", () => {
-  assert.equal(exportAgentId(2, [1, 2]), 2);
-  assert.equal(exportAgentId(undefined, [1, 2]), 1);
-  assert.equal(exportAgentId(undefined, []), undefined);
+test("exportAgentIds exports the picked project, one Träger request, or one per NGO otherwise", () => {
+  assert.deepEqual(exportAgentIds(2, [1, 2], 9), [2]);
+  assert.deepEqual(exportAgentIds(undefined, [1, 2], 9), [1]);
+  assert.deepEqual(exportAgentIds(undefined, [1, 2], undefined), [1, 2]);
+  assert.deepEqual(exportAgentIds(undefined, [], undefined), []);
 });

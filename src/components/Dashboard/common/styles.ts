@@ -31,6 +31,7 @@ export const DEFAULT_TEXT_COLOR = "var(--color-blue-700)";
 
 export const ToolbarRow = styled.div`
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--spacing-16);
 `;

@@ -23,6 +23,11 @@ export function resolveProjectId({ requested, agentIds, isAgent, isLoading, trae
   return isLoading || traegerId ? id : undefined;
 }
 
-export function exportAgentId(projectId: number | undefined, agentIds: number[]): number | undefined {
-  return projectId ?? agentIds[0];
+export function exportAgentIds(
+  projectId: number | undefined,
+  agentIds: number[],
+  traegerId: number | undefined,
+): number[] {
+  if (projectId) return [projectId];
+  return traegerId ? agentIds.slice(0, 1) : agentIds;
 }
