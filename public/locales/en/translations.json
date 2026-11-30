@@ -1090,7 +1090,8 @@
         "confirmTitle": "Delete this volunteer?",
         "confirmMessage": "This will permanently delete \"{{name}}\"'s profile and cannot be undone.",
         "deleteSuccess": "Volunteer deleted successfully"
-      }
+      },
+      "ownerMovedAway": "This volunteer now belongs to another organisation. Their profile is no longer visible to need4deed."
     },
     "documentSection": {
       "title": "Documents",
@@ -1394,7 +1395,8 @@
           "district": "District",
           "createdAt": "Created on"
         }
-      }
+      },
+      "otherNgoVolunteer": "Volunteer of another organisation"
     },
     "commentsSection": {
       "placeholder": "Comment",
@@ -2296,6 +2298,14 @@
             "registered": "Email belongs to a registered account",
             "otherPerson": "Email belongs to a different person"
           }
+        },
+        "owner": {
+          "title": "Assign a volunteer",
+          "helper": "Enter a volunteer's ID to assign them to this organisation or remove their assignment. You don't need to open the profile.",
+          "volunteerId": "Volunteer ID",
+          "assign": "Assign to {{title}}",
+          "clear": "Assign to no organisation",
+          "saved": "Assignment saved"
         }
       },
       "accounts": {
