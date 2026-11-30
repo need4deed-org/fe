@@ -8,13 +8,14 @@ import { toast } from "react-toastify";
 import { FormInput } from "../../core/common";
 import { Button, Checkbox } from "../../core/button";
 import { useMutationQuery } from "@/hooks";
-import { apiPathLogin, CONTACT_EMAIL, LOGIN_ERROR_TOAST_ID } from "@/config/constants";
+import { apiPathLogin, LOGIN_ERROR_TOAST_ID } from "@/config/constants";
 import { getLoginErrorKey } from "@/utils/apiErrors";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { FormActions } from "../styles";
 import { FieldGroup, FieldLabel, LoginFormLayout, SubmitRow } from "./login-styles";
 import { createLoginSchema, LoginFormData } from "./loginSchema";
+import { EMAILS } from "@/constants/emails";
 
 interface LoginData {
   email: string;
@@ -45,7 +46,7 @@ const useLoginMutation = (onLoginSuccess: () => void) => {
             {t(key)} <Link href={ROUTES.forgotPassword(lang)}>{t("dashboard.login.forgotPassword")}?</Link>
           </span>
         ) : (
-          t(key, { email: CONTACT_EMAIL })
+          t(key, { email: EMAILS.contact })
         );
       if (toast.isActive(LOGIN_ERROR_TOAST_ID)) {
         toast.update(LOGIN_ERROR_TOAST_ID, { render: message, type: "error" });
