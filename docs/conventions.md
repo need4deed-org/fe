@@ -12,8 +12,8 @@
 - Global constants belong in the [/constants](../src/constants/) directory
 - Modules should be domain-specific
 - File names should use kebab case
-- Constant object variable names should use Screaming Snake Case
-- Constant objects should be declared "as const" so types scan be read using typeof
+- Constant object variable name should use Screaming Snake Case
+- Constant objects should be declared "as const" so types can be read using typeof
 
 ## Types
 
