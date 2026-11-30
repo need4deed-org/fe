@@ -48,9 +48,11 @@ import {
   canNgoAppreciate,
 } from "@/components/Dashboard/Profile/sections/Appreciation/utils/ngo-appreciation";
 import styled from "styled-components";
+import { useQueryClient } from "@tanstack/react-query";
 
 export const useVolunteerProfileSections = (volunteer: ApiVolunteerGet | undefined) => {
   const { t, i18n } = useTranslation();
+  const queryClient = useQueryClient();
   const router = useRouter();
   const searchParams = useSearchParams();
   const { isAuthorized, isOwnProfile } = useAuth({ personId: volunteer?.person.id });
@@ -67,9 +69,11 @@ export const useVolunteerProfileSections = (volunteer: ApiVolunteerGet | undefin
           ? "own"
           : "other";
   const ownsVolunteer = requestMode === "own";
-  const { allLinkedOpportunities, isLoading: isOwnOpportunitiesLoading } = useGetMultiOpportunityLinked(
-    isAgent ? agentIds : [],
-  );
+  const {
+    allLinkedOpportunities,
+    opportunityAgentIds,
+    isLoading: isOwnOpportunitiesLoading,
+  } = useGetMultiOpportunityLinked(isAgent ? agentIds : []);
   const ownOpportunityIds = useMemo(
     () => (allLinkedOpportunities as ApiOpportunityGetList[]).map(({ id }) => Number(id)),
     [allLinkedOpportunities],
@@ -117,7 +121,7 @@ export const useVolunteerProfileSections = (volunteer: ApiVolunteerGet | undefin
     String(volunteer?.id),
   ]);
   const { mutate: ngoLink, isPending: isNgoLinking } = useSuggestVolunteerOpportunity(
-    undefined,
+    () => queryClient.invalidateQueries({ queryKey: ["agent-opportunities"] }),
     ["volunteer-opportunities", String(volunteer?.id)],
     "dashboard.volunteerProfile.suggestDialog.linkSuccess",
   );
@@ -154,12 +158,7 @@ export const useVolunteerProfileSections = (volunteer: ApiVolunteerGet | undefin
   };
 
   const pendingLinkStatuses = pendingSuggestion
-    ? ngoLinkStatuses(
-        (allLinkedOpportunities as ApiOpportunityGetList[]).find(
-          ({ id }) => Number(id) === Number(pendingSuggestion.id),
-        )?.agentId,
-        volunteer.ownerAgentId,
-      )
+    ? ngoLinkStatuses(opportunityAgentIds.get(Number(pendingSuggestion.id)), volunteer.ownerAgentId)
     : [];
   const canLinkDirectly = pendingLinkStatuses.length > 1;
 
