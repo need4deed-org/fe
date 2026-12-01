@@ -73,7 +73,7 @@ export default function TaggedNotification({
                 entityType: entityType,
               })}
         </Heading4>
-        <ActivityDate>{formatDateTime(new Date(timestamp))}</ActivityDate>
+        <ActivityDate>{formatDateTime(timestamp)}</ActivityDate>
       </Link>
     </TagRow>
   );

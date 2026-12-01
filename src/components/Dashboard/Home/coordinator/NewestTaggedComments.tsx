@@ -24,7 +24,7 @@ export function NewestTaggedComments() {
   const { tagComments, isLoading, isError, error } = useGetTaggedComments(personId);
 
   const mostRecentComments = (tagComments ?? [])
-    .filter((comment) => comment.entityType && comment.entityId)
+    .filter((comment) => comment.entityId && comment.entityType && comment.entityType in processEntity)
     .toReversed();
   const { thisWeek, earlier } = splitByWeek(mostRecentComments, (comment) => comment.timestamp);
 
