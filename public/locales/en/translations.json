@@ -2831,9 +2831,9 @@
           "blocks": [
             {
               "list": [
-                "Encrypted in transit (SSL/TLS) and at rest (AES)",
-                "Backups in at least 3 locations",
-                "ISO 27001 data centres with yearly penetration tests"
+                "Encrypted in transit (SSL/TLS)",
+                "Daily backups, AES-256-encrypted before they leave the server",
+                "Hosted in Switzerland at Infomaniak, an ISO 27001-certified provider"
               ]
             }
           ]
