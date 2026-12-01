@@ -80,7 +80,7 @@
   "website": {
     "header": {
       "about": "Über Uns",
-      "volunteer": "Ehrenamtsbedarfe",
+      "volunteer": "Einsätze",
       "events": "Veranstaltungen",
       "login": "Anmelden",
       "dashboard": "Dashboard",
@@ -131,7 +131,7 @@
         "accompanyARefugee": "Begleitung",
         "accompanyARefugeeInfo": "Sprichst Du fließend Deutsch und eine weitere Sprache? Begleite Geflüchtete zu Ämtern, Ärzt*innen oder anderen Terminen, um bei den bürokratischen Anliegen und der Übersetzung zu helfen."
       },
-      "footerButton": "Siehe Ehrenamtsbedarfe"
+      "footerButton": "Siehe Einsätze"
     },
     "processSteps": {
       "headline": "Wie Du Geflüchtete in Deiner Nachbarschaft unterstützen kannst",
@@ -667,7 +667,7 @@
         "taggedComment": "{{user}} hat dich in {{entityType}}: {{entityTitle}} markiert",
         "noTaggedComments": "Du bist derzeit in keinen Kommentaren markiert",
         "requestSuggestNotification": "{{user}} → {{entityTitle}}: {{text}}",
-        "newOpportunities": "Neueste Ehrenamtsbedarfe",
+        "newOpportunities": "Neueste Einsätze",
         "newVolunteers": "Neueste Ehrenamtliche",
         "loading": "Wird geladen...",
         "error": "Beim Laden der Seite ist ein Fehler aufgetreten. Bitte aktualisieren Sie die Seite.",
@@ -706,15 +706,15 @@
     "map": {
       "address": "Anschrift",
       "volunteers": "Ehrenamtliche",
-      "opportunities": "Ehrenamtsbedarfe",
+      "opportunities": "Einsätze",
       "agents": "Einrichtungen",
       "markerHelper": {
-        "opportunities": "*Ein Marker kann einen oder mehrere Ehrenamtsbedarfe enthalten",
+        "opportunities": "*Ein Marker kann einen oder mehrere Einsätze enthalten",
         "agents": "*Ein Marker kann eine oder mehrere Einrichtungen enthalten",
         "volunteers": "*Ein Marker kann eine oder mehrere Ehrenamtliche enthalten"
       },
       "addressNotice": {
-        "opportunities": "*Ehrenamtsbedarfe ohne geprüfte Adresse werden nicht auf der Karte angezeigt.",
+        "opportunities": "*Einsätze ohne geprüfte Adresse werden nicht auf der Karte angezeigt.",
         "agents": "*Einrichtungen ohne geprüfte Adresse werden nicht auf der Karte angezeigt.",
         "volunteers": "*Ehrenamtliche ohne geprüfte Adresse werden nicht auf der Karte angezeigt."
       },
@@ -737,19 +737,19 @@
       "volunteersInterestedExplainer": "Die Zahlen für Ehrenamtliche basieren auf bevorzugten Bezirken und können sich überschneiden. Markierungen zeigen ungefähre Standorte und können sich überlagern.",
       "legend": {
         "title": "Legende",
-        "opportunity": "Ehrenamtsbedarfe",
+        "opportunity": "Einsätze",
         "rac": "Unterkunft für Geflüchtete",
         "otherRac": "Weitere Berliner Unterkünfte für Geflüchtete",
         "volunteer": "Ehrenamtliche",
         "cluster": "Gebündelte Markierungen",
-        "numberOfEntities": "Anzahl der Ehrenamtliche oder Ehrenamtsbedarfe"
+        "numberOfEntities": "Anzahl der Ehrenamtliche oder Einsätze"
       },
       "scrollZoom": "Scroll-Zoom umschalten",
       "otherRacs": "Weitere Berliner Unterkünfte für Geflüchtete umschalten",
       "errorRac": "Fehler beim Abrufen der Berliner Unterkünfte für Geflüchtete"
     },
     "discussions": {
-      "searchDiscussions": "Diskussionen, Antworten, Personen und Ehrenamtsbedarfe suchen",
+      "searchDiscussions": "Diskussionen, Antworten, Personen und Einsätze suchen",
       "clearSearch": "Suche löschen",
       "noSearchResults": "Keine passenden Diskussionen gefunden.",
       "peopleTitle": "Personen",
@@ -789,7 +789,7 @@
       "tagNgo": "Organisation markieren",
       "searchNgos": "Organisationen suchen (in der Nähe zuerst)",
       "noNgos": "Keine Organisationen gefunden",
-      "searchOpportunities": "Ehrenamtsbedarfe suchen",
+      "searchOpportunities": "Einsätze suchen",
       "done": "Fertig",
       "addEmoji": "Emoji hinzufügen",
       "searchEmoji": "Emojis suchen",
@@ -806,7 +806,7 @@
       "reactionCount_other": "Reaktion {{emoji}}, insgesamt {{count}}",
       "everyone": "Alle",
       "removeOpportunity": "Ehrenamtsbedarf entfernen",
-      "noOpportunities": "Keine Ehrenamtsbedarfe gefunden",
+      "noOpportunities": "Keine Einsätze gefunden",
       "empty": "Noch keine Diskussionen. Starte die erste.",
       "options": "Diskussionsoptionen",
       "edit": "Diskussion bearbeiten",
@@ -1246,7 +1246,7 @@
       "unclaimed": "Nicht übernommen"
     },
     "opportunities": {
-      "opportunities": "Ehrenamtsbedarfe",
+      "opportunities": "Einsätze",
       "tabs": {
         "tab1": "Liste",
         "tab2": "Karten",
@@ -1669,7 +1669,7 @@
       "dangerZone": {
         "title": "Gefahrenzone",
         "deleteButton": "Einrichtung löschen",
-        "blockedMessage": "Ehrenamtsbedarfe oben zuerst übertragen.",
+        "blockedMessage": "Einsätze oben zuerst übertragen.",
         "confirmTitle": "Diese Einrichtung löschen?",
         "confirmMessage": "Dadurch wird \"{{name}}\" dauerhaft gelöscht. Dies kann nicht rückgängig gemacht werden.",
         "deleteSuccess": "Einrichtung erfolgreich gelöscht"
@@ -1941,7 +1941,7 @@
       "communicationTypes": {
         "briefedVolunteer": "Briefing erfolgt (begleitende*r Ehrenamtliche*r)",
         "firstInquiry": "Erste Anfrage gesendet",
-        "opportunityList": "Liste der Ehrenamtsbedarfe gesendet",
+        "opportunityList": "Liste der Einsätze gesendet",
         "statusUpdate": "Statusaktualisierung",
         "postMatchFollowUp": "Folgegespräch nach Zuweisung",
         "cgcApplicationEmail": "E-Mail mit Antrag (EFZ)",
@@ -2361,7 +2361,7 @@
     },
     "recommended": {
       "volunteersTitle": "Empfohlene Ehrenamtliche",
-      "opportunitiesTitle": "Empfohlene Ehrenamtsbedarfe"
+      "opportunitiesTitle": "Empfohlene Einsätze"
     },
     "volunteerEvents": {
       "title": "Veranstaltungen",
@@ -2387,7 +2387,7 @@
           "title": "Startseite",
           "blocks": [
             {
-              "text": "Deine Ehrenamtsbedarfe als Karten auf einen Blick. Hier erstellst Du mit „+ Neue Möglichkeit erstellen“ einen neuen Bedarf."
+              "text": "Deine Einsätze als Karten auf einen Blick. Hier erstellst Du mit „+ Neue Möglichkeit erstellen“ einen neuen Bedarf."
             }
           ]
         },
@@ -2406,7 +2406,7 @@
           ]
         },
         "ngoMenuOpportunities": {
-          "title": "Ehrenamtsbedarfe",
+          "title": "Einsätze",
           "blocks": [
             {
               "text": "Deine eigenen Bedarfe (bei uns auch „Möglichkeiten“ genannt) mit Status, Filtern und Suche, als Liste, Karten oder Berlin-Karte. Ein Klick auf einen Bedarf öffnet die Details."
@@ -2609,7 +2609,7 @@
             },
             {
               "steps": [
-                "Öffne die Möglichkeit: klick auf ihre Karte auf der Startseite oder unter „Ehrenamtsbedarfe“.",
+                "Öffne die Möglichkeit: klick auf ihre Karte auf der Startseite oder unter „Einsätze“.",
                 "Scroll nach unten zu „Ehrenamtsbedarf duplizieren“ und klick auf den Knopf.",
                 "Ein neues Formular öffnet sich, fast alles ist schon ausgefüllt.",
                 "Ändere, was anders ist. Bei Begleitungen trägst Du Datum, Uhrzeit, Name und Telefonnummer neu ein.",
@@ -2882,7 +2882,7 @@
               "steps": [
                 "Neue*r Ehrenamtliche*r registriert sich und hat den Status „Neu“.",
                 "Erstgespräch am Telefon.",
-                "Wir schicken 2 bis 3 passende Ehrenamtsbedarfe.",
+                "Wir schicken 2 bis 3 passende Einsätze.",
                 "EFZ-Antrag per E-Mail schicken, direkt nach dem Gespräch oder nach der Wahl.",
                 "Die Person sagt Ja und schickt das unterschriebene Formular und eine Ausweiskopie.",
                 "Im Dashboard zuordnen.",
@@ -2969,7 +2969,7 @@
             {
               "steps": [
                 "Öffne das Profil der Person.",
-                "Unter „Empfohlene Ehrenamtsbedarfe“ stehen die Bedarfe, die nach Bezirk, Sprache und Verfügbarkeit am besten passen, mit Fahrzeit.",
+                "Unter „Empfohlene Einsätze“ stehen die Bedarfe, die nach Bezirk, Sprache und Verfügbarkeit am besten passen, mit Fahrzeit.",
                 "Oder im Abschnitt „Ehrenamtliche Tätigkeiten“ auf „Ehrenamtliche Tätigkeiten finden“ und selbst filtern.",
                 "Achte auf die Fahrzeit (etwa 35 Minuten) und darauf, dass der Bedarf „Suche läuft“ hat."
               ]
@@ -2984,7 +2984,7 @@
                 "Such 2 bis 3 passende Bedarfe aus.",
                 "Bei jedem auf „Vorschlagen“ klicken. Der Bedarf erscheint im Profil der Person unter „Angefragt“, und sie sieht den Vorschlag in ihrem Dashboard.",
                 "Schick ihr die Optionen zusätzlich per E-Mail.",
-                "„+ Kontakt registrieren“, Typ „Liste der Ehrenamtsbedarfe gesendet“."
+                "„+ Kontakt registrieren“, Typ „Liste der Einsätze gesendet“."
               ]
             }
           ]
@@ -3149,7 +3149,7 @@
                 "Sag der Person, dass Du Dich in etwa 2 Wochen wieder meldest.",
                 "„+ Kontakt registrieren“, Typ „Statusaktualisierung“, mit einer Notiz, warum nichts passt.",
                 "Trag Dir die Erinnerung in Deinen Kalender ein.",
-                "In 2 Wochen erneut unter „Empfohlene Ehrenamtsbedarfe“ schauen."
+                "In 2 Wochen erneut unter „Empfohlene Einsätze“ schauen."
               ]
             }
           ]
@@ -3170,7 +3170,7 @@
           "blocks": [
             {
               "steps": [
-                "Neue Bedarfe stehen auf der Startseite unter „Neueste Ehrenamtsbedarfe“ und haben den Status „Neu“.",
+                "Neue Bedarfe stehen auf der Startseite unter „Neueste Einsätze“ und haben den Status „Neu“.",
                 "Prüf sie innerhalb von einem Werktag: Sind Beschreibung, Sprachen, Zeiten und Adresse vollständig? Hält eine Begleitung die Regeln ein?",
                 "Alles gut: oben auf „Status ändern“ und „Validiert“ wählen. Der Bedarf bekommt „Suche läuft“.",
                 "Es fehlt etwas: schreib der Einrichtung eine E-Mail."
@@ -3230,9 +3230,9 @@
           "blocks": [
             {
               "list": [
-                "Startseite: neueste Ehrenamtliche, neueste Ehrenamtsbedarfe, Kommentare, in denen Du markiert bist, und Deine letzten Aktivitäten",
+                "Startseite: neueste Ehrenamtliche, neueste Einsätze, Kommentare, in denen Du markiert bist, und Deine letzten Aktivitäten",
                 "Ehrenamtliche: alle Ehrenamtlichen mit Filtern, als Liste, Karten oder Berlin-Karte",
-                "Ehrenamtsbedarfe: alle Bedarfe aller Einrichtungen, mit Status und Filtern",
+                "Einsätze: alle Bedarfe aller Einrichtungen, mit Status und Filtern",
                 "Einrichtungen / Projekte: alle Einrichtungen und Träger mit ihren Profilen",
                 "Beiträge: der Chat mit den Einrichtungen",
                 "Kalender: need4deed-Veranstaltungen erstellen und veröffentlichen",
