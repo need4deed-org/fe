@@ -1,11 +1,12 @@
 import { Heading4 } from "@/components/styled/text";
+import { BellIcon } from "@phosphor-icons/react";
 import { useTranslation } from "react-i18next";
 import TaggedNotification from "./TaggedNotification";
 import { processEntity } from "../helpers";
 import { useGetTaggedComments } from "@/hooks/useGetTaggedComments";
 import { DashboardEntityType } from "@/hooks/useGetEntityTitle";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
-import { EarlierActivity, EarlierActivityRows, TagContainer } from "../styles";
+import { EarlierActivity, EarlierActivityRows, TagContainer, UnreadBell } from "../styles";
 import { splitByWeek } from "./split-by-week";
 import { ApiComment } from "need4deed-sdk";
 import { REQUEST_SUGGEST_COMMENT_MARKER } from "@/config/constants";
@@ -71,7 +72,14 @@ export function NewestTaggedComments() {
       {thisWeek.map(renderComment)}
       {earlier.length > 0 && (
         <EarlierActivity>
-          <summary>{t("dashboard.home.content.earlierActivity", { count: earlier.length })}</summary>
+          <summary>
+            {t("dashboard.home.content.earlierActivity", { count: earlier.length })}
+            {earlier.some((comment) => !handleIsRead(comment)) && (
+              <UnreadBell role="img" aria-label={t("dashboard.home.content.unreadTags")}>
+                <BellIcon size={14} weight="fill" aria-hidden />
+              </UnreadBell>
+            )}
+          </summary>
           <EarlierActivityRows>{earlier.map(renderComment)}</EarlierActivityRows>
         </EarlierActivity>
       )}
