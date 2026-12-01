@@ -5,7 +5,8 @@ import { processEntity } from "../helpers";
 import { useGetTaggedComments } from "@/hooks/useGetTaggedComments";
 import { DashboardEntityType } from "@/hooks/useGetEntityTitle";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
-import { TagContainer } from "../styles";
+import { EarlierActivity, EarlierActivityRows, TagContainer } from "../styles";
+import { splitByWeek } from "./split-by-week";
 import { ApiComment } from "need4deed-sdk";
 import { REQUEST_SUGGEST_COMMENT_MARKER } from "@/config/constants";
 
@@ -22,7 +23,10 @@ export function NewestTaggedComments() {
 
   const { tagComments, isLoading, isError, error } = useGetTaggedComments(personId);
 
-  const mostRecentComments = tagComments?.toReversed();
+  const mostRecentComments = (tagComments ?? [])
+    .filter((comment) => comment.entityType && comment.entityId)
+    .toReversed();
+  const { thisWeek, earlier } = splitByWeek(mostRecentComments, (comment) => comment.timestamp);
 
   const handleIsRead = (comment: ApiComment) => {
     if (personId <= 0) return false;
@@ -38,31 +42,38 @@ export function NewestTaggedComments() {
   if (isError) {
     return <Heading4>{error?.message}</Heading4>;
   }
+  const renderComment = (comment: ApiComment) => {
+    const entityType = comment.entityType as DashboardEntityType;
+    return (
+      <TaggedNotification
+        key={comment.id}
+        entityType={entityType}
+        entityId={comment.entityId!}
+        authorName={comment.authorName}
+        apiPath={processEntity[entityType].path}
+        link={`/${i18n.language}${processEntity[entityType].linkUrl}/${comment.entityId}`}
+        personId={personId}
+        commentId={comment.id}
+        isRead={handleIsRead(comment)}
+        requestText={getRequestText(comment)}
+        timestamp={comment.timestamp}
+      />
+    );
+  };
+
+  if (mostRecentComments.length === 0) {
+    return <Heading4>{t("dashboard.home.content.noTaggedComments")}</Heading4>;
+  }
+
   return (
     <TagContainer>
-      {mostRecentComments && mostRecentComments.length > 0 ? (
-        mostRecentComments?.map((comment) => {
-          if (!comment.entityType || !comment.entityId) {
-            return null;
-          }
-
-          return (
-            <TaggedNotification
-              key={comment.id}
-              entityType={comment.entityType as DashboardEntityType}
-              entityId={comment.entityId}
-              authorName={comment.authorName}
-              apiPath={processEntity[comment.entityType as DashboardEntityType].path}
-              link={`/${i18n.language}${processEntity[comment.entityType as DashboardEntityType].linkUrl}/${comment.entityId}`}
-              personId={personId}
-              commentId={comment.id}
-              isRead={handleIsRead(comment)}
-              requestText={getRequestText(comment)}
-            />
-          );
-        })
-      ) : (
-        <Heading4>{t("dashboard.home.content.noTaggedComments")}</Heading4>
+      {thisWeek.length === 0 && <Heading4>{t("dashboard.home.content.noTaggedCommentsThisWeek")}</Heading4>}
+      {thisWeek.map(renderComment)}
+      {earlier.length > 0 && (
+        <EarlierActivity>
+          <summary>{t("dashboard.home.content.earlierActivity", { count: earlier.length })}</summary>
+          <EarlierActivityRows>{earlier.map(renderComment)}</EarlierActivityRows>
+        </EarlierActivity>
       )}
     </TagContainer>
   );
