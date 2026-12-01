@@ -2843,9 +2843,9 @@
           "blocks": [
             {
               "list": [
-                "Verschlüsselt bei der Übertragung (SSL/TLS) und gespeichert (AES)",
-                "Backups an mindestens 3 Standorten",
-                "Rechenzentren mit ISO 27001 und jährlichen Penetrationstests"
+                "Verschlüsselt bei der Übertragung (SSL/TLS)",
+                "Tägliche Backups, AES-256-verschlüsselt, bevor sie den Server verlassen",
+                "Gehostet in der Schweiz bei Infomaniak, einem nach ISO 27001 zertifizierten Anbieter"
               ]
             }
           ]
