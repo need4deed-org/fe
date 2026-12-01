@@ -135,7 +135,7 @@
         "accompanyARefugee": "Begleitung",
         "accompanyARefugeeInfo": "Sprichst Du fließend Deutsch und eine weitere Sprache? Begleite Geflüchtete zu Ämtern, Ärzt*innen oder anderen Terminen, um bei den bürokratischen Anliegen und der Übersetzung zu helfen."
       },
-      "footerButton": "Siehe Ehrenamtsbedarfe"
+      "footerButton": "Siehe Einsätze"
     },
     "processSteps": {
       "headline": "Wie Du Geflüchtete in Deiner Nachbarschaft unterstützen kannst",
@@ -369,7 +369,7 @@
       }
     },
     "addOpportunity": {
-      "header": "Ehrenamtsbedarf",
+      "header": "Einsatz",
       "thankYou": {
         "header": "Vielen Dank für das Ausfüllen des Antragsformulars zur ehrenamtlichen Unterstützung der Unterkunft!",
         "para": "Wir sollten uns in den nächsten Arbeitstagen bei Dir melden. Sollte dies nicht der Fall sein, wende Dich bitte an contact@need4deed.org"
@@ -420,7 +420,7 @@
           }
         },
         "opportunityType": {
-          "header": "Art des Bedarfs",
+          "header": "Art des Einsatzes",
           "volunteering": "Allgemeine ehrenamtliche Tätigkeit",
           "accompanying": "Begleitung zu einem Termin",
           "regular": "Regelmäßig oder Veranstaltungen",
@@ -665,7 +665,7 @@
         "taggedComment": "{{user}} hat dich in {{entityType}}: {{entityTitle}} markiert",
         "noTaggedComments": "Du bist derzeit in keinen Kommentaren markiert",
         "requestSuggestNotification": "{{user}} → {{entityTitle}}: {{text}}",
-        "newOpportunities": "Neueste Ehrenamtsbedarfe",
+        "newOpportunities": "Neueste Einsätze",
         "newVolunteers": "Neueste Ehrenamtliche",
         "loading": "Wird geladen...",
         "error": "Beim Laden der Seite ist ein Fehler aufgetreten. Bitte aktualisieren Sie die Seite.",
@@ -690,20 +690,20 @@
         "admin": "Admin",
         "help": "Hilfe"
       },
-      "createOpportunity": "Neue Möglichkeit erstellen"
+      "createOpportunity": "Neuen Einsatz erstellen"
     },
     "map": {
       "address": "Anschrift",
       "volunteers": "Ehrenamtliche",
-      "opportunities": "Ehrenamtsbedarfe",
+      "opportunities": "Einsätze",
       "agents": "Einrichtungen",
       "markerHelper": {
-        "opportunities": "*Ein Marker kann einen oder mehrere Ehrenamtsbedarfe enthalten",
+        "opportunities": "*Ein Marker kann einen oder mehrere Einsätze enthalten",
         "agents": "*Ein Marker kann eine oder mehrere Einrichtungen enthalten",
         "volunteers": "*Ein Marker kann eine oder mehrere Ehrenamtliche enthalten"
       },
       "addressNotice": {
-        "opportunities": "*Ehrenamtsbedarfe ohne geprüfte Adresse werden nicht auf der Karte angezeigt.",
+        "opportunities": "*Einsätze ohne geprüfte Adresse werden nicht auf der Karte angezeigt.",
         "agents": "*Einrichtungen ohne geprüfte Adresse werden nicht auf der Karte angezeigt.",
         "volunteers": "*Ehrenamtliche ohne geprüfte Adresse werden nicht auf der Karte angezeigt."
       },
@@ -726,12 +726,12 @@
       "volunteersInterestedExplainer": "Die Zahlen für Ehrenamtliche basieren auf bevorzugten Bezirken und können sich überschneiden. Markierungen zeigen ungefähre Standorte und können sich überlagern.",
       "legend": {
         "title": "Legende",
-        "opportunity": "Ehrenamtsbedarfe",
+        "opportunity": "Einsätze",
         "rac": "Unterkunft für Geflüchtete",
         "otherRac": "Weitere Berliner Unterkünfte für Geflüchtete",
         "volunteer": "Ehrenamtliche",
         "cluster": "Gebündelte Markierungen",
-        "numberOfEntities": "Anzahl der Ehrenamtliche oder Ehrenamtsbedarfe"
+        "numberOfEntities": "Anzahl der Ehrenamtlichen oder Einsätze"
       },
       "scrollZoom": "Scroll-Zoom umschalten",
       "otherRacs": "Weitere Berliner Unterkünfte für Geflüchtete umschalten",
@@ -774,11 +774,11 @@
       "replyCreated": "Antwort erfolgreich gesendet",
       "replyUpdated": "Antwort erfolgreich aktualisiert",
       "replyDeleted": "Antwort erfolgreich gelöscht",
-      "linkOpportunity": "Ehrenamtsbedarf verknüpfen",
+      "linkOpportunity": "Einsatz verknüpfen",
       "tagNgo": "Organisation markieren",
       "searchNgos": "Organisationen suchen (in der Nähe zuerst)",
       "noNgos": "Keine Organisationen gefunden",
-      "searchOpportunities": "Ehrenamtsbedarfe suchen",
+      "searchOpportunities": "Einsätze suchen",
       "done": "Fertig",
       "addEmoji": "Emoji hinzufügen",
       "searchEmoji": "Emojis suchen",
@@ -794,8 +794,8 @@
       "reactionCount_one": "Reaktion {{emoji}}, insgesamt 1",
       "reactionCount_other": "Reaktion {{emoji}}, insgesamt {{count}}",
       "everyone": "Alle",
-      "removeOpportunity": "Ehrenamtsbedarf entfernen",
-      "noOpportunities": "Keine Ehrenamtsbedarfe gefunden",
+      "removeOpportunity": "Einsatz entfernen",
+      "noOpportunities": "Keine Einsätze gefunden",
       "empty": "Noch keine Beiträge. Sei der Erste, der eine Nachricht postet.",
       "options": "Beitragsoptionen",
       "edit": "Beitrag bearbeiten",
@@ -1108,7 +1108,7 @@
         "volunteerSearch": "Freiwilligensuche",
         "district": "Bezirk",
         "activeVolunteers": "Aktive Freiwillige",
-        "numberOfOpportunities": "Anzahl der Möglichkeiten",
+        "numberOfOpportunities": "Anzahl der Einsätze",
         "email": "E-Mail"
       },
       "tabs": {
@@ -1208,10 +1208,10 @@
       },
       "transferMode": {
         "header": "Wähle eine Einrichtung, an die \"{{name}}\" übertragen werden soll",
-        "confirmTitle": "Diese Möglichkeit übertragen?",
+        "confirmTitle": "Diesen Einsatz übertragen?",
         "confirmMessage": "Dadurch wird \"{{opportunityName}}\" zu {{agentName}} verschoben. Die Kontaktdaten der antragstellenden Person bleiben gleich; zugewiesene Freiwillige werden mit übertragen.",
         "confirmButton": "Übertragen",
-        "success": "Möglichkeit erfolgreich übertragen"
+        "success": "Einsatz erfolgreich übertragen"
       },
       "createAgent": {
         "button": "Neue NGO hinzufügen",
@@ -1234,7 +1234,7 @@
       "unclaimed": "Nicht übernommen"
     },
     "opportunities": {
-      "opportunities": "Ehrenamtsbedarfe",
+      "opportunities": "Einsätze",
       "tabs": {
         "tab1": "Liste",
         "tab2": "Karten",
@@ -1430,8 +1430,8 @@
       }
     },
     "appreciationSection": {
-      "forOpportunity": "Für welche Möglichkeit? (optional)",
-      "forOpportunityRequired": "Für welche Möglichkeit?*",
+      "forOpportunity": "Für welchen Einsatz? (optional)",
+      "forOpportunityRequired": "Für welchen Einsatz?*",
       "title": "Anerkennung",
       "addNew": "+ Anerkennung hinzufügen",
       "emptyState": "Dieser Freiwillige hat noch keine Anerkennung erhalten",
@@ -1656,7 +1656,7 @@
         "addressPostcode": "PLZ"
       },
       "opportunitiesSec": {
-        "postOpportunity": "Möglichkeit posten",
+        "postOpportunity": "Einsatz posten",
         "tabs": {
           "lookingForVolunteers": "Suche nach Ehrenamtlichen",
           "active": "Aktiv",
@@ -1666,7 +1666,7 @@
       "dangerZone": {
         "title": "Gefahrenzone",
         "deleteButton": "Einrichtung löschen",
-        "blockedMessage": "Ehrenamtsbedarfe oben zuerst übertragen.",
+        "blockedMessage": "Einsätze oben zuerst übertragen.",
         "confirmTitle": "Diese Einrichtung löschen?",
         "confirmMessage": "Dadurch wird \"{{name}}\" dauerhaft gelöscht. Dies kann nicht rückgängig gemacht werden.",
         "deleteSuccess": "Einrichtung erfolgreich gelöscht"
@@ -1884,11 +1884,11 @@
       },
       "dangerZone": {
         "title": "Gefahrenzone",
-        "deleteButton": "Möglichkeit löschen",
+        "deleteButton": "Einsatz löschen",
         "transferButton": "An andere Einrichtung übertragen",
-        "confirmTitle": "Diese Möglichkeit löschen?",
+        "confirmTitle": "Diesen Einsatz löschen?",
         "confirmMessage": "Dadurch wird \"{{name}}\" dauerhaft gelöscht. Dies kann nicht rückgängig gemacht werden.",
-        "deleteSuccess": "Möglichkeit erfolgreich gelöscht"
+        "deleteSuccess": "Einsatz erfolgreich gelöscht"
       },
       "opportunityAddress": {
         "notMyLocation": "Nicht mein Standort",
@@ -1898,7 +1898,7 @@
         "required": "Pflichtfeld",
         "postcodeInvalid": "Bitte eine 5-stellige deutsche PLZ eingeben"
       },
-      "duplicateOpportunity": "Ehrenamtsbedarf duplizieren"
+      "duplicateOpportunity": "Einsatz duplizieren"
     },
     "racTitle": "Geflüchtetenunterkunft",
     "rac": {
@@ -1938,15 +1938,15 @@
       "communicationTypes": {
         "briefedVolunteer": "Briefing erfolgt (begleitende*r Ehrenamtliche*r)",
         "firstInquiry": "Erste Anfrage gesendet",
-        "opportunityList": "Liste der Ehrenamtsbedarfe gesendet",
+        "opportunityList": "Liste der Einsätze gesendet",
         "statusUpdate": "Statusaktualisierung",
         "postMatchFollowUp": "Folgegespräch nach Zuweisung",
         "cgcApplicationEmail": "E-Mail mit Antrag (EFZ)",
         "accompanyingMatched": "Vermittlungs-E-Mail (Begleitung) gesendet",
         "matched": "Vermittlungs-E-Mail gesendet",
-        "opportunityConfirmation": "Bestätigung des Ehrenamtsbedarfs gesendet",
+        "opportunityConfirmation": "Bestätigung des Einsatzes gesendet",
         "accompanyingNotFound": "Keine Begleitung gefunden",
-        "opportunityUpdated": "Aktualisierung des Ehrenamtsbedarfs gesendet"
+        "opportunityUpdated": "Aktualisierung des Einsatzes gesendet"
       },
       "platformOptions": {
         "phoneNumber": "Telefonnummer",
@@ -2086,20 +2086,20 @@
       }
     },
     "newOpportunity": {
-      "title": "Neue Möglichkeit",
+      "title": "Neuer Einsatz",
       "subtitle": "Füllen Sie die Details aus. Sie können alles nach der Erstellung bearbeiten.",
       "fields": {
-        "title": "Titel der Möglichkeit",
+        "title": "Titel des Einsatzes",
         "titlePlaceholder": "z. B. Deutschkurs für Erwachsene",
         "ngo": "Einrichtung"
       },
       "contactSection": "Kontaktdaten",
       "agentSection": "Eure Organisation",
-      "submit": "Möglichkeit erstellen",
+      "submit": "Einsatz erstellen",
       "addressMissing": "Im Profil Eurer Organisation fehlt noch die Postleitzahl, daher kann diese Tätigkeit nicht erstellt werden. Eure Eingaben hier bleiben erhalten.",
       "addressMissingLink": "Adresse im Organisationsprofil ergänzen (öffnet in neuem Tab)",
       "agentUnavailable": "Diese Einrichtung konnte nicht geladen werden. Bitte erneut oder eine andere auswählen.",
-      "agentInactive": "Diese Einrichtung ist inaktiv, daher kann keine Möglichkeit für sie erstellt werden."
+      "agentInactive": "Diese Einrichtung ist inaktiv, daher kann kein Einsatz für sie erstellt werden."
     },
     "admin": {
       "title": "Admin",
@@ -2349,7 +2349,7 @@
     },
     "recommended": {
       "volunteersTitle": "Empfohlene Ehrenamtliche",
-      "opportunitiesTitle": "Empfohlene Ehrenamtsbedarfe"
+      "opportunitiesTitle": "Empfohlene Einsätze"
     },
     "volunteerEvents": {
       "title": "Veranstaltungen",
@@ -2375,7 +2375,7 @@
           "title": "Startseite",
           "blocks": [
             {
-              "text": "Deine Ehrenamtsbedarfe als Karten auf einen Blick. Hier erstellst Du mit „+ Neue Möglichkeit erstellen“ einen neuen Bedarf."
+              "text": "Deine Einsätze als Karten auf einen Blick. Hier erstellst Du mit „+ Neuen Einsatz erstellen“ einen neuen Einsatz."
             }
           ]
         },
@@ -2394,13 +2394,13 @@
           ]
         },
         "ngoMenuOpportunities": {
-          "title": "Ehrenamtsbedarfe",
+          "title": "Einsätze",
           "blocks": [
             {
-              "text": "Deine eigenen Bedarfe (bei uns auch „Möglichkeiten“ genannt) mit Status, Filtern und Suche, als Liste, Karten oder Berlin-Karte. Ein Klick auf einen Bedarf öffnet die Details."
+              "text": "Deine eigenen Einsätze mit Status, Filtern und Suche, als Liste, Karten oder Berlin-Karte. Ein Klick auf einen Einsatz öffnet die Details."
             },
             {
-              "text": "Im Tab „Andere Tätigkeiten“ siehst Du offene Bedarfe anderer Einrichtungen, nur mit Titel und Bezirk."
+              "text": "Im Tab „Andere Tätigkeiten“ siehst Du offene Einsätze anderer Einrichtungen, nur mit Titel und Bezirk."
             }
           ]
         },
@@ -2474,12 +2474,12 @@
           "title": "Wir sind ein Träger mit mehreren Einrichtungen",
           "blocks": [
             {
-              "text": "Melde Dich bei uns, wir richten den gemeinsamen Zugang ein. Dann verwaltest Du alle Einrichtungen unter einem Konto, jede mit eigenen Bedarfen, Ehrenamtlichen und Standortdaten. Unter „Profil“ wechselst Du zwischen ihnen."
+              "text": "Melde Dich bei uns, wir richten den gemeinsamen Zugang ein. Dann verwaltest Du alle Einrichtungen unter einem Konto, jede mit eigenen Einsätzen, Ehrenamtlichen und Standortdaten. Unter „Profil“ wechselst Du zwischen ihnen."
             }
           ]
         },
         "ngoCreate": {
-          "title": "Möglichkeit erstellen"
+          "title": "Einsatz erstellen"
         },
         "ngoCreateWhichType": {
           "title": "Welche Art passt?",
@@ -2494,16 +2494,16 @@
           ]
         },
         "ngoCreateRegular": {
-          "title": "Regelmäßige Möglichkeit erstellen",
+          "title": "Regelmäßigen Einsatz erstellen",
           "blocks": [
             {
               "steps": [
-                "Klick auf der Startseite auf „+ Neue Möglichkeit erstellen“.",
-                "Titel der Möglichkeit: kurz und klar, z. B. „Kinderbetreuung für 3- bis 5-Jährige“ (max. 150 Zeichen).",
+                "Klick auf der Startseite auf „+ Neuen Einsatz erstellen“.",
+                "Titel des Einsatzes: kurz und klar, z. B. „Kinderbetreuung für 3- bis 5-Jährige“ (max. 150 Zeichen).",
                 "Art der Tätigkeit: klick auf „Regelmäßig“.",
                 "Einrichtung: ist schon ausgefüllt. Gehören mehrere Einrichtungen zu Deinem Konto, wähl die richtige aus.",
                 "Füll unter „Details zur ehrenamtlichen Tätigkeit“ alle Felder aus (siehe unten).",
-                "Klick auf „Möglichkeit erstellen“."
+                "Klick auf „Einsatz erstellen“."
               ]
             },
             {
@@ -2525,12 +2525,12 @@
           "blocks": [
             {
               "steps": [
-                "Klick auf der Startseite auf „+ Neue Möglichkeit erstellen“.",
+                "Klick auf der Startseite auf „+ Neuen Einsatz erstellen“.",
                 "Titel, z. B. „Begleitung zum Kinderarzt, Arabisch“.",
                 "Art der Tätigkeit: klick auf „Begleitend“.",
                 "Einrichtung: prüfen oder auswählen.",
                 "Füll unter „Details zur Begleitung“ alle Felder aus (siehe unten).",
-                "Klick auf „Möglichkeit erstellen“."
+                "Klick auf „Einsatz erstellen“."
               ]
             },
             {
@@ -2554,11 +2554,11 @@
           "blocks": [
             {
               "steps": [
-                "Klick auf der Startseite auf „+ Neue Möglichkeit erstellen“.",
+                "Klick auf der Startseite auf „+ Neuen Einsatz erstellen“.",
                 "Titel, z. B. „Helfer*innen für Sommerfest“.",
                 "Art der Tätigkeit: klick auf „Veranstaltungen“.",
-                "Füll dieselben Felder aus wie bei einer regelmäßigen Möglichkeit, nur statt Zeitplan gibst Du Veranstaltungsdatum und Veranstaltungszeit an.",
-                "Klick auf „Möglichkeit erstellen“."
+                "Füll dieselben Felder aus wie bei einem regelmäßigen Einsatz, nur statt Zeitplan gibst Du Veranstaltungsdatum und Veranstaltungszeit an.",
+                "Klick auf „Einsatz erstellen“."
               ]
             }
           ]
@@ -2568,7 +2568,7 @@
           "blocks": [
             {
               "steps": [
-                "Du landest wieder auf der Startseite. Die neue Möglichkeit hat den Status „Neu“.",
+                "Du landest wieder auf der Startseite. Der neue Einsatz hat den Status „Neu“.",
                 "Wir prüfen sie innerhalb von einem Werktag.",
                 "Ist alles in Ordnung, setzen wir sie auf „Suche läuft“. Erst dann suchen wir aktiv nach Ehrenamtlichen. Diesen Status kann nur need4deed setzen.",
                 "Fehlt etwas, schreiben wir Dir eine E-Mail."
@@ -2577,7 +2577,7 @@
           ]
         },
         "ngoCreateBlocked": {
-          "title": "Ich kann nicht auf „Möglichkeit erstellen“ klicken",
+          "title": "Ich kann nicht auf „Einsatz erstellen“ klicken",
           "blocks": [
             {
               "list": [
@@ -2590,35 +2590,35 @@
           ]
         },
         "ngoCreateDuplicate": {
-          "title": "Möglichkeit duplizieren",
+          "title": "Einsatz duplizieren",
           "blocks": [
             {
               "text": "Praktisch, wenn Du etwas Ähnliches noch einmal brauchst, z. B. eine zweite Begleitung für dieselbe Person."
             },
             {
               "steps": [
-                "Öffne die Möglichkeit: klick auf ihre Karte auf der Startseite oder unter „Ehrenamtsbedarfe“.",
-                "Scroll nach unten zu „Ehrenamtsbedarf duplizieren“ und klick auf den Knopf.",
+                "Öffne den Einsatz: klick auf seine Karte auf der Startseite oder unter „Einsätze“.",
+                "Scroll nach unten zu „Einsatz duplizieren“ und klick auf den Knopf.",
                 "Ein neues Formular öffnet sich, fast alles ist schon ausgefüllt.",
                 "Ändere, was anders ist. Bei Begleitungen trägst Du Datum, Uhrzeit, Name und Telefonnummer neu ein.",
-                "Klick auf „Möglichkeit erstellen“. Auch die Kopie prüfen wir vorher."
+                "Klick auf „Einsatz erstellen“. Auch die Kopie prüfen wir vorher."
               ]
             }
           ]
         },
         "ngoCreateEdit": {
-          "title": "Möglichkeit bearbeiten, pausieren oder beenden",
+          "title": "Einsatz bearbeiten, pausieren oder beenden",
           "blocks": [
             {
               "steps": [
-                "Öffne die Möglichkeit über ihre Karte.",
+                "Öffne den Einsatz über seine Karte.",
                 "Inhalt ändern: In jedem Abschnitt (Details, Kontaktdaten, Details zur Begleitung) gibt es „Bearbeiten“. Änder die Felder und klick auf „Änderungen speichern“.",
                 "Art ändern: oben auf „Typ ändern“. Wechselst Du weg von Begleitung, passen die Begleitdetails womöglich nicht mehr.",
                 "Pausieren oder beenden: oben auf „Status ändern“ und „Inaktiv“ wählen. Löschen kann nur need4deed, schreib uns dafür."
               ]
             },
             {
-              "text": "Etwa einmal im Monat fragen wir per E-Mail, ob Deine Möglichkeiten noch aktuell sind."
+              "text": "Etwa einmal im Monat fragen wir per E-Mail, ob Deine Einsätze noch aktuell sind."
             }
           ]
         },
@@ -2645,7 +2645,7 @@
           "title": "Was bedeuten die Zeichen auf den Karten?",
           "blocks": [
             {
-              "text": "Erstes Zeichen: der Stand der Möglichkeit"
+              "text": "Erstes Zeichen: der Stand des Einsatzes"
             },
             {
               "list": [
@@ -2681,14 +2681,14 @@
           "title": "Need4Deed sucht für mich",
           "blocks": [
             {
-              "text": "Sobald Deine Möglichkeit „Suche läuft“ hat, suchen wir. Du musst nichts weiter tun."
+              "text": "Sobald Dein Einsatz „Suche läuft“ hat, suchen wir. Du musst nichts weiter tun."
             },
             {
               "steps": [
                 "Wir prüfen, ob alle Angaben vollständig sind, und sprechen passende Ehrenamtliche an, nach Sprache, Bezirk, Verfügbarkeit und Tätigkeit.",
                 "Wir stellen Euch per E-Mail einander vor.",
                 "Lade die Person bitte innerhalb von 5 bis 7 Werktagen zu einem ersten Treffen ein und setz uns in CC.",
-                "Die Person erscheint in Deiner Möglichkeit unter „Ehrenamtliche“, Tab „Zugeordnet“."
+                "Die Person erscheint in Deinem Einsatz unter „Ehrenamtliche“, Tab „Zugeordnet“."
               ]
             },
             {
@@ -2697,11 +2697,11 @@
           ]
         },
         "ngoFindRecommended": {
-          "title": "Passende Vorschläge zu meiner Möglichkeit",
+          "title": "Passende Vorschläge zu meinem Einsatz",
           "blocks": [
             {
               "steps": [
-                "Öffne die Möglichkeit über ihre Karte.",
+                "Öffne den Einsatz über seine Karte.",
                 "Scroll zum Abschnitt „Ehrenamtliche“. Darunter siehst Du Ehrenamtliche, die gut passen, mit Fahrzeit zu Deinem Standort.",
                 "Klick auf den Namen, um das Profil zu sehen.",
                 "Klick bei einer passenden Person auf „Vorschlag anfragen“. Wir bekommen Deine Anfrage und melden uns."
@@ -2718,8 +2718,8 @@
                 "Filtere nach Sprache, Bezirk, Fähigkeiten, Aktivitäten oder „Begleitung“. Bei mehreren Sprachen wählst Du, ob die Person eine davon oder alle sprechen soll.",
                 "Wechsle oben zwischen Liste, Karten und Berlin-Karte.",
                 "Klick auf eine Person, um ihr Profil zu öffnen.",
-                "Klick im Abschnitt „Ehrenamtliche Tätigkeiten“ auf „Vorschlag anfragen“ und wähl Deine Möglichkeit aus.",
-                "Wir bekommen die Anfrage und stellen den Kontakt her. Die Person erscheint in Deiner Möglichkeit unter „Angefragt“."
+                "Klick im Abschnitt „Ehrenamtliche Tätigkeiten“ auf „Vorschlag anfragen“ und wähl Deinen Einsatz aus.",
+                "Wir bekommen die Anfrage und stellen den Kontakt her. Die Person erscheint in Deinem Einsatz unter „Angefragt“."
               ]
             }
           ]
@@ -2731,7 +2731,7 @@
               "steps": [
                 "Klick im Menü auf „Ehrenamtliche“ und dann auf „Meine Ehrenamtlichen“.",
                 "Öffne das Profil der Person.",
-                "Klick im Abschnitt „Ehrenamtliche Tätigkeiten“ auf „Vorschlagen“ und wähl Deine Möglichkeit. Die Person sieht den Vorschlag als offen."
+                "Klick im Abschnitt „Ehrenamtliche Tätigkeiten“ auf „Vorschlagen“ und wähl Deinen Einsatz. Die Person sieht den Vorschlag als offen."
               ]
             }
           ]
@@ -2740,7 +2740,7 @@
           "title": "Es hat sich niemand gefunden",
           "blocks": [
             {
-              "text": "Bei Begleitungen sagen wir Dir spätestens 4 Werktage vor dem Termin Bescheid. Bei anderen Möglichkeiten suchen wir weiter. Schreib uns, wenn es eilt."
+              "text": "Bei Begleitungen sagen wir Dir spätestens 4 Werktage vor dem Termin Bescheid. Bei anderen Einsätzen suchen wir weiter. Schreib uns, wenn es eilt."
             }
           ]
         },
@@ -2757,10 +2757,10 @@
           "blocks": [
             {
               "list": [
-                "„Bereits angefragt oder verknüpft“: Du hast diese Person für diese Möglichkeit schon angefragt.",
-                "„Das Gesuch ist nicht mehr offen“: die Möglichkeit ist inaktiv oder vergangen.",
-                "„Du hast noch keine ehrenamtlichen Tätigkeiten“: erstell zuerst eine Möglichkeit.",
-                "Anfrage zurückziehen: im Profil der Person bei der Möglichkeit auf „Vorschlag zurückziehen“."
+                "„Bereits angefragt oder verknüpft“: Du hast diese Person für diesen Einsatz schon angefragt.",
+                "„Das Gesuch ist nicht mehr offen“: der Einsatz ist inaktiv oder vergangen.",
+                "„Du hast noch keine ehrenamtlichen Tätigkeiten“: erstell zuerst einen Einsatz.",
+                "Anfrage zurückziehen: im Profil der Person beim Einsatz auf „Vorschlag zurückziehen“."
               ]
             }
           ]
@@ -2784,7 +2784,7 @@
           "title": "Wo finde ich vermittelte Ehrenamtliche?",
           "blocks": [
             {
-              "text": "Öffne Deine Möglichkeit über ihre Karte. Im Abschnitt „Ehrenamtliche“ stehen die vermittelten Personen im Tab „Zugeordnet“, wer schon im Einsatz ist unter „Aktiv“."
+              "text": "Öffne Deinen Einsatz über seine Karte. Im Abschnitt „Ehrenamtliche“ stehen die vermittelten Personen im Tab „Zugeordnet“, wer schon im Einsatz ist unter „Aktiv“."
             }
           ]
         },
@@ -2870,7 +2870,7 @@
               "steps": [
                 "Neue*r Ehrenamtliche*r registriert sich und hat den Status „Neu“.",
                 "Erstgespräch am Telefon.",
-                "Wir schicken 2 bis 3 passende Ehrenamtsbedarfe.",
+                "Wir schicken 2 bis 3 passende Einsätze.",
                 "EFZ-Antrag per E-Mail schicken, direkt nach dem Gespräch oder nach der Wahl.",
                 "Die Person sagt Ja und schickt das unterschriebene Formular und eine Ausweiskopie.",
                 "Im Dashboard zuordnen.",
@@ -2913,7 +2913,7 @@
                 "Wir vermitteln an Unterkünfte für Geflüchtete und an Projekte.",
                 "Die Fahrzeit liegt meist bei etwa 35 Minuten.",
                 "Wir richten uns nach den Bedarfen der Einrichtungen.",
-                "Nach dem Gespräch schicken wir ein paar passende Möglichkeiten."
+                "Nach dem Gespräch schicken wir ein paar passende Einsätze."
               ]
             }
           ]
@@ -2949,17 +2949,17 @@
           ]
         },
         "coordOptions": {
-          "title": "Passende Möglichkeiten schicken"
+          "title": "Passende Einsätze schicken"
         },
         "coordOptionsFind": {
-          "title": "Passende Bedarfe für eine Person finden",
+          "title": "Passende Einsätze für eine Person finden",
           "blocks": [
             {
               "steps": [
                 "Öffne das Profil der Person.",
-                "Unter „Empfohlene Ehrenamtsbedarfe“ stehen die Bedarfe, die nach Bezirk, Sprache und Verfügbarkeit am besten passen, mit Fahrzeit.",
+                "Unter „Empfohlene Einsätze“ stehen die Einsätze, die nach Bezirk, Sprache und Verfügbarkeit am besten passen, mit Fahrzeit.",
                 "Oder im Abschnitt „Ehrenamtliche Tätigkeiten“ auf „Ehrenamtliche Tätigkeiten finden“ und selbst filtern.",
-                "Achte auf die Fahrzeit (etwa 35 Minuten) und darauf, dass der Bedarf „Suche läuft“ hat."
+                "Achte auf die Fahrzeit (etwa 35 Minuten) und darauf, dass der Einsatz „Suche läuft“ hat."
               ]
             }
           ]
@@ -2969,20 +2969,20 @@
           "blocks": [
             {
               "steps": [
-                "Such 2 bis 3 passende Bedarfe aus.",
-                "Bei jedem auf „Vorschlagen“ klicken. Der Bedarf erscheint im Profil der Person unter „Angefragt“, und sie sieht den Vorschlag in ihrem Dashboard.",
+                "Such 2 bis 3 passende Einsätze aus.",
+                "Bei jedem auf „Vorschlagen“ klicken. Der Einsatz erscheint im Profil der Person unter „Angefragt“, und sie sieht den Vorschlag in ihrem Dashboard.",
                 "Schick ihr die Optionen zusätzlich per E-Mail.",
-                "„+ Kontakt registrieren“, Typ „Liste der Ehrenamtsbedarfe gesendet“."
+                "„+ Kontakt registrieren“, Typ „Liste der Einsätze gesendet“."
               ]
             }
           ]
         },
         "coordOptionsReverse": {
-          "title": "Für einen Bedarf passende Personen finden",
+          "title": "Für einen Einsatz passende Personen finden",
           "blocks": [
             {
               "steps": [
-                "Öffne den Bedarf.",
+                "Öffne den Einsatz.",
                 "Unter „Empfohlene Ehrenamtliche“ siehst Du passende Personen mit Fahrzeit.",
                 "Oder im Abschnitt „Ehrenamtliche“ auf „Ehrenamtliche finden“ und selbst filtern.",
                 "Bei einer passenden Person auf „Vorschlagen“."
@@ -2994,7 +2994,7 @@
           "title": "Eine Einrichtung hat „Vorschlag anfragen“ geklickt",
           "blocks": [
             {
-              "text": "Du bekommst eine Benachrichtigung auf der Startseite und per E-Mail. Öffne den Bedarf, sprich die Person an und schlag sie vor, wenn sie Interesse hat."
+              "text": "Du bekommst eine Benachrichtigung auf der Startseite und per E-Mail. Öffne den Einsatz, sprich die Person an und schlag sie vor, wenn sie Interesse hat."
             }
           ]
         },
@@ -3015,7 +3015,7 @@
             {
               "list": [
                 "Direkt nach dem Gespräch, wenn die Person in Berlin gemeldet ist und es so aussieht, dass sie sich engagieren wird.",
-                "Sonst erst, wenn sie sich für einen konkreten Bedarf entschieden hat."
+                "Sonst erst, wenn sie sich für einen konkreten Einsatz entschieden hat."
               ]
             }
           ]
@@ -3068,13 +3068,13 @@
             {
               "list": [
                 "Wir haben mit ihr telefoniert. Ohne Telefonat keine Vermittlung, auch wenn sie per Nachricht oder E-Mail zugesagt hat. Steht in der Kommunikationsverfolgung ein Eintrag „Angerufen“?",
-                "Sie hat einen Bedarf gewählt.",
+                "Sie hat einen Einsatz gewählt.",
                 "Sie hat das unterschriebene Formular und die Ausweiskopie geschickt."
               ]
             },
             {
               "steps": [
-                "Öffne den Bedarf, Abschnitt „Ehrenamtliche“, Tab „Angefragt“.",
+                "Öffne den Einsatz, Abschnitt „Ehrenamtliche“, Tab „Angefragt“.",
                 "Bei der Person auf „Match“ klicken. Sie wandert in den Tab „Zugeordnet“.",
                 "Ist sie noch nicht angefragt: erst auf „Vorschlagen“, dann „Match“.",
                 "Stell Einrichtung und Person per E-Mail einander vor. Die Einrichtung lädt sie innerhalb von 5 bis 7 Werktagen ein und setzt uns in CC.",
@@ -3104,7 +3104,7 @@
               "steps": [
                 "Frag bei der Person nach, ob sie die Koordination vor Ort getroffen und angefangen hat.",
                 "„+ Kontakt registrieren“, Typ „Folgegespräch nach Zuweisung“.",
-                "Ja: im Bedarf bei der Person auf „Als aktiv markieren“. Ihr Engagement-Status wird dann „Aktiv“.",
+                "Ja: öffne den Einsatz und klick bei der Person auf „Als aktiv markieren“. Ihr Engagement-Status wird dann „Aktiv“.",
                 "Nein: klär den Grund. Passt es nicht, Zuordnung aufheben und neue Optionen schicken."
               ]
             },
@@ -3118,16 +3118,16 @@
           "blocks": [
             {
               "list": [
-                "Im Bedarf auf „Als vergangen markieren“.",
+                "Öffne den Einsatz und klick auf „Als vergangen markieren“.",
                 "Will sie gar nicht mehr: Engagement-Status „Inaktiv“.",
                 "Nur eine Pause: „Vorübergehend nicht verfügbar“ mit Rückkehrdatum.",
-                "Braucht die Einrichtung Ersatz, bekommt der Bedarf „Erneute Zuordnung erforderlich“. Such neu über „Empfohlene Ehrenamtliche“."
+                "Braucht die Einrichtung Ersatz, bekommt der Einsatz „Erneute Zuordnung erforderlich“. Such neu über „Empfohlene Ehrenamtliche“."
               ]
             }
           ]
         },
         "coordNoFit": {
-          "title": "Kein passender Bedarf"
+          "title": "Kein passender Einsatz"
         },
         "coordNoFitRetry": {
           "title": "Es passt gerade nichts (Zeiten, Sprachen, Bezirk)",
@@ -3137,7 +3137,7 @@
                 "Sag der Person, dass Du Dich in etwa 2 Wochen wieder meldest.",
                 "„+ Kontakt registrieren“, Typ „Statusaktualisierung“, mit einer Notiz, warum nichts passt.",
                 "Trag Dir die Erinnerung in Deinen Kalender ein.",
-                "In 2 Wochen erneut unter „Empfohlene Ehrenamtsbedarfe“ schauen."
+                "In 2 Wochen erneut unter „Empfohlene Einsätze“ schauen."
               ]
             }
           ]
@@ -3151,16 +3151,16 @@
           ]
         },
         "coordReview": {
-          "title": "Neue Bedarfe von Einrichtungen prüfen"
+          "title": "Neue Einsätze von Einrichtungen prüfen"
         },
         "coordReviewNew": {
-          "title": "Ein neuer Bedarf ist da",
+          "title": "Ein neuer Einsatz ist da",
           "blocks": [
             {
               "steps": [
-                "Neue Bedarfe stehen auf der Startseite unter „Neueste Ehrenamtsbedarfe“ und haben den Status „Neu“.",
+                "Neue Einsätze stehen auf der Startseite unter „Neueste Einsätze“ und haben den Status „Neu“.",
                 "Prüf sie innerhalb von einem Werktag: Sind Beschreibung, Sprachen, Zeiten und Adresse vollständig? Hält eine Begleitung die Regeln ein?",
-                "Alles gut: oben auf „Status ändern“ und „Validiert“ wählen. Der Bedarf bekommt „Suche läuft“.",
+                "Alles gut: oben auf „Status ändern“ und „Validiert“ wählen. Der Einsatz bekommt „Suche läuft“.",
                 "Es fehlt etwas: schreib der Einrichtung eine E-Mail."
               ]
             }
@@ -3201,7 +3201,7 @@
           ]
         },
         "coordStatusesMatch": {
-          "title": "Stand einer Person bei einem Bedarf",
+          "title": "Stand einer Person bei einem Einsatz",
           "blocks": [
             {
               "list": [
@@ -3218,9 +3218,9 @@
           "blocks": [
             {
               "list": [
-                "Startseite: neueste Ehrenamtliche, neueste Ehrenamtsbedarfe, Kommentare, in denen Du markiert bist, und Deine letzten Aktivitäten",
+                "Startseite: neueste Ehrenamtliche, neueste Einsätze, Kommentare, in denen Du markiert bist, und Deine letzten Aktivitäten",
                 "Ehrenamtliche: alle Ehrenamtlichen mit Filtern, als Liste, Karten oder Berlin-Karte",
-                "Ehrenamtsbedarfe: alle Bedarfe aller Einrichtungen, mit Status und Filtern",
+                "Einsätze: alle Einsätze aller Einrichtungen, mit Status und Filtern",
                 "Einrichtungen / Projekte: alle Einrichtungen und Träger mit ihren Profilen",
                 "Beiträge: der Chat mit den Einrichtungen",
                 "Kalender: need4deed-Veranstaltungen erstellen und veröffentlichen",
@@ -4194,7 +4194,7 @@
     "stepsIntro": "Finde Ehrenamtliche, selbst oder mit unserer Hilfe.",
     "steps": {
       "request": {
-        "title": "Möglichkeit erstellen",
+        "title": "Einsatz erstellen",
         "body": "Registriere Deine Organisation und veröffentliche ein regelmäßiges Engagement, eine Begleitung oder ein Event. Begleitungen fragst Du bitte mindestens 7 Werktage vor dem Termin an."
       },
       "search": {
@@ -4244,8 +4244,8 @@
           "body": "Lade Deine Tabelle hoch oder schick sie uns. Die Profile sieht nur Deine Einrichtung. Bitte informiere Deine Ehrenamtlichen vorher."
         },
         "link": {
-          "title": "Mit Möglichkeiten verknüpfen",
-          "body": "Verknüpfe Ehrenamtliche mit Deinen Möglichkeiten und behalte im Blick, wer wo im Einsatz ist."
+          "title": "Mit Einsätzen verknüpfen",
+          "body": "Verknüpfe Ehrenamtliche mit Deinen Einsätzen und behalte im Blick, wer wo aktiv ist."
         },
         "hours": {
           "title": "Einsatzzeiten erfassen",
@@ -4257,11 +4257,11 @@
         },
         "feedback": {
           "title": "Feedback",
-          "body": "Lies, was Ehrenamtliche über Deine Möglichkeiten schreiben."
+          "body": "Lies, was Ehrenamtliche über Deine Einsätze schreiben."
         },
         "export": {
           "title": "CSV-Export",
-          "body": "Lade Deine Ehrenamtlichen und Möglichkeiten jederzeit als CSV-Datei herunter."
+          "body": "Lade Deine Ehrenamtlichen und Einsätze jederzeit als CSV-Datei herunter."
         },
         "traeger": {
           "title": "Für Träger",
