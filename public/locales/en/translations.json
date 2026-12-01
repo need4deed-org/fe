@@ -1155,6 +1155,7 @@
     },
     "agents": {
       "agents": "NGO Directory",
+      "resultLabel": "NGOs",
       "table": {
         "title": "Name",
         "type": "Type",

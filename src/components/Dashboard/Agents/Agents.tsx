@@ -137,7 +137,7 @@ export const Agents = () => {
               : t("dashboard.agents.agents")
           }
           resultCounter={numOfAgents}
-          resultText={t("dashboard.home.sidebar.racs")}
+          resultText={t("dashboard.agents.resultLabel")}
           tabs={tabs}
           selectedTabIndex={selectedTabIndex}
           setSelectedTabIndex={handleTabChange}

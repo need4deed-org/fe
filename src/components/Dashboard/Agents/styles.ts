@@ -28,7 +28,7 @@ export const AgentCardListContainer = styled.div`
 
 export const Card = styled(BaseCard)<{ $cursor?: string }>`
   background-color: var(--color-orchid-subtle);
-  width: var(--dashboard-agents-card-width);
+  width: min(100%, var(--dashboard-agents-card-width));
   height: var(--dashboard-agents-card-height);
   gap: var(--dashboard-agents-card-gap);
   padding: var(--dashboard-agents-card-padding);
@@ -63,12 +63,16 @@ export const DistrictDiv = styled.div`
 export const CardHeader = styled.div`
   display: flex;
   justify-content: space-between;
-  height: var(--agent-profile-section-card-header-height);
+  min-height: var(--agent-profile-section-card-header-height);
+  padding-block: var(--spacing-8);
 `;
 
 export const CardHeaderInfo = styled.div`
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  min-width: 0;
+  overflow-wrap: anywhere;
   gap: var(--agent-profile-section-card-header-info-gap);
 `;
 

@@ -95,14 +95,16 @@ export const AgentCard = ({ agent, districtsList, onSelect }: Props) => {
             </CardDetailsInfo>
           ))
         : null}
-      <DistrictContainer>
-        <DistrictDiv>
-          <IconDiv size="var(--dashboard-agents-card-detail-icon-size)">
-            <MapPinIcon weight="fill" />
-          </IconDiv>
-          <Paragraph>{location}</Paragraph>
-        </DistrictDiv>
-      </DistrictContainer>
+      {location && (
+        <DistrictContainer>
+          <DistrictDiv>
+            <IconDiv size="var(--dashboard-agents-card-detail-icon-size)">
+              <MapPinIcon weight="fill" />
+            </IconDiv>
+            <Paragraph>{location}</Paragraph>
+          </DistrictDiv>
+        </DistrictContainer>
+      )}
     </Card>
   );
 };
