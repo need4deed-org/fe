@@ -64,7 +64,7 @@ export const AgentCard = ({ agent, districtsList, onSelect }: Props) => {
 
   return (
     <Card {...cardProps}>
-      <CardHeader>
+      <CardHeader $directory>
         <CardHeaderInfo>
           <Heading4>{title}</Heading4>
           {unclaimed && <UnclaimedBadge />}

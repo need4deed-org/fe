@@ -60,11 +60,11 @@ export const DistrictDiv = styled.div`
   gap: var(--dashboard-agents-card-status-tags-div-gap);
 `;
 
-export const CardHeader = styled.div`
+export const CardHeader = styled.div<{ $directory?: boolean }>`
   display: flex;
   justify-content: space-between;
   min-height: var(--agent-profile-section-card-header-height);
-  padding-block: var(--spacing-8);
+  padding-block: ${({ $directory }) => ($directory ? "var(--spacing-8)" : "0")};
 `;
 
 export const CardHeaderInfo = styled.div`

@@ -20,7 +20,7 @@ export const AgentReadOnlyCard = ({ agent, districtsList }: Props) => {
   const lang = i18n.language as Lang;
   return (
     <Card $cursor="auto">
-      <CardHeader>
+      <CardHeader $directory>
         <CardHeaderInfo>
           <Heading4>{title}</Heading4>
         </CardHeaderInfo>

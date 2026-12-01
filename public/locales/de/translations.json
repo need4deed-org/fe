@@ -682,7 +682,6 @@
         "volunteers": "Ehrenamtliche",
         "opportunities": "Ehrenamtsbedarfe",
         "agents": "Einrichtungen / Projekte",
-        "racs": "RACs",
         "posts": "Beiträge",
         "calendar": "Kalender",
         "profile": "Profil",
@@ -1102,7 +1101,6 @@
     },
     "agents": {
       "agents": "Einrichtungs-/Projektverzeichnis",
-      "resultLabel": "Einrichtungen/Projekte",
       "table": {
         "title": "Name",
         "type": "Typ",
