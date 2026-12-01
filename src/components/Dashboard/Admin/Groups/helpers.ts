@@ -5,12 +5,12 @@ export type GroupScope = "organization" | "agent";
 
 export const GROUP_TITLE_MAX_LENGTH = 255;
 
-export enum TableCellWidth {
-  Volunteers = "170px",
-  Opportunities = "230px",
-  Account = "150px",
-  Action = "110px",
-}
+export const TableCellWidth = {
+  Volunteers: "150px",
+  Opportunities: "150px",
+  Accounts: "110px",
+  Action: "104px",
+} as const;
 
 export const isValidGroupTitle = (title: string): boolean => {
   const trimmed = title.trim();

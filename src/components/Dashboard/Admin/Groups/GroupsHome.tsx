@@ -76,7 +76,7 @@ export function GroupsHome() {
               <TableHeaderCell $width={TableCellWidth.Opportunities} $align="flex-end" $noWrap>
                 {t("dashboard.admin.groups.columns.opportunities")}
               </TableHeaderCell>
-              <TableHeaderCell $width={TableCellWidth.Account} $align="flex-end" $noWrap>
+              <TableHeaderCell $width={TableCellWidth.Accounts} $align="flex-end" $noWrap>
                 {t("dashboard.admin.groups.columns.accounts")}
               </TableHeaderCell>
               <TableHeaderCell $width={TableCellWidth.Action} />
@@ -107,7 +107,7 @@ export function GroupsHome() {
                     <TableCell $width={TableCellWidth.Opportunities} $align="flex-end">
                       {group.counts.opportunities}
                     </TableCell>
-                    <TableCell $width={TableCellWidth.Account} $align="flex-end">
+                    <TableCell $width={TableCellWidth.Accounts} $align="flex-end">
                       {group.counts.accounts}
                     </TableCell>
                     <ActionCell $width={TableCellWidth.Action}>

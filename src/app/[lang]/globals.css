@@ -675,7 +675,7 @@ html {
   --dashboard-notification-font-size: 0.85rem;
   --dashboard-notification-background-color: var(--color-red-600);
   --dashboard-notification-text-color: var(--color-white);
-  --dashboard-admin-group-table-min-width: 760px;
+  --dashboard-admin-group-table-min-width: 860px;
   --dashboard-admin-group-container-max-width: 1080px;
   --dropdown-filters-content-accordion-padding: 2rem;
   --dropdown-filters-content-accordion-border: 2px solid var(--color-orchid);
