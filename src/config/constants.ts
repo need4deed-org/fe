@@ -38,6 +38,7 @@ export const apiPathPasswordReset = `/${apiPrefix}/auth/password-reset`;
 export const apiPathTrustedDomain = `/${apiPrefix}/trusted-domain`;
 export const apiPathStatistics = `/${apiPrefix}${Endpoint.STATISTICS}`;
 export const apiPathEmailTemplates = `/${apiPrefix}${Endpoint.ADMIN_EMAIL_TEMPLATE}`;
+export const apiPathGroup = `/${apiPrefix}${Endpoint.GROUP}`;
 export const apiPathDistrictGeometry = `/${apiPrefix}/district-geometry`;
 export const apiPathCommute = (entityId: number, entity: EntityType) => `/${apiPrefix}/${entity}/${entityId}/commute`;
 export const apiPathAggregateDistrict = (entity: DistrictMapEntity) => `/${apiPrefix}/${entity}/districts`;
@@ -106,6 +107,7 @@ export enum DashboardRoutes {
   AdminStatistics = "/dashboard/admin/statistics",
   AdminNgoVolunteers = "/dashboard/admin/ngo-volunteers",
   AdminAccounts = "/dashboard/admin/accounts",
+  AdminGroups = "/dashboard/admin/groups",
   AdminEmailTemplates = "/dashboard/admin/email-templates",
 }
 

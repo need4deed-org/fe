@@ -42,13 +42,18 @@ export function middleware(request: NextRequest) {
 
   if (token) {
     const userObject = decodeJwtPayload(token);
-    const isAuthorized =
-      (userObject && userObject.role === UserRole.ADMIN) || (userObject && userObject.role === UserRole.COORDINATOR);
+    const isAdmin = userObject?.role === UserRole.ADMIN;
+    const isAuthorized = isAdmin || userObject?.role === UserRole.COORDINATOR;
 
     // Allowlist: any other role or an undecodable token is sent away.
     const adminRegex = /^(?:\/[a-z]{2})?\/dashboard\/admin(?:\/|$)/;
     if (!isAuthorized && adminRegex.test(pathname)) {
       return redirectTo("/dashboard");
+    }
+
+    const adminOnlyRegex = /^(?:\/[a-z]{2})?\/dashboard\/admin\/groups(?:\/|$)/;
+    if (!isAdmin && adminOnlyRegex.test(pathname)) {
+      return redirectTo("/dashboard/admin");
     }
 
     const volunteerRestrictedRegex =

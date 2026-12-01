@@ -2261,6 +2261,7 @@
         "stats": "Statistiken",
         "ngoVolunteers": "Freiwillige der NGOs",
         "accounts": "Konten",
+        "groups": "Gruppen",
         "emailTemplates": "E-Mail-Vorlagen"
       },
       "ngoVolunteers": {
@@ -2348,6 +2349,55 @@
         "renamed": "Name aktualisiert",
         "personLoadError": "Diese Person konnte nicht geladen werden, der Name lässt sich gerade nicht bearbeiten.",
         "truncated": "Es werden nur die neuesten Konten angezeigt. Suche, um weitere zu finden."
+      },
+      "groups": {
+        "helper": "Gruppen für Organisationen mit eigenen Ehrenamtlichen erstellen und verwalten – für einen Träger oder eine einzelne Einrichtung.",
+        "create": "Gruppe erstellen",
+        "loadError": "Gruppen konnten nicht geladen werden. Bitte lade die Seite neu.",
+        "empty": "Noch keine Gruppen.",
+        "columns": {
+          "title": "Gruppe",
+          "scope": "Bereich",
+          "volunteers": "Ehrenamtliche",
+          "opportunities": "Ehrenamtsbedarfe",
+          "accounts": "Konten"
+        },
+        "scope": "Bereich",
+        "scopeOrganization": "Träger",
+        "scopeAgent": "Einzelne Einrichtung",
+        "scopeOrganizationHint": "Umfasst alle Einrichtungen dieses Trägers.",
+        "scopeAgentHint": "Gilt nur für eine einzelne Einrichtung.",
+        "organization": "Träger",
+        "chooseOrganization": "Träger wählen",
+        "loadingOrganizations": "Träger werden geladen …",
+        "organizationsLoadError": "Träger konnten nicht geladen werden. Bitte versuche es erneut.",
+        "alreadyGrouped": "{{title}} (hat bereits eine Gruppe)",
+        "agent": "Einrichtung",
+        "title": "Name",
+        "titlePlaceholder": "Gruppenname",
+        "createTitle": "Gruppe erstellen",
+        "createMessage": "Wähle aus, ob die Gruppe einen Träger oder eine einzelne Einrichtung umfasst, und gib einen Namen ein.",
+        "createConfirm": "Erstellen",
+        "created": "Gruppe erstellt",
+        "rename": "Umbenennen",
+        "renameAria": "{{title}} umbenennen",
+        "renameTitle": "Gruppe umbenennen",
+        "save": "Speichern",
+        "renamed": "Gruppe umbenannt",
+        "remove": "Entfernen",
+        "removeAria": "{{title}} entfernen",
+        "removeTitle": "„{{title}}“ entfernen?",
+        "removeMessage": "„{{title}}“ entfernen? Die Ehrenamtlichen, Einsätze und Konten gehen an need4deed zurück, und die personenbezogenen Daten der zugehörigen Personen werden dauerhaft gelöscht.",
+        "removed": "Gruppe entfernt",
+        "errors": {
+          "titleTooLong": "Der Name darf höchstens {{max}} Zeichen lang sein.",
+          "organizationHasGroup": "Dieser Träger hat bereits eine Gruppe.",
+          "organizationAgentHasGroup": "Mindestens eine Einrichtung dieses Trägers gehört bereits zu einer Gruppe.",
+          "agentHasGroup": "Diese Einrichtung hat bereits eine Gruppe.",
+          "agentInOrganizationGroup": "Diese Einrichtung gehört bereits zu einer Trägergruppe.",
+          "conflict": "Für diesen Bereich existiert bereits eine Gruppe.",
+          "orphanageAgent": "Diese System-Einrichtung kann nicht für eine Gruppe verwendet werden."
+        }
       }
     },
     "recommended": {

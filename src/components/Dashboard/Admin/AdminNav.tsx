@@ -1,26 +1,38 @@
 "use client";
 
 import { DashboardRoutes } from "@/config/constants";
+import { useAuth } from "@/hooks/useAuth";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 
-const NAV_ITEMS = [
+type NavItem = {
+  route: DashboardRoutes;
+  labelKey: string;
+  adminOnly?: boolean;
+};
+
+const NAV_ITEMS: NavItem[] = [
   { route: DashboardRoutes.AdminDomains, labelKey: "dashboard.admin.nav.domains" },
   { route: DashboardRoutes.AdminStatistics, labelKey: "dashboard.admin.nav.stats" },
   { route: DashboardRoutes.AdminNgoVolunteers, labelKey: "dashboard.admin.nav.ngoVolunteers" },
   { route: DashboardRoutes.AdminAccounts, labelKey: "dashboard.admin.nav.accounts" },
+  { route: DashboardRoutes.AdminGroups, labelKey: "dashboard.admin.nav.groups", adminOnly: true },
   { route: DashboardRoutes.AdminEmailTemplates, labelKey: "dashboard.admin.nav.emailTemplates" },
 ];
+
+export const getAdminNavItems = (isAdmin: boolean) => NAV_ITEMS.filter((item) => !item.adminOnly || isAdmin);
 
 export function AdminNav() {
   const { t, i18n } = useTranslation();
   const pathname = usePathname();
+  const { isAdmin } = useAuth();
+  const items = getAdminNavItems(isAdmin);
 
   return (
     <Nav aria-label={t("dashboard.admin.title")}>
-      {NAV_ITEMS.map(({ route, labelKey }) => {
+      {items.map(({ route, labelKey }) => {
         const href = `/${i18n.language}${route}`;
         const isActive = pathname === href || pathname.startsWith(`${href}/`);
 
