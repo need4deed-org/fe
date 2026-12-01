@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { SelectableOption } from "../shared/SelectableOption";
 import { DialogButtonGroup, DialogForm } from "../shared/styles";
+import { AppreciationOpportunity } from "./utils/ngo-appreciation";
 import {
   DateFieldWrapper,
   DialogTitle,
@@ -26,9 +27,14 @@ type Props = {
     dateDue: Date | null;
     dateDelivery: Date | null;
     status: AppreciationStatusType;
+    opportunityId?: number;
   }) => void;
   initialData?: ApiAppreciationGet;
+  opportunityOptions?: AppreciationOpportunity[];
+  isOpportunityRequired?: boolean;
 };
+
+const NO_OPPORTUNITIES: AppreciationOpportunity[] = [];
 
 const APPRECIATION_TYPES = [
   {
@@ -132,13 +138,23 @@ function DeliveryStatusOption({
   );
 }
 
-export function AppreciationDialog({ isOpen, onClose, onSave, initialData }: Props) {
+export function AppreciationDialog({
+  isOpen,
+  onClose,
+  onSave,
+  initialData,
+  opportunityOptions = NO_OPPORTUNITIES,
+  isOpportunityRequired = false,
+}: Props) {
   const { t, i18n } = useTranslation();
   const locale = i18n.language === "de" ? de : enUS;
 
   const [selectedType, setSelectedType] = useState<VolunteerStateAppreciationType | undefined>(undefined);
   const [deliveryStatus, setDeliveryStatus] = useState<AppreciationStatusType | undefined>(undefined);
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
+  const [selectedOpportunityId, setSelectedOpportunityId] = useState<number | undefined>(undefined);
+  const singleOpportunityId = opportunityOptions.length === 1 ? opportunityOptions[0].id : undefined;
+  const canClearOpportunity = !isOpportunityRequired && !initialData?.opportunityId;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -153,12 +169,20 @@ export function AppreciationDialog({ isOpen, onClose, onSave, initialData }: Pro
           : undefined;
 
       setSelectedDate(withoutDisallowedFuture(storedDate, initialData.status));
+      setSelectedOpportunityId(initialData.opportunityId ? Number(initialData.opportunityId) : undefined);
     } else {
       setSelectedType(undefined);
       setDeliveryStatus(undefined);
       setSelectedDate(undefined);
+      setSelectedOpportunityId(undefined);
     }
   }, [isOpen, initialData]);
+
+  useEffect(() => {
+    if (isOpen && !initialData && singleOpportunityId) {
+      setSelectedOpportunityId((current) => current ?? singleOpportunityId);
+    }
+  }, [isOpen, initialData, singleOpportunityId]);
 
   const handleTypeSelect = (type: VolunteerStateAppreciationType) => {
     setSelectedType(type);
@@ -182,7 +206,7 @@ export function AppreciationDialog({ isOpen, onClose, onSave, initialData }: Pro
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selectedType || !deliveryStatus || !selectedDate) return;
+    if (!isFormValid || !selectedType || !deliveryStatus || !selectedDate) return;
 
     onSave({
       id: initialData?.id,
@@ -190,10 +214,12 @@ export function AppreciationDialog({ isOpen, onClose, onSave, initialData }: Pro
       dateDue: deliveryStatus === AppreciationStatusType.RECEIVED ? null : selectedDate,
       dateDelivery: deliveryStatus === AppreciationStatusType.RECEIVED ? selectedDate : null,
       status: deliveryStatus,
+      ...(selectedOpportunityId ? { opportunityId: selectedOpportunityId } : {}),
     });
   };
 
-  const isFormValid = !!selectedType && !!deliveryStatus && !!selectedDate;
+  const isFormValid =
+    !!selectedType && !!deliveryStatus && !!selectedDate && (!isOpportunityRequired || !!selectedOpportunityId);
   const todayText = t("dashboard.appreciationSection.today");
 
   const dialogTitle = initialData
@@ -249,6 +275,31 @@ export function AppreciationDialog({ isOpen, onClose, onSave, initialData }: Pro
             );
           })}
         </RadioOptionsContainer>
+
+        {opportunityOptions.length > 0 && (
+          <RadioOptionsContainer data-testid="appreciation-opportunities">
+            <SubQuestion>
+              {t(
+                isOpportunityRequired
+                  ? "dashboard.appreciationSection.forOpportunityRequired"
+                  : "dashboard.appreciationSection.forOpportunity",
+              )}
+            </SubQuestion>
+            {opportunityOptions.map((option) => (
+              <SelectableOption
+                key={option.id}
+                isSelected={selectedOpportunityId === option.id}
+                label={option.title}
+                onClick={() =>
+                  setSelectedOpportunityId(
+                    selectedOpportunityId === option.id && canClearOpportunity ? undefined : option.id,
+                  )
+                }
+                data-testid={`opportunity-option-${option.id}`}
+              />
+            ))}
+          </RadioOptionsContainer>
+        )}
 
         <DialogButtonGroup>
           <Button

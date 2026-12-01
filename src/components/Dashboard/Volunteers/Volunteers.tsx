@@ -1,18 +1,24 @@
 "use client";
-
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import {
+  apiPathAgent,
   apiPathOption,
   DEFAULT_MAX_COMMUTE_MINUTES,
   questionMark,
   ScreenTypes,
   USER_QUERY_KEY,
 } from "@/config/constants";
-import { useGetOpportunity, useGetQuery } from "@/hooks";
+import { getReducedFilter, useGetOpportunity, useGetQuery } from "@/hooks";
+import { useCsvExport } from "@/hooks/useCsvExport";
+import { useGetCurrentAgent } from "@/hooks/useGetCurrentAgent";
+import { exportAgentIds } from "@/utils/agent-options";
 import {
+  ApiAgentVolunteerExportQuery,
   ApiOptionLists,
+  ApiVolunteerListFilter,
+  Lang,
   LangPurpose,
   ProfileVolunteeringType,
   QueryParamsKeys,
@@ -52,6 +58,9 @@ import { Button } from "@/components/core/button";
 import { useScreenType } from "@/context/DeviceContext";
 import { usePrefillFilters } from "../common/CardsFilter/usePrefillFilters";
 import { ProjectPicker, useProjectParam } from "../common/ProjectPicker/ProjectPicker";
+import { CsvExportButton } from "../common/CsvExportButton";
+import { ExportSlot, ToolbarRow } from "../common/styles";
+import { buildVolunteerListFilter } from "./buildVolunteerListFilter";
 
 const SCOPE_PARAM = "scope";
 const NO_OWNER_AGENT = "none";
@@ -66,7 +75,9 @@ export function Volunteers() {
   const queryClient = useQueryClient();
   const isAgent = user?.role === UserRole.AGENT;
   const screenType = useScreenType();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const { mutate: exportCsv, isPending: isExporting } = useCsvExport<ApiAgentVolunteerExportQuery>();
+  const { traegerId } = useGetCurrentAgent();
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
   const [numOfVols, setNumOfVols] = useState(0);
   const [sortOrder, setSortOrder] = useState(SortOrder.NewToOld);
@@ -115,6 +126,32 @@ export function Volunteers() {
     skipDefaults: Boolean(opportunityId || isExplicitEngagementClear),
     isReady: Boolean(user),
   });
+
+  const exportAgents = exportAgentIds(
+    projectId,
+    (user?.agentMemberships ?? []).map(({ agentId }) => agentId),
+    traegerId,
+  );
+  const handleExport = () => {
+    const { listFilter } = buildVolunteerListFilter({
+      filter: cardsFilter,
+      apiFilterOptions,
+      opportunityId,
+      ownerAgents,
+      defaultEngagements,
+    });
+    exportAgents.forEach((agentId) =>
+      exportCsv({
+        apiPath: `${apiPathAgent}/${agentId}/volunteer/export`,
+        filename: `volunteers-agent-${agentId}.csv`,
+        params: {
+          sortOrder,
+          language: i18n.language as Lang,
+          filter: getReducedFilter(listFilter) as ApiVolunteerListFilter,
+        },
+      }),
+    );
+  };
 
   const tabs = !user
     ? []
@@ -291,6 +328,40 @@ export function Volunteers() {
         entityFilter={opportunityFilter ? { ...opportunityFilter, onRemove: handleRemoveOpportunityFilter } : undefined}
       />
       {isMyVolunteers && !isMapView && <ProjectPicker />}
+      <ContentRow>
+        <VolunteerListController
+          setNumOfVols={setNumOfVols}
+          sortOrder={sortOrder}
+          filter={cardsFilter}
+          setFilter={handleFilterUpdate}
+          apiFilterOptions={apiFilterOptions}
+          opportunityId={opportunityId}
+          viewMode={viewMode}
+          opportunityFilter={opportunityFilter}
+          defaultEngagements={defaultEngagements}
+          ownerAgents={ownerAgents}
+        />
+        <Filters
+          isFiltersOpen={isFiltersOpen}
+          setIsFiltersOpen={setIsFiltersOpen}
+          filtersContent={
+            <FiltersContent
+              setFilter={handleFilterUpdate}
+              filter={cardsFilter}
+              viewMode={viewMode}
+              isMatchMode={!!opportunityId}
+            />
+          }
+        />
+        {isMyVolunteers && (
+          <ToolbarRow>
+            {!isMapView && <ProjectPicker />}
+            <ExportSlot>
+              <CsvExportButton onClick={handleExport} disabled={isExporting || exportAgents.length === 0} />
+            </ExportSlot>
+          </ToolbarRow>
+        )}
+      </ContentRow>
       <ContentRow>
         <VolunteerListController
           setNumOfVols={setNumOfVols}

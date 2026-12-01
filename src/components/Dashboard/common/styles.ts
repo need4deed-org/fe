@@ -28,3 +28,14 @@ export const IconWrapper = styled.span`
 
 export const DEFAULT_BG = "var(--color-grey-50)";
 export const DEFAULT_TEXT_COLOR = "var(--color-blue-700)";
+
+export const ToolbarRow = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-16);
+`;
+
+export const ExportSlot = styled.div`
+  margin-left: auto;
+`;
