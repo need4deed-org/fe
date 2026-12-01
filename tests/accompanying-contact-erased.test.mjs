@@ -9,10 +9,15 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const { isContactErased } = loadModule(
   "src/components/Dashboard/Profile/sections/AccompanyingDetails/contact-erased.ts",
 );
-const today = new Date(2026, 10, 27, 9);
+const today = new Date(2026, 10, 27);
 
 test("an empty name and phone more than a month after the appointment reads as erased", () => {
   assert.equal(isContactErased({ appointmentDate: new Date(2026, 9, 26, 15) }, today), true);
+});
+
+test("the appointment day is taken in Berlin, not in the browser's time zone", () => {
+  assert.equal(isContactErased({ appointmentDate: new Date(Date.UTC(2026, 9, 26, 23, 30)) }, today), false);
+  assert.equal(isContactErased({ appointmentDate: new Date(Date.UTC(2026, 9, 26, 22, 30)) }, today), true);
 });
 
 test("a month to the day, a later appointment or a kept name or phone is not erased", () => {
