@@ -12,6 +12,8 @@ import { ActivityLogDialog } from "../ActivityLog/ActivityLogDialog";
 import { AddEntryButton } from "../ActivityLog/styles";
 import { ActivityLogFormData } from "../ActivityLog/types";
 import { isBriefedAccompanying } from "../ProfileHeader/common";
+import { createVolunteerTypeLabelMap } from "../ProfileHeader/common/labelMaps";
+import { createEngagementLabelMap } from "../ProfileHeader/volunteer/constants";
 import StatusBadge from "../../common/StatusBadge";
 import { Accordion } from "../shared/Accordion";
 import { getDatePrefixKey } from "../shared/getDatePrefixKey";
@@ -81,8 +83,11 @@ export const AccordionVolunteer = ({
       <Heading4 margin={0} color="var(--color-midnight)">
         {displayName}
       </Heading4>
-      <StatusBadge status={engagement} />
-      <StatusBadge status={volunteeringType} />
+      <StatusBadge status={engagement} label={engagement && createEngagementLabelMap(t)[engagement]} />
+      <StatusBadge
+        status={volunteeringType}
+        label={volunteeringType && createVolunteerTypeLabelMap(t)[volunteeringType]}
+      />
       {showBriefedCheck && <CheckCircleIcon size={20} color="var(--color-green-700)" weight="fill" />}
     </>
   );
