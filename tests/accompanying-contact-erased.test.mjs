@@ -12,7 +12,7 @@ const { isContactErased } = loadModule(
 const today = new Date(2026, 10, 27);
 
 test("an empty name and phone more than a month after the appointment reads as erased", () => {
-  assert.equal(isContactErased({ appointmentDate: new Date(2026, 9, 26, 15) }, today), true);
+  assert.equal(isContactErased({ appointmentDate: new Date(Date.UTC(2026, 9, 26, 12)) }, today), true);
 });
 
 test("the appointment day is taken in Berlin, not in the browser's time zone", () => {
@@ -21,10 +21,16 @@ test("the appointment day is taken in Berlin, not in the browser's time zone", (
 });
 
 test("a month to the day, a later appointment or a kept name or phone is not erased", () => {
-  assert.equal(isContactErased({ appointmentDate: new Date(2026, 9, 27, 15) }, today), false);
-  assert.equal(isContactErased({ appointmentDate: new Date(2026, 10, 20) }, today), false);
-  assert.equal(isContactErased({ appointmentDate: new Date(2026, 8, 1), refugeeName: "A" }, today), false);
-  assert.equal(isContactErased({ appointmentDate: new Date(2026, 8, 1), refugeeNumber: "1" }, today), false);
+  assert.equal(isContactErased({ appointmentDate: new Date(Date.UTC(2026, 9, 27, 12)) }, today), false);
+  assert.equal(isContactErased({ appointmentDate: new Date(Date.UTC(2026, 10, 20, 12)) }, today), false);
+  assert.equal(
+    isContactErased({ appointmentDate: new Date(Date.UTC(2026, 8, 1, 12)), refugeeName: "A" }, today),
+    false,
+  );
+  assert.equal(
+    isContactErased({ appointmentDate: new Date(Date.UTC(2026, 8, 1, 12)), refugeeNumber: "1" }, today),
+    false,
+  );
   assert.equal(isContactErased({ appointmentDate: null }, today), false);
 });
 
