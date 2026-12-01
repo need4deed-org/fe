@@ -477,7 +477,7 @@
           },
           "schedule": {
             "header": "Zeitplan",
-            "helpText": "Bitte wähle die benötigten Zeitfenster für die ehrenamtliche Tätigkeit oder das genaue Datum für eine einmalige Veranstaltung aus.",
+            "helpText": "Bitte wähle die benötigten Zeitfenster für den Einsatz oder das genaue Datum für eine einmalige Veranstaltung aus.",
             "or": "oder",
             "oneTimeLabel": "Einmaliges Veranstaltungsdatum",
             "error": "Veranstaltungsdatum oder Zeitplan erforderlich",
@@ -485,11 +485,11 @@
           },
           "skills": {
             "header": "Fähigkeiten",
-            "helpText": "Bitte wähle die für die ehrenamtliche Tätigkeit benötigten Fähigkeiten aus."
+            "helpText": "Bitte wähle die für den Einsatz benötigten Fähigkeiten aus."
           },
           "languagesRefugee": {
             "header": "Kommunikation ist möglich auf",
-            "helpText": "Bitte wähle die während der ehrenamtlichen Tätigkeit benötigten Sprachen aus."
+            "helpText": "Bitte wähle die während des Einsatzes benötigten Sprachen aus."
           },
           "numberVolunteers": {
             "label": "Wie viele Ehrenamtliche werden benötigt",
@@ -881,26 +881,26 @@
       "volunteersProfile": "Profil der*des Ehrenamtlichen",
       "contactDetailsTitle": "Kontaktdaten",
       "volunteerProfile": "Freiwilligenprofil",
-      "opportunities": "Ehrenamtliche Tätigkeiten",
+      "opportunities": "Einsätze",
       "leadFrom": "Wie hast du von uns erfahren?",
       "leadFromEmpty": "Keine Antwort",
       "coordinatorComments": "Kommentare der Koordination",
       "documents": "Dokumente",
       "activityLog": "Aktivitätsprotokoll",
       "editButtonName": "Bearbeiten",
-      "findOppButtonName": "Ehrenamtliche Tätigkeiten finden",
+      "findOppButtonName": "Einsätze finden",
       "suggestButtonName": "Vorschlagen",
       "requestSuggest": {
         "button": "Vorschlag anfragen",
         "commentText": "Angefragt für {{opportunity}}",
         "contactMissing": "Anfrage konnte nicht gesendet werden: need4deed-Kontakt nicht gefunden",
         "success": "Anfrage gesendet",
-        "noOpportunities": "Du hast noch keine ehrenamtlichen Tätigkeiten",
+        "noOpportunities": "Du hast noch keine Einsätze",
         "ownerSuccess": "Anfrage an die Einrichtung der freiwilligen Person gesendet",
         "errors": {
-          "alreadyRequested": "Diese freiwillige Person wurde für das Gesuch bereits angefragt oder verknüpft.",
+          "alreadyRequested": "Diese freiwillige Person wurde für den Einsatz bereits angefragt oder verknüpft.",
           "noOwnerMembers": "Die Einrichtung der freiwilligen Person hat keine aktiven Mitglieder. Bitte frag stattdessen need4deed.",
-          "notOpen": "Das Gesuch ist nicht mehr offen.",
+          "notOpen": "Der Einsatz ist nicht mehr offen.",
           "ngoInactive": "Eure Einrichtung ist inaktiv."
         }
       },
@@ -961,9 +961,9 @@
           "unresponsive": "Nicht erreichbar",
           "unresponsive_description": "Hat nach mehreren Versuchen nie geantwortet"
         },
-        "volunteerType_title": "Art der Tätigkeit",
+        "volunteerType_title": "Art des Einsatzes",
         "change_volunteerType": "Ändern",
-        "volunteerTypeModal_title": "Art der Tätigkeit ändern",
+        "volunteerTypeModal_title": "Art des Einsatzes ändern",
         "volunteerType_options": {
           "accompanying": "Begleitend",
           "regular": "Regelmäßig",
@@ -1032,7 +1032,7 @@
         "unmatchDialogDescription": "Möchten Sie die Zuordnung für diese Person wirklich aufheben?",
         "withdraw": "Vorschlag zurückziehen",
         "withdrawDialogTitle": "Diesen Vorschlag zurückziehen?",
-        "withdrawDialogDescription": "Der offene Vorschlag wird bei der freiwilligen Person und beim Gesuch entfernt.",
+        "withdrawDialogDescription": "Der offene Vorschlag wird bei der freiwilligen Person und beim Einsatz entfernt.",
         "withdrawSuccess": "Vorschlag zurückgezogen"
       },
       "contactDetails": {
@@ -1339,9 +1339,9 @@
       "dateOfAppointment": "Datum des Termins",
       "description": "Beschreibung",
       "other": {
-        "title": "Andere Tätigkeiten",
-        "description": "Offene Tätigkeiten anderer Organisationen. Angezeigt werden nur Titel und Bezirk.",
-        "empty": "Keine anderen Tätigkeiten gefunden.",
+        "title": "Andere Einsätze",
+        "description": "Offene Einsätze anderer Organisationen. Angezeigt werden nur Titel und Bezirk.",
+        "empty": "Keine anderen Einsätze gefunden.",
         "columns": {
           "title": "Titel",
           "district": "Bezirk",
@@ -1637,7 +1637,7 @@
         "sharesVolunteers": "Teilt Freiwillige",
         "sharesVolunteersYes": "Ja",
         "sharesVolunteersNo": "Nein",
-        "sharesVolunteersHint": "Andere Einrichtungen, die ebenfalls teilen, sehen die Freiwilligen eurer Einrichtung und können sie für ihre Gesuche vorschlagen.",
+        "sharesVolunteersHint": "Andere Einrichtungen, die ebenfalls teilen, sehen die Freiwilligen eurer Einrichtung und können sie für ihre Einsätze vorschlagen.",
         "cancel": "Abbrechen",
         "saveChanges": "Änderungen speichern",
         "saveSuccess": "Organisationsdetails erfolgreich aktualisiert",
@@ -1714,7 +1714,7 @@
       }
     },
     "opportunityProfile": {
-      "opportunityProfile": "Profil der ehrenamtlichen Tätigkeit",
+      "opportunityProfile": "Einsatzprofil",
       "postedOn": "Veröffentlicht am",
       "currentStatus": "Aktueller Status",
       "matchingStatus": "Zuordnungsstatus",
@@ -1734,14 +1734,14 @@
         "unmatched": "Nicht zugewiesen",
         "past": "Vergangen"
       },
-      "statusUpdateSuccess": "Status der ehrenamtlichen Tätigkeit erfolgreich aktualisiert",
+      "statusUpdateSuccess": "Status des Einsatzes erfolgreich aktualisiert",
       "change_status": "Status ändern",
-      "statusHelpAgent": "Nur need4deed kann eine Tätigkeit als „{{status}}“ markieren. Erst dann suchen wir aktiv nach Ehrenamtlichen.",
+      "statusHelpAgent": "Nur need4deed kann einen Einsatz als „{{status}}“ markieren. Erst dann suchen wir aktiv nach Ehrenamtlichen.",
       "change_ngo": "Einrichtung/Projekt ändern",
-      "typeUpdateSuccess": "Art der Tätigkeit erfolgreich aktualisiert",
+      "typeUpdateSuccess": "Art des Einsatzes erfolgreich aktualisiert",
       "change_type": "Typ ändern",
       "typeModal": {
-        "title": "Art der ehrenamtlichen Tätigkeit ändern",
+        "title": "Art des Einsatzes ändern",
         "save": "Speichern",
         "cancel": "Abbrechen",
         "accompanyingWarning": "Die Begleitdetails (Kontakt der geflüchteten Person, Terminadresse) sind möglicherweise nicht mehr relevant.",
@@ -1749,22 +1749,22 @@
         "eventTimeRequired": "Veranstaltungszeit ist erforderlich",
         "invalidEventTime": "Bitte eine gültige Uhrzeit eingeben (HH:MM)",
         "options": {
-          "accompanying": "Ideal für Tätigkeiten, bei denen ein*e Ehrenamtliche*r eine geflüchtete Person zu einem Termin oder einer Aktivität begleitet.",
-          "regular": "Eine reguläre ehrenamtliche Tätigkeit mit wiederkehrenden Aufgaben wie Nachhilfe oder Unterstützung.",
+          "accompanying": "Ideal für Einsätze, bei denen ein*e Ehrenamtliche*r eine geflüchtete Person zu einem Termin oder einer Aktivität begleitet.",
+          "regular": "Ein regelmäßiger Einsatz mit wiederkehrenden Aufgaben wie Nachhilfe oder Unterstützung.",
           "events": "Eine einmalige oder regelmäßige Veranstaltung wie ein Workshop, eine Feier oder eine Gruppenaktivität."
         }
       },
       "statusModal": {
-        "title": "Status der ehrenamtlichen Tätigkeit ändern",
+        "title": "Status des Einsatzes ändern",
         "save": "Speichern",
         "cancel": "Abbrechen",
         "options": {
           "new": "Neu / Validierung erforderlich",
-          "new_description": "Die ehrenamtliche Tätigkeit wurde noch nicht validiert.",
+          "new_description": "Der Einsatz wurde noch nicht validiert.",
           "searching": "Validiert",
-          "searching_description": "Die ehrenamtliche Tätigkeit wurde validiert, es kann danach gesucht werden.",
+          "searching_description": "Der Einsatz wurde validiert, es kann danach gesucht werden.",
           "inactive": "Inaktiv",
-          "inactive_description": "Diese ehrenamtliche Tätigkeit ist nicht mehr aktuell."
+          "inactive_description": "Dieser Einsatz ist nicht mehr aktuell."
         }
       },
       "ngoModal": {
@@ -1833,7 +1833,7 @@
         "findVolunteers": "Ehrenamtliche finden",
         "suggestButtonName": "Vorschlagen",
         "suggestDialog": {
-          "title": "Für diese ehrenamtliche Tätigkeit vorschlagen?",
+          "title": "Für diesen Einsatz vorschlagen?",
           "messageStart": "Der Verantwortliche von",
           "messageMid": "wird benachrichtigt, dass Sie",
           "messageEnd": "vorgeschlagen haben. Es erscheint in seinem*ihrem Profil unter \"Angefragt\".",
@@ -1853,7 +1853,7 @@
         "removeSuccess": "Ehrenamtliche*r erfolgreich entfernt"
       },
       "opportunityDetails": {
-        "title": "Details zur ehrenamtlichen Tätigkeit",
+        "title": "Details zum Einsatz",
         "opportunityName": "Name",
         "description": "Beschreibung",
         "mainCommunication": "Hauptkommunikation",
@@ -1867,7 +1867,7 @@
         "maxCharsHint": "Max. {{max}} Zeichen",
         "cancel": "Abbrechen",
         "saveChanges": "Änderungen speichern",
-        "saveSuccess": "Ehrenamtliche Tätigkeit erfolgreich aktualisiert",
+        "saveSuccess": "Einsatz erfolgreich aktualisiert",
         "validation": {
           "opportunityNameRequired": "Name ist erforderlich",
           "opportunityNameTooLong": "Name ist zu lang (max. {{max}} Zeichen)",
@@ -2030,7 +2030,7 @@
         "typeLabel": "Veranstaltungsart",
         "typeWorkshop": "Workshop",
         "typeParty": "Veranstaltung",
-        "titleLabel": "Titel der ehrenamtlichen Tätigkeit",
+        "titleLabel": "Titel des Einsatzes",
         "titlePlaceholder": "Titel",
         "titleHelper": "z.B. \"Begleitung zur Augenklinik\", \"Basteln & Malen\"",
         "hostLabel": "Veranstaltet von (optional)",
@@ -2096,7 +2096,7 @@
       "contactSection": "Kontaktdaten",
       "agentSection": "Eure Organisation",
       "submit": "Einsatz erstellen",
-      "addressMissing": "Im Profil Eurer Organisation fehlt noch die Postleitzahl, daher kann diese Tätigkeit nicht erstellt werden. Eure Eingaben hier bleiben erhalten.",
+      "addressMissing": "Im Profil Eurer Organisation fehlt noch die Postleitzahl, daher kann dieser Einsatz nicht erstellt werden. Eure Eingaben hier bleiben erhalten.",
       "addressMissingLink": "Adresse im Organisationsprofil ergänzen (öffnet in neuem Tab)",
       "agentUnavailable": "Diese Einrichtung konnte nicht geladen werden. Bitte erneut oder eine andere auswählen.",
       "agentInactive": "Diese Einrichtung ist inaktiv, daher kann kein Einsatz für sie erstellt werden."
@@ -2226,7 +2226,7 @@
         "retry": "Erneut versuchen",
         "labelNames": {
           "commentOnVolunteer": "Markiert in: Kommentar zu einer freiwilligen Person",
-          "commentOnOpportunity": "Markiert in: Kommentar zu einem Gesuch",
+          "commentOnOpportunity": "Markiert in: Kommentar zu einem Einsatz",
           "commentOnAgent": "Markiert in: Kommentar zu einer Einrichtung",
           "comment": "Markiert in: Kommentar",
           "post": "Markiert in: Beitrag",
@@ -2400,7 +2400,7 @@
               "text": "Deine eigenen Einsätze mit Status, Filtern und Suche, als Liste, Karten oder Berlin-Karte. Ein Klick auf einen Einsatz öffnet die Details."
             },
             {
-              "text": "Im Tab „Andere Tätigkeiten“ siehst Du offene Einsätze anderer Einrichtungen, nur mit Titel und Bezirk."
+              "text": "Im Tab „Andere Einsätze“ siehst Du offene Einsätze anderer Einrichtungen, nur mit Titel und Bezirk."
             }
           ]
         },
@@ -2500,9 +2500,9 @@
               "steps": [
                 "Klick auf der Startseite auf „+ Neuen Einsatz erstellen“.",
                 "Titel des Einsatzes: kurz und klar, z. B. „Kinderbetreuung für 3- bis 5-Jährige“ (max. 150 Zeichen).",
-                "Art der Tätigkeit: klick auf „Regelmäßig“.",
+                "Art des Einsatzes: klick auf „Regelmäßig“.",
                 "Einrichtung: ist schon ausgefüllt. Gehören mehrere Einrichtungen zu Deinem Konto, wähl die richtige aus.",
-                "Füll unter „Details zur ehrenamtlichen Tätigkeit“ alle Felder aus (siehe unten).",
+                "Füll unter „Details zum Einsatz“ alle Felder aus (siehe unten).",
                 "Klick auf „Einsatz erstellen“."
               ]
             },
@@ -2515,7 +2515,7 @@
                 "Anzahl der Ehrenamtlichen: wie viele Personen Du brauchst",
                 "Aktivitäten: mindestens eine, z. B. Kinderbetreuung",
                 "Fähigkeiten & Erfahrung: mindestens eine",
-                "Adresse: standardmäßig die Adresse Deiner Einrichtung. Findet die Tätigkeit woanders statt, setz das Häkchen bei „Nicht mein Standort“ und gib Straße, PLZ und Stadt ein."
+                "Adresse: standardmäßig die Adresse Deiner Einrichtung. Findet der Einsatz woanders statt, setz das Häkchen bei „Nicht mein Standort“ und gib Straße, PLZ und Stadt ein."
               ]
             }
           ]
@@ -2527,7 +2527,7 @@
               "steps": [
                 "Klick auf der Startseite auf „+ Neuen Einsatz erstellen“.",
                 "Titel, z. B. „Begleitung zum Kinderarzt, Arabisch“.",
-                "Art der Tätigkeit: klick auf „Begleitend“.",
+                "Art des Einsatzes: klick auf „Begleitend“.",
                 "Einrichtung: prüfen oder auswählen.",
                 "Füll unter „Details zur Begleitung“ alle Felder aus (siehe unten).",
                 "Klick auf „Einsatz erstellen“."
@@ -2556,7 +2556,7 @@
               "steps": [
                 "Klick auf der Startseite auf „+ Neuen Einsatz erstellen“.",
                 "Titel, z. B. „Helfer*innen für Sommerfest“.",
-                "Art der Tätigkeit: klick auf „Veranstaltungen“.",
+                "Art des Einsatzes: klick auf „Veranstaltungen“.",
                 "Füll dieselben Felder aus wie bei einem regelmäßigen Einsatz, nur statt Zeitplan gibst Du Veranstaltungsdatum und Veranstaltungszeit an.",
                 "Klick auf „Einsatz erstellen“."
               ]
@@ -2651,7 +2651,7 @@
               "list": [
                 "Neu: wartet auf unsere Prüfung",
                 "Suche läuft: geprüft, wir suchen Ehrenamtliche",
-                "Aktiv: jemand ist im Einsatz",
+                "Aktiv: jemand engagiert sich schon",
                 "Inaktiv: pausiert oder beendet",
                 "Vergangen: der Termin ist vorbei"
               ]
@@ -2718,7 +2718,7 @@
                 "Filtere nach Sprache, Bezirk, Fähigkeiten, Aktivitäten oder „Begleitung“. Bei mehreren Sprachen wählst Du, ob die Person eine davon oder alle sprechen soll.",
                 "Wechsle oben zwischen Liste, Karten und Berlin-Karte.",
                 "Klick auf eine Person, um ihr Profil zu öffnen.",
-                "Klick im Abschnitt „Ehrenamtliche Tätigkeiten“ auf „Vorschlag anfragen“ und wähl Deinen Einsatz aus.",
+                "Klick im Abschnitt „Einsätze“ auf „Vorschlag anfragen“ und wähl Deinen Einsatz aus.",
                 "Wir bekommen die Anfrage und stellen den Kontakt her. Die Person erscheint in Deinem Einsatz unter „Angefragt“."
               ]
             }
@@ -2731,7 +2731,7 @@
               "steps": [
                 "Klick im Menü auf „Ehrenamtliche“ und dann auf „Meine Ehrenamtlichen“.",
                 "Öffne das Profil der Person.",
-                "Klick im Abschnitt „Ehrenamtliche Tätigkeiten“ auf „Vorschlagen“ und wähl Deinen Einsatz. Die Person sieht den Vorschlag als offen."
+                "Klick im Abschnitt „Einsätze“ auf „Vorschlagen“ und wähl Deinen Einsatz. Die Person sieht den Vorschlag als offen."
               ]
             }
           ]
@@ -2758,8 +2758,8 @@
             {
               "list": [
                 "„Bereits angefragt oder verknüpft“: Du hast diese Person für diesen Einsatz schon angefragt.",
-                "„Das Gesuch ist nicht mehr offen“: der Einsatz ist inaktiv oder vergangen.",
-                "„Du hast noch keine ehrenamtlichen Tätigkeiten“: erstell zuerst einen Einsatz.",
+                "„Der Einsatz ist nicht mehr offen“: er ist inaktiv oder vergangen.",
+                "„Du hast noch keine Einsätze“: erstell zuerst einen Einsatz.",
                 "Anfrage zurückziehen: im Profil der Person beim Einsatz auf „Vorschlag zurückziehen“."
               ]
             }
@@ -2784,7 +2784,7 @@
           "title": "Wo finde ich vermittelte Ehrenamtliche?",
           "blocks": [
             {
-              "text": "Öffne Deinen Einsatz über seine Karte. Im Abschnitt „Ehrenamtliche“ stehen die vermittelten Personen im Tab „Zugeordnet“, wer schon im Einsatz ist unter „Aktiv“."
+              "text": "Öffne Deinen Einsatz über seine Karte. Im Abschnitt „Ehrenamtliche“ stehen die vermittelten Personen im Tab „Zugeordnet“, wer schon aktiv ist unter „Aktiv“."
             }
           ]
         },
@@ -2958,7 +2958,7 @@
               "steps": [
                 "Öffne das Profil der Person.",
                 "Unter „Empfohlene Einsätze“ stehen die Einsätze, die nach Bezirk, Sprache und Verfügbarkeit am besten passen, mit Fahrzeit.",
-                "Oder im Abschnitt „Ehrenamtliche Tätigkeiten“ auf „Ehrenamtliche Tätigkeiten finden“ und selbst filtern.",
+                "Oder im Abschnitt „Einsätze“ auf „Einsätze finden“ und selbst filtern.",
                 "Achte auf die Fahrzeit (etwa 35 Minuten) und darauf, dass der Einsatz „Suche läuft“ hat."
               ]
             }
@@ -3192,7 +3192,7 @@
               "list": [
                 "Neu: noch nicht mit uns gesprochen",
                 "Verfügbar: Erstgespräch war, kann sich engagieren",
-                "Aktiv: ist im Einsatz (setzt das System)",
+                "Aktiv: engagiert sich schon (setzt das System)",
                 "Vorübergehend nicht verfügbar: Pause, mit Rückkehrdatum",
                 "Inaktiv: engagiert sich nicht mehr",
                 "Nicht erreichbar: hat nach mehreren Versuchen nicht geantwortet"
