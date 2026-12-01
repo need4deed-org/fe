@@ -8,7 +8,11 @@ import { ApiOpportunityVolunteerPost } from "need4deed-sdk";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 
-export const useSuggestVolunteerOpportunity = (onSuccess?: () => void, queryKeyToInvalidate?: (string | number)[]) => {
+export const useSuggestVolunteerOpportunity = (
+  onSuccess?: () => void,
+  queryKeyToInvalidate?: (string | number)[],
+  successMessage = "dashboard.volunteerProfile.suggestDialog.success",
+) => {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const invalidateLists = useInvalidateMatchLists(queryKeyToInvalidate?.map(String) ?? []);
@@ -18,7 +22,7 @@ export const useSuggestVolunteerOpportunity = (onSuccess?: () => void, queryKeyT
       const response = await axios.post(apiPathOpportunityVolunteer, withEmailNote(payload));
       return response.data;
     },
-    successMessage: "dashboard.volunteerProfile.suggestDialog.success",
+    successMessage,
     onSuccessCallback: () => {
       if (queryKeyToInvalidate) invalidateLists();
       onSuccess?.();

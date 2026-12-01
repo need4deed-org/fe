@@ -1,13 +1,18 @@
 "use client";
 
+import { CONTACT_EMAIL } from "@/config/constants";
+import { getAccountDeactivatedKey } from "@/utils/apiErrors";
 import { ACCOUNT_READY_NOTICE, getCookie, rememberNotice } from "@/utils/helpers";
 import { ApiUserVerifyEmail } from "need4deed-sdk";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 export default function Page() {
   const [verified, setVerified] = useState(false);
   const [verifying, setVerifying] = useState(true);
+  const [deactivatedKey, setDeactivatedKey] = useState<string>();
+  const { t } = useTranslation();
   const { token, lang } = useParams<{ token: string; lang: string }>();
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -15,7 +20,6 @@ export default function Page() {
   const requested = useRef(false);
 
   useEffect(() => {
-    setVerifying(true);
     if (!token || requested.current) return;
     requested.current = true;
 
@@ -32,28 +36,48 @@ export default function Page() {
     })
       .then(async (res) => {
         if (res.status === 409) {
+          const { error } = (await res.json().catch(() => ({}))) as { error?: string };
+          const key = getAccountDeactivatedKey(error);
+          if (key) {
+            setDeactivatedKey(key);
+            setVerifying(false);
+            return;
+          }
           goToLogin();
           return;
         }
         if (!res.ok) {
           throw new Error(`HTTP error! status: ${res.status}`);
         }
-        const { hasVolunteerProfile } = (await res.json().catch(() => ({}))) as Partial<ApiUserVerifyEmail>;
+        const { hasVolunteerProfile, setPassword, resetToken } = (await res
+          .json()
+          .catch(() => ({}))) as Partial<ApiUserVerifyEmail>;
         setVerified(true);
 
+        const proceed = (path: string | null) => {
+          if (setPassword && resetToken) {
+            const nextParam = path ? `&next=${encodeURIComponent(path)}` : "";
+            router.push(`/${lang}/reset-password?token=${encodeURIComponent(resetToken)}${nextParam}`);
+          } else if (path) {
+            router.push(path);
+          } else {
+            goToLogin();
+          }
+        };
+
         if (hasVolunteerProfile) {
-          goToLogin();
+          proceed(null);
           return;
         }
         const roleFromUrl = searchParams.get("role");
         const pendingRole = getCookie("n4d_pending_role");
         if (roleFromUrl === "agent" || pendingRole === "agent") {
           document.cookie = "n4d_pending_role=; path=/; max-age=0";
-          router.push(`/${lang}/register/agent/complete?token=${encodeURIComponent(token)}`);
+          proceed(`/${lang}/register/agent/complete?token=${encodeURIComponent(token)}`);
         } else if (roleFromUrl === "volunteer") {
-          router.push(`/${lang}/register/volunteer/complete?token=${encodeURIComponent(token)}`);
+          proceed(`/${lang}/register/volunteer/complete?token=${encodeURIComponent(token)}`);
         } else {
-          router.push(`/${lang}/dashboard`);
+          proceed(`/${lang}/dashboard`);
         }
       })
       .catch(() => {
@@ -64,7 +88,17 @@ export default function Page() {
   return (
     <div>
       <h1>Email Verification</h1>
-      {verifying ? "Verifying..." : <p>{verified ? "Redirecting…" : "Verification failed. Please try again."}</p>}
+      {verifying ? (
+        "Verifying..."
+      ) : (
+        <p>
+          {deactivatedKey
+            ? t(deactivatedKey, { email: CONTACT_EMAIL })
+            : verified
+              ? "Redirecting…"
+              : "Verification failed. Please try again."}
+        </p>
+      )}
     </div>
   );
 }

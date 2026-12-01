@@ -17,7 +17,7 @@ type AccordionProps = {
   headerLeft: ReactNode;
   headerAction?: ReactNode;
   subtitle?: string;
-  onGoToProfile: () => void;
+  onGoToProfile?: () => void;
   children?: ReactNode;
   "data-testid"?: string;
 };
@@ -43,14 +43,16 @@ export const Accordion = ({
         </HeaderInfoContainer>
 
         <HeaderButtonsContainer>
-          <Heading4
-            margin={0}
-            color="var(--color-midnight-light)"
-            onClick={onGoToProfile}
-            style={{ cursor: "pointer" }}
-          >
-            {t("dashboard.opportunities.goToProfile")}
-          </Heading4>
+          {onGoToProfile && (
+            <Heading4
+              margin={0}
+              color="var(--color-midnight-light)"
+              onClick={onGoToProfile}
+              style={{ cursor: "pointer" }}
+            >
+              {t("dashboard.opportunities.goToProfile")}
+            </Heading4>
+          )}
           {headerAction}
           {children && (
             <CaretIcon

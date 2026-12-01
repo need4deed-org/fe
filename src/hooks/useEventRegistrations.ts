@@ -1,5 +1,4 @@
 import { apiPathEvent, apiPathEventRegistration, apiPathVolunteer } from "@/config/constants";
-import axios from "axios";
 import type {
   ApiEventN4DRegistrationListGet,
   ApiEventN4DRegistrationPost,
@@ -34,20 +33,11 @@ export function useSetAttended() {
   });
 }
 
-export function useExportEventRegistrations(eventId: number) {
-  return useMutationQuery<void, unknown>({
-    mutationFn: async () => {
-      const { data } = await axios.get<Blob>(`${apiPathEvent}/${eventId}/registrations/export`, {
-        responseType: "blob",
-      });
-      const url = URL.createObjectURL(data);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `registrations-event-${eventId}.csv`;
-      link.click();
-      URL.revokeObjectURL(url);
-    },
-    noToast: true,
+export function useDeleteRegistration() {
+  return useMutationQuery<number, unknown>({
+    mutationFn: (registrationId) => mutateData(`${apiPathEventRegistration}/${registrationId}`, "delete", undefined),
+    successMessage: "dashboard.calendar.registrations.deleted",
+    queryKeyToInvalidate: REGISTRATIONS_QUERY_KEY,
   });
 }
 

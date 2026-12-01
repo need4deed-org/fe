@@ -506,6 +506,7 @@
       "placeholder": "This text is added to the email."
     },
     "common": {
+      "csvExport": "Export CSV",
       "loading": "Loading...",
       "selectOption": "Select option...",
       "selectOptions": "Select options...",
@@ -907,7 +908,16 @@
         "cancel": "Cancel",
         "success": "Suggestion sent successfully",
         "ngoSuggestTitle": "Suggest {{volunteer}} for {{opportunity}}?",
-        "ngoSuggestDescription": "The volunteer will see the suggestion as pending."
+        "ngoSuggestDescription": "The volunteer will see the suggestion as pending.",
+        "ngoLinkTitle": "Link {{volunteer}} to {{opportunity}}",
+        "ngoLinkDescription": "This volunteer belongs to your organisation. Suggest them, or add them straight away as matched or active.",
+        "linkConfirm": "Link",
+        "linkSuccess": "Volunteer linked successfully",
+        "linkAs": {
+          "opp-pending": "Suggest (open)",
+          "opp-matched": "Add as matched",
+          "opp-active": "Add as active"
+        }
       },
       "activities": "Activities",
       "volunteerHeader": {
@@ -1082,7 +1092,8 @@
         "confirmTitle": "Delete this volunteer?",
         "confirmMessage": "This will permanently delete \"{{name}}\"'s profile and cannot be undone.",
         "deleteSuccess": "Volunteer deleted successfully"
-      }
+      },
+      "ownerMovedAway": "This volunteer now belongs to another organisation. Their profile is no longer visible to need4deed."
     },
     "documentSection": {
       "title": "Documents",
@@ -1386,7 +1397,8 @@
           "district": "District",
           "createdAt": "Created on"
         }
-      }
+      },
+      "otherNgoVolunteer": "Volunteer of another organisation"
     },
     "commentsSection": {
       "placeholder": "Comment",
@@ -1408,6 +1420,8 @@
       }
     },
     "appreciationSection": {
+      "forOpportunity": "For which opportunity? (optional)",
+      "forOpportunityRequired": "For which opportunity?*",
       "title": "Appreciation",
       "addNew": "+ Add appreciation",
       "emptyState": "This volunteer hasn't received any appreciation yet",
@@ -2050,11 +2064,15 @@
         "title": "Sign-ups: {{title}}",
         "summary_one": "{{count}} sign-up, {{people}} people",
         "summary_other": "{{count}} sign-ups, {{people}} people",
-        "export": "Export CSV",
         "empty": "No sign-ups yet",
         "people": "People",
         "volunteer": "Volunteers with refugees",
-        "attended": "Attended"
+        "attended": "Attended",
+        "delete": "Delete",
+        "deleteAria": "Delete the sign-up of {{name}}",
+        "deleteTitle": "Delete sign-up?",
+        "deleteMessage": "{{name}} will be removed from this event's sign-ups. This can't be undone.",
+        "deleted": "Sign-up deleted"
       }
     },
     "newOpportunity": {
@@ -2282,6 +2300,19 @@
             "registered": "Email belongs to a registered account",
             "otherPerson": "Email belongs to a different person"
           }
+        },
+        "owner": {
+          "title": "Assign a volunteer",
+          "helper": "Enter a volunteer's ID to assign them to this organisation or remove their assignment. You don't need to open the profile.",
+          "volunteerId": "Volunteer ID",
+          "assign": "Assign to {{title}}",
+          "clear": "Assign to no organisation",
+          "saved": "Assignment saved",
+          "confirmAssignTitle": "Assign volunteer #{{id}} to {{title}}?",
+          "confirmClearTitle": "Remove the assignment of volunteer #{{id}}?",
+          "confirmMessage": "Check the ID. Once the volunteer belongs to an organisation, their profile is no longer visible to need4deed.",
+          "confirm": "Save",
+          "cancel": "Cancel"
         }
       },
       "accounts": {
@@ -3438,6 +3469,7 @@
       "tooManyRequests": "Too many attempts. Please wait a few minutes and try again.",
       "alreadyUsedToken": "This link has already been used.",
       "personAlreadyRegistered": "An account with this email already exists. Please log in instead.",
+      "accountDeactivated": "This account has been deactivated. Please contact us at {{email}} if you'd like to use it again.",
       "emailNoteNotSent": "The status was saved, but the email with your note was not sent.",
       "emailAlreadySent": "That email was already sent for this match. Nothing was saved; remove the note to continue.",
       "emailNotePlaceholder": "The note can't contain {{ … }}. Please remove it and try again."

@@ -512,6 +512,7 @@
       "placeholder": "Dieser Text wird der E-Mail hinzugefügt."
     },
     "common": {
+      "csvExport": "CSV exportieren",
       "loading": "Wird geladen...",
       "selectOption": "Option auswählen...",
       "selectOptions": "Optionen auswählen...",
@@ -913,7 +914,16 @@
         "cancel": "Abbrechen",
         "success": "Vorschlag erfolgreich gesendet",
         "ngoSuggestTitle": "{{volunteer}} für {{opportunity}} vorschlagen?",
-        "ngoSuggestDescription": "Die freiwillige Person sieht den Vorschlag als offen."
+        "ngoSuggestDescription": "Die freiwillige Person sieht den Vorschlag als offen.",
+        "ngoLinkTitle": "{{volunteer}} mit {{opportunity}} verknüpfen",
+        "ngoLinkDescription": "Die Person gehört zu Deiner Einrichtung. Schlag sie vor oder trag sie direkt als vermittelt oder aktiv ein.",
+        "linkConfirm": "Verknüpfen",
+        "linkSuccess": "Ehrenamtliche*r erfolgreich verknüpft",
+        "linkAs": {
+          "opp-pending": "Vorschlagen (offen)",
+          "opp-matched": "Als vermittelt eintragen",
+          "opp-active": "Als aktiv eintragen"
+        }
       },
       "activities": "Aktivitäten",
       "volunteerHeader": {
@@ -1089,7 +1099,8 @@
         "confirmTitle": "Dieses Profil löschen?",
         "confirmMessage": "Dadurch wird das Profil von \"{{name}}\" dauerhaft gelöscht. Dies kann nicht rückgängig gemacht werden.",
         "deleteSuccess": "Freiwillige:r erfolgreich gelöscht"
-      }
+      },
+      "ownerMovedAway": "Die Person gehört jetzt zu einer anderen Einrichtung. Ihr Profil ist für need4deed nicht mehr sichtbar."
     },
     "agents": {
       "agents": "Einrichtungs-/Projektverzeichnis",
@@ -1338,7 +1349,8 @@
           "district": "Bezirk",
           "createdAt": "Erstellt am"
         }
-      }
+      },
+      "otherNgoVolunteer": "Ehrenamtliche*r einer anderen Einrichtung"
     },
     "documentSection": {
       "title": "Dokumente",
@@ -1420,6 +1432,8 @@
       }
     },
     "appreciationSection": {
+      "forOpportunity": "Für welche Möglichkeit? (optional)",
+      "forOpportunityRequired": "Für welche Möglichkeit?*",
       "title": "Anerkennung",
       "addNew": "+ Anerkennung hinzufügen",
       "emptyState": "Dieser Freiwillige hat noch keine Anerkennung erhalten",
@@ -2062,11 +2076,15 @@
         "title": "Anmeldungen: {{title}}",
         "summary_one": "{{count}} Anmeldung, {{people}} Personen",
         "summary_other": "{{count}} Anmeldungen, {{people}} Personen",
-        "export": "CSV exportieren",
         "empty": "Noch keine Anmeldungen",
         "people": "Personen",
         "volunteer": "Ehrenamtlich mit Geflüchteten",
-        "attended": "Teilgenommen"
+        "attended": "Teilgenommen",
+        "delete": "Löschen",
+        "deleteAria": "Anmeldung von {{name}} löschen",
+        "deleteTitle": "Anmeldung löschen?",
+        "deleteMessage": "{{name}} wird aus den Anmeldungen zu dieser Veranstaltung entfernt. Das kann nicht rückgängig gemacht werden.",
+        "deleted": "Anmeldung gelöscht"
       }
     },
     "newOpportunity": {
@@ -2294,6 +2312,19 @@
             "registered": "E-Mail gehört zu einem registrierten Konto",
             "otherPerson": "E-Mail gehört zu einer anderen Person"
           }
+        },
+        "owner": {
+          "title": "Ehrenamtliche*n zuordnen",
+          "helper": "Gib die ID einer*s Ehrenamtlichen ein, um sie dieser Einrichtung zuzuordnen oder die Zuordnung zu entfernen. Das Profil musst Du dafür nicht öffnen.",
+          "volunteerId": "ID der*des Ehrenamtlichen",
+          "assign": "{{title}} zuordnen",
+          "clear": "Keiner Einrichtung zuordnen",
+          "saved": "Zuordnung gespeichert",
+          "confirmAssignTitle": "Ehrenamtliche*n #{{id}} {{title}} zuordnen?",
+          "confirmClearTitle": "Zuordnung von Ehrenamtlicher*m #{{id}} entfernen?",
+          "confirmMessage": "Prüfe die ID. Gehört die Person danach zu einer Einrichtung, ist ihr Profil für need4deed nicht mehr sichtbar.",
+          "confirm": "Speichern",
+          "cancel": "Abbrechen"
         }
       },
       "accounts": {
@@ -3782,6 +3813,7 @@
       "tooManyRequests": "Zu viele Versuche. Bitte warten Sie einige Minuten und versuchen Sie es erneut.",
       "alreadyUsedToken": "Dieser Link wurde bereits verwendet.",
       "personAlreadyRegistered": "Für diese E-Mail-Adresse gibt es bereits ein Konto. Bitte melden Sie sich stattdessen an.",
+      "accountDeactivated": "Dieses Konto wurde deaktiviert. Bitte kontaktieren Sie uns unter {{email}}, wenn Sie es wieder nutzen möchten.",
       "emailNoteNotSent": "Der Status wurde gespeichert, aber die E-Mail mit Deinem Text wurde nicht gesendet.",
       "emailAlreadySent": "Diese E-Mail wurde für diesen Match bereits gesendet. Es wurde nichts gespeichert; entferne den Text, um fortzufahren.",
       "emailNotePlaceholder": "Der Text darf kein {{ … }} enthalten. Bitte entferne es und versuche es erneut."

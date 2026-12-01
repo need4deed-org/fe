@@ -4,7 +4,7 @@ import { Heading4 } from "@/components/styled/text";
 import { defaultAvatarVolunteerProfile } from "@/config/constants";
 import { getImageUrl } from "@/utils";
 import { useActivityLog } from "@/hooks/useActivityLog";
-import { ApiVolunteerOpportunityGet, OpportunityVolunteerStatusType } from "need4deed-sdk";
+import { ApiVolunteerOpportunityGet, OpportunityVolunteerStatusType, UserRole } from "need4deed-sdk";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -17,6 +17,8 @@ import { Accordion } from "../shared/Accordion";
 import { getDatePrefixKey } from "../shared/getDatePrefixKey";
 import { AvatarImg } from "./styles";
 import VolunteerDetail from "./VolunteerDetail";
+import { isMaskedName } from "@/utils/masked-name";
+import { useCurrentUser } from "@/hooks/useCurrentUser";
 
 type Props = {
   volunteer: ApiVolunteerOpportunityGet;
@@ -60,20 +62,24 @@ export const AccordionVolunteer = ({
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const { volunteerId, name, avatarUrl, engagement, volunteeringType, communication } = volunteer;
 
-  const canAddEntry = hasEditingRights && currentStatus === OpportunityVolunteerStatusType.ACTIVE;
+  const viewer = useCurrentUser();
+  const isStaffViewer = viewer?.role === UserRole.COORDINATOR || viewer?.role === UserRole.ADMIN;
+  const isHidden = isStaffViewer && isMaskedName(name);
+  const displayName = isHidden ? t("dashboard.opportunities.otherNgoVolunteer") : name;
+  const canAddEntry = !isHidden && hasEditingRights && currentStatus === OpportunityVolunteerStatusType.ACTIVE;
   const showBriefedCheck = isBriefedAccompanying(volunteeringType, communication);
 
   const handleGoToProfile = () => {
     router.push(`/${i18n.language}/dashboard/volunteers/${volunteerId}`);
   };
 
-  const resolvedAvatarUrl = getImageUrl(avatarUrl || defaultAvatarVolunteerProfile);
+  const resolvedAvatarUrl = getImageUrl((!isHidden && avatarUrl) || defaultAvatarVolunteerProfile);
 
   const headerLeft = (
     <>
-      <AvatarImg src={resolvedAvatarUrl} alt={name} />
+      <AvatarImg src={resolvedAvatarUrl} alt={displayName} />
       <Heading4 margin={0} color="var(--color-midnight)">
-        {name}
+        {displayName}
       </Heading4>
       <StatusBadge status={engagement} />
       <StatusBadge status={volunteeringType} />
@@ -95,18 +101,20 @@ export const AccordionVolunteer = ({
           )
         }
         subtitle={`${t(getDatePrefixKey(currentStatus))} ${new Date(volunteer.updatedAt).toLocaleDateString("de-DE")}`}
-        onGoToProfile={handleGoToProfile}
+        onGoToProfile={isHidden ? undefined : handleGoToProfile}
       >
-        <VolunteerDetail
-          volunteer={volunteer}
-          currentStatus={currentStatus}
-          hasEditingRights={hasEditingRights}
-          onMatch={onMatch}
-          emailNote={emailNote}
-          onNotAMatch={onNotAMatch}
-          onMarkAsActive={onMarkAsActive}
-          onMarkAsPast={onMarkAsPast}
-        />
+        {!isHidden && (
+          <VolunteerDetail
+            volunteer={volunteer}
+            currentStatus={currentStatus}
+            hasEditingRights={hasEditingRights}
+            onMatch={onMatch}
+            emailNote={emailNote}
+            onNotAMatch={onNotAMatch}
+            onMarkAsActive={onMarkAsActive}
+            onMarkAsPast={onMarkAsPast}
+          />
+        )}
       </Accordion>
       {canAddEntry && isDialogOpen && (
         <AddActivityLogDialog opportunityVolunteerId={volunteer.id} onClose={() => setIsDialogOpen(false)} />
