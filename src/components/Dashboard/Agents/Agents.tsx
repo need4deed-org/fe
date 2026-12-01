@@ -17,7 +17,7 @@ import { apiPathOption, questionMark, ScreenTypes } from "@/config/constants";
 import { AgentCardsFilter } from "./Filters/types";
 import { createSelectedAgentFiltersAsFlatArray } from "./Filters/helpers";
 import { defaultAgentCardsFilter } from "./Filters/constants";
-import { getClearFilter, getClearSingleFilter } from "../common/CardsFilter/helpers";
+import { createViewFilterParams, getClearFilter, getClearSingleFilter } from "../common/CardsFilter/helpers";
 import { withOptionFilters } from "../common/CardsFilter/selectionFilters";
 import { agentFilterConfigs } from "./Filters/config";
 import { deserializeAgentFilters, serializeAgentFilters } from "./helpers";
@@ -71,12 +71,10 @@ export const Agents = () => {
   const selectedTabIndex = foundIndex === -1 ? defaultTabIndex : foundIndex;
   const viewMode = VIEW_MODE_BY_TAB[selectedTabIndex] ?? ViewMode.CARDS;
 
-  const handleTabChange = (index: number) => {
+  const handleTabChange = (index: number, searchInput?: string) => {
     const targetViewMode = VIEW_MODE_BY_TAB[index] ?? ViewMode.CARDS;
 
-    const params = new URLSearchParams(searchParams.toString());
-    params.delete("page");
-    params.set("view", targetViewMode);
+    const params = createViewFilterParams(searchParams, targetViewMode, searchInput);
 
     router.push(pathname + questionMark + params.toString());
   };

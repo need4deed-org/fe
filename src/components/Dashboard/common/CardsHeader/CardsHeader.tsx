@@ -2,6 +2,7 @@ import { ReactNode, useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Paragraph } from "../../../styled/text";
+import type { SearchHandle } from "../../../core/common/Search";
 import { Search } from "../../../core/common";
 import FiltersButton from "./FiltersButton";
 import Filters from "../CardsFilter/Filters";
@@ -46,7 +47,7 @@ type Props = {
   searchPlaceholder?: string;
   tabs: string[];
   selectedTabIndex: number;
-  setSelectedTabIndex: (index: number) => void;
+  setSelectedTabIndex: (index: number, searchInput?: string) => void;
   filtersContent: ReactNode;
   showSort: boolean;
   sortOrder: string;
@@ -94,6 +95,7 @@ export default function CardsHeader({
 }: Props) {
   const { t } = useTranslation();
   const filtersId = useId();
+  const search = useRef<SearchHandle>(null);
   const filtersButton = useRef<HTMLButtonElement>(null);
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
 
@@ -134,7 +136,7 @@ export default function CardsHeader({
               role="tab"
               aria-selected={selectedTabIndex === index}
               key={tab}
-              onClick={() => setSelectedTabIndex(index)}
+              onClick={() => setSelectedTabIndex(index, search.current?.takeInputValue())}
               $isSelected={selectedTabIndex === index}
             >
               {tab}
@@ -147,6 +149,7 @@ export default function CardsHeader({
             {showSearch && (
               <SearchField>
                 <Search
+                  ref={search}
                   placeHolder={searchPlaceholder ?? `${t("dashboard.searchPlaceHolder")}...`}
                   onInputChange={onSearchInputChange}
                   width="100%"

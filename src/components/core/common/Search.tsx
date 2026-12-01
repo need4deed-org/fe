@@ -1,6 +1,6 @@
 "use client";
 import { MagnifyingGlassIcon } from "@phosphor-icons/react";
-import { ChangeEvent, useCallback, useEffect, useRef, useState } from "react";
+import { ChangeEvent, type Ref, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
 import styled from "styled-components";
 
 interface SearchContainerProps {
@@ -40,7 +40,10 @@ const StyledInput = styled.input`
   }
 `;
 
+export type SearchHandle = { takeInputValue: () => string | undefined };
+
 interface Props {
+  ref?: Ref<SearchHandle>;
   placeHolder?: string;
   onInputChange: (input: string) => void;
   width?: string;
@@ -50,6 +53,7 @@ interface Props {
 }
 
 export function Search({
+  ref,
   placeHolder = "Search",
   value = "",
   onInputChange,
@@ -80,6 +84,20 @@ export function Search({
       timeoutRef.current = id;
     },
     [debounceTime],
+  );
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      takeInputValue: () => {
+        if (timeoutRef.current !== null) {
+          clearTimeout(timeoutRef.current);
+          timeoutRef.current = null;
+        }
+        return inputRef.current?.value;
+      },
+    }),
+    [],
   );
 
   const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {

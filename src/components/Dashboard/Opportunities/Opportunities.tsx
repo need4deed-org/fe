@@ -26,7 +26,12 @@ import {
 } from "need4deed-sdk";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import CardsHeader from "../common/CardsHeader/CardsHeader";
-import { EMPTY_LIST, getClearFilter, getClearSingleFilter } from "../common/CardsFilter/helpers";
+import {
+  createViewFilterParams,
+  EMPTY_LIST,
+  getClearFilter,
+  getClearSingleFilter,
+} from "../common/CardsFilter/helpers";
 import {
   applyMatchingPrefill,
   clearCommutePrefill,
@@ -195,13 +200,11 @@ export function Opportunities() {
     router.push(pathname + questionMark + params.toString());
   };
 
-  const handleTabChange = (index: number) => {
+  const handleTabChange = (index: number, searchInput?: string) => {
     const targetViewMode =
       index === VIEW_MODE_BY_TAB.length ? OTHER_OPPORTUNITIES_VIEW : (VIEW_MODE_BY_TAB[index] ?? ViewMode.LIST);
 
-    const params = new URLSearchParams(searchParams.toString());
-    params.delete("page");
-    params.set("view", targetViewMode);
+    const params = createViewFilterParams(searchParams, targetViewMode, searchInput);
 
     router.push(pathname + questionMark + params.toString());
   };
