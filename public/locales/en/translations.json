@@ -668,6 +668,8 @@
         "mostRelevantNoResults": "No results are showing. Try adjusting your availability or district on your profile to see more results",
         "myActivity": "My recent activity",
         "noActivity": "No comments or changes from you yet",
+        "unreadTags": "Unread tags",
+        "noTaggedCommentsThisWeek": "Nobody tagged you this week",
         "noActivityThisWeek": "Nothing from you this week yet",
         "earlierActivity": "Earlier ({{count}})"
       },

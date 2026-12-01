@@ -674,6 +674,8 @@
         "mostRelevantNoResults": "Es werden keine Ergebnisse angezeigt. Versuchen Sie, Ihre Verfügbarkeit oder Ihren Bezirk in Ihrem Profil anzupassen, um mehr Ergebnisse zu sehen.",
         "myActivity": "Meine letzten Aktivitäten",
         "noActivity": "Noch keine Kommentare oder Änderungen von dir",
+        "unreadTags": "Ungelesene Markierungen",
+        "noTaggedCommentsThisWeek": "Diese Woche hat Dich niemand markiert",
         "noActivityThisWeek": "Diese Woche noch nichts von dir",
         "earlierActivity": "Früher ({{count}})"
       },
