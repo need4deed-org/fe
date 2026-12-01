@@ -61,9 +61,9 @@ const nextConfig: NextConfig = {
     const renamedRoutes = [
       { from: "dashboard/admin/ngo-volunteers", to: "organizations/volunteers" },
       { from: "dashboard/admin/domains", to: "organizations/domains" },
-      { from: "dashboard/admin/statistics", to: "dashboard/statistics" },
+      { from: "dashboard/admin/statistics", to: "metrics" },
       { from: "dashboard/admin", to: "dashboard" },
-      { from: "dashboard/profile", to: "account" },
+      { from: "dashboard/profile", to: "settings" },
       { from: "dashboard/posts", to: "discussions" },
       { from: "dashboard/agents/:path*", to: "organizations/:path*" },
       { from: "dashboard/calendar/:path*", to: "calendar/:path*" },
@@ -77,6 +77,9 @@ const nextConfig: NextConfig = {
       { from: "opportunity-cards", to: "volunteer" },
       { from: "for-organisations", to: "for-organizations" },
       { from: "forms/opportunity", to: "dashboard" },
+      { from: "dashboard/admin/accounts", to: "accounts" },
+      { from: "dashboard/admin/email-templates", to: "emails" },
+      { from: "dashboard/help", to: "help" },
     ];
     const renamedRouteRedirects = renamedRoutes.map(({ from, to }) => ({
       source: `/:lng(de|en)/${from}`,

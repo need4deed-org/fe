@@ -90,7 +90,7 @@ export function middleware(request: NextRequest) {
       return redirectTo(authorizedRoutes.OPERATOR.redirect(lang));
     }
 
-    const agentRestrictedRegex = /^(?:\/[a-z]{2})?\/(?:calendar(?:\/|$)|organizations\/?$)/;
+    const agentRestrictedRegex = /^(?:\/[a-z]{2})?\/calendar(?:\/|$)/;
     if (userObject?.role === UserRole.AGENT && agentRestrictedRegex.test(pathname)) {
       return redirectTo(ROUTES.dashboard(lang));
     }

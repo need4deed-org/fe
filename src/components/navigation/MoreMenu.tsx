@@ -1,19 +1,20 @@
-"use elient";
+"use client";
 import styled from "styled-components";
-import { useState, useEffect, ReactNode, useRef } from "react";
+import { useState, useEffect, ReactNode, useRef, MouseEvent } from "react";
 import { IconButton } from "@/components/fields/IconButton";
 import { useTranslation } from "react-i18next";
 import { XIcon } from "@phosphor-icons/react";
 import { InlineNeed4DeedLogo } from "@/components/svg/InlineNeed4DeedLogo";
 
 type MoreMenuProps = {
+  id: string;
   breakpoint: number;
   open: boolean;
   onRequestClose: () => void;
   children: ReactNode;
 };
 
-export const MoreMenu = ({ breakpoint, open, onRequestClose, children }: MoreMenuProps) => {
+export const MoreMenu = ({ id, breakpoint, open, onRequestClose, children }: MoreMenuProps) => {
   const [internalOpen, setInternalOpen] = useState(false);
   const [animating, setAnimating] = useState(false);
   const { t } = useTranslation();
@@ -26,7 +27,6 @@ export const MoreMenu = ({ breakpoint, open, onRequestClose, children }: MoreMen
     if (open) {
       openButtonRef.current = document.activeElement as HTMLButtonElement;
       setAnimating(true);
-      closeButtonRef.current?.focus();
       document.body.style.overflow = "hidden";
     } else {
       openButtonRef.current?.focus();
@@ -34,6 +34,10 @@ export const MoreMenu = ({ breakpoint, open, onRequestClose, children }: MoreMen
       document.body.style.overflow = "scroll";
     }
   }, [open]);
+
+  useEffect(() => {
+    if (internalOpen) closeButtonRef.current?.focus();
+  }, [internalOpen]);
 
   useEffect(() => {
     if (!open) return;
@@ -73,8 +77,12 @@ export const MoreMenu = ({ breakpoint, open, onRequestClose, children }: MoreMen
     onRequestClose();
   };
 
+  const handleContentClick = (evt: MouseEvent<HTMLDivElement>) => {
+    if (evt.target instanceof Element && evt.target.closest("a[href]")) handleRequestClose();
+  };
+
   return (
-    <Container $breakpoint={breakpoint} $open={internalOpen}>
+    <Container id={id} $breakpoint={breakpoint} $open={internalOpen}>
       <OverlayCloseButton tabIndex={-1} $breakpoint={breakpoint} onClick={handleRequestClose} />
       <Background
         $breakpoint={breakpoint}
@@ -94,7 +102,9 @@ export const MoreMenu = ({ breakpoint, open, onRequestClose, children }: MoreMen
           />
           <InlineNeed4DeedLogo />
         </Header>
-        <ContentContainer $breakpoint={breakpoint}>{children}</ContentContainer>
+        <ContentContainer $breakpoint={breakpoint} onClick={handleContentClick}>
+          {children}
+        </ContentContainer>
       </Background>
     </Container>
   );
@@ -140,7 +150,9 @@ const Background = styled.div<{ $breakpoint: number; $open: boolean; $animating:
     width: var(--mobile-menu-width);
     background-color: var(--misty-lavender);
     border-left: var(--border-width) solid var(--pale-lavender);
-    transition: ${({ $animating }) => ($animating ? "margin-right var(--medium-transition)" : "none")};
+    visibility: ${({ $open }) => ($open ? "visible" : "hidden")};
+    transition: ${({ $animating }) =>
+      $animating ? "margin-right var(--medium-transition), visibility var(--medium-transition)" : "none"};
   }
 `;
 

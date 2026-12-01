@@ -28,7 +28,7 @@ export const Navigation = () => {
           onClick={() => setMenuOpen(true)}
         />
       </MenuToggleWrapper>
-      <MoreMenu breakpoint={BREAKPOINT} open={menuOpen} onRequestClose={() => setMenuOpen(false)}>
+      <MoreMenu id={mobileMenuId} breakpoint={BREAKPOINT} open={menuOpen} onRequestClose={() => setMenuOpen(false)}>
         <Menu breakpoint={BREAKPOINT} />
       </MoreMenu>
     </Background>

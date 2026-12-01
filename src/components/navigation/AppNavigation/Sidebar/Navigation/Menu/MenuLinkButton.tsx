@@ -15,7 +15,7 @@ export const MenuLinkButton = ({ href, Icon, label }: MenuLinkButtonProps) => {
   const selected = pathname.startsWith(href);
 
   return (
-    <Button href={href} aria-controls={selected ? "page" : undefined} $selected={selected}>
+    <Button href={href} aria-current={selected ? "page" : undefined} $selected={selected}>
       <Icon aria-hidden weight="bold" />
       {label}
     </Button>

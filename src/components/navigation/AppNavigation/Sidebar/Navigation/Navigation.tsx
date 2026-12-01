@@ -33,7 +33,7 @@ export const Navigation = ({ breakpoint }: NavigationProps) => {
   const { main, lists } = useAppNavigation({ t, language, user });
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
-  const listId = useId();
+  const moreMenuId = useId();
   const MAX_MOBILE_ITEMS = 5;
   const MAX_MAIN_LINKS = MAX_MOBILE_ITEMS - 1; // Remove 1 to make room for the more button
   const barItems = main.length > MAX_MAIN_LINKS ? main.slice(0, MAX_MAIN_LINKS) : main;
@@ -57,14 +57,14 @@ export const Navigation = ({ breakpoint }: NavigationProps) => {
               aria={{
                 current: moreSelected,
                 expanded: menuOpen,
-                controls: listId,
+                controls: moreMenuId,
               }}
               selected={moreSelected}
               Icon={ListIcon}
               label={t("dashboard.home.sidebar.more")}
               onClick={() => setMenuOpen(true)}
             />
-            <MoreMenu breakpoint={breakpoint} open={menuOpen} onRequestClose={() => setMenuOpen(false)}>
+            <MoreMenu id={moreMenuId} breakpoint={breakpoint} open={menuOpen} onRequestClose={() => setMenuOpen(false)}>
               <Menu breakpoint={breakpoint} items={menuItems} lists={lists} />
             </MoreMenu>
           </MoreButtonListItem>

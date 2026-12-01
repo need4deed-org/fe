@@ -5,6 +5,9 @@
 
 a:focus-visible,
 button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
 select:focus-visible {
   outline: var(--outline);
   outline-offset: var(--outline-offset);
