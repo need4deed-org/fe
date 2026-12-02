@@ -23,11 +23,7 @@ export function LoginController() {
   const user = useCurrentUser(isLoggedIn);
   useEffect(() => {
     if (!(user && "role" in user)) return;
-    const path =
-      user.role !== UserRole.USER
-        ? `${ROUTES.dashboard(language)}?role=${user.role}&userId=${user.id}`
-        : ROUTES.home(language);
-    router.push(path);
+    router.push(user.role !== UserRole.USER ? ROUTES.dashboard(language) : ROUTES.home(language));
   }, [user, language, router]);
 
   return (

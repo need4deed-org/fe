@@ -3,7 +3,8 @@ import { ChatCircleIcon } from "@phosphor-icons/react";
 import Link from "next/link";
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { TagRow } from "../styles";
+import { formatDateTime } from "../../Profile/sections/shared/utils/formatDateTime";
+import { ActivityDate, TagRow } from "../styles";
 import { type DashboardEntityType } from "@/hooks/useGetEntityTitle";
 import { useGetEntityTitle } from "@/hooks/useGetEntityTitle";
 import { usePatchTaggedComments } from "@/hooks/usePatchTaggedComments";
@@ -18,6 +19,7 @@ type Props = {
   commentId: number;
   isRead: boolean;
   requestText?: string;
+  timestamp: Date;
 };
 
 export default function TaggedNotification({
@@ -30,6 +32,7 @@ export default function TaggedNotification({
   commentId,
   isRead,
   requestText,
+  timestamp,
 }: Props) {
   const { t } = useTranslation();
   const { mutate: updateReadTagComment } = usePatchTaggedComments(commentId, personId);
@@ -70,6 +73,7 @@ export default function TaggedNotification({
                 entityType: entityType,
               })}
         </Heading4>
+        <ActivityDate>{formatDateTime(timestamp)}</ActivityDate>
       </Link>
     </TagRow>
   );

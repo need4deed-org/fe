@@ -1,6 +1,5 @@
 import { Heading4 } from "@/components/styled/text";
 import { ChatCircleIcon, PencilSimpleIcon } from "@phosphor-icons/react";
-import { startOfWeek } from "date-fns";
 import { TFunction } from "i18next";
 import Link from "next/link";
 import { ApiMyActivityItem, MyActivityKind } from "need4deed-sdk";
@@ -10,6 +9,7 @@ import { formatDateTime } from "../../Profile/sections/shared/utils/formatDateTi
 import { formatActivityDetail } from "../../Profile/sections/VolunteerActivityLog/format-activity-detail";
 import { processEntity } from "../helpers";
 import { ActivityDate, ActivityText, EarlierActivity, EarlierActivityRows, TagContainer, TagRow } from "../styles";
+import { splitByWeek } from "./split-by-week";
 
 const LEADING_MENTION = /^<@\d+>\s*/;
 const MENTION = /<@\d+>/g;
@@ -59,9 +59,7 @@ export function MyRecentActivity() {
     return <Heading4>{t("dashboard.home.content.noActivity")}</Heading4>;
   }
 
-  const weekStart = startOfWeek(new Date(), { weekStartsOn: 1 });
-  const thisWeek = activity.filter((item) => new Date(item.occurredAt) >= weekStart);
-  const earlier = activity.filter((item) => new Date(item.occurredAt) < weekStart);
+  const { thisWeek, earlier } = splitByWeek(activity, (item) => item.occurredAt);
 
   return (
     <TagContainer>

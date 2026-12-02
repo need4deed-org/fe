@@ -94,9 +94,19 @@ export const ActivityDate = styled.span`
 
 export const EarlierActivity = styled.details`
   & summary {
+    position: relative;
     cursor: pointer;
     padding: var(--tag-row-padding);
   }
+`;
+
+export const UnreadBell = styled.span`
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  display: flex;
+  transform: translateY(-50%);
+  color: var(--dashboard-notification-background-color);
 `;
 
 export const EarlierActivityRows = styled.div`

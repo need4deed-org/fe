@@ -668,6 +668,8 @@
         "mostRelevantNoResults": "No results are showing. Try adjusting your availability or district on your profile to see more results",
         "myActivity": "My recent activity",
         "noActivity": "No comments or changes from you yet",
+        "unreadTags": "Unread tags",
+        "noTaggedCommentsThisWeek": "Nobody tagged you this week",
         "noActivityThisWeek": "Nothing from you this week yet",
         "earlierActivity": "Earlier ({{count}})"
       },
@@ -1797,6 +1799,7 @@
         "refugeeNumber": "Refugee number",
         "refugeeName": "Refugee name",
         "refugeeLanguage": "Refugee language",
+        "contactErased": "Deleted automatically one month after the appointment",
         "appointmentLanguage": "Appointment language",
         "appointmentLanguageOptions": {
           "deutsche": "German",
@@ -2838,9 +2841,9 @@
           "blocks": [
             {
               "list": [
-                "Encrypted in transit (SSL/TLS) and at rest (AES)",
-                "Backups in at least 3 locations",
-                "ISO 27001 data centres with yearly penetration tests"
+                "Encrypted in transit (SSL/TLS)",
+                "Daily backups, AES-256-encrypted before they leave the server",
+                "Hosted in Switzerland at Infomaniak, an ISO 27001-certified provider"
               ]
             }
           ]
