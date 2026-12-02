@@ -289,6 +289,29 @@ export const useVolunteerProfileSections = (volunteer: ApiVolunteerGet | undefin
     },
   ];
 
+  const appreciationSection = {
+    iconName: IconName.Gift,
+    title: t("dashboard.appreciationSection.title"),
+    ...(canAddAppreciation && {
+      headerButtonName: t("dashboard.appreciationSection.addNew"),
+      onHeaderButtonClick: () => appreciationRef.current?.handleAddNew(),
+    }),
+    subComponent: (
+      <Appreciation
+        ref={appreciationRef}
+        volunteer={volunteer}
+        canEdit={canAddAppreciation}
+        canEditEntry={isAuthorized ? undefined : (entry) => entry.userId === currentUser?.id}
+        opportunityOptions={isAgent ? appreciationOpportunities : undefined}
+        isOpportunityRequired={isAgent && !ownsVolunteer}
+      />
+    ),
+  };
+
+  if (isAgent && canAddAppreciation) {
+    sections.push(appreciationSection);
+  }
+
   if (!isAgent) {
     sections.push(
       {
@@ -307,24 +330,7 @@ export const useVolunteerProfileSections = (volunteer: ApiVolunteerGet | undefin
           />
         ),
       },
-      {
-        iconName: IconName.Gift,
-        title: t("dashboard.appreciationSection.title"),
-        ...(canAddAppreciation && {
-          headerButtonName: t("dashboard.appreciationSection.addNew"),
-          onHeaderButtonClick: () => appreciationRef.current?.handleAddNew(),
-        }),
-        subComponent: (
-          <Appreciation
-            ref={appreciationRef}
-            volunteer={volunteer}
-            canEdit={canAddAppreciation}
-            canEditEntry={isAuthorized ? undefined : (entry) => entry.userId === currentUser?.id}
-            opportunityOptions={isAgent ? appreciationOpportunities : undefined}
-            isOpportunityRequired={isAgent && !ownsVolunteer}
-          />
-        ),
-      },
+      appreciationSection,
       ...(isAuthorized
         ? [
             {
