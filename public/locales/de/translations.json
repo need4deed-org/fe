@@ -3984,6 +3984,13 @@
       "joinDescription": "Wenn Deine Arbeits-E-Mail zu dieser Organisation passt, erhältst Du sofort Zugriff; andernfalls prüft ein Administrator Deine Anfrage.",
       "createInstead": "Andere Organisation erstellen"
     },
+    "domain": {
+      "title": "Deine Organisation",
+      "description": "Mit Deiner E-Mail-Adresse (@{{domain}}) gibt es schon diese Einrichtungen bei Need4Deed. Tritt Deiner bei oder leg eine neue an.",
+      "traeger": "Träger: {{name}}",
+      "join": "Beitreten",
+      "createNew": "Neue Einrichtung anlegen"
+    },
     "completed": {
       "title": "Deine Registrierung ist bereits abgeschlossen",
       "description": "Du musst Deine Organisation nicht noch einmal registrieren.",

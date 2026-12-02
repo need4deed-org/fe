@@ -37,7 +37,8 @@ import {
   SuccessWrapper,
   Wrapper,
 } from "../styled";
-import { defaultProfileCompletionData, ProfileCompletionData, TOTAL_COMPLETION_STEPS } from "../types";
+import { defaultProfileCompletionData, DomainOptions, ProfileCompletionData, TOTAL_COMPLETION_STEPS } from "../types";
+import { DomainChoice } from "./DomainChoice";
 import { CheckMark, MatchBanner, MatchActions, MatchListCopy, MatchRow } from "./styled";
 import { useAgentAddressLookup } from "./useAgentAddressLookup";
 import { useGetRegistrationOrganizations } from "@/hooks/useGetRegistrationOrganizations";
@@ -82,6 +83,16 @@ export function ProfileCompletion() {
     toastOnError: false,
   });
   const registration = submittedRegistration ?? registrationQuery.data;
+  const domainQuery = useGetQuery<DomainOptions>({
+    queryKey: ["agent-register-domain", token ?? "session"],
+    apiPath: registerPath(`${apiPathAgentRegister}/domain`, token),
+    enabled: hasAccess,
+    staleTime: 0,
+    toastOnError: false,
+  });
+  const domainOptions = domainQuery.data;
+  const [createNew, setCreateNew] = useState(false);
+  const showDomainChoice = !createNew && (domainOptions?.agents.length ?? 0) > 0;
   const [conflict, setConflict] = useState<ApiAgentAddressConflict | null>(null);
   const errorBannerRef = useRef<HTMLDivElement>(null);
 
@@ -106,6 +117,11 @@ export function ProfileCompletion() {
   );
 
   const plz = useCheckPLZ(formData.addressPostcode);
+
+  const domainTraeger = domainOptions?.organizations.length === 1 ? domainOptions.organizations[0].title : "";
+  useEffect(() => {
+    if (domainTraeger) setFormData((prev) => (prev.operator ? prev : { ...prev, operator: domainTraeger }));
+  }, [domainTraeger]);
 
   const showSubmitError = useCallback((message: string) => {
     setSubmitError(message);
@@ -247,7 +263,13 @@ export function ProfileCompletion() {
     );
   }
 
-  if (!hasAccess || registrationQuery.isLoading || registrationQuery.isError || !registration) {
+  if (
+    !hasAccess ||
+    registrationQuery.isLoading ||
+    domainQuery.isLoading ||
+    registrationQuery.isError ||
+    !registration
+  ) {
     const error = accessMissing
       ? t("agentRegistration.errors.missingToken")
       : registrationQuery.isError
@@ -285,7 +307,7 @@ export function ProfileCompletion() {
           </MatchBanner>
         )}
 
-        {!isJoining && <ProgressBar currentStep={step} totalSteps={TOTAL_COMPLETION_STEPS} />}
+        {!isJoining && !showDomainChoice && <ProgressBar currentStep={step} totalSteps={TOTAL_COMPLETION_STEPS} />}
 
         {submitError && <ErrorBanner ref={errorBannerRef}>{submitError}</ErrorBanner>}
 
@@ -323,7 +345,17 @@ export function ProfileCompletion() {
           </>
         )}
 
-        {step === 1 &&
+        {showDomainChoice && domainOptions && (
+          <DomainChoice
+            options={domainOptions}
+            onJoin={submitJoin}
+            onCreate={() => setCreateNew(true)}
+            isSubmitting={isSubmitting}
+          />
+        )}
+
+        {!showDomainChoice &&
+          step === 1 &&
           (isJoining ? (
             <div>
               <StepTitle>{t("agentRegistration.completion.joinTitle")}</StepTitle>
@@ -378,7 +410,7 @@ export function ProfileCompletion() {
             </div>
           ))}
 
-        {!isJoining && step === 2 && (
+        {!showDomainChoice && !isJoining && step === 2 && (
           <OrgInfoStep
             data={formData}
             onChange={update}
@@ -387,40 +419,44 @@ export function ProfileCompletion() {
             operatorTitles={operatorTitles}
           />
         )}
-        {!isJoining && step === 3 && <ServicesStep data={formData} onChange={update} optionLists={optionLists} />}
+        {!showDomainChoice && !isJoining && step === 3 && (
+          <ServicesStep data={formData} onChange={update} optionLists={optionLists} />
+        )}
 
-        <Actions>
-          {!isJoining && step > 1 ? (
-            <Button
-              text={t("agentRegistration.back")}
-              backgroundcolor="var(--color-white)"
-              textColor="var(--color-aubergine)"
-              border="1px solid var(--color-aubergine)"
-              onClick={handleBack}
-              disabled={isSubmitting}
-            />
-          ) : (
-            <div />
-          )}
+        {!showDomainChoice && (
+          <Actions>
+            {!isJoining && step > 1 ? (
+              <Button
+                text={t("agentRegistration.back")}
+                backgroundcolor="var(--color-white)"
+                textColor="var(--color-aubergine)"
+                border="1px solid var(--color-aubergine)"
+                onClick={handleBack}
+                disabled={isSubmitting}
+              />
+            ) : (
+              <div />
+            )}
 
-          {isJoining || isLastStep ? (
-            <Button
-              text={isJoining ? t("agentRegistration.completion.requestToJoin") : t("agentRegistration.submit")}
-              backgroundcolor="var(--color-aubergine)"
-              textColor="var(--color-white)"
-              onClick={handleSubmit}
-              disabled={isSubmitting || tokenMissing}
-            />
-          ) : (
-            <Button
-              text={t("agentRegistration.next")}
-              backgroundcolor="var(--color-aubergine)"
-              textColor="var(--color-white)"
-              onClick={handleNext}
-              disabled={tokenMissing || (step === 1 && (showBanner || plz.blocksSubmit))}
-            />
-          )}
-        </Actions>
+            {isJoining || isLastStep ? (
+              <Button
+                text={isJoining ? t("agentRegistration.completion.requestToJoin") : t("agentRegistration.submit")}
+                backgroundcolor="var(--color-aubergine)"
+                textColor="var(--color-white)"
+                onClick={handleSubmit}
+                disabled={isSubmitting || tokenMissing}
+              />
+            ) : (
+              <Button
+                text={t("agentRegistration.next")}
+                backgroundcolor="var(--color-aubergine)"
+                textColor="var(--color-white)"
+                onClick={handleNext}
+                disabled={tokenMissing || (step === 1 && (showBanner || plz.blocksSubmit))}
+              />
+            )}
+          </Actions>
+        )}
       </Card>
     </Wrapper>
   );

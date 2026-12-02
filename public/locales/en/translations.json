@@ -3640,6 +3640,13 @@
       "joinDescription": "If your work email matches this organisation you'll get access right away; otherwise an administrator will review your request.",
       "createInstead": "Create another organisation"
     },
+    "domain": {
+      "title": "Your organisation",
+      "description": "These organisations already use Need4Deed with your email address (@{{domain}}). Join yours or create a new one.",
+      "traeger": "Träger: {{name}}",
+      "join": "Join",
+      "createNew": "Create a new organisation"
+    },
     "completed": {
       "title": "Your registration is already complete",
       "description": "You do not need to register your organisation again.",
