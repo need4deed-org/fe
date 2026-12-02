@@ -43,11 +43,11 @@ test("month-end snapshot metrics carry the snapshot note", () => {
   );
 });
 
-test("NGO-owned volunteer metrics carry the owned note", () => {
-  assert.deepEqual(
-    metricsWithNote("dashboard.admin.stats.ownedNote"),
-    [StatisticsMetric.OWNED_VOLUNTEERS, StatisticsMetric.OWNED_VOLUNTEER_MATCHES].sort(),
-  );
+test("NGO-owned volunteer metrics carry their notes", () => {
+  assert.deepEqual(metricsWithNote("dashboard.admin.stats.ownedNote"), [StatisticsMetric.OWNED_VOLUNTEERS]);
+  assert.deepEqual(metricsWithNote("dashboard.admin.stats.ownedMatchesNote"), [
+    StatisticsMetric.OWNED_VOLUNTEER_MATCHES,
+  ]);
 });
 
 test("every group-by label exists in en and de", () => {

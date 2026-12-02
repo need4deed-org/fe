@@ -2134,7 +2134,7 @@
           "unmatchedOpportunities": "Nie vermittelte Anfragen",
           "pastOpportunities": "Vergangene Anfragen",
           "leadFrom": "Wie haben Sie von uns erfahren",
-          "ownedVolunteers": "Freiwillige von Einrichtungen",
+          "ownedVolunteers": "Neue Freiwillige von Einrichtungen",
           "ownedVolunteerMatches": "Vermittelte Freiwillige von Einrichtungen"
         },
         "granularityLabel": "Zeitraum",
@@ -2174,7 +2174,8 @@
           "beforeTracking": "Vor Beginn der Erfassung",
           "beforeTrackingNote": "„Vor Beginn der Erfassung“ umfasst Antworten, die gesammelt wurden, bevor wir festgehalten haben, wann sie gegeben wurden. Sie sind daher nicht im Diagramm oben enthalten."
         },
-        "ownedNote": "Zählt Freiwillige, die einer Einrichtung gehören (ohne need4deed). Die Zahlen folgen der aktuellen Einrichtung: Ordnest Du eine*n Freiwillige*n neu zu, ändern sich auch frühere Zeiträume."
+        "ownedNote": "Zählt neue Freiwillige, die einer Einrichtung gehören (ohne need4deed), nach Registrierung. Die Zahlen folgen der aktuellen Einrichtung: Wird ein*e Freiwillige*r neu zugeordnet, ändern sich auch frühere Zeiträume.",
+        "ownedMatchesNote": "Zählt Freiwillige von Einrichtungen (ohne need4deed), die im Zeitraum vermittelt wurden. Die Zahlen folgen der aktuellen Einrichtung: Wird ein*e Freiwillige*r neu zugeordnet, ändern sich auch frühere Zeiträume."
       },
       "emailTemplates": {
         "helper": "Bearbeiten Sie die E-Mails, die die Plattform verschickt. Gespeicherte Änderungen gelten nach wenigen Minuten für neue E-Mails.",

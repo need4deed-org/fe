@@ -9,6 +9,7 @@ export interface MetricOption {
 
 const SNAPSHOT_NOTE_KEY = "dashboard.admin.stats.snapshotNote";
 const OWNED_NOTE_KEY = "dashboard.admin.stats.ownedNote";
+const OWNED_MATCHES_NOTE_KEY = "dashboard.admin.stats.ownedMatchesNote";
 
 export const METRIC_OPTIONS: MetricOption[] = [
   { metric: StatisticsMetric.NEW_VOLUNTEERS, labelKey: "dashboard.admin.stats.metric.newVolunteers" },
@@ -31,7 +32,7 @@ export const METRIC_OPTIONS: MetricOption[] = [
   {
     metric: StatisticsMetric.OWNED_VOLUNTEER_MATCHES,
     labelKey: "dashboard.admin.stats.metric.ownedVolunteerMatches",
-    noteKey: OWNED_NOTE_KEY,
+    noteKey: OWNED_MATCHES_NOTE_KEY,
   },
   { metric: StatisticsMetric.NEW_OPPORTUNITIES, labelKey: "dashboard.admin.stats.metric.newOpportunities" },
   {
