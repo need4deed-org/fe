@@ -78,7 +78,6 @@ export function Statistics() {
           </Heading4>
           {chart && !chart.isEmpty && (
             <Button
-              inline
               label={t(showTable ? "dashboard.admin.stats.hideTable" : "dashboard.admin.stats.showTable")}
               onClick={() => setShowTable((value) => !value)}
               aria={{ expanded: showTable }}

@@ -100,7 +100,7 @@ export function EmailTemplates() {
         ) : (
           <LoadError>
             <Paragraph color="var(--color-grey-500)">{t("dashboard.admin.emailTemplates.templateLoadError")}</Paragraph>
-            <Button inline label={t("dashboard.admin.emailTemplates.retry")} onClick={() => reload(selected)} />
+            <Button label={t("dashboard.admin.emailTemplates.retry")} onClick={() => reload(selected)} />
           </LoadError>
         ))}
 

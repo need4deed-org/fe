@@ -12,8 +12,6 @@ export default function Footer() {
   return (
     <BaseFooterContainer id="footer-container">
       <Button
-        inline
-        color="blue"
         onClick={() => {
           router.push(ROUTES.volunteer(i18n.language));
         }}

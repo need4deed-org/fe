@@ -48,15 +48,11 @@ function RecommendedVolunteerRow({ volunteer, opportunityId, opportunityTitle, c
       headerAction={
         canSuggest ? (
           <Button
-            inline
-            color="blue"
             label={t("dashboard.opportunityProfile.volunteersSec.suggestButtonName")}
             onClick={() => onSuggest(volunteer)}
           />
         ) : (
           <Button
-            inline
-            color="blue"
             label={t("dashboard.volunteerProfile.requestSuggest.button")}
             onClick={() => requestSuggestion(opportunityTitle)}
             disabled={isPending || isContactLoading}

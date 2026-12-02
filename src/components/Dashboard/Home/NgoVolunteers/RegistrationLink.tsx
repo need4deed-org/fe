@@ -32,8 +32,6 @@ export function RegistrationLink({ agentId }: { agentId: number }) {
       <Heading4 margin={0}>{t(`${i18nPrefix}.title`)}</Heading4>
       <Paragraph>{t(`${i18nPrefix}.helper`)}</Paragraph>
       <Button
-        inline
-        color="blue"
         label={t(`${i18nPrefix}.create`)}
         disabled={isPending}
         onClick={() => createLink(undefined, { onSuccess: setLink })}
@@ -44,7 +42,7 @@ export function RegistrationLink({ agentId }: { agentId: number }) {
           <Paragraph color="var(--color-grey-500)">
             {t(`${i18nPrefix}.expires`, { date: new Date(link.expiresAt).toLocaleDateString(i18n.language) })}
           </Paragraph>
-          <Button inline color="blue" label={t(`${i18nPrefix}.copy`)} onClick={handleCopy} />
+          <Button label={t(`${i18nPrefix}.copy`)} onClick={handleCopy} />
         </>
       )}
     </Section>

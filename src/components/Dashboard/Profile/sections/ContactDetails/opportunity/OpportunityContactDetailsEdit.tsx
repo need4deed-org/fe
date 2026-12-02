@@ -40,9 +40,8 @@ export const OpportunityContactDetailsEdit = ({ onCancel, onSubmit, isPending, o
       </FormDetails>
 
       <FormButtonRow>
-        <Button inline label={t("dashboard.opportunityProfile.contactDetails.cancel")} onClick={onCancel} />
+        <Button label={t("dashboard.opportunityProfile.contactDetails.cancel")} onClick={onCancel} />
         <Button
-          inline
           label={t("dashboard.opportunityProfile.contactDetails.saveChanges")}
           onClick={onSubmit}
           disabled={!isDirty || !isValid || isPending}

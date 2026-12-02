@@ -16,5 +16,5 @@ export default function ClearAllFilters<TFilter extends object>({ setFilter, fil
     setFilter(clearFilter);
   };
 
-  return <Button inline label={t("dashboard.filters.clearAll")} onClick={handleClick} />;
+  return <Button label={t("dashboard.filters.clearAll")} onClick={handleClick} />;
 }

@@ -436,7 +436,6 @@ function TranslationReview({
                         {t("opportunityTranslations.cancel")}
                       </ReviewButton>
                       <Button
-                        inline
                         {...actionProps}
                         label={t("opportunityTranslations.save")}
                         type="submit"
@@ -452,7 +451,6 @@ function TranslationReview({
                       )}
                       {machineWrites.length > 0 && (
                         <Button
-                          inline
                           {...actionProps}
                           label={t("opportunityTranslations.confirm")}
                           disabled={busy || loadError}

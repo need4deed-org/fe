@@ -57,8 +57,7 @@ const StyledButton = styled.button<{ $color: Color; $inline: boolean }>`
     $color === "lavender" ? "var(--lavender)" : $color === "mint" ? "var(--mint)" : "var(--blue)"};
   border-radius: var(--pill-field-border-radius);
   font-weight: var(--bold);
-  color: ${({ $color }) =>
-    $color === "lavender" ? "var(--white)" : $color === "mint" ? "var(--blue)" : "var(--white)"};
+  color: var(--white);
   text-transform: capitalize;
   white-space: nowrap;
 
@@ -81,6 +80,6 @@ const StyledButton = styled.button<{ $color: Color; $inline: boolean }>`
           ? "var(--medium-mint)"
           : "var(--medium-blue"};
     color: ${({ $color }) =>
-      $color === "lavender" ? "var(--misty-lavender)" : $color === "mint" ? "var(--misty-blue)" : "var(--misty-blue)"};
+      $color === "lavender" ? "var(--misty-lavender)" : $color === "mint" ? "var(--misty-mint)" : "var(--misty-blue)"};
   }
 `;

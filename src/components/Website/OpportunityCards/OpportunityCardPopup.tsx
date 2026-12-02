@@ -44,8 +44,6 @@ export default function OpportunityCardPopup({ opportunity, close }: Props) {
                 {t("opportunityPage.popup.register.title")}
               </Paragraph>
               <Button
-                inline
-                color="blue"
                 label={t("opportunityPage.popup.register.button")}
                 onClick={() => router.push(getRegisterCtaUrl(i18n.language as Lang, opportunity))}
               />
@@ -55,7 +53,7 @@ export default function OpportunityCardPopup({ opportunity, close }: Props) {
                 {t("opportunityPage.popup.apply.title")}
               </Paragraph>
               <ATag href={`mailto:${volunteerContactEmail}`}>
-                <Button inline color="blue" label={t("opportunityPage.popup.apply.button")} />
+                <Button label={t("opportunityPage.popup.apply.button")} />
               </ATag>
             </span>
           </CTAsContainer>

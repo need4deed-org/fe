@@ -238,7 +238,7 @@ export function CreateEvent({ eventId }: Props) {
       <PageContent>
         <StateMessage role="alert">
           <p>{t("dashboard.calendar.editLoadError")}</p>
-          <Button inline color="mint" label={t("dashboard.calendar.backToCalendar")} onClick={returnToEvents} />
+          <Button label={t("dashboard.calendar.backToCalendar")} onClick={returnToEvents} />
         </StateMessage>
       </PageContent>
     );

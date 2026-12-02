@@ -80,19 +80,13 @@ export function ActivityLogDialog({ isOpen, onClose, onSave, initialData, isSavi
 
         <DialogButtonGroup>
           <Button
-            inline
             label={t("dashboard.activityLog.cancel")}
             onClick={(e) => {
               e.preventDefault();
               onClose();
             }}
           />
-          <Button
-            inline
-            label={t("dashboard.activityLog.save")}
-            onClick={handleSubmit}
-            disabled={!isFormValid || isSaving}
-          />
+          <Button label={t("dashboard.activityLog.save")} onClick={handleSubmit} disabled={!isFormValid || isSaving} />
         </DialogButtonGroup>
       </DialogForm>
     </Modal>

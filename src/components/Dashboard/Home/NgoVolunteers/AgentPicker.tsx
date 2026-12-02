@@ -28,7 +28,6 @@ export function AgentPicker({ selected, onSelect, hideInactive }: Props) {
       <SelectedRow>
         <Heading4 margin={0}>{selected.title}</Heading4>
         <Button
-          inline
           label={t(`${i18nPrefix}.change`)}
           onClick={() => {
             setSearch("");

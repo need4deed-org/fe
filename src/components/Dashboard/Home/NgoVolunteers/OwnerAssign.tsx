@@ -48,15 +48,11 @@ export function OwnerAssign({ agentId, agentTitle }: { agentId: number; agentTit
       </InputWrapper>
       <Actions>
         <Button
-          inline
-          color="blue"
           label={t(`${i18nPrefix}.assign`, { title: agentTitle })}
           disabled={!isValidId || isPending}
           onClick={() => setPendingOwner(agentId)}
         />
         <Button
-          inline
-          color="blue"
           label={t(`${i18nPrefix}.clear`)}
           disabled={!isValidId || isPending}
           onClick={() => setPendingOwner(null)}

@@ -108,7 +108,7 @@ export function ResetPasswordForm({ onResetSuccess }: Props) {
           />
         )}
       />
-      <Button inline type="submit" label={t("dashboard.login.resetPassword")} disabled={!canSubmit} />
+      <Button type="submit" label={t("dashboard.login.resetPassword")} disabled={!canSubmit} />
     </StyledForm>
   );
 }

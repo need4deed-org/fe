@@ -92,7 +92,6 @@ export function StatisticsFilters({
           />
           {(from || to) && (
             <Button
-              inline
               label={t("dashboard.admin.stats.clearRange")}
               onClick={() => {
                 onFromChange(undefined);

@@ -126,8 +126,8 @@ export function CommentDisplay({ comment, onPatch, onDelete }: CommentDisplayPro
             rows={3}
           />
           <EditActions>
-            <Button inline label="Cancel" onClick={handleCancel} disabled={isSubmitting} />
-            <Button inline label="Save" onClick={handleSave} disabled={isSubmitting || editedText.trim() === ""} />
+            <Button label="Cancel" onClick={handleCancel} disabled={isSubmitting} />
+            <Button label="Save" onClick={handleSave} disabled={isSubmitting || editedText.trim() === ""} />
           </EditActions>
         </EditContainer>
       ) : (
@@ -144,8 +144,8 @@ export function CommentDisplay({ comment, onPatch, onDelete }: CommentDisplayPro
             <DeleteDialogTitle>Delete comment?</DeleteDialogTitle>
             <DeleteDialogText>{comment.authorName}&apos;s comment will be permanently deleted.</DeleteDialogText>
             <DeleteDialogActions>
-              <Button inline label="Cancel" onClick={handleDeleteCancel} />
-              <Button inline label="Delete" onClick={handleDeleteConfirm} />
+              <Button label="Cancel" onClick={handleDeleteCancel} />
+              <Button label="Delete" onClick={handleDeleteConfirm} />
             </DeleteDialogActions>
           </DeleteDialogContent>
         </DeleteDialog>

@@ -43,10 +43,9 @@ export const DangerZoneButtonRow = ({
 
   return (
     <Row>
-      {transferButtonText && onTransferClick && <Button inline label={transferButtonText} onClick={onTransferClick} />}
+      {transferButtonText && onTransferClick && <Button label={transferButtonText} onClick={onTransferClick} />}
       <DeleteColumn>
         <Button
-          inline
           label={deleteButtonText}
           onClick={onDeleteClick}
           disabled={deleteDisabled}

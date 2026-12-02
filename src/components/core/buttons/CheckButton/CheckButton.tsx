@@ -7,7 +7,7 @@ interface CheckButtonProps {
 }
 
 export function CheckButton({ label, onChange, checked }: CheckButtonProps) {
-  return <Button inline onClick={() => onChange(!checked)} label={label} aria={{ pressed: checked }} />;
+  return <Button onClick={() => onChange(!checked)} label={label} aria={{ pressed: checked }} />;
 }
 
 export default CheckButton;

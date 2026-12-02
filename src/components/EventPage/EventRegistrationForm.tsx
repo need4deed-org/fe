@@ -175,7 +175,7 @@ export function EventRegistrationForm({ event }: { event: ApiEventN4DGetList }) 
           )}
         />
       )}
-      <Button inline color="mint" type="submit" label={t("eventRegistration.submit")} disabled={isPending} />
+      <Button type="submit" label={t("eventRegistration.submit")} disabled={isPending} />
     </Form>
   );
 }

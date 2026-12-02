@@ -241,7 +241,7 @@ const MapCard = ({
               </DistrictMapStatus>
             )}
           </div>
-          <Button inline label={t("dashboard.map.backToOverview")} onClick={handleBackToOverview} />
+          <Button label={t("dashboard.map.backToOverview")} onClick={handleBackToOverview} />
         </DistrictSelectedHeader>
       )}
       {hasMapError && <DistrictMapStatus role="alert">{t("dashboard.map.loadError")}</DistrictMapStatus>}

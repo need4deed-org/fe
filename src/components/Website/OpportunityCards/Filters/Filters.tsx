@@ -107,7 +107,7 @@ export default function Filters({ isFiltersOpen, setIsFiltersOpen, filter, setFi
       </FiltersContent>
 
       <ClearAllFilters>
-        <Button inline label={t("opportunityPage.filters.clearAllFilters")} onClick={clearAll} />
+        <Button label={t("opportunityPage.filters.clearAllFilters")} onClick={clearAll} />
       </ClearAllFilters>
     </FiltersContainer>
   );

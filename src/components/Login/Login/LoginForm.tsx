@@ -143,7 +143,7 @@ export const LoginForm = ({ onLoginSuccess }: LoginFormProps) => {
       </FormActions>
 
       <SubmitRow>
-        <Button inline type="submit" label={t("dashboard.login.login")} disabled={!canSubmit} />
+        <Button type="submit" label={t("dashboard.login.login")} disabled={!canSubmit} />
       </SubmitRow>
     </LoginFormLayout>
   );

@@ -49,9 +49,8 @@ export const NewContactRow = ({ agentId, onDone }: Props) => {
     <>
       <ContactFormFields control={control} errors={errors} roleOptions={options} toLabel={toLabel} toKey={toKey} />
       <ButtonRow>
-        <Button inline label={t("dashboard.agentProfile.contactDetails.cancel")} onClick={onDone} />
+        <Button label={t("dashboard.agentProfile.contactDetails.cancel")} onClick={onDone} />
         <Button
-          inline
           label={t("dashboard.agentProfile.contactDetails.addContact.submit")}
           onClick={handleSubmit(onSubmit)}
           disabled={!isValid || isPending}

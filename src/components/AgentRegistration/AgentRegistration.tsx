@@ -131,7 +131,7 @@ export function AgentRegistration() {
 
         <Actions>
           <div />
-          <Button inline label={t("agentRegistration.next")} onClick={handleSubmit} disabled={isSubmitting} />
+          <Button label={t("agentRegistration.next")} onClick={handleSubmit} disabled={isSubmitting} />
         </Actions>
       </Card>
     </PageWrapper>

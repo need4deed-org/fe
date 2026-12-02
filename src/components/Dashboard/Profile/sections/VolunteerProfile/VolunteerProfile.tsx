@@ -142,15 +142,8 @@ export const VolunteerProfile = forwardRef<VolunteerProfileRef, Props>(function 
 
       {isEditing && (
         <ButtonRow>
+          <Button label={t("dashboard.volunteerProfile.profileSection.cancel")} onClick={handleCancel} />
           <Button
-            inline
-            color="blue"
-            label={t("dashboard.volunteerProfile.profileSection.cancel")}
-            onClick={handleCancel}
-          />
-          <Button
-            inline
-            color="blue"
             label={t("dashboard.volunteerProfile.profileSection.saveChanges")}
             onClick={handleSubmit(onSubmit)}
             disabled={!isDirty || !isValid || isPending}

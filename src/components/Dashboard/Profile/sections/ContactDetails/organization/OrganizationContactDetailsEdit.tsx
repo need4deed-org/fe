@@ -67,9 +67,8 @@ export const OrganizationContactDetailsEdit = ({ contacts, onCancel, onSubmit, i
       </FormDetails>
 
       <FormButtonRow>
-        <Button inline label={t(`${i18nPrefix}.cancel`)} onClick={onCancel} />
+        <Button label={t(`${i18nPrefix}.cancel`)} onClick={onCancel} />
         <Button
-          inline
           label={t(`${i18nPrefix}.saveChanges`)}
           onClick={onSubmit}
           disabled={!isDirty || !isValid || isPending}

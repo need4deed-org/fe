@@ -248,20 +248,14 @@ export function TemplateEditor({ template, onDirtyChange, onSavingChange }: Prop
               )}
               <Actions>
                 {!hasNewerVersion && (
-                  <Button
-                    inline
-                    label={t("dashboard.admin.emailTemplates.checkAgain")}
-                    onClick={() => reload(base.name)}
-                  />
+                  <Button label={t("dashboard.admin.emailTemplates.checkAgain")} onClick={() => reload(base.name)} />
                 )}
                 <Button
-                  inline
                   label={t("dashboard.admin.emailTemplates.loadLatest")}
                   disabled={!hasNewerVersion}
                   onClick={loadLatest}
                 />
                 <Button
-                  inline
                   label={t("dashboard.admin.emailTemplates.keepMine")}
                   disabled={!hasNewerVersion}
                   onClick={keepMine}
@@ -290,14 +284,12 @@ export function TemplateEditor({ template, onDirtyChange, onSavingChange }: Prop
 
           <Actions>
             <Button
-              inline
               label={t("dashboard.admin.emailTemplates.save")}
               disabled={!dirty || isSaving || isConflict}
               onClick={save}
             />
             {dirty && !isConflict && (
               <Button
-                inline
                 label={t("dashboard.admin.emailTemplates.discard")}
                 disabled={isSaving}
                 onClick={() => {

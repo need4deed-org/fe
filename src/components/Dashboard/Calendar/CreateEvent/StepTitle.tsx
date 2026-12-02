@@ -174,14 +174,8 @@ export function StepTitle({ type, title, description, hostName, onChange, onNext
       </FieldGroup>
 
       <ButtonRow>
-        <Button inline color="mint" label={t("dashboard.calendar.createForm.cancel")} onClick={onCancel} />
-        <Button
-          inline
-          color="mint"
-          label={t("dashboard.calendar.createForm.next")}
-          onClick={onNext}
-          disabled={!isNextEnabled}
-        />
+        <Button label={t("dashboard.calendar.createForm.cancel")} onClick={onCancel} />
+        <Button label={t("dashboard.calendar.createForm.next")} onClick={onNext} disabled={!isNextEnabled} />
       </ButtonRow>
     </>
   );

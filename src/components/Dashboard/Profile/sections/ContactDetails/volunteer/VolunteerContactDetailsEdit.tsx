@@ -112,10 +112,8 @@ export const VolunteerContactDetailsEdit = ({
       </FormDetails>
 
       <FormButtonRow>
-        <Button inline color="blue" label={t("dashboard.volunteerProfile.contactDetails.cancel")} onClick={onCancel} />
+        <Button label={t("dashboard.volunteerProfile.contactDetails.cancel")} onClick={onCancel} />
         <Button
-          inline
-          color="blue"
           label={t("dashboard.volunteerProfile.contactDetails.saveChanges")}
           onClick={onSubmit}
           disabled={!isDirty || !isValid || isPending || plz.blocksSubmit}
