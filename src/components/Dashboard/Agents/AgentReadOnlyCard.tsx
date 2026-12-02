@@ -16,10 +16,11 @@ export const AgentReadOnlyCard = ({ agent, districtsList }: Props) => {
   const { t, i18n } = useTranslation();
   const { title, district, type, postcode } = agent;
   const districtTitle = district?.id ? (districtsList?.find((d) => d.id === district.id)?.title ?? null) : null;
+  const location = formatLocation(postcode, districtTitle);
   const lang = i18n.language as Lang;
   return (
     <Card $cursor="auto">
-      <CardHeader>
+      <CardHeader $directory>
         <CardHeaderInfo>
           <Heading4>{title}</Heading4>
         </CardHeaderInfo>
@@ -28,14 +29,16 @@ export const AgentReadOnlyCard = ({ agent, districtsList }: Props) => {
         <Heading4>{t("dashboard.agentProfile.type")}</Heading4>
         <Paragraph> {extractOptionTitle(type, lang)}</Paragraph>
       </CardDetailsInfo>
-      <DistrictContainer>
-        <DistrictDiv>
-          <IconDiv size="var(--dashboard-agents-card-detail-icon-size)">
-            <MapPinIcon weight="fill" />
-          </IconDiv>
-          <Paragraph>{formatLocation(postcode, districtTitle)}</Paragraph>
-        </DistrictDiv>
-      </DistrictContainer>
+      {location && (
+        <DistrictContainer>
+          <DistrictDiv>
+            <IconDiv size="var(--dashboard-agents-card-detail-icon-size)">
+              <MapPinIcon weight="fill" />
+            </IconDiv>
+            <Paragraph>{location}</Paragraph>
+          </DistrictDiv>
+        </DistrictContainer>
+      )}
     </Card>
   );
 };
