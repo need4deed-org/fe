@@ -7,6 +7,8 @@ import Steps from "./Steps";
 
 const ProcessStepsFWContainer = styled(FullWidthContainer)`
   background: linear-gradient(180deg, var(--color-magnolia) -5.53%, var(--color-orchid-dark) 100%);
+  /* clips the desktop carousel's 9999px peek padding at the viewport edge */
+  overflow-x: clip;
 `;
 
 const ProcessStepsSectionContainer = styled(SectionContainer)`

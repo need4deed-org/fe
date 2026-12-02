@@ -1,11 +1,10 @@
 "use client";
+import { ROUTES } from "@/constants/routes";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { DashboardLayout } from "@/components/Layout";
 import {
   apiPathAgent,
   apiPathOption,
-  DashboardRoutes,
   DEFAULT_MAX_COMMUTE_MINUTES,
   questionMark,
   ScreenTypes,
@@ -260,7 +259,6 @@ export function Opportunities() {
   );
 
   return (
-    <DashboardLayout>
       <OpportunitiesContainer data-testid="opportunities-container">
         <CardsHeader
           header={t("dashboard.opportunities.opportunities")}
@@ -294,7 +292,7 @@ export function Opportunities() {
           headerAction={
             isStaff && (
               <CircleIconLink
-                href={`/${i18n.language}${DashboardRoutes.Opportunities}/new`}
+                href={ROUTES.newOpportunity(i18n.language)}
                 aria-label={t("dashboard.home.createOpportunity")}
               >
                 <PlusIcon size={16} weight="bold" />
@@ -329,6 +327,5 @@ export function Opportunities() {
           </ContentRow>
         )}
       </OpportunitiesContainer>
-    </DashboardLayout>
   );
 }
