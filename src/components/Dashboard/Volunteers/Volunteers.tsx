@@ -329,41 +329,14 @@ export function Volunteers() {
         onClearFilter={handleClearFilter}
         entityFilter={opportunityFilter ? { ...opportunityFilter, onRemove: handleRemoveOpportunityFilter } : undefined}
       />
-      {isMyVolunteers && !isMapView && <ProjectPicker />}
-      <ContentRow>
-        <VolunteerListController
-          setNumOfVols={setNumOfVols}
-          sortOrder={sortOrder}
-          filter={cardsFilter}
-          setFilter={handleFilterUpdate}
-          apiFilterOptions={apiFilterOptions}
-          opportunityId={opportunityId}
-          viewMode={viewMode}
-          opportunityFilter={opportunityFilter}
-          defaultEngagements={defaultEngagements}
-          ownerAgents={ownerAgents}
-        />
-        <Filters
-          isFiltersOpen={isFiltersOpen}
-          setIsFiltersOpen={setIsFiltersOpen}
-          filtersContent={
-            <FiltersContent
-              setFilter={handleFilterUpdate}
-              filter={cardsFilter}
-              viewMode={viewMode}
-              isMatchMode={!!opportunityId}
-            />
-          }
-        />
-        {isMyVolunteers && (
-          <ToolbarRow>
-            {!isMapView && <ProjectPicker />}
-            <ExportSlot>
-              <CsvExportButton onClick={handleExport} disabled={isExporting || exportAgents.length === 0} />
-            </ExportSlot>
-          </ToolbarRow>
-        )}
-      </ContentRow>
+      {isMyVolunteers && (
+        <ToolbarRow>
+          {!isMapView && <ProjectPicker />}
+          <ExportSlot>
+            <CsvExportButton onClick={handleExport} disabled={isExporting || exportAgents.length === 0} />
+          </ExportSlot>
+        </ToolbarRow>
+      )}
       <ContentRow>
         <VolunteerListController
           setNumOfVols={setNumOfVols}
