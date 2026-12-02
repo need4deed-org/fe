@@ -9,7 +9,6 @@ import { CardParagraph } from "../Volunteers/VolunteerCard";
 import { IconName } from "../Volunteers/icon";
 import { formatAccompanyingDate, getActivityTitles, getDistrictTitle, getLanguagesByPurpose } from "./helpers";
 import {
-  formatAvailability,
   getMatchStatusDisplay,
   matchStatusColorMap,
   matchStatusIconMap,
@@ -18,6 +17,7 @@ import {
   volunteerTypeIconMap,
 } from "./OpportunityCard.helpers";
 import { formatLocation } from "@/utils/helpers";
+import { formatAvailability } from "../Profile/sections/VolunteerProfile/formatters";
 import { Card, LanguageRow, StatusDiv, StatusTagsDiv, TagDiv, TitleParagraph } from "./styles";
 
 type Props = {
@@ -64,7 +64,7 @@ export function OpportunityCard({ opportunity, volunteerId, activitiesList, dist
     : eventDate
       ? eventDate
       : availability?.length > 0
-        ? formatAvailability(availability)
+        ? formatAvailability(availability, t)
         : null;
 
   const params = volunteerId ? `?volunteer=${volunteerId}` : "";
@@ -141,7 +141,14 @@ export function OpportunityCard({ opportunity, volunteerId, activitiesList, dist
           </CardDetail>
         ))}
 
-      <CardDetail header={t("dashboard.opportunities.dateOfAppointment")} iconName={IconName.CalendarDots}>
+      <CardDetail
+        header={t(
+          isAccompanying || eventDate
+            ? "dashboard.opportunities.dateOfAppointment"
+            : "dashboard.opportunities.card.schedule",
+        )}
+        iconName={IconName.CalendarDots}
+      >
         {scheduleText && <CardParagraph text={scheduleText} />}
       </CardDetail>
 

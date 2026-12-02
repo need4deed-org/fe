@@ -26,6 +26,7 @@ import { LoadingMapView } from "../common/MapView/LoadingMapView";
 import { VolunteerMapView } from "./VolunteerMapView";
 import { createSingleOpportunityMarker, hasUnsupportedDistrictMapFilter } from "../common/MapView/helpers";
 import { SingleFilter } from "../common/MapView/types";
+import { ListError } from "../common/ListError";
 
 interface VolunteerListControllerProps {
   setNumOfVols: (numOfVols: number) => void;
@@ -91,13 +92,14 @@ function VolunteerListControllerContent({
     listType: isListView ? "table" : "card",
     filter: serializedFilter,
   };
-  const { data, count, isLoading } = useGetQuery<ApiVolunteerGetList[]>({
+  const { data, count, isLoading, isError, error } = useGetQuery<ApiVolunteerGetList[]>({
     queryKey: ["volunteers"],
     apiPath: apiPathVolunteer,
     params,
     staleTime: cacheTTL,
     enabled: !hasNoOwnerAgents && (!isMapView || hasUnsupportedMapFilters),
     keepPreviousData: isMapView,
+    toastOnError: false,
   });
   const volunteers = hasNoOwnerAgents ? [] : data || [];
   const volunteerCount = hasNoOwnerAgents ? 0 : count;
@@ -113,6 +115,7 @@ function VolunteerListControllerContent({
   const isFetching = isLoading && !hasNoOwnerAgents;
   if (isFetching && isMapView) return <LoadingMapView />;
   if (isFetching && !isListView) return <DashboardListLoading />;
+  if (isError && !hasNoOwnerAgents) return <ListError error={error} />;
 
   if (isListView) {
     return (

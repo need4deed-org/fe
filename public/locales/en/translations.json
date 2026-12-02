@@ -3489,6 +3489,7 @@
       "fileTooLarge": "The file is too large. Please choose a smaller file.",
       "tooManyRequests": "Too many attempts. Please wait a few minutes and try again.",
       "alreadyUsedToken": "This link has already been used.",
+      "commuteOutsideArea": "We can't calculate a commute for this postcode. Remove the \"Max. commute\" filter.",
       "personAlreadyRegistered": "An account with this email already exists. Please log in instead.",
       "accountDeactivated": "This account has been deactivated. Please contact us at {{email}} if you'd like to use it again.",
       "emailNoteNotSent": "The status was saved, but the email with your note was not sent.",

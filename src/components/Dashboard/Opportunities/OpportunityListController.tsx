@@ -26,6 +26,7 @@ import { createSingleVolunteerMarker } from "../common/MapView/helpers";
 import { SingleFilter } from "../common/MapView/types";
 import { OpportunityMapView } from "./OpportunityMapView";
 import { hasUnsupportedDistrictMapFilter } from "../common/MapView/helpers";
+import { ListError } from "../common/ListError";
 
 type OpportunityWithAccompanying = ApiVolunteerOpportunityGetList & {
   accompanyingDetails?: { appointmentDate?: string };
@@ -100,7 +101,7 @@ function OpportunityListControllerContent({
 
   const backendSortOrder = isAppointmentSort(sortOrder) ? SortOrder.NewToOld : (sortOrder as SortOrder);
 
-  const { data, count, isLoading } = useGetQuery<ApiVolunteerOpportunityGetList[]>({
+  const { data, count, isLoading, isError, error } = useGetQuery<ApiVolunteerOpportunityGetList[]>({
     queryKey: ["opportunities"],
     apiPath: `${apiPathOpportunity}/`,
     params: {
@@ -112,6 +113,7 @@ function OpportunityListControllerContent({
     staleTime: cacheTTL,
     enabled: isRoleKnown && (!isMapView || hasUnsupportedMapFilters),
     keepPreviousData: isMapView,
+    toastOnError: false,
   });
 
   const rawOpportunities: ApiVolunteerOpportunityGetList[] = data || [];
@@ -133,6 +135,7 @@ function OpportunityListControllerContent({
   const isPending = isLoading || !isRoleKnown;
   if (isPending && isMapView) return <LoadingMapView />;
   if (isPending && !isListView) return <DashboardListLoading />;
+  if (isError) return <ListError error={error} />;
 
   if (isListView) {
     return (

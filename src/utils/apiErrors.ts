@@ -99,6 +99,7 @@ export function withEmailNote<T extends { emailNote?: string }>(payload: T): T {
 }
 
 const EMAIL_NOTE_PLACEHOLDER = /^emailNote can't contain \{\{/;
+const COMMUTE_OUTSIDE_AREA = /outside the commute area/;
 const COMMUNICATION_DELETE_DENIED = /^You do not have permission to delete communication with id:(\d+)\.$/;
 
 export function getLocalizedErrorMessage(error: unknown, t: TFunction): string {
@@ -119,6 +120,8 @@ export function getLocalizedErrorMessage(error: unknown, t: TFunction): string {
   if (status === 413 && message === "request file too large") return t("message.apiErrors.fileTooLarge");
   if (message?.startsWith("Validation failed")) return t("message.validationFailed");
   if (message && EMAIL_NOTE_PLACEHOLDER.test(message)) return t("message.apiErrors.emailNotePlaceholder");
+
+  if (message && COMMUTE_OUTSIDE_AREA.test(message)) return t("message.apiErrors.commuteOutsideArea");
 
   const communicationDenied = message?.match(COMMUNICATION_DELETE_DENIED);
   if (communicationDenied) {
