@@ -883,8 +883,10 @@
     },
     "filters": {
       "button": "FILTER",
-      "closeFilters": "FILTER SCHLIEẞEN",
-      "clearAll": "Filter löschen",
+      "title": "Filter",
+      "closeFilters": "Filter schließen",
+      "remove": "Filter entfernen: {{label}}",
+      "clearAll": "Alle Filter löschen",
       "commute": "Max. Pendelzeit: {{minutes}} Minuten",
       "commuteMinutesHeader": "Maximale Pendelzeit",
       "commuteMinutesOption": "{{minutes}} Minuten"
@@ -2135,7 +2137,9 @@
           "matchedOpportunities": "Vermittelte Anfragen",
           "unmatchedOpportunities": "Nie vermittelte Anfragen",
           "pastOpportunities": "Vergangene Anfragen",
-          "leadFrom": "Wie haben Sie von uns erfahren"
+          "leadFrom": "Wie haben Sie von uns erfahren",
+          "ownedVolunteers": "Neue Freiwillige von Einrichtungen",
+          "ownedVolunteerMatches": "Vermittelte Freiwillige von Einrichtungen"
         },
         "granularityLabel": "Zeitraum",
         "granularity": {
@@ -2154,7 +2158,8 @@
           "district": "Bezirk",
           "opportunityType": "Art der Anfrage",
           "volunteerType": "Art des Engagements",
-          "leadFrom": "Quelle"
+          "leadFrom": "Quelle",
+          "agent": "Einrichtung"
         },
         "titleBy": "{{metric}} nach {{groupBy}}",
         "total": "Gesamt",
@@ -2172,7 +2177,9 @@
           "tracked": "Seit Beginn der Erfassung",
           "beforeTracking": "Vor Beginn der Erfassung",
           "beforeTrackingNote": "„Vor Beginn der Erfassung“ umfasst Antworten, die gesammelt wurden, bevor wir festgehalten haben, wann sie gegeben wurden. Sie sind daher nicht im Diagramm oben enthalten."
-        }
+        },
+        "ownedNote": "Zählt neue Freiwillige, die einer Einrichtung gehören (ohne need4deed), nach Registrierung. Die Zahlen folgen der aktuellen Einrichtung: Wird ein*e Freiwillige*r neu zugeordnet, ändern sich auch frühere Zeiträume.",
+        "ownedMatchesNote": "Zählt Freiwillige von Einrichtungen (ohne need4deed), die im Zeitraum vermittelt wurden. Die Zahlen folgen der aktuellen Einrichtung: Wird ein*e Freiwillige*r neu zugeordnet, ändern sich auch frühere Zeiträume."
       },
       "emailTemplates": {
         "helper": "Bearbeiten Sie die E-Mails, die die Plattform verschickt. Gespeicherte Änderungen gelten nach wenigen Minuten für neue E-Mails.",

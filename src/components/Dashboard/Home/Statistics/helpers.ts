@@ -101,13 +101,17 @@ export function formatPeriod(period: string, granularity: StatisticsGranularity,
 const sumCounts = (statistics: ApiStatisticsGet, key: string) =>
   statistics.periods.reduce((sum, { counts }) => sum + (counts[key] ?? 0), 0);
 
-export function buildChartData(statistics: ApiStatisticsGet, lang: Lang, otherLabel: string): StatisticsChartData {
+export function buildChartData(
+  statistics: ApiStatisticsGet,
+  lang: Lang,
+  otherLabel: string,
+  capacity: number = SERIES_COLORS.length,
+): StatisticsChartData {
   const totals = new Map(statistics.groups.map(({ key }) => [key, sumCounts(statistics, key)]));
   const activeGroups = statistics.groups.filter(({ key }) => (totals.get(key) ?? 0) > 0);
   const unknownGroup = activeGroups.find(({ key }) => key === STATISTICS_UNKNOWN_KEY);
   const namedGroups = activeGroups.filter(({ key }) => key !== STATISTICS_UNKNOWN_KEY);
 
-  const capacity = SERIES_COLORS.length;
   const shownKeys = new Set(
     (namedGroups.length <= capacity
       ? namedGroups
@@ -118,7 +122,11 @@ export function buildChartData(statistics: ApiStatisticsGet, lang: Lang, otherLa
 
   const series: ChartSeries[] = namedGroups
     .filter(({ key }) => shownKeys.has(key))
-    .map((group, index) => ({ key: group.key, label: extractOptionTitle(group, lang), color: SERIES_COLORS[index] }));
+    .map((group, index) => ({
+      key: group.key,
+      label: extractOptionTitle(group, lang),
+      color: SERIES_COLORS[index % SERIES_COLORS.length],
+    }));
   if (foldedKeys.length) series.push({ key: OTHER_SERIES_KEY, label: otherLabel, color: OTHER_COLOR });
   if (unknownGroup) {
     series.push({ key: unknownGroup.key, label: extractOptionTitle(unknownGroup, lang), color: UNKNOWN_COLOR });

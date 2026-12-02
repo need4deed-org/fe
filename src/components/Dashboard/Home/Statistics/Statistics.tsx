@@ -40,6 +40,10 @@ export function Statistics() {
     () => (statistics ? buildChartData(statistics, lang, otherLabel) : undefined),
     [statistics, lang, otherLabel],
   );
+  const table = useMemo(
+    () => (statistics ? buildChartData(statistics, lang, otherLabel, Infinity) : undefined),
+    [statistics, lang, otherLabel],
+  );
 
   const allowedGroupBy = statistics?.metric === metric ? statistics.allowedGroupBy : [StatisticsGroupBy.NONE];
   const title =
@@ -112,7 +116,7 @@ export function Statistics() {
             )}
             <StatisticsChart rows={chart.rows} series={chart.series} ariaLabel={title} />
             {chart.hasOverlappingGroups && <Note>{t("dashboard.admin.stats.overlapNote")}</Note>}
-            {showTable && <StatisticsTable rows={chart.rows} series={chart.series} caption={title} />}
+            {showTable && table && <StatisticsTable rows={table.rows} series={table.series} caption={title} />}
           </>
         )}
         {metricOption.noteKey && isRangeValid && !isLoading && !isError && statistics?.metric === metric && (

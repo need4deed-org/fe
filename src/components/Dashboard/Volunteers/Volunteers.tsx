@@ -1,4 +1,5 @@
 "use client";
+
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
@@ -27,9 +28,13 @@ import {
   VolunteerStateEngagementType,
 } from "need4deed-sdk";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import Filters from "../common/CardsFilter/Filters";
 import CardsHeader from "../common/CardsHeader/CardsHeader";
-import { EMPTY_LIST, getClearFilter, getClearSingleFilter } from "../common/CardsFilter/helpers";
+import {
+  createViewFilterParams,
+  EMPTY_LIST,
+  getClearFilter,
+  getClearSingleFilter,
+} from "../common/CardsFilter/helpers";
 import {
   applyMatchingPrefill,
   clearCommutePrefill,
@@ -78,7 +83,6 @@ export function Volunteers() {
   const { t, i18n } = useTranslation();
   const { mutate: exportCsv, isPending: isExporting } = useCsvExport<ApiAgentVolunteerExportQuery>();
   const { traegerId } = useGetCurrentAgent();
-  const [isFiltersOpen, setIsFiltersOpen] = useState(false);
   const [numOfVols, setNumOfVols] = useState(0);
   const [sortOrder, setSortOrder] = useState(SortOrder.NewToOld);
   const { data: apiFilterOptions } = useGetQuery<ApiOptionLists>({ queryKey: ["options"], apiPath: apiPathOption });
@@ -181,12 +185,10 @@ export function Volunteers() {
     setSortOrder(sortOrder as SortOrder);
   };
 
-  const handleTabChange = (index: number) => {
+  const handleTabChange = (index: number, searchInput?: string) => {
     const targetViewMode = VIEW_MODE_BY_TAB[index] ?? ViewMode.LIST;
 
-    const params = new URLSearchParams(searchParams.toString());
-    params.delete("page");
-    params.set("view", targetViewMode);
+    const params = createViewFilterParams(searchParams, targetViewMode, searchInput);
 
     router.push(pathname + questionMark + params.toString(), { scroll: false });
   };
@@ -225,7 +227,11 @@ export function Volunteers() {
 
   const handleClearAllFilters = () => {
     defaultAppliedRef.current = true;
-    const cleared = getClearFilter(cardsFilter);
+    const cleared = {
+      ...getClearFilter(cardsFilter),
+      search: cardsFilter.search,
+      hasCommuteSource: cardsFilter.hasCommuteSource,
+    };
     pushFilterUrl(serializeWithDefaultMarker(cleared));
   };
 
@@ -286,71 +292,37 @@ export function Volunteers() {
 
   if (isUserError || !user) {
     return (
-      <VolunteersContainer role="alert">
-        <ErrorMessage message={t("message.errorGeneric")} />
-        <Button
-          text={t("dashboard.volunteers.retry")}
-          onClick={() => queryClient.invalidateQueries({ queryKey: USER_QUERY_KEY })}
-        />
-      </VolunteersContainer>
+        <VolunteersContainer role="alert">
+          <ErrorMessage message={t("message.errorGeneric")} />
+          <Button
+            text={t("dashboard.volunteers.retry")}
+            onClick={() => queryClient.invalidateQueries({ queryKey: USER_QUERY_KEY })}
+          />
+        </VolunteersContainer>
     );
   }
 
   return (
-    <VolunteersContainer>
-      <CardsHeader
-        header={t("dashboard.volunteers.volunteers")}
-        headlineOptions={
-          isAgent
-            ? [
-                { key: VolunteerScope.MINE, label: t("dashboard.volunteers.myVolunteers") },
-                { key: VolunteerScope.NEED4DEED, label: t("dashboard.volunteers.need4deedVolunteers") },
-              ]
-            : undefined
-        }
-        selectedHeadline={scope}
-        onHeadlineChange={handleScopeChange}
-        subheader={isAgent && !isMyVolunteers ? t("dashboard.volunteers.askNeed4deedToContact") : undefined}
-        resultCounter={numOfVols}
-        resultText={t("dashboard.home.sidebar.volunteers")}
-        tabs={tabs}
-        selectedTabIndex={selectedTabIndex}
-        setSelectedTabIndex={handleTabChange}
-        setIsFiltersOpen={setIsFiltersOpen}
-        onSearchInputChange={handleSearchInputChange}
-        searchValue={cardsFilter.search}
-        showSearch={!isAgent || isMyVolunteers}
-        sortOrder={sortOrder}
-        onSortOrderChange={handleSortChange}
-        activeFilters={activeFilters}
-        onClearAllFilters={handleClearAllFilters}
-        onClearFilter={handleClearFilter}
-        entityFilter={opportunityFilter ? { ...opportunityFilter, onRemove: handleRemoveOpportunityFilter } : undefined}
-      />
-      {isMyVolunteers && (
-        <ToolbarRow>
-          {!isMapView && <ProjectPicker />}
-          <ExportSlot>
-            <CsvExportButton onClick={handleExport} disabled={isExporting || exportAgents.length === 0} />
-          </ExportSlot>
-        </ToolbarRow>
-      )}
-      <ContentRow>
-        <VolunteerListController
-          setNumOfVols={setNumOfVols}
-          sortOrder={sortOrder}
-          filter={cardsFilter}
-          setFilter={handleFilterUpdate}
-          apiFilterOptions={apiFilterOptions}
-          opportunityId={opportunityId}
-          viewMode={viewMode}
-          opportunityFilter={opportunityFilter}
-          defaultEngagements={defaultEngagements}
-          ownerAgents={ownerAgents}
-        />
-        <Filters
-          isFiltersOpen={isFiltersOpen}
-          setIsFiltersOpen={setIsFiltersOpen}
+      <VolunteersContainer>
+        <CardsHeader
+          header={t("dashboard.volunteers.volunteers")}
+          headlineOptions={
+            isAgent
+              ? [
+                  { key: VolunteerScope.MINE, label: t("dashboard.volunteers.myVolunteers") },
+                  { key: VolunteerScope.NEED4DEED, label: t("dashboard.volunteers.need4deedVolunteers") },
+                ]
+              : undefined
+          }
+          selectedHeadline={scope}
+          onHeadlineChange={handleScopeChange}
+          subheader={isAgent && !isMyVolunteers ? t("dashboard.volunteers.askNeed4deedToContact") : undefined}
+          resultCounter={numOfVols}
+          resultText={t("dashboard.home.sidebar.volunteers")}
+          tabs={tabs}
+          selectedTabIndex={selectedTabIndex}
+          setSelectedTabIndex={handleTabChange}
+          showSort={viewMode !== ViewMode.MAP}
           filtersContent={
             <FiltersContent
               setFilter={handleFilterUpdate}
@@ -359,9 +331,41 @@ export function Volunteers() {
               isMatchMode={!!opportunityId}
             />
           }
+          onSearchInputChange={handleSearchInputChange}
+          searchValue={cardsFilter.search}
+          showSearch={!isAgent || isMyVolunteers}
+          sortOrder={sortOrder}
+          onSortOrderChange={handleSortChange}
+          activeFilters={activeFilters}
+          onClearAllFilters={handleClearAllFilters}
+          onClearFilter={handleClearFilter}
+          entityFilter={
+            opportunityFilter ? { ...opportunityFilter, onRemove: handleRemoveOpportunityFilter } : undefined
+          }
         />
-      </ContentRow>
-    </VolunteersContainer>
+        {isMyVolunteers && (
+          <ToolbarRow>
+            {!isMapView && <ProjectPicker />}
+            <ExportSlot>
+              <CsvExportButton onClick={handleExport} disabled={isExporting || exportAgents.length === 0} />
+            </ExportSlot>
+          </ToolbarRow>
+        )}
+        <ContentRow>
+          <VolunteerListController
+            setNumOfVols={setNumOfVols}
+            sortOrder={sortOrder}
+            filter={cardsFilter}
+            setFilter={handleFilterUpdate}
+            apiFilterOptions={apiFilterOptions}
+            opportunityId={opportunityId}
+            viewMode={viewMode}
+            opportunityFilter={opportunityFilter}
+            defaultEngagements={defaultEngagements}
+            ownerAgents={ownerAgents}
+          />
+        </ContentRow>
+      </VolunteersContainer>
   );
 }
 
