@@ -66,8 +66,13 @@ export const RefugeeAccommodationCentre = forwardRef<EditableSectionRef, Props>(
         <FormProvider {...methods}>
           <OpportunityAddressFields plzStatus={plz.status} />
           <FormButtonRow>
-            <Button label={t("dashboard.opportunityProfile.accompanyingDetails.cancel")} onClick={handleCancel} />
             <Button
+              inline
+              label={t("dashboard.opportunityProfile.accompanyingDetails.cancel")}
+              onClick={handleCancel}
+            />
+            <Button
+              inline
               label={t("dashboard.opportunityProfile.accompanyingDetails.saveChanges")}
               onClick={handleSubmit}
               disabled={!methods.formState.isDirty || isPending || plz.blocksSubmit}

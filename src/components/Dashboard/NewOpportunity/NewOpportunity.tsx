@@ -336,6 +336,7 @@ export function NewOpportunity() {
       )}
       <SaveRow>
         <Button
+          inline
           label={t("dashboard.newOpportunity.submit")}
           onClick={handleCreate}
           disabled={isPending || !selectedAgentId || isAgentNotReady || isPLZBlocking}

@@ -97,6 +97,8 @@ export function EventPageOne() {
               </span>
             </Detail>
             <Button
+              inline
+              color="mint"
               label={t("eventPage.register")}
               onClick={() => window.open(REGISTRATION_URL, "_blank", "noopener,noreferrer")}
             />

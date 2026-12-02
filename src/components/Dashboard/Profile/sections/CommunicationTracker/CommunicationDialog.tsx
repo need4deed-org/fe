@@ -220,6 +220,7 @@ export function CommunicationDialog({ isOpen, onClose, onSave, initialData }: Pr
 
         <DialogButtonGroup>
           <Button
+            inline
             label={t("dashboard.communicationSection.cancel", "Cancel")}
             onClick={(e) => {
               e.preventDefault();
@@ -227,6 +228,7 @@ export function CommunicationDialog({ isOpen, onClose, onSave, initialData }: Pr
             }}
           />
           <Button
+            inline
             label={t("dashboard.communicationSection.save", "Save")}
             onClick={handleSubmit(onSubmit)}
             disabled={!isFormValid || !contactType}

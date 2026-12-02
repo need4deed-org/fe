@@ -135,7 +135,7 @@ export const Agents = () => {
         {user && (
           <ButtonContainer>
             {[UserRole.COORDINATOR, UserRole.ADMIN].includes(user.role) && (
-              <LinkButton href={ROUTES.domains(i18n.language)} inline label={t("dashboard.agents.trustedDomains")} />
+              <LinkButton inline href={ROUTES.domains(i18n.language)} label={t("dashboard.agents.trustedDomains")} />
             )}
             {[UserRole.COORDINATOR, UserRole.ADMIN].includes(user.role) && (
               <LinkButton inline href={ROUTES.ngoVolunteers(i18n.language)} label={t("dashboard.home.ngoVolunteers")} />

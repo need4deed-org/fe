@@ -63,10 +63,13 @@ export default function HeroContent() {
 
         <HeroButtonsContainer>
           <Button
+            inline
+            color="blue"
             onClick={() => router.push(ROUTES.volunteerForm(i18n.language))}
             label={t("dashboard.heroSection.buttonJoinVolunteer")}
           />
           <Button
+            inline
             onClick={() => router.push(ROUTES.registerOrganization(i18n.language))}
             label={t("dashboard.heroSection.buttonJoinRefugeeCenter")}
           />

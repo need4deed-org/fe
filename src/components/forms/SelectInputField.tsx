@@ -132,6 +132,7 @@ export default function SelectInputField<T, K extends DeepKeys<T>>({
       </label>
       {showRemove && (
         <Button
+          inline
           onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
             e.preventDefault();
             removeLanguage(id);

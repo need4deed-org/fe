@@ -67,7 +67,7 @@ export function TrustedDomains() {
             )}
           />
         </InputWrapper>
-        <Button type="submit" label={t("dashboard.admin.domains.add")} disabled={isAdding || !isValid} />
+        <Button inline type="submit" label={t("dashboard.admin.domains.add")} disabled={isAdding || !isValid} />
       </AddForm>
 
       {isLoading ? (

@@ -39,7 +39,7 @@ export function AddComment({ onSubmit, placeholder = "Comment" }: AddCommentProp
           rows={3}
         />
         <SubmitButton>
-          <Button label="Add comment" type="submit" disabled={isSubmitting || text.trim() === ""} />
+          <Button inline label="Add comment" type="submit" disabled={isSubmitting || text.trim() === ""} />
         </SubmitButton>
       </AddCommentForm>
     </AddCommentContainer>

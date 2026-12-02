@@ -74,7 +74,7 @@ export function ForgotPasswordForm({ onSuccess }: Props) {
         )}
       />
       <EmailButtonDiv>
-        <Button type="submit" label={t("dashboard.login.sendEmail")} disabled={!canSubmit} />
+        <Button inline type="submit" label={t("dashboard.login.sendEmail")} disabled={!canSubmit} />
         <Link href={ROUTES.login(lang)}>{t("dashboard.login.backToLogin")}</Link>
       </EmailButtonDiv>
     </StyledForm>

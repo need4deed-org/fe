@@ -139,6 +139,8 @@ export function EventsSection() {
             {upcomingEvent && (
               <ButtonContainer>
                 <Button
+                  inline
+                  color="mint"
                   label={
                     upcomingEvents.length > 1
                       ? t("website.events.viewAll", { count: upcomingEvents.length })

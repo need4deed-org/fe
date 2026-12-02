@@ -55,11 +55,13 @@ export function PendingMemberships() {
             </Meta>
             <Actions>
               <Button
+                inline
                 label={t("dashboard.agents.pendingMemberships.approve")}
                 onClick={() => approve.mutate(m.id)}
                 disabled={busy}
               />
               <Button
+                inline
                 label={t("dashboard.agents.pendingMemberships.reject")}
                 onClick={() => reject.mutate(m.id)}
                 disabled={busy}

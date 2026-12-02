@@ -7,5 +7,5 @@ interface Props {
 
 export function CreateEventCta({ onCreate }: Props) {
   const { t } = useTranslation();
-  return <Button label={t("dashboard.calendar.createEvent")} onClick={onCreate} />;
+  return <Button inline color="mint" label={t("dashboard.calendar.createEvent")} onClick={onCreate} />;
 }

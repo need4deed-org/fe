@@ -85,8 +85,24 @@ export function VolunteerImport({ agentId }: { agentId: number }) {
       <input type="file" accept=".csv,text/csv" aria-label={t(`${i18nPrefix}.file`)} onChange={handleFile} />
       {fileError && <Paragraph color="var(--color-red-600)">{fileError}</Paragraph>}
       {file && <Paragraph>{t(`${i18nPrefix}.rowsLoaded`, { count: file.rows.length })}</Paragraph>}
-      {file && <Button label={t(`${i18nPrefix}.preview`)} disabled={isPending} onClick={() => submit(true)} />}
-      {canImport && <Button label={t(`${i18nPrefix}.import`)} disabled={isPending} onClick={() => submit(false)} />}
+      {file && (
+        <Button
+          inline
+          color="blue"
+          label={t(`${i18nPrefix}.preview`)}
+          disabled={isPending}
+          onClick={() => submit(true)}
+        />
+      )}
+      {canImport && (
+        <Button
+          inline
+          color="blue"
+          label={t(`${i18nPrefix}.import`)}
+          disabled={isPending}
+          onClick={() => submit(false)}
+        />
+      )}
       {report && <ImportReport report={report} lines={reportLines} />}
     </Section>
   );

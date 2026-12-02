@@ -236,6 +236,7 @@ export function ProfileCompletion() {
                 : t("agentRegistration.completed.description")}
             </SuccessText>
             <Button
+              inline
               label={t("agentRegistration.completed.continue")}
               onClick={() => router.replace((currentUser ? ROUTES.dashboard : ROUTES.login)(lang))}
             />
@@ -299,15 +300,17 @@ export function ProfileCompletion() {
             </MatchBanner>
             <MatchActions>
               <Button
+                inline
                 label={t("agentRegistration.completion.joinInstead")}
                 onClick={() => submitJoin(conflict.agentId)}
               />
               <Button
+                inline
                 label={t("agentRegistration.completion.createAtSharedAddress")}
                 onClick={submitAtSharedAddress}
                 disabled={isSubmitting || plz.blocksSubmit}
               />
-              <Button label={t("agentRegistration.completion.editDetails")} onClick={() => setConflict(null)} />
+              <Button inline label={t("agentRegistration.completion.editDetails")} onClick={() => setConflict(null)} />
             </MatchActions>
           </>
         )}
@@ -326,7 +329,7 @@ export function ProfileCompletion() {
               </MatchBanner>
               <StepDescription>{t("agentRegistration.completion.joinDescription")}</StepDescription>
               <MatchActions>
-                <Button label={t("agentRegistration.completion.createInstead")} onClick={dismissMatch} />
+                <Button inline label={t("agentRegistration.completion.createInstead")} onClick={dismissMatch} />
               </MatchActions>
             </div>
           ) : (
@@ -352,7 +355,7 @@ export function ProfileCompletion() {
                       </MatchRow>
                     ))}
                     <MatchActions>
-                      <Button label={t("agentRegistration.completion.skip")} onClick={dismissMatch} />
+                      <Button inline label={t("agentRegistration.completion.skip")} onClick={dismissMatch} />
                     </MatchActions>
                   </>
                 )}
@@ -374,19 +377,21 @@ export function ProfileCompletion() {
 
         <Actions>
           {!isJoining && step > 1 ? (
-            <Button label={t("agentRegistration.back")} onClick={handleBack} disabled={isSubmitting} />
+            <Button inline label={t("agentRegistration.back")} onClick={handleBack} disabled={isSubmitting} />
           ) : (
             <div />
           )}
 
           {isJoining || isLastStep ? (
             <Button
+              inline
               label={isJoining ? t("agentRegistration.completion.requestToJoin") : t("agentRegistration.submit")}
               onClick={handleSubmit}
               disabled={isSubmitting || tokenMissing}
             />
           ) : (
             <Button
+              inline
               label={t("agentRegistration.next")}
               onClick={handleNext}
               disabled={tokenMissing || (step === 1 && (showBanner || plz.blocksSubmit))}

@@ -72,8 +72,8 @@ export function StepDateTime({
       </FieldGroup>
 
       <ButtonRow>
-        <Button label={t("dashboard.calendar.createForm.back")} onClick={onBack} />
-        <Button label={submitLabel} onClick={onSubmit} disabled={!isSubmitEnabled} />
+        <Button inline color="mint" label={t("dashboard.calendar.createForm.back")} onClick={onBack} />
+        <Button inline color="mint" label={submitLabel} onClick={onSubmit} disabled={!isSubmitEnabled} />
       </ButtonRow>
     </>
   );

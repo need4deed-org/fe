@@ -205,8 +205,9 @@ export const AccompanyingDetailsEdit = ({
 
       {!hideButtons && (
         <ButtonRow>
-          <Button label={t("dashboard.opportunityProfile.accompanyingDetails.cancel")} onClick={onCancel} />
+          <Button inline label={t("dashboard.opportunityProfile.accompanyingDetails.cancel")} onClick={onCancel} />
           <Button
+            inline
             label={t("dashboard.opportunityProfile.accompanyingDetails.saveChanges")}
             onClick={onSubmit}
             disabled={!isDirty || !isValid || isPending || saveDisabled}

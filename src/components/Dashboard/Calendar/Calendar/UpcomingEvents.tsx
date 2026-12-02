@@ -58,7 +58,7 @@ export function UpcomingEvents({
         onPublicationChange={onPublicationChange}
       />
       {!showAll && events.length > INITIAL_EVENT_COUNT && (
-        <Button label={t("dashboard.calendar.showMoreEvents")} onClick={() => setShowAll(true)} />
+        <Button inline color="mint" label={t("dashboard.calendar.showMoreEvents")} onClick={() => setShowAll(true)} />
       )}
     </>
   );

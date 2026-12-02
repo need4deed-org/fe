@@ -36,16 +36,17 @@ export const AccordionActions = ({
       />
       {onMatch && (
         <Button
+          inline
           onClick={onMatch}
           disabled={matchDisabled}
           label={t("dashboard.volunteerProfile.opportunitiesSec.match")}
         />
       )}
       {onMarkAsActive && (
-        <Button onClick={onMarkAsActive} label={t("dashboard.volunteerProfile.opportunitiesSec.markAsActive")} />
+        <Button inline onClick={onMarkAsActive} label={t("dashboard.volunteerProfile.opportunitiesSec.markAsActive")} />
       )}
       {onMarkAsPast && (
-        <Button onClick={onMarkAsPast} label={t("dashboard.volunteerProfile.opportunitiesSec.markAsPast")} />
+        <Button inline onClick={onMarkAsPast} label={t("dashboard.volunteerProfile.opportunitiesSec.markAsPast")} />
       )}
     </Actions>
   );
@@ -74,7 +75,7 @@ const ConfirmActionButton = ({ text, confirmTitle, confirmMessage, onConfirm }: 
           }}
         />
       )}
-      <Button onClick={() => setShowConfirmDialog(true)} label={text} />
+      <Button inline onClick={() => setShowConfirmDialog(true)} label={text} />
     </>
   );
 };

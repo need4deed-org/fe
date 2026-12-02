@@ -191,7 +191,13 @@ export function ProfileCompletion() {
             {step > 1 ? (
               <formVolunteer.Subscribe selector={(state) => state.isSubmitting}>
                 {(isSubmitting) => (
-                  <Button label={t("volunteerRegistration.back")} onClick={handleBack} disabled={isSubmitting} />
+                  <Button
+                    inline
+                    color="blue"
+                    label={t("volunteerRegistration.back")}
+                    onClick={handleBack}
+                    disabled={isSubmitting}
+                  />
                 )}
               </formVolunteer.Subscribe>
             ) : (
@@ -202,6 +208,8 @@ export function ProfileCompletion() {
               <formVolunteer.Subscribe selector={(state) => state.isSubmitting}>
                 {(isSubmitting) => (
                   <Button
+                    inline
+                    color="blue"
                     type="submit"
                     label={t("volunteerRegistration.submit")}
                     disabled={isSubmitting || tokenMissing}
@@ -210,6 +218,8 @@ export function ProfileCompletion() {
               </formVolunteer.Subscribe>
             ) : (
               <Button
+                inline
+                color="blue"
                 type="button"
                 label={t("volunteerRegistration.next")}
                 onClick={handleNext}

@@ -81,11 +81,13 @@ export function ConfirmationDialog({
         {children}
         <ButtonGroup $compact={compact}>
           <Button
+            inline
             label={cancelText || t("dashboard.communicationSection.cancel", "Cancel")}
             onClick={onCancel}
             disabled={cancelDisabled}
           />
           <Button
+            inline
             label={confirmText || t("dashboard.communicationSection.delete", "Delete")}
             onClick={onConfirm}
             disabled={confirmDisabled}

@@ -302,8 +302,9 @@ export function OpportunityDetailsEdit({ opportunity, onCancel }: Props) {
         </FormDetails>
 
         <FormButtonRow>
-          <Button label={t(`${prefix}.cancel`)} onClick={handleCancel} />
+          <Button inline label={t(`${prefix}.cancel`)} onClick={handleCancel} />
           <Button
+            inline
             label={t(`${prefix}.saveChanges`)}
             onClick={handleSubmit(onSubmit)}
             disabled={Object.keys(errors).length > 0}

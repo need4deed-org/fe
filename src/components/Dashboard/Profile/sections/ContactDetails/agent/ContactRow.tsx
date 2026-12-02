@@ -75,14 +75,16 @@ export const ContactRow = ({ agentId, contact }: Props) => {
       <>
         <ContactFormFields control={control} errors={errors} roleOptions={options} toLabel={toLabel} toKey={toKey} />
         <ButtonRow>
-          <Button label={t("dashboard.agentProfile.contactDetails.cancel")} onClick={handleCancel} />
+          <Button inline label={t("dashboard.agentProfile.contactDetails.cancel")} onClick={handleCancel} />
           <Button
+            inline
             label={t("dashboard.agentProfile.contactDetails.saveChanges")}
             onClick={handleSubmit(onSubmit)}
             disabled={!isDirty || !isValid || isPending}
           />
           {isAuthorized && (
             <Button
+              inline
               label={t("dashboard.agentProfile.contactDetails.deleteContact.button")}
               onClick={() => setOpenDeleteDialog(true)}
               disabled={isDeleting}

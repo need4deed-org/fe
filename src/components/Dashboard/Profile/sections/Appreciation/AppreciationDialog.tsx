@@ -303,13 +303,19 @@ export function AppreciationDialog({
 
         <DialogButtonGroup>
           <Button
+            inline
             label={t("dashboard.appreciationSection.cancel")}
             onClick={(e) => {
               e.preventDefault();
               onClose();
             }}
           />
-          <Button label={t("dashboard.appreciationSection.save")} onClick={handleSubmit} disabled={!isFormValid} />
+          <Button
+            inline
+            label={t("dashboard.appreciationSection.save")}
+            onClick={handleSubmit}
+            disabled={!isFormValid}
+          />
         </DialogButtonGroup>
       </DialogForm>
     </Modal>

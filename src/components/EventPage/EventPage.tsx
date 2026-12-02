@@ -188,6 +188,8 @@ function EventDetails({ event }: { event: ApiEventN4DGetList }) {
           </Detail>
           {externalRegistrationUrl ? (
             <Button
+              inline
+              color="mint"
               label={t("eventPage.register")}
               onClick={() => window.open(externalRegistrationUrl, "_blank", "noopener,noreferrer")}
             />

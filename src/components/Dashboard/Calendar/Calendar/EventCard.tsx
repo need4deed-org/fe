@@ -109,10 +109,15 @@ export function EventCard({ event, variant = "card", onEdit, onDelete, onPublica
         )}
       </Meta>
       <Actions>
-        <Button label={t("dashboard.calendar.registrations.open")} onClick={() => setIsRegistrationsOpen(true)} />
-        <Button label={publicationActionLabel} onClick={() => onPublicationChange(event)} />
-        <Button label={t("dashboard.calendar.editEvent")} onClick={() => onEdit(event)} />
-        <Button label={t("dashboard.calendar.deleteEvent")} onClick={() => onDelete(event)} />
+        <Button
+          inline
+          color="mint"
+          label={t("dashboard.calendar.registrations.open")}
+          onClick={() => setIsRegistrationsOpen(true)}
+        />
+        <Button inline color="mint" label={publicationActionLabel} onClick={() => onPublicationChange(event)} />
+        <Button inline color="mint" label={t("dashboard.calendar.editEvent")} onClick={() => onEdit(event)} />
+        <Button inline color="mint" label={t("dashboard.calendar.deleteEvent")} onClick={() => onDelete(event)} />
       </Actions>
       {isRegistrationsOpen && <EventRegistrationsDialog event={event} onClose={() => setIsRegistrationsOpen(false)} />}
     </Card>

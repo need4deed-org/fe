@@ -81,6 +81,7 @@ export const SectionCard = ({
 
         {headerButtonName && (
           <Button
+            inline
             onClick={onHeaderButtonClick || (() => {})}
             label={headerButtonName}
             disabled={headerButtonDisabled}

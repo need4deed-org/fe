@@ -204,8 +204,9 @@ export const OrganisationDetailsEdit = ({
       </FormDetails>
 
       <FormButtonRow>
-        <Button label={t(`${i18nPrefix}.cancel`)} onClick={onCancel} />
+        <Button inline label={t(`${i18nPrefix}.cancel`)} onClick={onCancel} />
         <Button
+          inline
           label={t(`${i18nPrefix}.saveChanges`)}
           onClick={onSubmit}
           disabled={!isDirty || !isValid || plz.blocksSubmit}

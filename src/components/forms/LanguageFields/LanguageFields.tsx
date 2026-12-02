@@ -60,7 +60,11 @@ export function LanguageFields({ languages, onChange, onFocus, t, availableLangu
           availableLanguages={availableLanguages}
         />
       ))}
-      <Button onClick={handleAddLanguage} label={"+ " + t("form.becomeVolunteer.fields.languages.addLanguage")} />
+      <Button
+        inline
+        onClick={handleAddLanguage}
+        label={"+ " + t("form.becomeVolunteer.fields.languages.addLanguage")}
+      />
     </div>
   );
 }

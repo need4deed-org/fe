@@ -140,8 +140,9 @@ export const CreateAgentDialog = ({ isOpen, onClose }: Props) => {
         </ConflictBox>
       )}
       <ButtonRow>
-        <Button label={t("dashboard.agents.createAgent.cancel")} onClick={handleClose} />
+        <Button inline label={t("dashboard.agents.createAgent.cancel")} onClick={handleClose} />
         <Button
+          inline
           label={t("dashboard.agents.createAgent.submit")}
           onClick={handleSubmit(onSubmit)}
           disabled={!isValid || isPending || plz.blocksSubmit}

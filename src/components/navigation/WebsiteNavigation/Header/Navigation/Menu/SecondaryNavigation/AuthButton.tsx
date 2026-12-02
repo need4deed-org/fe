@@ -1,9 +1,7 @@
 "use client";
-import styled from "styled-components";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useTranslation } from "react-i18next";
 import { ROUTES } from "@/constants/routes";
-import Link from "next/link";
 import { LinkButton } from "@/components/core/buttons";
 
 export const AuthButton = () => {

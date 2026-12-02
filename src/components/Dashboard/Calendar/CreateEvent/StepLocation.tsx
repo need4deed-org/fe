@@ -116,8 +116,14 @@ export function StepLocation({
       <HelperText>{t("dashboard.calendar.createForm.locationHelper")}</HelperText>
 
       <ButtonRow>
-        <Button label={t("dashboard.calendar.createForm.back")} onClick={onBack} />
-        <Button label={t("dashboard.calendar.createForm.next")} onClick={onNext} disabled={!isNextEnabled} />
+        <Button inline color="mint" label={t("dashboard.calendar.createForm.back")} onClick={onBack} />
+        <Button
+          inline
+          color="mint"
+          label={t("dashboard.calendar.createForm.next")}
+          onClick={onNext}
+          disabled={!isNextEnabled}
+        />
       </ButtonRow>
     </>
   );

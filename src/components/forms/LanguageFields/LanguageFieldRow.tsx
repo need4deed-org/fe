@@ -94,6 +94,7 @@ export function LanguageFieldRow({
       {showRemove ? (
         <div className={style["remove-language-button"]}>
           <Button
+            inline
             onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
               e.preventDefault();
               onRemove(language.id);
