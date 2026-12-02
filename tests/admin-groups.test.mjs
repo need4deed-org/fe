@@ -239,10 +239,13 @@ test("all admin groups translation keys exist in en and de and removeMessage war
     assert.equal(typeof lookup(de, key), "string", `de: ${key}`);
   }
 
+  assert.ok(lookup(en, "dashboard.admin.groups.removeTitle").includes("{{title}}"));
+  assert.ok(lookup(de, "dashboard.admin.groups.removeTitle").includes("{{title}}"));
+
   const enRemoveMessage = lookup(en, "dashboard.admin.groups.removeMessage");
   const deRemoveMessage = lookup(de, "dashboard.admin.groups.removeMessage");
-  assert.ok(enRemoveMessage.includes("{{title}}"));
+  assert.equal(enRemoveMessage.includes("{{title}}"), false);
   assert.match(enRemoveMessage, /personal data.*erased/i);
-  assert.ok(deRemoveMessage.includes("{{title}}"));
+  assert.equal(deRemoveMessage.includes("{{title}}"), false);
   assert.match(deRemoveMessage, /personenbezogenen Daten.*gelöscht/i);
 });

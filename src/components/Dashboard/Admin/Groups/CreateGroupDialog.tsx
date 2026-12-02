@@ -102,9 +102,11 @@ export function CreateGroupDialog({ existingGroups, onClose }: Props) {
 
   const scopeErrorMessage = isSelectedAgentGrouped
     ? t("dashboard.admin.groups.errors.agentHasGroup")
-    : errorKey
-      ? t(errorKey)
-      : undefined;
+    : isSelectedOrgGrouped
+      ? t("dashboard.admin.groups.errors.organizationHasGroup")
+      : errorKey
+        ? t(errorKey)
+        : undefined;
 
   return (
     <ConfirmationDialog

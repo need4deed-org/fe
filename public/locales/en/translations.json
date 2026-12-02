@@ -2375,7 +2375,7 @@
         "remove": "Remove",
         "removeAria": "Remove {{title}}",
         "removeTitle": "Remove \"{{title}}\"?",
-        "removeMessage": "Remove \"{{title}}\"? Its volunteers, opportunities and accounts will return to need4deed, and its people's personal data will be permanently erased.",
+        "removeMessage": "Its volunteers, opportunities and accounts will return to need4deed, and its people's personal data will be permanently erased.",
         "removed": "Group removed",
         "errors": {
           "titleTooLong": "Title can be at most {{max}} characters.",

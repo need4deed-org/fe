@@ -2387,7 +2387,7 @@
         "remove": "Entfernen",
         "removeAria": "{{title}} entfernen",
         "removeTitle": "„{{title}}“ entfernen?",
-        "removeMessage": "„{{title}}“ entfernen? Die Ehrenamtlichen, Einsätze und Konten gehen an need4deed zurück, und die personenbezogenen Daten der zugehörigen Personen werden dauerhaft gelöscht.",
+        "removeMessage": "Die Ehrenamtlichen, Einsätze und Konten gehen an need4deed zurück, und die personenbezogenen Daten der zugehörigen Personen werden dauerhaft gelöscht.",
         "removed": "Gruppe entfernt",
         "errors": {
           "titleTooLong": "Der Name darf höchstens {{max}} Zeichen lang sein.",

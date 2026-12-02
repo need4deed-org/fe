@@ -55,7 +55,12 @@ export function GroupsHome() {
     <GroupContainer>
       <TopRow>
         <Paragraph>{t("dashboard.admin.groups.helper")}</Paragraph>
-        <Button text={t("dashboard.admin.groups.create")} width="auto" onClick={() => setIsCreateOpen(true)} />
+        <Button
+          text={t("dashboard.admin.groups.create")}
+          width="auto"
+          onClick={() => setIsCreateOpen(true)}
+          disabled={isLoading || isError}
+        />
       </TopRow>
 
       {isLoading ? (
@@ -141,7 +146,7 @@ export function GroupsHome() {
       {groupToRemove && (
         <ConfirmationDialog
           title={t("dashboard.admin.groups.removeTitle", { title: groupToRemove.title })}
-          message={t("dashboard.admin.groups.removeMessage", { title: groupToRemove.title })}
+          message={t("dashboard.admin.groups.removeMessage")}
           confirmText={t("dashboard.admin.groups.remove")}
           onCancel={() => setGroupToRemove(null)}
           onConfirm={handleConfirmRemove}

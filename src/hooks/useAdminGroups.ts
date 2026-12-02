@@ -5,6 +5,22 @@ import axios from "axios";
 import { ApiGroupDeleteResponse, ApiGroupGet, ApiGroupPatch, ApiGroupPost } from "need4deed-sdk";
 
 const adminGroupsQueryKey = ["admin-groups"];
+const adminGroupsMutateKeys = [
+  adminGroupsQueryKey,
+  ["admin-accounts"],
+  ["person"],
+  ["users"],
+  ["volunteer"],
+  ["volunteers"],
+  ["opportunity"],
+  ["opportunities"],
+  ["opportunities-other"],
+  ["opportunity-volunteers"],
+  ["volunteer-opportunities"],
+  ["agent-opportunities"],
+  ["recommended-volunteers"],
+  ["recommended-opportunities"],
+];
 
 export const useAdminGroups = (enabled = true) => {
   const {
@@ -26,7 +42,7 @@ export const useCreateGroup = (onErrorCallback?: (error: unknown) => boolean | v
     apiPath: apiPathGroup,
     method: "post",
     successMessage: "dashboard.admin.groups.created",
-    queryKeyToInvalidate: adminGroupsQueryKey,
+    queryKeyToInvalidate: adminGroupsMutateKeys,
     onErrorCallback,
   });
 
@@ -49,7 +65,7 @@ export const useRemoveGroup = () => {
   const { mutate: removeGroup, isPending: isRemoving } = useMutationQuery<number, { data: ApiGroupDeleteResponse }>({
     mutationFn: (id) => axios.delete(`${apiPathGroup}/${id}`).then((res) => res.data),
     successMessage: "dashboard.admin.groups.removed",
-    queryKeyToInvalidate: adminGroupsQueryKey,
+    queryKeyToInvalidate: adminGroupsMutateKeys,
   });
 
   return { removeGroup, isRemoving };
