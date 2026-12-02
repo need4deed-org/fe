@@ -5,7 +5,7 @@ import { useState, useRef } from "react";
 import styled from "styled-components";
 import useOutsideClick from "@/hooks/useOutsideClick";
 import { Paragraph } from "@/components/styled/text";
-import { Button } from "../button";
+import { Button } from "../buttons";
 import { TimedText } from "need4deed-sdk";
 
 interface CommentDisplayProps {
@@ -126,21 +126,8 @@ export function CommentDisplay({ comment, onPatch, onDelete }: CommentDisplayPro
             rows={3}
           />
           <EditActions>
-            <Button
-              text="Cancel"
-              onClick={handleCancel}
-              disabled={isSubmitting}
-              backgroundcolor="var(--color-white)"
-              textColor="var(--color-midnight)"
-              border="1px solid var(--color-midnight)"
-            />
-            <Button
-              text="Save"
-              onClick={handleSave}
-              disabled={isSubmitting || editedText.trim() === ""}
-              backgroundcolor="var(--color-midnight)"
-              textColor="var(--color-white)"
-            />
+            <Button label="Cancel" onClick={handleCancel} disabled={isSubmitting} />
+            <Button label="Save" onClick={handleSave} disabled={isSubmitting || editedText.trim() === ""} />
           </EditActions>
         </EditContainer>
       ) : (
@@ -157,19 +144,8 @@ export function CommentDisplay({ comment, onPatch, onDelete }: CommentDisplayPro
             <DeleteDialogTitle>Delete comment?</DeleteDialogTitle>
             <DeleteDialogText>{comment.authorName}&apos;s comment will be permanently deleted.</DeleteDialogText>
             <DeleteDialogActions>
-              <Button
-                text="Cancel"
-                onClick={handleDeleteCancel}
-                backgroundcolor="var(--color-white)"
-                textColor="var(--color-midnight)"
-                border="1px solid var(--color-midnight)"
-              />
-              <Button
-                text="Delete"
-                onClick={handleDeleteConfirm}
-                backgroundcolor="var(--color-midnight)"
-                textColor="var(--color-white)"
-              />
+              <Button label="Cancel" onClick={handleDeleteCancel} />
+              <Button label="Delete" onClick={handleDeleteConfirm} />
             </DeleteDialogActions>
           </DeleteDialogContent>
         </DeleteDialog>

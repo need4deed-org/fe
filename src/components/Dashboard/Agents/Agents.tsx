@@ -28,7 +28,7 @@ import { useGetOpportunity } from "@/hooks/useGetOpportunity";
 import { useTransferOpportunityToAgent } from "@/hooks/useTransferOpportunityToAgent";
 import { ConfirmationDialog } from "@/components/core/common/ConfirmationDialog";
 import { useScreenType } from "@/context/DeviceContext";
-import { LinkButton } from "@/components/fields/LinkButton";
+import { LinkButton } from "@/components/core/buttons/LinkButton";
 import styled from "styled-components";
 
 export const Agents = () => {

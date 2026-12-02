@@ -1,8 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { IconName } from "../../../core/button/Button/icon";
-import { ScreenTypes } from "@/config/constants";
-import { useScreenType } from "@/context/DeviceContext";
-import { Button } from "../../../core/button";
+import { IconButton } from "@/components/core/buttons";
+import { FadersIcon } from "@phosphor-icons/react";
 
 interface Props {
   setIsFiltersOpen: (isOpen: boolean) => void;
@@ -10,19 +8,14 @@ interface Props {
 
 export default function FiltersButton({ setIsFiltersOpen }: Props) {
   const { t } = useTranslation();
-  const screenSize = useScreenType();
-  const isMobile = screenSize === ScreenTypes.MOBILE;
 
   return (
-    <Button
-      text={isMobile ? undefined : t("dashboard.filters.button")}
-      backgroundcolor="var(--color-aubergine)"
-      height="var(--opportunities-filters-button-height)"
-      width={isMobile ? "var(--opportunities-filters-button-width)" : undefined}
+    <IconButton
+      aria={{
+        label: t("dashboard.filters.button"),
+      }}
+      Icon={FadersIcon}
       onClick={() => setIsFiltersOpen(true)}
-      iconName={IconName.Faders}
-      iconSize="var(--opportunities-filters-button-icon-size)"
-      aria-label={t("dashboard.filters.button")}
     />
   );
 }

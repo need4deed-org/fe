@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/core/button";
+import { Button } from "@/components/core/buttons";
 import { FormInput } from "@/components/core/common";
 import { ConfirmationDialog } from "@/components/core/common/ConfirmationDialog";
 import { ActionCell, Table, TableBody, TableCell, TableContainer, TableRow } from "@/components/core/common/Table";
@@ -67,7 +67,7 @@ export function TrustedDomains() {
             )}
           />
         </InputWrapper>
-        <Button type="submit" text={t("dashboard.admin.domains.add")} disabled={isAdding || !isValid} width="auto" />
+        <Button type="submit" label={t("dashboard.admin.domains.add")} disabled={isAdding || !isValid} />
       </AddForm>
 
       {isLoading ? (

@@ -14,7 +14,7 @@ import {
 import { AccompanyingDetailsEdit } from "@/components/Dashboard/Profile/sections/AccompanyingDetails/AccompanyingDetailsEdit";
 import { BackButton, PageContainer } from "@/components/Dashboard/Profile/styles";
 import { IconName } from "@/components/Dashboard/Profile/types";
-import Button from "@/components/core/button/Button/Button";
+import { Button } from "@/components/core/buttons/Button";
 import { apiPathAgent, apiPathOpportunity } from "@/config/constants";
 import { useGetQuery, useMutationQuery } from "@/hooks";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -336,9 +336,7 @@ export function NewOpportunity() {
       )}
       <SaveRow>
         <Button
-          text={t("dashboard.newOpportunity.submit")}
-          backgroundcolor="var(--color-aubergine)"
-          textColor="var(--color-white)"
+          label={t("dashboard.newOpportunity.submit")}
           onClick={handleCreate}
           disabled={isPending || !selectedAgentId || isAgentNotReady || isPLZBlocking}
         />

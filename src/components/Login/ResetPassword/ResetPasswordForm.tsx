@@ -3,7 +3,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import { FormInput, VisuallyHiddenInput } from "../../core/common";
 import { useTranslation } from "react-i18next";
-import { Button } from "../../core/button";
+import { Button } from "../../core/buttons";
 import { useMutationQuery } from "@/hooks";
 import { useSearchParams } from "next/navigation";
 import { apiPathPasswordReset } from "@/config/constants";
@@ -108,14 +108,7 @@ export function ResetPasswordForm({ onResetSuccess }: Props) {
           />
         )}
       />
-      <Button
-        type="submit"
-        text={t("dashboard.login.resetPassword")}
-        backgroundcolor={canSubmit ? "var(--color-aubergine)" : "var(--color-grey-50)"}
-        textColor={canSubmit ? "var(--color-white)" : "var(--color-grey-400)"}
-        textHoverColor="var(--color-magnolia)"
-        disabled={!canSubmit}
-      />
+      <Button type="submit" label={t("dashboard.login.resetPassword")} disabled={!canSubmit} />
     </StyledForm>
   );
 }

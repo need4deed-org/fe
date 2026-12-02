@@ -4,7 +4,7 @@ import { ConfirmationDialog } from "@/components/core/common/ConfirmationDialog"
 import { Select } from "@/components/core/common/select";
 import { DashboardListLoading } from "@/components/Dashboard/common/DashboardListLoading";
 import { Paragraph } from "@/components/styled/text";
-import { Button } from "@/components/core/button";
+import { Button } from "@/components/core/buttons";
 import { useEmailTemplate, useEmailTemplates, useReloadEmailTemplate } from "@/hooks/use-email-templates";
 import { EmailTemplateName } from "need4deed-sdk";
 import { useRouter } from "next/navigation";
@@ -100,7 +100,7 @@ export function EmailTemplates() {
         ) : (
           <LoadError>
             <Paragraph color="var(--color-grey-500)">{t("dashboard.admin.emailTemplates.templateLoadError")}</Paragraph>
-            <Button text={t("dashboard.admin.emailTemplates.retry")} width="auto" onClick={() => reload(selected)} />
+            <Button label={t("dashboard.admin.emailTemplates.retry")} onClick={() => reload(selected)} />
           </LoadError>
         ))}
 

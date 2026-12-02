@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import styled from "styled-components";
-import { Checkbox, CheckboxProps } from "@/components/core/button";
+import { Checkbox, CheckboxProps } from "@/components/core/buttons";
 import { Heading4, Paragraph } from "@/components/styled/text";
 import CircleArrow from "@/components/svg/CircleArrow";
 

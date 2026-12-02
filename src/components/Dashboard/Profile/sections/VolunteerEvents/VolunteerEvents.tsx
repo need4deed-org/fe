@@ -1,4 +1,4 @@
-import { Checkbox } from "@/components/core/button/Checkbox/Checkbox";
+import { Checkbox } from "@/components/core/buttons/Checkbox/Checkbox";
 import { Table, TableBody, TableCell, TableHeader, TableHeaderCell, TableRow } from "@/components/core/common/Table";
 import { useSetAttended, useVolunteerEvents } from "@/hooks/useEventRegistrations";
 import { useTranslation } from "react-i18next";

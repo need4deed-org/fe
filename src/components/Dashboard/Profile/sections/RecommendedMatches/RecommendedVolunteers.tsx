@@ -1,5 +1,5 @@
 import { ROUTES } from "@/constants/routes";
-import { Button } from "@/components/core/button";
+import { Button } from "@/components/core/buttons";
 import { Heading4 } from "@/components/styled/text";
 import { defaultAvatarVolunteerProfile } from "@/config/constants";
 import { recommendedVolunteersKey, useRecommendedVolunteers } from "@/hooks/useRecommendedMatches";
@@ -48,16 +48,12 @@ function RecommendedVolunteerRow({ volunteer, opportunityId, opportunityTitle, c
       headerAction={
         canSuggest ? (
           <Button
-            text={t("dashboard.opportunityProfile.volunteersSec.suggestButtonName")}
-            height="40px"
-            padding="0 var(--spacing-16)"
+            label={t("dashboard.opportunityProfile.volunteersSec.suggestButtonName")}
             onClick={() => onSuggest(volunteer)}
           />
         ) : (
           <Button
-            text={t("dashboard.volunteerProfile.requestSuggest.button")}
-            height="40px"
-            padding="0 var(--spacing-16)"
+            label={t("dashboard.volunteerProfile.requestSuggest.button")}
             onClick={() => requestSuggestion(opportunityTitle)}
             disabled={isPending || isContactLoading}
           />

@@ -1,4 +1,4 @@
-import Button from "@/components/core/button/Button/Button";
+import { Button } from "@/components/core/buttons/Button";
 import { AgentRoles } from "@/config/constants";
 import { useUpdateAgentContactMembership } from "@/hooks/useUpdateAgentContactMembership";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -75,29 +75,16 @@ export const ContactRow = ({ agentId, contact }: Props) => {
       <>
         <ContactFormFields control={control} errors={errors} roleOptions={options} toLabel={toLabel} toKey={toKey} />
         <ButtonRow>
+          <Button label={t("dashboard.agentProfile.contactDetails.cancel")} onClick={handleCancel} />
           <Button
-            text={t("dashboard.agentProfile.contactDetails.cancel")}
-            onClick={handleCancel}
-            width="auto"
-            padding="var(--volunteer-profile-section-card-header-button-padding)"
-            backgroundcolor="var(--color-white)"
-            textColor="var(--color-aubergine)"
-            border="var(--volunteer-profile-section-card-header-button-border)"
-          />
-          <Button
-            text={t("dashboard.agentProfile.contactDetails.saveChanges")}
+            label={t("dashboard.agentProfile.contactDetails.saveChanges")}
             onClick={handleSubmit(onSubmit)}
-            width="auto"
             disabled={!isDirty || !isValid || isPending}
-            padding="var(--volunteer-profile-section-card-header-button-padding)"
           />
           {isAuthorized && (
             <Button
-              text={t("dashboard.agentProfile.contactDetails.deleteContact.button")}
+              label={t("dashboard.agentProfile.contactDetails.deleteContact.button")}
               onClick={() => setOpenDeleteDialog(true)}
-              width="auto"
-              padding="var(--volunteer-profile-section-card-header-button-padding)"
-              backgroundcolor="var(--color-red-500)"
               disabled={isDeleting}
             />
           )}

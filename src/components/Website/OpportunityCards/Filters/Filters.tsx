@@ -2,8 +2,7 @@
 import { ArrowLeftIcon } from "@phosphor-icons/react";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
-import { Button, SwitchButton } from "@/components/core/button";
-import { IconName } from "@/components/core/button/Button/icon";
+import { Button, SwitchButton } from "@/components/core/buttons";
 import { Heading4, Paragraph } from "@/components/styled/text";
 import { defaultFilter, OTHER_CATEGORY } from "../constants";
 import { getCategoryLabel } from "../helpers";
@@ -108,18 +107,7 @@ export default function Filters({ isFiltersOpen, setIsFiltersOpen, filter, setFi
       </FiltersContent>
 
       <ClearAllFilters>
-        <Button
-          text={t("opportunityPage.filters.clearAllFilters")}
-          iconName={IconName.X}
-          iconColor="var(--color-midnight)"
-          iconSize="var(--opportunities-filters-clear-all-button-icon-size)"
-          iconPosition="right"
-          onClick={clearAll}
-          backgroundcolor="var(--color-white)"
-          textColor="var(--color-midnight)"
-          height="var(--opportunities-filters-clear-all-button-height)"
-          textFontSize="var(--opportunities-filters-clear-all-button-text-font-size)"
-        />
+        <Button label={t("opportunityPage.filters.clearAllFilters")} onClick={clearAll} />
       </ClearAllFilters>
     </FiltersContainer>
   );

@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import { FormInput } from "../../core/common";
 import { useTranslation } from "react-i18next";
-import { Button } from "../../core/button";
+import { Button } from "../../core/buttons";
 import { useMutationQuery } from "@/hooks";
 import { apiPathRequestPasswordReset } from "@/config/constants";
 import Link from "next/link";
@@ -74,14 +74,7 @@ export function ForgotPasswordForm({ onSuccess }: Props) {
         )}
       />
       <EmailButtonDiv>
-        <Button
-          type="submit"
-          text={t("dashboard.login.sendEmail")}
-          backgroundcolor={canSubmit ? "var(--color-aubergine)" : "var(--color-grey-50)"}
-          textColor={canSubmit ? "var(--color-white)" : "var(--color-grey-400)"}
-          textHoverColor="var(--color-magnolia)"
-          disabled={!canSubmit}
-        />
+        <Button type="submit" label={t("dashboard.login.sendEmail")} disabled={!canSubmit} />
         <Link href={ROUTES.login(lang)}>{t("dashboard.login.backToLogin")}</Link>
       </EmailButtonDiv>
     </StyledForm>

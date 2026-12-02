@@ -4,7 +4,7 @@ import styled from "styled-components";
 import { iconNameMap } from "./icon";
 import { IconName } from "../types";
 import { Heading2 } from "@/components/styled/text";
-import { Button } from "@/components/core/button";
+import { Button } from "@/components/core/buttons";
 
 export const Card = styled.div`
   background-color: var(--color-white);
@@ -82,10 +82,7 @@ export const SectionCard = ({
         {headerButtonName && (
           <Button
             onClick={onHeaderButtonClick || (() => {})}
-            text={headerButtonName}
-            height="var(--volunteer-profile-section-card-header-button-height)"
-            textFontSize="var(--volunteer-profile-section-card-header-button-textFontSize)"
-            padding="var(--volunteer-profile-section-card-header-button-padding)"
+            label={headerButtonName}
             disabled={headerButtonDisabled}
           />
         )}

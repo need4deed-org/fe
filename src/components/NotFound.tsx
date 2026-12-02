@@ -1,6 +1,6 @@
 "use client";
 import styled from "styled-components";
-import { LinkButton } from "./fields/LinkButton";
+import { LinkButton } from "./core/buttons/LinkButton";
 import { ROUTES } from "@/constants/routes";
 import { useTranslation } from "react-i18next";
 

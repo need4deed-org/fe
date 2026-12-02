@@ -12,7 +12,7 @@ import { GROUP_BY_LABEL_KEYS, METRIC_OPTIONS } from "./metrics";
 import { StatisticsChart } from "./StatisticsChart";
 import { StatisticsFilters } from "./StatisticsFilters";
 import { StatisticsTable } from "./StatisticsTable";
-import { Button } from "@/components/core/button";
+import { Button } from "@/components/core/buttons";
 import { Card, CardHeader, Container, Legend, LegendItem, Note, Swatch } from "./styles";
 
 export function Statistics() {
@@ -78,12 +78,9 @@ export function Statistics() {
           </Heading4>
           {chart && !chart.isEmpty && (
             <Button
-              text={t(showTable ? "dashboard.admin.stats.hideTable" : "dashboard.admin.stats.showTable")}
+              label={t(showTable ? "dashboard.admin.stats.hideTable" : "dashboard.admin.stats.showTable")}
               onClick={() => setShowTable((value) => !value)}
-              backgroundcolor="transparent"
-              textColor="var(--color-aubergine)"
-              padding="0"
-              aria-expanded={showTable}
+              aria={{ expanded: showTable }}
             />
           )}
         </CardHeader>

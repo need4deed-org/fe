@@ -1,13 +1,13 @@
 "use client";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
-import { Button } from "@/components/core/button";
-import { IconName } from "@/components/core/button/Button/icon";
 import { Search } from "@/components/core/common";
 import { hyphenationStyles } from "@/components/styled/mixins";
 import { Heading2, Heading4, Paragraph } from "@/components/styled/text";
 import { ScreenTypes } from "@/config/constants";
 import { useScreenType } from "@/context/DeviceContext";
+import { IconButton } from "@/components/core/buttons";
+import { FadersHorizontalIcon } from "@phosphor-icons/react";
 
 interface Props {
   numOfOpportunities: number;
@@ -39,15 +39,12 @@ export default function OpportunityCardsHeader({
   );
 
   const filtersButton = (
-    <Button
-      text={isMobile ? undefined : t("opportunityPage.filters.button")}
-      aria-label={t("opportunityPage.filters.button")}
-      backgroundcolor="var(--color-midnight)"
-      height="var(--opportunities-filters-button-height)"
-      width={isMobile ? "var(--opportunities-filters-button-width)" : undefined}
+    <IconButton
+      aria={{
+        label: t("opportunityPage.filters.button"),
+      }}
+      Icon={FadersHorizontalIcon}
       onClick={() => setIsFiltersOpen(true)}
-      iconName={IconName.FadersHorizontal}
-      iconSize="var(--opportunities-filters-button-icon-size)"
     />
   );
 

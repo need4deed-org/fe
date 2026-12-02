@@ -1,6 +1,6 @@
 "use client";
 import { ROUTES } from "@/constants/routes";
-import { Button } from "@/components/core/button";
+import { Button } from "@/components/core/buttons";
 import { FormInput } from "@/components/core/common";
 import { apiPathAgentRegister, apiPathOption } from "@/config/constants";
 import { useGetQuery } from "@/hooks";
@@ -236,7 +236,7 @@ export function ProfileCompletion() {
                 : t("agentRegistration.completed.description")}
             </SuccessText>
             <Button
-              text={t("agentRegistration.completed.continue")}
+              label={t("agentRegistration.completed.continue")}
               onClick={() => router.replace((currentUser ? ROUTES.dashboard : ROUTES.login)(lang))}
             />
           </SuccessWrapper>
@@ -299,24 +299,15 @@ export function ProfileCompletion() {
             </MatchBanner>
             <MatchActions>
               <Button
-                text={t("agentRegistration.completion.joinInstead")}
+                label={t("agentRegistration.completion.joinInstead")}
                 onClick={() => submitJoin(conflict.agentId)}
               />
               <Button
-                text={t("agentRegistration.completion.createAtSharedAddress")}
+                label={t("agentRegistration.completion.createAtSharedAddress")}
                 onClick={submitAtSharedAddress}
                 disabled={isSubmitting || plz.blocksSubmit}
-                backgroundcolor="var(--color-white)"
-                textColor="var(--color-aubergine)"
-                border="var(--border-width-medium) solid var(--color-aubergine)"
               />
-              <Button
-                text={t("agentRegistration.completion.editDetails")}
-                onClick={() => setConflict(null)}
-                backgroundcolor="var(--color-white)"
-                textColor="var(--color-aubergine)"
-                border="var(--border-width-medium) solid var(--color-aubergine)"
-              />
+              <Button label={t("agentRegistration.completion.editDetails")} onClick={() => setConflict(null)} />
             </MatchActions>
           </>
         )}
@@ -335,13 +326,7 @@ export function ProfileCompletion() {
               </MatchBanner>
               <StepDescription>{t("agentRegistration.completion.joinDescription")}</StepDescription>
               <MatchActions>
-                <Button
-                  text={t("agentRegistration.completion.createInstead")}
-                  onClick={dismissMatch}
-                  backgroundcolor="var(--color-white)"
-                  textColor="var(--color-aubergine)"
-                  border="var(--border-width-medium) solid var(--color-aubergine)"
-                />
+                <Button label={t("agentRegistration.completion.createInstead")} onClick={dismissMatch} />
               </MatchActions>
             </div>
           ) : (
@@ -367,7 +352,7 @@ export function ProfileCompletion() {
                       </MatchRow>
                     ))}
                     <MatchActions>
-                      <Button text={t("agentRegistration.completion.skip")} onClick={dismissMatch} />
+                      <Button label={t("agentRegistration.completion.skip")} onClick={dismissMatch} />
                     </MatchActions>
                   </>
                 )}
@@ -389,31 +374,20 @@ export function ProfileCompletion() {
 
         <Actions>
           {!isJoining && step > 1 ? (
-            <Button
-              text={t("agentRegistration.back")}
-              backgroundcolor="var(--color-white)"
-              textColor="var(--color-aubergine)"
-              border="1px solid var(--color-aubergine)"
-              onClick={handleBack}
-              disabled={isSubmitting}
-            />
+            <Button label={t("agentRegistration.back")} onClick={handleBack} disabled={isSubmitting} />
           ) : (
             <div />
           )}
 
           {isJoining || isLastStep ? (
             <Button
-              text={isJoining ? t("agentRegistration.completion.requestToJoin") : t("agentRegistration.submit")}
-              backgroundcolor="var(--color-aubergine)"
-              textColor="var(--color-white)"
+              label={isJoining ? t("agentRegistration.completion.requestToJoin") : t("agentRegistration.submit")}
               onClick={handleSubmit}
               disabled={isSubmitting || tokenMissing}
             />
           ) : (
             <Button
-              text={t("agentRegistration.next")}
-              backgroundcolor="var(--color-aubergine)"
-              textColor="var(--color-white)"
+              label={t("agentRegistration.next")}
               onClick={handleNext}
               disabled={tokenMissing || (step === 1 && (showBanner || plz.blocksSubmit))}
             />

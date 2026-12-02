@@ -2,7 +2,7 @@ import { TFunction } from "i18next";
 import { Option } from "need4deed-sdk";
 import { useMemo } from "react";
 
-import { Button } from "@/components/core/button";
+import { Button } from "@/components/core/buttons";
 import { LanguageLevel, LanguageObject } from "@/types";
 import style from "../index.module.css";
 import { LanguageFieldRow } from "./LanguageFieldRow";
@@ -60,16 +60,7 @@ export function LanguageFields({ languages, onChange, onFocus, t, availableLangu
           availableLanguages={availableLanguages}
         />
       ))}
-      <Button
-        onClick={handleAddLanguage}
-        text={"+ " + t("form.becomeVolunteer.fields.languages.addLanguage")}
-        textFontSize="20px"
-        textFontWeight="400"
-        backgroundcolor="var(--color-white)"
-        textColor="var(--color-midnight)"
-        border="2px solid var(--color-neutral-700)"
-        height="var(--form-input-height)"
-      />
+      <Button onClick={handleAddLanguage} label={"+ " + t("form.becomeVolunteer.fields.languages.addLanguage")} />
     </div>
   );
 }

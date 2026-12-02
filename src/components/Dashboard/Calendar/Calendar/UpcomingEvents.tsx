@@ -1,4 +1,4 @@
-import Button from "@/components/core/button/Button/Button";
+import { Button } from "@/components/core/buttons/Button";
 import { Heading3, Paragraph } from "@/components/styled/text";
 import type { ApiEventN4DGetList } from "need4deed-sdk";
 import { useState } from "react";
@@ -58,14 +58,7 @@ export function UpcomingEvents({
         onPublicationChange={onPublicationChange}
       />
       {!showAll && events.length > INITIAL_EVENT_COUNT && (
-        <Button
-          width="100%"
-          backgroundcolor="var(--color-white)"
-          border="var(--border-width-medium) solid var(--color-aubergine)"
-          textColor="var(--color-aubergine)"
-          text={t("dashboard.calendar.showMoreEvents")}
-          onClick={() => setShowAll(true)}
-        />
+        <Button label={t("dashboard.calendar.showMoreEvents")} onClick={() => setShowAll(true)} />
       )}
     </>
   );

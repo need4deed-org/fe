@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import Button from "@/components/core/button/Button/Button";
 
 export const Review = styled.div`
   --translation-action-height: var(--button-height);
@@ -28,13 +27,23 @@ export const Summary = styled.div`
     align-items: flex-start;
   }
 `;
-export const ReviewButton = styled(Button).attrs({
-  backgroundcolor: "var(--color-white)",
-  border: "var(--border-width-medium) solid var(--color-aubergine)",
-  width: "auto",
-  height: "auto",
-  padding: "10px var(--spacing-24)",
-})`
+export const ReviewButton = styled.button`
+  padding: 10px var(--spacing-24);
+  border: var(--border-width-medium) solid var(--color-aubergine);
+  border-radius: var(--button-border-radius);
+  background-color: var(--color-white);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+  &:hover {
+    background-color: var(--color-orchid-light);
+  }
+  &:disabled {
+    cursor: not-allowed;
+    background-color: var(--color-grey-200);
+    opacity: 0.6;
+  }
   display: inline-flex;
   align-items: center;
   justify-content: center;
