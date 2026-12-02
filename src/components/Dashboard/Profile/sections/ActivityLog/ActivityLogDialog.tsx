@@ -1,7 +1,7 @@
 import { Button } from "@/components/core/button";
 import { DatePickerWithLabel } from "@/components/core/common/DatePicker";
 import { Modal } from "@/components/core/modal";
-import { parseISO } from "date-fns";
+import { format, parseISO } from "date-fns";
 import { de, enUS } from "date-fns/locale";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -9,6 +9,7 @@ import { ApiActivityLogEntry } from "need4deed-sdk";
 import { DialogButtonGroup, DialogForm } from "../shared/styles";
 import { DialogTitle, FieldError, FieldGroup, FieldLabel, HoursInput } from "./styles";
 import { ActivityLogFormData } from "./types";
+import { MAX_HOURS_PER_ENTRY } from "./utils";
 
 type Props = {
   isOpen: boolean;
@@ -16,17 +17,20 @@ type Props = {
   onSave: (data: ActivityLogFormData) => void;
   initialData?: ApiActivityLogEntry;
   isSaving?: boolean;
+  loggedDays?: string[];
 };
+
+const dayKey = (date: Date | string) => (typeof date === "string" ? date.slice(0, 10) : format(date, "yyyy-MM-dd"));
 
 const parseHours = (value: string): number | null => {
   const trimmed = value.trim().replace(",", ".");
   if (trimmed === "") return null;
   const parsed = Number(trimmed);
-  if (!Number.isFinite(parsed) || parsed <= 0) return null;
+  if (!Number.isFinite(parsed) || parsed <= 0 || parsed > MAX_HOURS_PER_ENTRY) return null;
   return parsed;
 };
 
-export function ActivityLogDialog({ isOpen, onClose, onSave, initialData, isSaving = false }: Props) {
+export function ActivityLogDialog({ isOpen, onClose, onSave, initialData, isSaving = false, loggedDays = [] }: Props) {
   const { t, i18n } = useTranslation();
   const locale = i18n.language === "de" ? de : enUS;
 
@@ -36,6 +40,10 @@ export function ActivityLogDialog({ isOpen, onClose, onSave, initialData, isSavi
   const parsedHours = parseHours(hours);
   const isFormValid = !!date && parsedHours !== null;
   const showHoursError = hours.trim() !== "" && parsedHours === null;
+  const isDayLogged =
+    !!date &&
+    loggedDays.includes(dayKey(date)) &&
+    !(initialData && dayKey(String(initialData.date)) === dayKey(date));
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -58,6 +66,7 @@ export function ActivityLogDialog({ isOpen, onClose, onSave, initialData, isSavi
             locale={locale}
             label={t("dashboard.activityLog.datePlaceholder")}
           />
+          {isDayLogged && <FieldError data-testid="day-logged">{t("dashboard.activityLog.dayLogged")}</FieldError>}
         </FieldGroup>
 
         <FieldGroup>

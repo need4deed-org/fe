@@ -116,6 +116,8 @@ export function DatePickerWithLabel({
       setInputError(t("datePicker.invalidDate"));
     } else if (parsedDate.getFullYear() < minYear) {
       setInputError(t("datePicker.beforeMinYear", { year: minYear }));
+    } else if (!allowFuture && startOfDay(parsedDate) > startOfDay(new Date())) {
+      setInputError(t("datePicker.futureDate"));
     } else {
       setInputError(undefined);
       onSelect(parsedDate);

@@ -1487,7 +1487,8 @@
       "deleteEntry": "Eintrag löschen",
       "datePlaceholder": "Datum des Einsatzes",
       "hoursPlaceholder": "z. B. 2,5",
-      "hoursInvalid": "Bitte Stunden größer als 0 eingeben",
+      "hoursInvalid": "Bitte Stunden zwischen 0 und 24 eingeben",
+      "dayLogged": "Für diesen Tag gibt es schon einen Eintrag.",
       "cancel": "Abbrechen",
       "save": "Speichern",
       "emptyState": "Für dieses Match wurden noch keine Stunden erfasst",
@@ -4294,7 +4295,8 @@
   "datePicker": {
     "openCalendar": "Kalender öffnen",
     "invalidDate": "Bitte ein gültiges Datum eingeben (TT.MM.JJJJ).",
-    "beforeMinYear": "Daten vor {{year}} werden nicht unterstützt."
+    "beforeMinYear": "Daten vor {{year}} werden nicht unterstützt.",
+    "futureDate": "Das Datum darf nicht in der Zukunft liegen."
   },
   "eventRegistration": {
     "thanks": "Danke! Du bist angemeldet, bis bald.",

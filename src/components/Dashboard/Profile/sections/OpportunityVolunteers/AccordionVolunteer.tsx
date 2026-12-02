@@ -40,13 +40,21 @@ function AddActivityLogDialog({
   opportunityVolunteerId: number;
   onClose: () => void;
 }) {
-  const { createEntry, isCreating } = useActivityLog(opportunityVolunteerId);
+  const { entries, createEntry, isCreating } = useActivityLog(opportunityVolunteerId);
 
   const handleSave = (data: ActivityLogFormData) => {
     createEntry({ date: data.date, hours: data.hours }, { onSuccess: onClose });
   };
 
-  return <ActivityLogDialog isOpen onClose={onClose} onSave={handleSave} isSaving={isCreating} />;
+  return (
+    <ActivityLogDialog
+      isOpen
+      onClose={onClose}
+      onSave={handleSave}
+      isSaving={isCreating}
+      loggedDays={entries.map((entry) => String(entry.date).slice(0, 10))}
+    />
+  );
 }
 
 export const AccordionVolunteer = ({

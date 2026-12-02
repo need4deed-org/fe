@@ -28,7 +28,7 @@ type Props = {
 };
 
 export function ActivityLog({ opportunityVolunteerId, readOnly = false }: Props) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { isAuthorized } = useAuth();
   const { entries, totalHours, isLoading, createEntry, isCreating, updateEntry, isUpdating, deleteEntry, isDeleting } =
     useActivityLog(opportunityVolunteerId);
@@ -93,7 +93,7 @@ export function ActivityLog({ opportunityVolunteerId, readOnly = false }: Props)
                   data-testid={`activity-log-row-${entry.id}`}
                 >
                   <TableCell $noWrap>{formatDate(entry.date)}</TableCell>
-                  <TableCell>{formatHours(Number(entry.hours))}</TableCell>
+                  <TableCell>{formatHours(Number(entry.hours), i18n.language)}</TableCell>
                   {!readOnly && isAuthorized && (
                     <>
                       <ActionCell>
@@ -124,7 +124,7 @@ export function ActivityLog({ opportunityVolunteerId, readOnly = false }: Props)
           </Table>
           <TotalRow data-testid="activity-log-total">
             <TotalCell>{t("dashboard.activityLog.total")}</TotalCell>
-            <TotalCell>{t("dashboard.activityLog.hoursValue", { hours: formatHours(totalHours) })}</TotalCell>
+            <TotalCell>{t("dashboard.activityLog.hoursValue", { hours: formatHours(totalHours, i18n.language) })}</TotalCell>
             {!readOnly && isAuthorized && (
               <>
                 <TotalSpacer />
@@ -151,6 +151,7 @@ export function ActivityLog({ opportunityVolunteerId, readOnly = false }: Props)
           onSave={handleSave}
           initialData={editingEntry}
           isSaving={isCreating || isUpdating}
+          loggedDays={entries.map((entry) => String(entry.date).slice(0, 10))}
         />
       )}
 
