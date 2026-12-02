@@ -11,7 +11,6 @@ import { UserRole } from "need4deed-sdk";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { validateRACEmail } from "@/components/forms/validators";
 import { validateStep } from "./helpers";
 import { AccountStep } from "./steps/AccountStep";
 import {
@@ -71,13 +70,6 @@ export function AgentRegistration() {
     setIsSubmitting(true);
 
     try {
-      const domainError = await validateRACEmail(formData.email, t("agentRegistration.errors.emailDomainNotAllowed"));
-      if (domainError) {
-        setErrors((prev) => ({ ...prev, email: domainError }));
-        setIsSubmitting(false);
-        return;
-      }
-
       await axios.post(apiPathUser, {
         email: formData.email,
         password: formData.password,
@@ -92,6 +84,10 @@ export function AgentRegistration() {
       document.cookie = PENDING_ROLE_COOKIE;
       setIsSuccess(true);
     } catch (err) {
+      if (axios.isAxiosError(err) && err.response?.data?.error === "InvalidOrganizationEmailError") {
+        setErrors((prev) => ({ ...prev, email: t("agentRegistration.errors.emailDomainNotAllowed") }));
+        return;
+      }
       setSubmitError(getLocalizedErrorMessage(err, t));
     } finally {
       setIsSubmitting(false);

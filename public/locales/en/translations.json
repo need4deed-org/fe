@@ -1497,7 +1497,8 @@
     "profile": {
       "loading": "Loading profile...",
       "notVolProfSetUp": "Your volunteer profile is not set up yet — please complete registration.",
-      "notSetUp": "Your organisation profile is not set up yet — please complete registration.",
+      "notSetUp": "Your organisation profile isn't set up yet.",
+      "finishSetup": "Finish setup",
       "nextNgoProfile": "Next NGO Profile",
       "prevNgoProfile": "Previous NGO Profile",
       "selectNgoProfile": "Choose NGO profile"
@@ -3553,7 +3554,7 @@
     "step": "Step",
     "next": "Next",
     "back": "Back",
-    "submit": "Create account",
+    "submit": "Finish setup",
     "optional": "optional",
     "alreadyUser": "Already registered?",
     "loginLink": "Login to your account",
@@ -3564,7 +3565,7 @@
       },
       "orgInfo": {
         "title": "Your organisation",
-        "description": "Tell us about your accommodation centre."
+        "description": "Tell us about your organisation."
       },
       "address": {
         "title": "Location",
@@ -3572,7 +3573,7 @@
       },
       "services": {
         "title": "Services & languages",
-        "description": "What services do you offer and which languages do residents speak?"
+        "description": "What services do you offer and which languages do the people you support speak?"
       },
       "review": {
         "title": "Review",
@@ -3595,7 +3596,7 @@
       "addressStreet": "Street address",
       "addressPostcode": "Postcode",
       "services": "Services provided",
-      "clientLanguages": "Languages spoken by residents",
+      "clientLanguages": "Languages of the people you support",
       "consent": {
         "header": "I hereby agree to the:",
         "and": "and"
@@ -3605,8 +3606,8 @@
       "passwordTooShort": "Password must be at least 8 characters",
       "passwordMismatch": "Passwords do not match",
       "phoneTooShort": "Phone number must be at least 7 characters",
-      "emailDomainNotAllowed": "Your email domain is not on our approved NGO list. Please use your organisation email address.",
-      "missingToken": "Your registration link is invalid or has expired. Please use the link from your verification email.",
+      "emailDomainNotAllowed": "We don't know this email domain yet. Use your organisation's email address, or write to info@need4deed.org and we'll add your organisation.",
+      "missingToken": "Your registration link is invalid or has expired. Log in to finish setting up.",
       "invalidOrganizationEmail": "Invalid organization email.",
       "operatorListLoading": "The operator list is still loading. Please try again in a moment.",
       "operatorListUnavailable": "The operator list couldn't be loaded. Try again later or leave the field empty."

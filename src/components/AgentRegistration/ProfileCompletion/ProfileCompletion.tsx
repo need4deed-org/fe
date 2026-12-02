@@ -12,12 +12,12 @@ import {
   ApiOptionLists,
 } from "need4deed-sdk";
 import { useCheckPLZ } from "@/hooks/use-check-plz";
-import { useCurrentUser } from "@/hooks/useCurrentUser";
+import { useCurrentUserQuery } from "@/hooks/useCurrentUser";
 import { AgentMembershipStatus, ApiAgentRegister, ApiAgentRegisterNew, ApiAgentRegisterResponse } from "../types";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { validateCompletionStep } from "../helpers";
+import { registerPath, validateCompletionStep } from "../helpers";
 import { ProgressBar } from "../ProgressBar";
 import { AddressStep } from "../steps/AddressStep";
 import { OrgInfoStep } from "../steps/OrgInfoStep";
@@ -71,11 +71,13 @@ export function ProfileCompletion() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [pending, setPending] = useState(false);
   const [submittedRegistration, setSubmittedRegistration] = useState<ApiAgentRegisterStatus | null>(null);
-  const currentUser = useCurrentUser(true);
+  const { data: currentUser, isLoading: isUserLoading } = useCurrentUserQuery(true);
+  const hasAccess = Boolean(token) || Boolean(currentUser);
+  const accessMissing = !hasAccess && !isUserLoading;
   const registrationQuery = useGetQuery<ApiAgentRegisterStatus>({
-    queryKey: ["agent-register-status", token ?? ""],
-    apiPath: `${apiPathAgentRegister}/status?token=${encodeURIComponent(token ?? "")}`,
-    enabled: Boolean(token),
+    queryKey: ["agent-register-status", token ?? "session"],
+    apiPath: registerPath(`${apiPathAgentRegister}/status`, token),
+    enabled: hasAccess,
     staleTime: 0,
     toastOnError: false,
   });
@@ -91,7 +93,7 @@ export function ProfileCompletion() {
     organizations,
     isLoading: isOperatorListLoading,
     isError: isOperatorListError,
-  } = useGetRegistrationOrganizations(token);
+  } = useGetRegistrationOrganizations(token, hasAccess);
   const operatorListState = isOperatorListError ? "error" : isOperatorListLoading ? "loading" : "ready";
   const operatorTitles = organizations.map((organization) => organization.title);
   const operatorId = organizations.find((organization) => organization.title === formData.operator.trim())?.id;
@@ -99,6 +101,7 @@ export function ProfileCompletion() {
   const { matches, selectedAgent, showBanner, selectMatch, dismissMatch } = useAgentAddressLookup(
     formData.addressStreet,
     token,
+    hasAccess,
     (m) => m.title && update({ addressStreet: m.title }),
   );
 
@@ -112,8 +115,8 @@ export function ProfileCompletion() {
   }, []);
 
   useEffect(() => {
-    if (!token) showSubmitError(t("agentRegistration.errors.missingToken"));
-  }, [token, t, showSubmitError]);
+    if (accessMissing) showSubmitError(t("agentRegistration.errors.missingToken"));
+  }, [accessMissing, t, showSubmitError]);
 
   const update = (fields: Partial<ProfileCompletionData>) => {
     setFormData((prev) => ({ ...prev, ...fields }));
@@ -128,7 +131,7 @@ export function ProfileCompletion() {
   };
 
   const submit = async (body: ApiAgentRegister) => {
-    if (!token) {
+    if (!hasAccess) {
       showSubmitError(t("agentRegistration.errors.missingToken"));
       return;
     }
@@ -137,7 +140,7 @@ export function ProfileCompletion() {
     setIsSubmitting(true);
     try {
       const { data } = await axios.post<{ message: string; data: ApiAgentRegisterResponse }>(
-        `${apiPathAgentRegister}?token=${encodeURIComponent(token)}`,
+        registerPath(apiPathAgentRegister, token),
         body,
       );
       const status = data?.data?.membershipStatus;
@@ -244,8 +247,8 @@ export function ProfileCompletion() {
     );
   }
 
-  if (!token || registrationQuery.isLoading || registrationQuery.isError || !registration) {
-    const error = !token
+  if (!hasAccess || registrationQuery.isLoading || registrationQuery.isError || !registration) {
+    const error = accessMissing
       ? t("agentRegistration.errors.missingToken")
       : registrationQuery.isError
         ? axios.isAxiosError(registrationQuery.error) && registrationQuery.error.response?.status === 401
@@ -267,7 +270,7 @@ export function ProfileCompletion() {
 
   const isJoining = !!selectedAgent;
   const isLastStep = step === TOTAL_COMPLETION_STEPS;
-  const tokenMissing = !token;
+  const tokenMissing = !hasAccess;
 
   return (
     <Wrapper>
@@ -275,7 +278,7 @@ export function ProfileCompletion() {
         <PageTitle>{t("agentRegistration.completion.title")}</PageTitle>
         <PageSubtitle>{t("agentRegistration.completion.subtitle")}</PageSubtitle>
 
-        {!tokenMissing && !submitError && (
+        {!!token && !submitError && (
           <MatchBanner $matched role="status">
             <CheckMark>✓</CheckMark>
             <span>{t("agentRegistration.completion.emailConfirmed")}</span>

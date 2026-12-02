@@ -1508,7 +1508,8 @@
     },
     "profile": {
       "loading": "Profil wird geladen...",
-      "notSetUp": "Ihr Organisationsprofil ist noch nicht eingerichtet — bitte schließen Sie die Registrierung ab.",
+      "notSetUp": "Dein Organisationsprofil ist noch nicht fertig eingerichtet.",
+      "finishSetup": "Einrichtung abschließen",
       "notVolProfSetUp": "Ihr Ehrenamtsprofil ist noch nicht eingerichtet — bitte schließen Sie die Registrierung ab.",
       "nextNgoProfile": "Nächstes NGO-Profil",
       "prevNgoProfile": "Vorheriges NGO-Profil",
@@ -3892,35 +3893,35 @@
     "other": "Andere"
   },
   "agentRegistration": {
-    "title": "Ihre Organisation registrieren",
-    "subtitle": "Erstellen Sie ein Konto, um sich mit Ehrenamtlichen in Berlin zu vernetzen.",
+    "title": "Deine Organisation registrieren",
+    "subtitle": "Erstell ein Konto, um Ehrenamtliche in Berlin zu finden.",
     "step": "Schritt",
     "next": "Weiter",
     "back": "Zurück",
-    "submit": "Konto erstellen",
+    "submit": "Einrichtung abschließen",
     "optional": "optional",
     "alreadyUser": "Bereits registriert?",
-    "loginLink": "In Ihrem Konto anmelden",
+    "loginLink": "Anmelden",
     "steps": {
       "account": {
-        "title": "Ihr Konto",
-        "description": "Geben Sie Ihre persönlichen Daten ein, um ein Login zu erstellen."
+        "title": "Dein Konto",
+        "description": "Gib Deine Daten ein, um ein Login zu erstellen."
       },
       "orgInfo": {
-        "title": "Ihre Organisation",
-        "description": "Erzählen Sie uns von Ihrer Unterkunft."
+        "title": "Deine Organisation",
+        "description": "Erzähl uns von Deiner Organisation."
       },
       "address": {
         "title": "Standort",
-        "description": "Wo befindet sich Ihre Einrichtung?"
+        "description": "Wo ist Deine Einrichtung?"
       },
       "services": {
         "title": "Leistungen & Sprachen",
-        "description": "Welche Leistungen bieten Sie an und welche Sprachen sprechen die Bewohnenden?"
+        "description": "Welche Leistungen bietest Du an und welche Sprachen sprechen die Menschen, die Du unterstützt?"
       },
       "review": {
         "title": "Überprüfung",
-        "description": "Bitte überprüfen Sie Ihre Angaben vor dem Absenden."
+        "description": "Bitte prüf Deine Angaben vor dem Absenden."
       }
     },
     "fields": {
@@ -3933,13 +3934,13 @@
       "organizationName": "Einrichtung (GU/Projekt)",
       "organizationType": "Art der Organisation",
       "selectOrganizationType": "Typ auswählen…",
-      "about": "Über Ihre Einrichtung",
-      "aboutPlaceholder": "Beschreiben Sie kurz Ihre Einrichtung und die angebotene Unterstützung.",
+      "about": "Über Deine Einrichtung",
+      "aboutPlaceholder": "Beschreib kurz Deine Einrichtung und die Unterstützung, die Du anbietest.",
       "website": "Website",
       "addressStreet": "Straße und Hausnummer",
       "addressPostcode": "Postleitzahl",
       "services": "Angebotene Leistungen",
-      "clientLanguages": "Von Bewohnenden gesprochene Sprachen",
+      "clientLanguages": "Sprachen der Menschen, die Du unterstützt",
       "consent": {
         "header": "Hiermit stimme ich zu:",
         "and": "und"
@@ -3949,26 +3950,26 @@
       "passwordTooShort": "Das Passwort muss mindestens 8 Zeichen lang sein",
       "passwordMismatch": "Die Passwörter stimmen nicht überein",
       "phoneTooShort": "Die Telefonnummer muss mindestens 7 Zeichen lang sein",
-      "emailDomainNotAllowed": "Ihre E-Mail-Domain ist nicht auf unserer genehmigten NGO-Liste. Bitte verwenden Sie die E-Mail-Adresse Ihrer Organisation.",
-      "missingToken": "Dein Registrierungslink ist ungültig oder abgelaufen. Bitte verwende den Link aus deiner Bestätigungs-E-Mail.",
+      "emailDomainNotAllowed": "Diese E-Mail-Domain kennen wir noch nicht. Nutz die E-Mail-Adresse Deiner Organisation oder schreib uns an info@need4deed.org, dann schalten wir Deine Organisation frei.",
+      "missingToken": "Dein Registrierungslink ist ungültig oder abgelaufen. Melde Dich an, um die Einrichtung abzuschließen.",
       "invalidOrganizationEmail": "Es wurde eine ungültige Organisations-E-Mail-Adresse angegeben.",
       "operatorListLoading": "Die Liste der Träger wird noch geladen. Bitte gleich noch einmal versuchen.",
       "operatorListUnavailable": "Die Liste der Träger konnte nicht geladen werden. Bitte später erneut versuchen oder das Feld leer lassen."
     },
     "success": {
       "title": "Registrierung erfolgreich!",
-      "description": "Ihr Konto wurde erstellt. Sie werden in Kürze zur Anmeldeseite weitergeleitet."
+      "description": "Dein Konto wurde erstellt. Du wirst gleich zur Anmeldung weitergeleitet."
     },
     "checkEmail": {
-      "title": "Prüfen Sie Ihre E-Mail",
-      "description": "Wir haben einen Bestätigungslink an Ihre E-Mail-Adresse gesendet. Klicken Sie darauf, um die Einrichtung Ihres Kontos fortzusetzen."
+      "title": "Prüf Deine E-Mails",
+      "description": "Wir haben Dir einen Bestätigungslink geschickt. Klick darauf, um Dein Konto einzurichten."
     },
     "completion": {
       "title": "Konto-Einrichtung abschließen",
-      "subtitle": "Erzählen Sie uns von Ihrer Organisation.",
-      "emailConfirmed": "E-Mail bestätigt. Jetzt nur noch Ihre Organisation vervollständigen.",
-      "matchesFound_one": "Wir haben {{count}} Organisation gefunden, die zu dieser Adresse passt. Wählen Sie Ihre aus oder erstellen Sie eine neue.",
-      "matchesFound_other": "Wir haben {{count}} Organisationen gefunden, die zu dieser Adresse passen. Wählen Sie Ihre aus oder erstellen Sie eine neue.",
+      "subtitle": "Erzähl uns von Deiner Organisation.",
+      "emailConfirmed": "E-Mail bestätigt. Jetzt nur noch Deine Organisation vervollständigen.",
+      "matchesFound_one": "Wir haben {{count}} Organisation gefunden, die zu dieser Adresse passt. Wähl Deine aus oder erstell eine neue.",
+      "matchesFound_other": "Wir haben {{count}} Organisationen gefunden, die zu dieser Adresse passen. Wähl Deine aus oder erstell eine neue.",
       "skip": "Manuell eingeben",
       "addressTaken": "An dieser Adresse ist bereits eine Organisation registriert.",
       "addressTakenNamed": "An dieser Adresse ist bereits „{{name}}“ registriert.",
@@ -3980,19 +3981,19 @@
       "joiningOrg": "Du beantragst den Beitritt zu {{name}}.",
       "joiningUnnamedOrg": "Du beantragst den Beitritt zu der Organisation, die an dieser Adresse registriert ist.",
       "unnamedMatch": "Eine an dieser Adresse registrierte Organisation",
-      "joinDescription": "Wenn deine Arbeits-E-Mail zu dieser Organisation passt, erhältst du sofort Zugriff; andernfalls prüft ein Administrator deine Anfrage.",
+      "joinDescription": "Wenn Deine Arbeits-E-Mail zu dieser Organisation passt, erhältst Du sofort Zugriff; andernfalls prüft ein Administrator Deine Anfrage.",
       "createInstead": "Andere Organisation erstellen"
     },
     "completed": {
-      "title": "Ihre Registrierung ist bereits abgeschlossen",
-      "description": "Sie müssen Ihre Organisation nicht erneut registrieren.",
-      "namedDescription": "Ihre Registrierung für {{name}} ist bereits abgeschlossen.",
-      "continue": "Weiter zu Ihrem Konto",
-      "checking": "Ihre Registrierung wird geprüft…"
+      "title": "Deine Registrierung ist bereits abgeschlossen",
+      "description": "Du musst Deine Organisation nicht noch einmal registrieren.",
+      "namedDescription": "Deine Registrierung für {{name}} ist bereits abgeschlossen.",
+      "continue": "Weiter zu Deinem Konto",
+      "checking": "Deine Registrierung wird geprüft…"
     },
     "pending": {
       "title": "Beitrittsanfrage gesendet",
-      "description": "Ein Administrator prüft deine Anfrage, dieser Organisation beizutreten. Nach der Freigabe erhältst du Zugriff."
+      "description": "Ein Administrator prüft Deine Anfrage, dieser Organisation beizutreten. Nach der Freigabe erhältst Du Zugriff."
     }
   },
   "volunteerRegistration": {

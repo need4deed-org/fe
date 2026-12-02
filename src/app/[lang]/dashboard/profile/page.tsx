@@ -1,11 +1,15 @@
 "use client";
 import CenteredWrapper from "@/components/core/common/CenteredWrapper";
+import { Button } from "@/components/core/button";
 import { MultipleProfilesController } from "@/components/Dashboard/Profile/MultipleProfilesController";
 import ProfileLayout from "@/components/Dashboard/Profile/ProfileLayout";
 import { DashboardLayout } from "@/components/Layout";
 import { Paragraph } from "@/components/styled/text";
 import { useGetCurrentAgent } from "@/hooks/useGetCurrentAgent";
+import { useRouteLang } from "@/hooks/use-route-lang";
+import { localizedPath } from "@/utils/helpers";
 import { UserRole } from "need4deed-sdk";
+import { useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 
@@ -30,6 +34,21 @@ const ProfileState = ({ children }: { children: React.ReactNode }) => (
   </DashboardLayout>
 );
 
+const AgentNotSetUp = () => {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const lang = useRouteLang();
+  return (
+    <ProfileState>
+      <Paragraph>{t("dashboard.profile.notSetUp")}</Paragraph>
+      <Button
+        text={t("dashboard.profile.finishSetup")}
+        onClick={() => router.push(localizedPath(lang, "/register/agent/complete"))}
+      />
+    </ProfileState>
+  );
+};
+
 export default function DashboardProfilePage() {
   const { t } = useTranslation();
   const { agentId, agentIds, traegerId, volunteerId, userRole, isLoading } = useGetCurrentAgent();
@@ -51,7 +70,9 @@ export default function DashboardProfilePage() {
   }
 
   if (!agentId && agentIds.length === 0 && !volunteerId) {
-    return (
+    return userRole === UserRole.AGENT ? (
+      <AgentNotSetUp />
+    ) : (
       <ProfileState>
         <Paragraph>{t("dashboard.profile.notSetUp")}</Paragraph>
       </ProfileState>
