@@ -18,6 +18,7 @@ export const Navigation = () => {
     <Background>
       <MenuToggleWrapper>
         <IconButton
+          color="blue"
           aria={{
             label: t("website.header.openMenu"),
             expanded: menuOpen,
