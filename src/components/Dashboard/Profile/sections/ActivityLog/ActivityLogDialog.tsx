@@ -41,9 +41,7 @@ export function ActivityLogDialog({ isOpen, onClose, onSave, initialData, isSavi
   const isFormValid = !!date && parsedHours !== null;
   const showHoursError = hours.trim() !== "" && parsedHours === null;
   const isDayLogged =
-    !!date &&
-    loggedDays.includes(dayKey(date)) &&
-    !(initialData && dayKey(String(initialData.date)) === dayKey(date));
+    !!date && loggedDays.includes(dayKey(date)) && !(initialData && dayKey(String(initialData.date)) === dayKey(date));
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

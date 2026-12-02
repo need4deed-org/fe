@@ -124,7 +124,9 @@ export function ActivityLog({ opportunityVolunteerId, readOnly = false }: Props)
           </Table>
           <TotalRow data-testid="activity-log-total">
             <TotalCell>{t("dashboard.activityLog.total")}</TotalCell>
-            <TotalCell>{t("dashboard.activityLog.hoursValue", { hours: formatHours(totalHours, i18n.language) })}</TotalCell>
+            <TotalCell>
+              {t("dashboard.activityLog.hoursValue", { hours: formatHours(totalHours, i18n.language) })}
+            </TotalCell>
             {!readOnly && isAuthorized && (
               <>
                 <TotalSpacer />
