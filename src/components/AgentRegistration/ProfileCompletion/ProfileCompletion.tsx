@@ -92,7 +92,8 @@ export function ProfileCompletion() {
   });
   const domainOptions = domainQuery.data;
   const [createNew, setCreateNew] = useState(false);
-  const showDomainChoice = !createNew && (domainOptions?.agents.length ?? 0) > 0;
+  const showDomainChoice =
+    !createNew && ((domainOptions?.agents.length ?? 0) > 0 || (domainOptions?.organizations.length ?? 0) > 0);
   const [conflict, setConflict] = useState<ApiAgentAddressConflict | null>(null);
   const errorBannerRef = useRef<HTMLDivElement>(null);
 
