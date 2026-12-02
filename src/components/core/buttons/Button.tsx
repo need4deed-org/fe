@@ -70,7 +70,7 @@ const StyledButton = styled.button<{ $color: Color; $inline: boolean }>`
         ? "var(--medium-lavender)"
         : $color === "mint"
           ? "var(--medium-mint)"
-          : "var(--medium-blue"};
+          : "var(--medium-blue)"};
   }
 
   &:disabled {
@@ -79,7 +79,7 @@ const StyledButton = styled.button<{ $color: Color; $inline: boolean }>`
         ? "var(--medium-lavender)"
         : $color === "mint"
           ? "var(--medium-mint)"
-          : "var(--medium-blue"};
+          : "var(--medium-blue)"};
     color: ${({ $color }) =>
       $color === "lavender" ? "var(--misty-lavender)" : $color === "mint" ? "var(--misty-blue)" : "var(--misty-blue)"};
   }
