@@ -5,6 +5,7 @@ export const AgentsContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: var(--dashboard-volunteers-container-gap);
+  padding: var(--large-spacing);
 `;
 
 export const ContentRow = styled.div`
@@ -28,7 +29,7 @@ export const AgentCardListContainer = styled.div`
 
 export const Card = styled(BaseCard)<{ $cursor?: string }>`
   background-color: var(--color-orchid-subtle);
-  width: var(--dashboard-agents-card-width);
+  width: min(100%, var(--dashboard-agents-card-width));
   height: var(--dashboard-agents-card-height);
   gap: var(--dashboard-agents-card-gap);
   padding: var(--dashboard-agents-card-padding);
@@ -60,15 +61,19 @@ export const DistrictDiv = styled.div`
   gap: var(--dashboard-agents-card-status-tags-div-gap);
 `;
 
-export const CardHeader = styled.div`
+export const CardHeader = styled.div<{ $directory?: boolean }>`
   display: flex;
   justify-content: space-between;
-  height: var(--agent-profile-section-card-header-height);
+  min-height: var(--agent-profile-section-card-header-height);
+  padding-block: ${({ $directory }) => ($directory ? "var(--spacing-8)" : "0")};
 `;
 
 export const CardHeaderInfo = styled.div`
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  min-width: 0;
+  overflow-wrap: anywhere;
   gap: var(--agent-profile-section-card-header-info-gap);
 `;
 

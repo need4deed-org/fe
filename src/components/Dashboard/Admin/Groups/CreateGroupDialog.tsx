@@ -2,7 +2,7 @@
 
 import { ErrorMessage, FormInput } from "@/components/core/common";
 import { ConfirmationDialog } from "@/components/core/common/ConfirmationDialog";
-import { AgentPicker } from "@/components/Dashboard/Admin/NgoVolunteers/AgentPicker";
+import { AgentPicker } from "@/components/Dashboard/Home/NgoVolunteers/AgentPicker";
 import { Paragraph } from "@/components/styled/text";
 import { useCreateGroup } from "@/hooks/useAdminGroups";
 import { AgentOption } from "@/hooks/useAgentSearch";

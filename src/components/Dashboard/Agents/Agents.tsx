@@ -1,7 +1,6 @@
 "use client";
-
+import { ROUTES } from "@/constants/routes";
 import { PlusIcon } from "@phosphor-icons/react";
-import { DashboardLayout } from "@/components/Layout";
 import { AgentListController } from "./AgentListController";
 import { CreateAgentDialog } from "./CreateAgentDialog/CreateAgentDialog";
 import { PendingMemberships } from "./PendingMemberships";
@@ -17,11 +16,10 @@ import { apiPathOption, questionMark, ScreenTypes } from "@/config/constants";
 import { AgentCardsFilter } from "./Filters/types";
 import { createSelectedAgentFiltersAsFlatArray } from "./Filters/helpers";
 import { defaultAgentCardsFilter } from "./Filters/constants";
-import { getClearFilter, getClearSingleFilter } from "../common/CardsFilter/helpers";
+import { createViewFilterParams, getClearFilter, getClearSingleFilter } from "../common/CardsFilter/helpers";
 import { withOptionFilters } from "../common/CardsFilter/selectionFilters";
 import { agentFilterConfigs } from "./Filters/config";
 import { deserializeAgentFilters, serializeAgentFilters } from "./helpers";
-import Filters from "../common/CardsFilter/Filters";
 import FiltersContent from "./Filters/FiltersContent";
 import { ViewMode } from "../common/types";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
@@ -29,6 +27,8 @@ import { useGetOpportunity } from "@/hooks/useGetOpportunity";
 import { useTransferOpportunityToAgent } from "@/hooks/useTransferOpportunityToAgent";
 import { ConfirmationDialog } from "@/components/core/common/ConfirmationDialog";
 import { useScreenType } from "@/context/DeviceContext";
+import { LinkButton } from "@/components/fields/LinkButton";
+import styled from "styled-components";
 
 export const Agents = () => {
   const user = useCurrentUser(true);
@@ -36,7 +36,6 @@ export const Agents = () => {
   const screenType = useScreenType();
   const canCreateAgent = user?.role === UserRole.COORDINATOR || user?.role === UserRole.ADMIN;
   const { t, i18n } = useTranslation();
-  const [isFiltersOpen, setIsFiltersOpen] = useState(false);
   const [isCreateAgentOpen, setIsCreateAgentOpen] = useState(false);
   const [sortOrder, setSortOrder] = useState(SortOrder.NewToOld);
   const [numOfAgents, setNumOfAgents] = useState(0);
@@ -52,7 +51,7 @@ export const Agents = () => {
 
   const { mutate: transferMutate } = useTransferOpportunityToAgent(Number(transferOpportunityId), () => {
     setAgentToTransferTo(undefined);
-    router.push(`/${i18n.language}/dashboard/opportunities/${transferOpportunityId}`);
+    if (transferOpportunityId) router.push(ROUTES.opportunityDetail(i18n.language, Number(transferOpportunityId)));
   });
 
   const handleTransferConfirm = () => {
@@ -73,12 +72,10 @@ export const Agents = () => {
   const selectedTabIndex = foundIndex === -1 ? defaultTabIndex : foundIndex;
   const viewMode = VIEW_MODE_BY_TAB[selectedTabIndex] ?? ViewMode.CARDS;
 
-  const handleTabChange = (index: number) => {
+  const handleTabChange = (index: number, searchInput?: string) => {
     const targetViewMode = VIEW_MODE_BY_TAB[index] ?? ViewMode.CARDS;
 
-    const params = new URLSearchParams(searchParams.toString());
-    params.delete("page");
-    params.set("view", targetViewMode);
+    const params = createViewFilterParams(searchParams, targetViewMode, searchInput);
 
     router.push(pathname + questionMark + params.toString());
   };
@@ -106,14 +103,14 @@ export const Agents = () => {
   };
 
   const handleClearAllFilters = () => {
-    const cleared = getClearFilter<AgentCardsFilter>(cardsFilter);
+    const cleared = { ...getClearFilter(cardsFilter), search: cardsFilter.search };
     setCardsFilter(cleared);
     router.push(pathname + questionMark + serializeAgentFilters(cleared, searchParams));
   };
 
   const handleCancelTransfer = () => {
     setAgentToTransferTo(undefined);
-    router.push(`/${i18n.language}/dashboard/opportunities/${transferOpportunityId}`);
+    if (transferOpportunityId) router.push(ROUTES.opportunityDetail(i18n.language, Number(transferOpportunityId)));
   };
 
   useEffect(() => {
@@ -127,9 +124,20 @@ export const Agents = () => {
   }, [apiFilterOptions, searchParams]);
 
   const activeFilters = createSelectedAgentFiltersAsFlatArray(cardsFilter, setCardsFilter, t);
+
   return (
-    <DashboardLayout>
+    <>
       <AgentsContainer data-testid="agents-container">
+        {user && (
+          <ButtonContainer>
+            {[UserRole.COORDINATOR, UserRole.ADMIN].includes(user.role) && (
+              <LinkButton href={ROUTES.domains(i18n.language)} inline label={t("dashboard.agents.trustedDomains")} />
+            )}
+            {[UserRole.COORDINATOR, UserRole.ADMIN].includes(user.role) && (
+              <LinkButton inline href={ROUTES.ngoVolunteers(i18n.language)} label={t("dashboard.home.ngoVolunteers")} />
+            )}
+          </ButtonContainer>
+        )}
         <CardsHeader
           header={
             transferOpportunityId
@@ -137,11 +145,12 @@ export const Agents = () => {
               : t("dashboard.agents.agents")
           }
           resultCounter={numOfAgents}
-          resultText={t("dashboard.home.sidebar.racs")}
+          resultText={t("dashboard.home.sidebar.organizations")}
           tabs={tabs}
           selectedTabIndex={selectedTabIndex}
           setSelectedTabIndex={handleTabChange}
-          setIsFiltersOpen={setIsFiltersOpen}
+          showSort={viewMode !== ViewMode.MAP}
+          filtersContent={<FiltersContent setFilter={handleFilterUpdate} filter={cardsFilter} viewMode={viewMode} />}
           onSearchInputChange={handleSearchInputChange}
           searchValue={cardsFilter.search}
           searchPlaceholder={t("dashboard.agents.card.search")}
@@ -173,11 +182,6 @@ export const Agents = () => {
             viewMode={viewMode}
             onSelect={transferOpportunityId ? setAgentToTransferTo : undefined}
           />
-          <Filters
-            isFiltersOpen={isFiltersOpen}
-            setIsFiltersOpen={setIsFiltersOpen}
-            filtersContent={<FiltersContent setFilter={handleFilterUpdate} filter={cardsFilter} viewMode={viewMode} />}
-          />
         </ContentRow>
       </AgentsContainer>
       {agentToTransferTo && (
@@ -193,6 +197,13 @@ export const Agents = () => {
         />
       )}
       {canCreateAgent && <CreateAgentDialog isOpen={isCreateAgentOpen} onClose={() => setIsCreateAgentOpen(false)} />}
-    </DashboardLayout>
+    </>
   );
 };
+
+const ButtonContainer = styled.div`
+  display: -webkit-flex;
+  display: flex;
+  gap: var(--small-spacing);
+  flex-wrap: wrap;
+`;

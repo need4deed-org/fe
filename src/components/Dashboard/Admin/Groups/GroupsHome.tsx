@@ -14,7 +14,7 @@ import {
 import { ActionButtonWithTooltip } from "@/components/Dashboard/common/ActionButtonWithTooltip";
 import { DashboardListLoading } from "@/components/Dashboard/common/DashboardListLoading";
 import { Paragraph } from "@/components/styled/text";
-import { DashboardRoutes } from "@/config/constants";
+import { ROUTES } from "@/constants/routes";
 import { useAdminGroups, useRemoveGroup } from "@/hooks/useAdminGroups";
 import { useAuth } from "@/hooks/useAuth";
 import { PencilSimpleIcon, TrashIcon } from "@phosphor-icons/react";
@@ -39,7 +39,7 @@ export function GroupsHome() {
 
   useEffect(() => {
     if (isUserLoaded && !isAdmin) {
-      router.replace(`/${i18n.language}${DashboardRoutes.Admin}`);
+      router.replace(ROUTES.dashboard(i18n.language));
     }
   }, [isUserLoaded, isAdmin, router, i18n.language]);
 
@@ -57,7 +57,7 @@ export function GroupsHome() {
         <Paragraph>{t("dashboard.admin.groups.helper")}</Paragraph>
         <Button
           text={t("dashboard.admin.groups.create")}
-          width="auto"
+          width="355px"
           onClick={() => setIsCreateOpen(true)}
           disabled={isLoading || isError}
         />

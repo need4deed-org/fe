@@ -1,10 +1,14 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { UserRole } from "need4deed-sdk";
 import { loadModule } from "./helpers/load-module.mjs";
+
+const packageRequire = createRequire(import.meta.url);
+const { NextRequest } = packageRequire("next/server");
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const translations = (lng) =>
@@ -21,18 +25,15 @@ const {
   getCreateGroupErrorKey,
 } = loadModule("src/components/Dashboard/Admin/Groups/helpers.ts");
 
-const { DashboardRoutes } = loadModule("src/config/constants.ts");
+const { ROUTES } = loadModule("src/constants/routes.ts");
 
-const styledProxy = new Proxy(() => () => null, {
-  get: () => () => null,
-});
+const iconProxy = new Proxy({}, { get: () => () => null });
 
-const { getAdminNavItems } = loadModule("src/components/Dashboard/Admin/AdminNav.tsx", {
-  "@/hooks/useAuth": { useAuth: () => ({ isAdmin: false }) },
-  "next/link": { default: () => null },
-  "next/navigation": { usePathname: () => "" },
-  "react-i18next": { useTranslation: () => ({ t: (k) => k, i18n: { language: "en" } }) },
-  "styled-components": { default: styledProxy },
+const { useAppNavigation } = loadModule("src/hooks/useAppNavigation.ts", {
+  react: { useMemo: (fn) => fn() },
+  "@phosphor-icons/react": iconProxy,
+  "@/components/navigation/AppNavigation/Sidebar/Navigation/NotificationBadge": { NotificationBadge: () => null },
+  "./useLogout": { useLogout: () => ({ mutate: () => {} }) },
 });
 
 const { middleware } = loadModule("src/middleware.ts");
@@ -44,22 +45,8 @@ const makeJwt = (payload) => {
 };
 
 const makeRequest = (pathname, role) => {
-  const url = new URL(`https://app.need4deed.org${pathname}`);
-  const cookies = new Map();
-  if (role) cookies.set("refresh", { value: makeJwt({ id: 1, role }) });
-
-  return {
-    nextUrl: {
-      pathname: url.pathname,
-      search: url.search,
-      clone() {
-        return new URL(url.toString());
-      },
-    },
-    cookies: {
-      get: (name) => cookies.get(name),
-    },
-  };
+  const headers = role ? { cookie: `refresh=${makeJwt({ id: 1, role })}` } : {};
+  return new NextRequest(`https://app.need4deed.org${pathname}`, { headers });
 };
 
 test("isValidGroupTitle rejects blank or overly long titles", () => {
@@ -185,29 +172,40 @@ test("getCreateGroupErrorKey maps backend 409 conflicts and orphanage 400 errors
   assert.equal(getCreateGroupErrorKey(new Error("boom")), undefined);
 });
 
-test("AdminNav places Groups next to Accounts and shows it only to admins", () => {
-  const adminRoutes = getAdminNavItems(true).map(({ route }) => route);
-  const coordinatorRoutes = getAdminNavItems(false).map(({ route }) => route);
+test("useAppNavigation places Groups next to Accounts and shows it only to admins", () => {
+  const routesFor = (role) =>
+    useAppNavigation({ t: (k) => k, language: "en", user: { role } }).main.map(({ route }) => route);
 
-  const accountsIndex = adminRoutes.indexOf(DashboardRoutes.AdminAccounts);
-  const groupsIndex = adminRoutes.indexOf(DashboardRoutes.AdminGroups);
+  const adminRoutes = routesFor(UserRole.ADMIN);
+  const accountsIndex = adminRoutes.indexOf(ROUTES.accounts("en"));
+  const groupsIndex = adminRoutes.indexOf(ROUTES.groups("en"));
   assert.ok(accountsIndex >= 0);
   assert.equal(groupsIndex, accountsIndex + 1);
-  assert.equal(coordinatorRoutes.includes(DashboardRoutes.AdminGroups), false);
+
+  for (const role of [UserRole.COORDINATOR, UserRole.AGENT, UserRole.VOLUNTEER]) {
+    assert.equal(routesFor(role).includes(ROUTES.groups("en")), false, `unexpected for ${role}`);
+  }
 });
 
-test("middleware restricts /dashboard/admin/groups to ADMIN only", () => {
-  const adminRes = middleware(makeRequest("/en/dashboard/admin/groups", UserRole.ADMIN));
+test("middleware restricts /groups to ADMIN only", () => {
+  const adminRes = middleware(makeRequest("/en/groups", UserRole.ADMIN));
+  assert.equal(adminRes.status, 200);
   assert.equal(adminRes.headers.get("location"), null);
 
-  const coordRes = middleware(makeRequest("/en/dashboard/admin/groups", UserRole.COORDINATOR));
-  assert.equal(coordRes.headers.get("location"), "https://app.need4deed.org/en/dashboard/admin");
+  const coordRes = middleware(makeRequest("/en/groups", UserRole.COORDINATOR));
+  assert.equal(coordRes.headers.get("location"), "https://app.need4deed.org/en/dashboard");
 
-  const agentRes = middleware(makeRequest("/de/dashboard/admin/groups", UserRole.AGENT));
+  const agentRes = middleware(makeRequest("/de/groups", UserRole.AGENT));
   assert.equal(agentRes.headers.get("location"), "https://app.need4deed.org/de/dashboard");
 
-  const anonRes = middleware(makeRequest("/en/dashboard/admin/groups"));
+  const volunteerRes = middleware(makeRequest("/en/groups", UserRole.VOLUNTEER));
+  assert.equal(volunteerRes.headers.get("location"), "https://app.need4deed.org/en/dashboard");
+
+  const anonRes = middleware(makeRequest("/en/groups"));
   assert.equal(anonRes.headers.get("location"), "https://app.need4deed.org/en/login");
+
+  const unprefixedCoordRes = middleware(makeRequest("/groups", UserRole.COORDINATOR));
+  assert.equal(unprefixedCoordRes.headers.get("location"), "https://app.need4deed.org/en/dashboard");
 });
 
 const collectLeafKeys = (obj, prefix = "") => {
@@ -227,8 +225,8 @@ test("all admin groups translation keys exist in en and de and removeMessage war
   const en = translations("en");
   const de = translations("de");
 
-  assert.equal(typeof lookup(en, "dashboard.admin.nav.groups"), "string");
-  assert.equal(typeof lookup(de, "dashboard.admin.nav.groups"), "string");
+  assert.equal(typeof lookup(en, "dashboard.home.sidebar.groups"), "string");
+  assert.equal(typeof lookup(de, "dashboard.home.sidebar.groups"), "string");
 
   const enKeys = collectLeafKeys(lookup(en, "dashboard.admin.groups"), "dashboard.admin.groups").sort();
   const deKeys = collectLeafKeys(lookup(de, "dashboard.admin.groups"), "dashboard.admin.groups").sort();
