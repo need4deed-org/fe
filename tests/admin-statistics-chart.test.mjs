@@ -3,7 +3,7 @@ import test from "node:test";
 import { StatisticsGranularity, StatisticsGroupBy } from "need4deed-sdk";
 import { loadModule } from "./helpers/load-module.mjs";
 
-const { buildChartData } = loadModule("src/components/Dashboard/Admin/Statistics/helpers.ts");
+const { buildChartData } = loadModule("src/components/Dashboard/Home/Statistics/helpers.ts");
 
 const groups = Array.from({ length: 10 }, (_, index) => ({
   key: String(index + 1),

@@ -1,3 +1,4 @@
+import { ROUTES } from "@/constants/routes";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import i18next from "i18next";
 import { UserRole } from "need4deed-sdk";
@@ -22,7 +23,7 @@ export function LoginController() {
   const user = useCurrentUser(isLoggedIn);
   useEffect(() => {
     if (!(user && "role" in user)) return;
-    router.push(user.role !== UserRole.USER ? `/${language}/dashboard` : `/${language}`);
+    router.push(user.role !== UserRole.USER ? ROUTES.dashboard(language) : ROUTES.home(language));
   }, [user, language, router]);
 
   return (

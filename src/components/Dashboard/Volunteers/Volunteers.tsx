@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
-import { DashboardLayout } from "@/components/Layout";
 import {
   apiPathAgent,
   apiPathOption,
@@ -288,16 +287,11 @@ export function Volunteers() {
   const activeFilters = createSelectedFilterItemsAsFlatArray(cardsFilter, handleFilterUpdate, t);
 
   if (isUserLoading) {
-    return (
-      <DashboardLayout>
-        <DashboardListLoading />
-      </DashboardLayout>
-    );
+    return <DashboardListLoading />;
   }
 
   if (isUserError || !user) {
     return (
-      <DashboardLayout>
         <VolunteersContainer role="alert">
           <ErrorMessage message={t("message.errorGeneric")} />
           <Button
@@ -305,12 +299,10 @@ export function Volunteers() {
             onClick={() => queryClient.invalidateQueries({ queryKey: USER_QUERY_KEY })}
           />
         </VolunteersContainer>
-      </DashboardLayout>
     );
   }
 
   return (
-    <DashboardLayout>
       <VolunteersContainer>
         <CardsHeader
           header={t("dashboard.volunteers.volunteers")}
@@ -374,7 +366,6 @@ export function Volunteers() {
           />
         </ContentRow>
       </VolunteersContainer>
-    </DashboardLayout>
   );
 }
 
@@ -384,6 +375,7 @@ const VolunteersContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: var(--dashboard-volunteers-container-gap);
+  padding: var(--large-spacing);
 `;
 
 const ContentRow = styled.div`
