@@ -11,7 +11,7 @@ const translations = (lng) =>
   JSON.parse(fs.readFileSync(path.join(root, "public/locales", lng, "translations.json"), "utf8"));
 const lookup = (dict, key) => key.split(".").reduce((node, part) => node?.[part], dict);
 
-const { METRIC_OPTIONS } = loadModule("src/components/Dashboard/Admin/Statistics/metrics.ts");
+const { GROUP_BY_LABEL_KEYS, METRIC_OPTIONS } = loadModule("src/components/Dashboard/Admin/Statistics/metrics.ts");
 
 test("the picker offers every metric except the legacy requests alias", () => {
   const offered = METRIC_OPTIONS.map(({ metric }) => metric).sort();
@@ -31,7 +31,30 @@ test("every metric label and note exists in en and de", () => {
   }
 });
 
+const metricsWithNote = (noteKey) =>
+  METRIC_OPTIONS.filter((option) => option.noteKey === noteKey)
+    .map(({ metric }) => metric)
+    .sort();
+
 test("month-end snapshot metrics carry the snapshot note", () => {
-  const withNote = METRIC_OPTIONS.filter(({ noteKey }) => noteKey).map(({ metric }) => metric);
-  assert.deepEqual(withNote.sort(), [StatisticsMetric.ACTIVE_VOLUNTEERS, StatisticsMetric.AVAILABLE_VOLUNTEERS].sort());
+  assert.deepEqual(
+    metricsWithNote("dashboard.admin.stats.snapshotNote"),
+    [StatisticsMetric.ACTIVE_VOLUNTEERS, StatisticsMetric.AVAILABLE_VOLUNTEERS].sort(),
+  );
+});
+
+test("NGO-owned volunteer metrics carry the owned note", () => {
+  assert.deepEqual(
+    metricsWithNote("dashboard.admin.stats.ownedNote"),
+    [StatisticsMetric.OWNED_VOLUNTEERS, StatisticsMetric.OWNED_VOLUNTEER_MATCHES].sort(),
+  );
+});
+
+test("every group-by label exists in en and de", () => {
+  for (const lng of ["en", "de"]) {
+    const dict = translations(lng);
+    for (const [groupBy, key] of Object.entries(GROUP_BY_LABEL_KEYS)) {
+      assert.equal(typeof lookup(dict, key), "string", `${lng}: ${groupBy} label`);
+    }
+  }
 });

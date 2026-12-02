@@ -2121,7 +2121,9 @@
           "matchedOpportunities": "Matched requests",
           "unmatchedOpportunities": "Requests never matched",
           "pastOpportunities": "Past requests",
-          "leadFrom": "Where did you hear about us"
+          "leadFrom": "Where did you hear about us",
+          "ownedVolunteers": "Volunteers of organisations",
+          "ownedVolunteerMatches": "Matched volunteers of organisations"
         },
         "granularityLabel": "Period",
         "granularity": {
@@ -2140,7 +2142,8 @@
           "district": "District",
           "opportunityType": "Request type",
           "volunteerType": "Volunteer type",
-          "leadFrom": "Source"
+          "leadFrom": "Source",
+          "agent": "Organisation"
         },
         "titleBy": "{{metric}} by {{groupBy}}",
         "total": "Total",
@@ -2158,7 +2161,8 @@
           "tracked": "Since tracking started",
           "beforeTracking": "Before tracking started",
           "beforeTrackingNote": "\"Before tracking started\" counts answers collected before we recorded when they were given, so they are not part of the chart above."
-        }
+        },
+        "ownedNote": "Counts volunteers who belong to an organisation (not need4deed). Numbers follow the current organisation: if you reassign a volunteer, earlier periods change too."
       },
       "emailTemplates": {
         "helper": "Edit the emails the platform sends. Saved changes are used for new emails within a few minutes.",
