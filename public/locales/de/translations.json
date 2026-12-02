@@ -3986,10 +3986,13 @@
     },
     "domain": {
       "title": "Deine Organisation",
-      "description": "Mit Deiner E-Mail-Adresse (@{{domain}}) gibt es schon diese Einrichtungen bei Need4Deed. Tritt Deiner bei oder leg eine neue an.",
-      "traeger": "Träger: {{name}}",
-      "join": "Beitreten",
-      "createNew": "Neue Einrichtung anlegen"
+      "description": "Wähl Deinen Träger und dann Deine Einrichtung. Ist sie nicht dabei, legst Du sie im nächsten Schritt an.",
+      "traegerLabel": "Träger",
+      "noTraeger": "Kein Träger",
+      "agentLabel": "Einrichtung",
+      "selectAgent": "Einrichtung auswählen…",
+      "notListed": "Meine Einrichtung ist nicht dabei",
+      "finish": "Registrierung abschließen"
     },
     "completed": {
       "title": "Deine Registrierung ist bereits abgeschlossen",

@@ -3642,10 +3642,13 @@
     },
     "domain": {
       "title": "Your organisation",
-      "description": "These organisations already use Need4Deed with your email address (@{{domain}}). Join yours or create a new one.",
-      "traeger": "Träger: {{name}}",
-      "join": "Join",
-      "createNew": "Create a new organisation"
+      "description": "Choose your Träger, then your organisation. If it isn't listed, you'll add it in the next step.",
+      "traegerLabel": "Träger",
+      "noTraeger": "No Träger",
+      "agentLabel": "Organisation",
+      "selectAgent": "Choose your organisation…",
+      "notListed": "My organisation isn't listed",
+      "finish": "Finish registration"
     },
     "completed": {
       "title": "Your registration is already complete",

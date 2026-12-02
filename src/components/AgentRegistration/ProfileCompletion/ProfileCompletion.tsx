@@ -92,8 +92,7 @@ export function ProfileCompletion() {
   });
   const domainOptions = domainQuery.data;
   const [createNew, setCreateNew] = useState(false);
-  const showDomainChoice =
-    !createNew && ((domainOptions?.agents.length ?? 0) > 0 || (domainOptions?.organizations.length ?? 0) > 0);
+  const showDomainChoice = !createNew;
   const [conflict, setConflict] = useState<ApiAgentAddressConflict | null>(null);
   const errorBannerRef = useRef<HTMLDivElement>(null);
 
@@ -119,10 +118,11 @@ export function ProfileCompletion() {
 
   const plz = useCheckPLZ(formData.addressPostcode);
 
-  const domainTraeger = domainOptions?.organizations.length === 1 ? domainOptions.organizations[0].title : "";
-  useEffect(() => {
-    if (domainTraeger) setFormData((prev) => (prev.operator ? prev : { ...prev, operator: domainTraeger }));
-  }, [domainTraeger]);
+  const startNewAgent = (traegerTitle: string) => {
+    setFormData((prev) => ({ ...prev, operator: traegerTitle }));
+    setCreateNew(true);
+    setStep(1);
+  };
 
   const showSubmitError = useCallback((message: string) => {
     setSubmitError(message);
@@ -227,6 +227,10 @@ export function ProfileCompletion() {
 
   const handleBack = () => {
     setErrors({});
+    if (step === 1) {
+      setCreateNew(false);
+      return;
+    }
     setStep((s) => s - 1);
   };
 
@@ -346,11 +350,12 @@ export function ProfileCompletion() {
           </>
         )}
 
-        {showDomainChoice && domainOptions && (
+        {showDomainChoice && (
           <DomainChoice
-            options={domainOptions}
+            options={domainOptions ?? { domain: "", organizations: [], agents: [] }}
+            organizations={organizations}
             onJoin={submitJoin}
-            onCreate={() => setCreateNew(true)}
+            onCreate={startNewAgent}
             isSubmitting={isSubmitting}
           />
         )}
@@ -426,7 +431,7 @@ export function ProfileCompletion() {
 
         {!showDomainChoice && (
           <Actions>
-            {!isJoining && step > 1 ? (
+            {!isJoining ? (
               <Button
                 text={t("agentRegistration.back")}
                 backgroundcolor="var(--color-white)"

@@ -79,5 +79,5 @@ export interface ApiAgentMembership {
 export type DomainOptions = {
   domain: string;
   organizations: { id: number; title: string }[];
-  agents: { id: number; title: string; address?: string }[];
+  agents: { id: number; title: string; address?: string; organizationId?: number }[];
 };
