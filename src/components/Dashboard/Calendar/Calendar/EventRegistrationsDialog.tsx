@@ -15,7 +15,8 @@ import { Modal } from "@/components/core/modal/Modal";
 import { ActionButtonWithTooltip } from "@/components/Dashboard/common/ActionButtonWithTooltip";
 import { CsvExportButton } from "@/components/Dashboard/common/CsvExportButton";
 import { Heading3, Paragraph } from "@/components/styled/text";
-import { apiPathEvent, DashboardRoutes } from "@/config/constants";
+import { ROUTES } from "@/constants/routes";
+import { apiPathEvent } from "@/config/constants";
 import { useCsvExport } from "@/hooks/useCsvExport";
 import { useDeleteRegistration, useEventRegistrations, useSetAttended } from "@/hooks/useEventRegistrations";
 import { TrashIcon } from "@phosphor-icons/react";
@@ -52,7 +53,7 @@ export function EventRegistrationsDialog({ event, onClose }: Props) {
     const kinds = registration.volunteerTypes.map((type) => t(`eventRegistration.volunteerTypes.${type}`)).join(", ");
     const label = kinds || t("eventRegistration.yes");
     return registration.volunteerId ? (
-      <Link href={`/${i18n.language}${DashboardRoutes.Volunteers}/${registration.volunteerId}`}>{label}</Link>
+      <Link href={ROUTES.volunteerDetail(i18n.language, registration.volunteerId)}>{label}</Link>
     ) : (
       label
     );
