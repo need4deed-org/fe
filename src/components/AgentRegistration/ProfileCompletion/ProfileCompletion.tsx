@@ -72,9 +72,9 @@ export function ProfileCompletion() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [pending, setPending] = useState(false);
   const [submittedRegistration, setSubmittedRegistration] = useState<ApiAgentRegisterStatus | null>(null);
-  const { data: currentUser, isLoading: isUserLoading } = useCurrentUserQuery(true);
-  const hasAccess = Boolean(token) || Boolean(currentUser);
-  const accessMissing = !hasAccess && !isUserLoading;
+  const { data: currentUser } = useCurrentUserQuery(true);
+  const hasAccess = Boolean(token);
+  const accessMissing = !token;
   const registrationQuery = useGetQuery<ApiAgentRegisterStatus>({
     queryKey: ["agent-register-status", token ?? "session"],
     apiPath: registerPath(`${apiPathAgentRegister}/status`, token),

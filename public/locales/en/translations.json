@@ -1499,6 +1499,7 @@
       "notVolProfSetUp": "Your volunteer profile is not set up yet — please complete registration.",
       "notSetUp": "Your organisation profile isn't set up yet.",
       "finishSetup": "Finish setup",
+      "setupLinkSent": "We've sent you a link to finish setting up. Check your email.",
       "nextNgoProfile": "Next NGO Profile",
       "prevNgoProfile": "Previous NGO Profile",
       "selectNgoProfile": "Choose NGO profile"
@@ -3607,7 +3608,7 @@
       "passwordMismatch": "Passwords do not match",
       "phoneTooShort": "Phone number must be at least 7 characters",
       "emailDomainNotAllowed": "We don't know this email domain yet. Use your organisation's email address, or write to info@need4deed.org and we'll add your organisation.",
-      "missingToken": "Your registration link is invalid or has expired. Log in to finish setting up.",
+      "missingToken": "Your registration link is invalid or has expired. Log in and request a new link on your profile.",
       "invalidOrganizationEmail": "Invalid organization email.",
       "operatorListLoading": "The operator list is still loading. Please try again in a moment.",
       "operatorListUnavailable": "The operator list couldn't be loaded. Try again later or leave the field empty."

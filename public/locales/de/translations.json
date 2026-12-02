@@ -1510,6 +1510,7 @@
       "loading": "Profil wird geladen...",
       "notSetUp": "Dein Organisationsprofil ist noch nicht fertig eingerichtet.",
       "finishSetup": "Einrichtung abschließen",
+      "setupLinkSent": "Wir haben Dir einen Link zum Abschließen der Einrichtung geschickt. Schau in Deine E-Mails.",
       "notVolProfSetUp": "Ihr Ehrenamtsprofil ist noch nicht eingerichtet — bitte schließen Sie die Registrierung ab.",
       "nextNgoProfile": "Nächstes NGO-Profil",
       "prevNgoProfile": "Vorheriges NGO-Profil",
@@ -3951,7 +3952,7 @@
       "passwordMismatch": "Die Passwörter stimmen nicht überein",
       "phoneTooShort": "Die Telefonnummer muss mindestens 7 Zeichen lang sein",
       "emailDomainNotAllowed": "Diese E-Mail-Domain kennen wir noch nicht. Nutz die E-Mail-Adresse Deiner Organisation oder schreib uns an info@need4deed.org, dann schalten wir Deine Organisation frei.",
-      "missingToken": "Dein Registrierungslink ist ungültig oder abgelaufen. Melde Dich an, um die Einrichtung abzuschließen.",
+      "missingToken": "Dein Registrierungslink ist ungültig oder abgelaufen. Melde Dich an und fordere auf Deinem Profil einen neuen Link an.",
       "invalidOrganizationEmail": "Es wurde eine ungültige Organisations-E-Mail-Adresse angegeben.",
       "operatorListLoading": "Die Liste der Träger wird noch geladen. Bitte gleich noch einmal versuchen.",
       "operatorListUnavailable": "Die Liste der Träger konnte nicht geladen werden. Bitte später erneut versuchen oder das Feld leer lassen."

@@ -6,10 +6,10 @@ import ProfileLayout from "@/components/Dashboard/Profile/ProfileLayout";
 import { DashboardLayout } from "@/components/Layout";
 import { Paragraph } from "@/components/styled/text";
 import { useGetCurrentAgent } from "@/hooks/useGetCurrentAgent";
-import { useRouteLang } from "@/hooks/use-route-lang";
-import { localizedPath } from "@/utils/helpers";
+import { apiPathAgentRegister } from "@/config/constants";
+import { useMutationQuery } from "@/hooks/useMutationQuery";
 import { UserRole } from "need4deed-sdk";
-import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 
@@ -34,17 +34,29 @@ const ProfileState = ({ children }: { children: React.ReactNode }) => (
   </DashboardLayout>
 );
 
+const SetupPrompt = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-16);
+`;
+
 const AgentNotSetUp = () => {
   const { t } = useTranslation();
-  const router = useRouter();
-  const lang = useRouteLang();
+  const [sent, setSent] = useState(false);
+  const { mutate: sendLink, isPending } = useMutationQuery<undefined, unknown>({
+    apiPath: `${apiPathAgentRegister}/link`,
+    method: "post",
+    onSuccessCallback: () => setSent(true),
+  });
   return (
     <ProfileState>
-      <Paragraph>{t("dashboard.profile.notSetUp")}</Paragraph>
-      <Button
-        text={t("dashboard.profile.finishSetup")}
-        onClick={() => router.push(localizedPath(lang, "/register/agent/complete"))}
-      />
+      <SetupPrompt>
+        <Paragraph>{t(sent ? "dashboard.profile.setupLinkSent" : "dashboard.profile.notSetUp")}</Paragraph>
+        {!sent && (
+          <Button text={t("dashboard.profile.finishSetup")} onClick={() => sendLink(undefined)} disabled={isPending} />
+        )}
+      </SetupPrompt>
     </ProfileState>
   );
 };
