@@ -1486,7 +1486,8 @@
       "deleteEntry": "Delete entry",
       "datePlaceholder": "Session date",
       "hoursPlaceholder": "e.g. 2.5",
-      "hoursInvalid": "Please enter hours greater than 0",
+      "hoursInvalid": "Please enter hours between 0 and 24",
+      "dayLogged": "There is already an entry for this day.",
       "cancel": "Cancel",
       "save": "Save",
       "emptyState": "No hours logged for this match yet",
@@ -3962,7 +3963,8 @@
   "datePicker": {
     "openCalendar": "Open calendar",
     "invalidDate": "Enter a valid date (dd.mm.yyyy).",
-    "beforeMinYear": "Dates before {{year}} are not supported."
+    "beforeMinYear": "Dates before {{year}} are not supported.",
+    "futureDate": "The date can't be in the future."
   },
   "eventRegistration": {
     "thanks": "Thank you! You're signed up, see you there.",
