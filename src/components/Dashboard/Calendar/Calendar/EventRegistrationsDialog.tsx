@@ -1,4 +1,4 @@
-import { Checkbox } from "@/components/core/buttons/Checkbox/Checkbox";
+import { Checkbox } from "@/components/core/button/Checkbox/Checkbox";
 import { ConfirmationDialog } from "@/components/core/common/ConfirmationDialog";
 import {
   ActionCell,

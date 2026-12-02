@@ -1,4 +1,4 @@
-import { Button } from "@/components/core/buttons/Button";
+import Button from "@/components/core/button/Button/Button";
 import { ErrorMessage, PLZChip } from "@/components/core/common";
 import { EditableField } from "@/components/EditableField/EditableField";
 import { LanguageFields } from "@/components/forms/LanguageFields";
@@ -204,10 +204,20 @@ export const OrganisationDetailsEdit = ({
       </FormDetails>
 
       <FormButtonRow>
-        <Button label={t(`${i18nPrefix}.cancel`)} onClick={onCancel} />
         <Button
-          label={t(`${i18nPrefix}.saveChanges`)}
+          text={t(`${i18nPrefix}.cancel`)}
+          onClick={onCancel}
+          width="auto"
+          padding="var(--volunteer-profile-section-card-header-button-padding)"
+          backgroundcolor="var(--color-white)"
+          textColor="var(--color-aubergine)"
+          border="var(--volunteer-profile-section-card-header-button-border)"
+        />
+        <Button
+          text={t(`${i18nPrefix}.saveChanges`)}
           onClick={onSubmit}
+          width="auto"
+          padding="var(--volunteer-profile-section-card-header-button-padding)"
           disabled={!isDirty || !isValid || plz.blocksSubmit}
         />
       </FormButtonRow>

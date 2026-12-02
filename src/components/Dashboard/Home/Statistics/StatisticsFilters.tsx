@@ -5,7 +5,7 @@ import { de, enUS } from "date-fns/locale";
 import { StatisticsGranularity, StatisticsGroupBy, StatisticsMetric } from "need4deed-sdk";
 import { useTranslation } from "react-i18next";
 import { GRANULARITY_LABEL_KEYS, GROUP_BY_LABEL_KEYS, METRIC_OPTIONS, STATISTICS_MIN_YEAR } from "./metrics";
-import { Button, CheckButton } from "@/components/core/buttons";
+import { Button, CheckButton } from "@/components/core/button";
 import { DateRange, Field, FieldLabel, FiltersRow, Select, ToggleGroup } from "./styles";
 
 type Props = {
@@ -66,6 +66,8 @@ export function StatisticsFilters({
               label={t(GRANULARITY_LABEL_KEYS[value])}
               checked={granularity === value}
               onChange={() => onGranularityChange(value)}
+              height="40px"
+              width="auto"
             />
           ))}
         </ToggleGroup>
@@ -92,11 +94,14 @@ export function StatisticsFilters({
           />
           {(from || to) && (
             <Button
-              label={t("dashboard.admin.stats.clearRange")}
+              text={t("dashboard.admin.stats.clearRange")}
               onClick={() => {
                 onFromChange(undefined);
                 onToChange(undefined);
               }}
+              backgroundcolor="transparent"
+              textColor="var(--color-aubergine)"
+              padding="0"
             />
           )}
         </DateRange>

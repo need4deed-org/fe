@@ -1,4 +1,4 @@
-import { Button } from "@/components/core/buttons";
+import { Button } from "@/components/core/button";
 import { DatePickerWithLabel } from "@/components/core/common/DatePicker";
 import { Modal } from "@/components/core/modal";
 import { parseISO } from "date-fns";
@@ -80,13 +80,22 @@ export function ActivityLogDialog({ isOpen, onClose, onSave, initialData, isSavi
 
         <DialogButtonGroup>
           <Button
-            label={t("dashboard.activityLog.cancel")}
+            text={t("dashboard.activityLog.cancel")}
             onClick={(e) => {
               e.preventDefault();
               onClose();
             }}
+            backgroundcolor="transparent"
+            textColor="var(--color-aubergine)"
+            border="var(--border-width-medium) solid var(--color-aubergine)"
           />
-          <Button label={t("dashboard.activityLog.save")} onClick={handleSubmit} disabled={!isFormValid || isSaving} />
+          <Button
+            text={t("dashboard.activityLog.save")}
+            onClick={handleSubmit}
+            backgroundcolor={isFormValid ? "var(--color-aubergine)" : "var(--color-grey-50)"}
+            textColor={isFormValid ? "var(--color-white)" : "var(--color-grey-400)"}
+            disabled={!isFormValid || isSaving}
+          />
         </DialogButtonGroup>
       </DialogForm>
     </Modal>

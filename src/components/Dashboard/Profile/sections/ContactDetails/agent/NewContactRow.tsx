@@ -1,4 +1,4 @@
-import { Button } from "@/components/core/buttons/Button";
+import Button from "@/components/core/button/Button/Button";
 import { AgentRoles } from "@/config/constants";
 import { useCreateAgentContact } from "@/hooks/useCreateAgentContact";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -49,11 +49,21 @@ export const NewContactRow = ({ agentId, onDone }: Props) => {
     <>
       <ContactFormFields control={control} errors={errors} roleOptions={options} toLabel={toLabel} toKey={toKey} />
       <ButtonRow>
-        <Button label={t("dashboard.agentProfile.contactDetails.cancel")} onClick={onDone} />
         <Button
-          label={t("dashboard.agentProfile.contactDetails.addContact.submit")}
+          text={t("dashboard.agentProfile.contactDetails.cancel")}
+          onClick={onDone}
+          width="auto"
+          padding="var(--volunteer-profile-section-card-header-button-padding)"
+          backgroundcolor="var(--color-white)"
+          textColor="var(--color-aubergine)"
+          border="var(--volunteer-profile-section-card-header-button-border)"
+        />
+        <Button
+          text={t("dashboard.agentProfile.contactDetails.addContact.submit")}
           onClick={handleSubmit(onSubmit)}
+          width="auto"
           disabled={!isValid || isPending}
+          padding="var(--volunteer-profile-section-card-header-button-padding)"
         />
       </ButtonRow>
     </>

@@ -1,5 +1,5 @@
 "use client";
-import { Button } from "@/components/core/buttons";
+import { Button } from "@/components/core/button";
 import { apiPathAgentMembership } from "@/config/constants";
 import { useGetQuery, useMutationQuery } from "@/hooks";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
@@ -55,12 +55,17 @@ export function PendingMemberships() {
             </Meta>
             <Actions>
               <Button
-                label={t("dashboard.agents.pendingMemberships.approve")}
+                text={t("dashboard.agents.pendingMemberships.approve")}
+                backgroundcolor="var(--color-aubergine)"
+                textColor="var(--color-white)"
                 onClick={() => approve.mutate(m.id)}
                 disabled={busy}
               />
               <Button
-                label={t("dashboard.agents.pendingMemberships.reject")}
+                text={t("dashboard.agents.pendingMemberships.reject")}
+                backgroundcolor="var(--color-white)"
+                textColor="var(--color-aubergine)"
+                border="1px solid var(--color-aubergine)"
                 onClick={() => reject.mutate(m.id)}
                 disabled={busy}
               />

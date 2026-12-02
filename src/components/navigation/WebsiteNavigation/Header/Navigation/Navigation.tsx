@@ -4,7 +4,7 @@ import { ListIcon } from "@phosphor-icons/react";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { MoreMenu } from "@/components/navigation/MoreMenu";
-import { IconButton } from "@/components/core/buttons/IconButton";
+import { IconButton } from "@/components/fields/IconButton";
 import { Menu } from "./Menu";
 
 const BREAKPOINT = 1000;

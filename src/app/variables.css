@@ -5,17 +5,17 @@
   --scarlet: #e03100; /* For errors and notification badges */
 
   --lavender: rgb(145, 99, 242);
-  --medium-lavender: color-mix(in srgb, var(--lavender) 80%, white);
+  --medium-lavender: color-mix(in srgb, var(--lavender) 75%, white);
   --pale-lavender: color-mix(in srgb, var(--lavender) 25%, white);
   --misty-lavender: color-mix(in srgb, var(--lavender) 15%, white);
 
   --mint: rgb(65, 242, 141);
-  --medium-mint: color-mix(in srgb, var(--mint) 80%, white);
+  --medium-mint: color-mix(in srgb, var(--mint) 75%, white);
   --pale-mint: color-mix(in srgb, var(--mint) 25%, white);
   --misty-mint: color-mix(in srgb, var(--mint) 15%, white);
 
   --blue: rgb(5, 64, 242);
-  --medium-blue: color-mix(in srgb, var(--blue) 80%, white);
+  --medium-blue: color-mix(in srgb, var(--blue) 75%, white);
   --pale-blue: color-mix(in srgb, var(--blue) 25%, white);
   --misty-blue: color-mix(in srgb, var(--blue) 15%, white);
 
@@ -36,7 +36,7 @@
   --very-large-spacing: 56px; /* For when --large-spacing is too crowded */
   --field-size: 44px; /* The height for form fields or the height and width of square buttons */
   --border-width: 3px; /* The border width of inputs */
-  --sidebar-width: 320px; /* Main navigation sidebar width on desktop view */
+  --sidebar-width: 300px; /* Main navigation sidebar width on desktop view */
   --header-height: 86px; /* Main navigational header height */
   --field-icon-size: 22px; /* For icons in a field like a search icon in a search bar */
   --heading-icon-size: 32px; /* For icons paired with section/card headings */

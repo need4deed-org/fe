@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import { EventN4DType, Lang, type ApiEventN4DCreate, type ApiEventN4DPatch } from "need4deed-sdk";
-import { Button } from "@/components/core/buttons/Button";
+import Button from "@/components/core/button/Button/Button";
 import { TypePLZ } from "@/components/forms/types";
 import { isEmptyOrValidPLZ } from "@/components/forms/utils";
 import { useCreateEvent, useEvent, useUpdateEvent } from "@/hooks";
@@ -238,7 +238,12 @@ export function CreateEvent({ eventId }: Props) {
       <PageContent>
         <StateMessage role="alert">
           <p>{t("dashboard.calendar.editLoadError")}</p>
-          <Button label={t("dashboard.calendar.backToCalendar")} onClick={returnToEvents} />
+          <Button
+            text={t("dashboard.calendar.backToCalendar")}
+            onClick={returnToEvents}
+            width="auto"
+            padding="var(--button-padding)"
+          />
         </StateMessage>
       </PageContent>
     );

@@ -2,10 +2,8 @@
 import styled from "styled-components";
 import { Icon } from "@phosphor-icons/react";
 import { Ref } from "react";
-import { Color } from "@/types/Color";
 
 type IconButtonProps = {
-  color?: Color;
   aria: {
     label: string;
     expanded?: boolean;
@@ -18,7 +16,6 @@ type IconButtonProps = {
 };
 
 export const IconButton = ({
-  color = "lavender",
   aria: { label, expanded, controls },
   ref,
   selected = false,
@@ -28,7 +25,6 @@ export const IconButton = ({
   return (
     <Button
       type="button"
-      $color={color}
       aria-label={label}
       aria-expanded={expanded}
       aria-controls={controls}
@@ -41,7 +37,7 @@ export const IconButton = ({
   );
 };
 
-const Button = styled.button<{ $color: Color; $selected: boolean }>`
+const Button = styled.button<{ $selected: boolean }>`
   display: -webkit-flex;
   display: flex;
   flex-shrink: 0;
@@ -49,29 +45,13 @@ const Button = styled.button<{ $color: Color; $selected: boolean }>`
   align-items: center;
   width: var(--field-size);
   height: var(--field-size);
-  background-color: ${({ $color, $selected }) =>
-    $selected
-      ? $color === "lavender"
-        ? "var(--medium-lavender)"
-        : $color === "mint"
-          ? "var(--medium-mint)"
-          : "var(--medium-blue)"
-      : $color === "lavender"
-        ? "var(--lavender)"
-        : $color === "mint"
-          ? "var(--mint)"
-          : "var(--blue)"};
+  background-color: ${({ $selected }) => ($selected ? "var(--medium-blue)" : "var(--blue)")};
   border-radius: var(--pill-field-border-radius);
 
   &:hover,
   &:active,
   &:focus-visible {
-    background-color: ${({ $color }) =>
-      $color === "lavender"
-        ? "var(--medium-lavender)"
-        : $color === "mint"
-          ? "var(--medium-mint)"
-          : "var(--medium-blue)"};
+    background-color: var(--medium-blue);
   }
 
   > svg {

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import styled from "styled-components";
-import { Button } from "../buttons";
+import { Button } from "../button";
 
 interface AddCommentProps {
   onSubmit: (text: string) => Promise<void>;
@@ -39,7 +39,13 @@ export function AddComment({ onSubmit, placeholder = "Comment" }: AddCommentProp
           rows={3}
         />
         <SubmitButton>
-          <Button label="Add comment" type="submit" disabled={isSubmitting || text.trim() === ""} />
+          <Button
+            text="Add comment"
+            type="submit"
+            disabled={isSubmitting || text.trim() === ""}
+            backgroundcolor={text.trim() === "" ? "var(--color-grey-50)" : "var(--color-midnight)"}
+            textColor={text.trim() === "" ? "var(--color-grey-500)" : "var(--color-white)"}
+          />
         </SubmitButton>
       </AddCommentForm>
     </AddCommentContainer>

@@ -1,5 +1,5 @@
 import { ROUTES } from "@/constants/routes";
-import { Button } from "@/components/core/buttons";
+import { Button } from "@/components/core/button";
 import { Heading4, Paragraph } from "@/components/styled/text";
 import { recommendedOpportunitiesKey, useRecommendedOpportunities } from "@/hooks/useRecommendedMatches";
 import { useSuggestVolunteerOpportunity } from "@/hooks/useSuggestVolunteerOpportunity";
@@ -55,8 +55,10 @@ export function RecommendedOpportunities({ volunteerId, volunteerName }: Props) 
           }
           headerAction={
             <Button
-              label={t("dashboard.volunteerProfile.suggestButtonName")}
+              text={t("dashboard.volunteerProfile.suggestButtonName")}
               onClick={() => setSelected(opportunity)}
+              height="40px"
+              padding="0 var(--spacing-16)"
             />
           }
         />

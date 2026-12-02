@@ -54,7 +54,7 @@ import { useCurrentUserQuery } from "@/hooks/useCurrentUser";
 import { useQueryClient } from "@tanstack/react-query";
 import { DashboardListLoading } from "../common/DashboardListLoading";
 import { ErrorMessage } from "@/components/core/common";
-import { Button } from "@/components/core/buttons";
+import { Button } from "@/components/core/button";
 import { useScreenType } from "@/context/DeviceContext";
 import { usePrefillFilters } from "../common/CardsFilter/usePrefillFilters";
 import { ProjectPicker, useProjectParam } from "../common/ProjectPicker/ProjectPicker";
@@ -289,7 +289,7 @@ export function Volunteers() {
       <VolunteersContainer role="alert">
         <ErrorMessage message={t("message.errorGeneric")} />
         <Button
-          label={t("dashboard.volunteers.retry")}
+          text={t("dashboard.volunteers.retry")}
           onClick={() => queryClient.invalidateQueries({ queryKey: USER_QUERY_KEY })}
         />
       </VolunteersContainer>

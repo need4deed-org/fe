@@ -3,7 +3,7 @@ import { Lang } from "need4deed-sdk";
 import { useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
-import { Button } from "@/components/core/buttons";
+import { Button } from "@/components/core/button";
 import { ATag } from "@/components/styled/tags";
 import { Paragraph } from "@/components/styled/text";
 import CloseIcon from "@/components/svg/CloseIcon";
@@ -44,7 +44,7 @@ export default function OpportunityCardPopup({ opportunity, close }: Props) {
                 {t("opportunityPage.popup.register.title")}
               </Paragraph>
               <Button
-                label={t("opportunityPage.popup.register.button")}
+                text={t("opportunityPage.popup.register.button")}
                 onClick={() => router.push(getRegisterCtaUrl(i18n.language as Lang, opportunity))}
               />
             </span>
@@ -53,7 +53,11 @@ export default function OpportunityCardPopup({ opportunity, close }: Props) {
                 {t("opportunityPage.popup.apply.title")}
               </Paragraph>
               <ATag href={`mailto:${volunteerContactEmail}`}>
-                <Button label={t("opportunityPage.popup.apply.button")} />
+                <Button
+                  text={t("opportunityPage.popup.apply.button")}
+                  textColor="var(--color-midnight)"
+                  backgroundcolor="var(--color-orchid)"
+                />
               </ATag>
             </span>
           </CTAsContainer>

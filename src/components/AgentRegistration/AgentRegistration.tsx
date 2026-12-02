@@ -1,6 +1,6 @@
 "use client";
 import { ROUTES } from "@/constants/routes";
-import { Button } from "@/components/core/buttons";
+import { Button } from "@/components/core/button";
 import { apiPathUser } from "@/config/constants";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useRouteLang } from "@/hooks/use-route-lang";
@@ -131,7 +131,13 @@ export function AgentRegistration() {
 
         <Actions>
           <div />
-          <Button label={t("agentRegistration.next")} onClick={handleSubmit} disabled={isSubmitting} />
+          <Button
+            text={t("agentRegistration.next")}
+            backgroundcolor="var(--color-aubergine)"
+            textColor="var(--color-white)"
+            onClick={handleSubmit}
+            disabled={isSubmitting}
+          />
         </Actions>
       </Card>
     </PageWrapper>

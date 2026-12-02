@@ -1,5 +1,5 @@
 "use client";
-import { Button } from "@/components/core/buttons";
+import { Button } from "@/components/core/button";
 import { Body, Description, Detail, Details, EventCard, Hero, PageContent } from "@/components/styled/eventPageLayout";
 import { Heading1, Heading2 } from "@/components/styled/text";
 import { CalendarBlankIcon, MapPinIcon, TicketIcon } from "@phosphor-icons/react";
@@ -97,7 +97,8 @@ export function EventPageOne() {
               </span>
             </Detail>
             <Button
-              label={t("eventPage.register")}
+              text={t("eventPage.register")}
+              width="100%"
               onClick={() => window.open(REGISTRATION_URL, "_blank", "noopener,noreferrer")}
             />
           </Details>

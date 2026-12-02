@@ -1,5 +1,5 @@
 "use client";
-import { Button } from "@/components/core/buttons";
+import { Button } from "@/components/core/button";
 import { FormInput } from "@/components/core/common";
 import { ConfirmationDialog } from "@/components/core/common/ConfirmationDialog";
 import { Heading4, Paragraph } from "@/components/styled/text";
@@ -48,12 +48,14 @@ export function OwnerAssign({ agentId, agentTitle }: { agentId: number; agentTit
       </InputWrapper>
       <Actions>
         <Button
-          label={t(`${i18nPrefix}.assign`, { title: agentTitle })}
+          text={t(`${i18nPrefix}.assign`, { title: agentTitle })}
+          width="auto"
           disabled={!isValidId || isPending}
           onClick={() => setPendingOwner(agentId)}
         />
         <Button
-          label={t(`${i18nPrefix}.clear`)}
+          text={t(`${i18nPrefix}.clear`)}
+          width="auto"
           disabled={!isValidId || isPending}
           onClick={() => setPendingOwner(null)}
         />

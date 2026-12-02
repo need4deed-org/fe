@@ -1,4 +1,4 @@
-import { Button } from "@/components/core/buttons";
+import { Button } from "@/components/core/button";
 import { Modal } from "@/components/core/modal";
 import { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -81,14 +81,23 @@ export function ConfirmationDialog({
         {children}
         <ButtonGroup $compact={compact}>
           <Button
-            label={cancelText || t("dashboard.communicationSection.cancel", "Cancel")}
+            text={cancelText || t("dashboard.communicationSection.cancel", "Cancel")}
             onClick={onCancel}
             disabled={cancelDisabled}
+            backgroundcolor="transparent"
+            textColor="var(--color-aubergine)"
+            border="var(--border-width-medium) solid var(--color-aubergine)"
+            padding={compact ? "var(--spacing-8) var(--spacing-16)" : undefined}
+            textFontSize={compact ? "var(--font-size-sm)" : undefined}
           />
           <Button
-            label={confirmText || t("dashboard.communicationSection.delete", "Delete")}
+            text={confirmText || t("dashboard.communicationSection.delete", "Delete")}
             onClick={onConfirm}
             disabled={confirmDisabled}
+            backgroundcolor="var(--color-aubergine)"
+            textColor="var(--color-white)"
+            padding={compact ? "var(--spacing-8) var(--spacing-16)" : undefined}
+            textFontSize={compact ? "var(--font-size-sm)" : undefined}
           />
         </ButtonGroup>
       </div>

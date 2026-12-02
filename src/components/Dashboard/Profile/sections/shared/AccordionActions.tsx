@@ -1,7 +1,7 @@
 import { OpportunityVolunteerStatusType } from "need4deed-sdk";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "@/components/core/buttons";
+import { Button } from "@/components/core/button";
 
 import { Actions, MatchActions } from "./accordionStyles";
 import { EmailNoteField } from "./EmailNoteField";
@@ -38,14 +38,26 @@ export const AccordionActions = ({
         <Button
           onClick={onMatch}
           disabled={matchDisabled}
-          label={t("dashboard.volunteerProfile.opportunitiesSec.match")}
+          text={t("dashboard.volunteerProfile.opportunitiesSec.match")}
+          height="var(--volunteer-profile-opportunities-accordion-actions-button-height)"
+          textFontSize="var(--volunteer-profile-opportunities-accordion-actions-button-textFontSize)"
         />
       )}
       {onMarkAsActive && (
-        <Button onClick={onMarkAsActive} label={t("dashboard.volunteerProfile.opportunitiesSec.markAsActive")} />
+        <Button
+          onClick={onMarkAsActive}
+          text={t("dashboard.volunteerProfile.opportunitiesSec.markAsActive")}
+          height="var(--volunteer-profile-opportunities-accordion-actions-button-height)"
+          textFontSize="var(--volunteer-profile-opportunities-accordion-actions-button-textFontSize)"
+        />
       )}
       {onMarkAsPast && (
-        <Button onClick={onMarkAsPast} label={t("dashboard.volunteerProfile.opportunitiesSec.markAsPast")} />
+        <Button
+          onClick={onMarkAsPast}
+          text={t("dashboard.volunteerProfile.opportunitiesSec.markAsPast")}
+          height="var(--volunteer-profile-opportunities-accordion-actions-button-height)"
+          textFontSize="var(--volunteer-profile-opportunities-accordion-actions-button-textFontSize)"
+        />
       )}
     </Actions>
   );
@@ -74,7 +86,15 @@ const ConfirmActionButton = ({ text, confirmTitle, confirmMessage, onConfirm }: 
           }}
         />
       )}
-      <Button onClick={() => setShowConfirmDialog(true)} label={text} />
+      <Button
+        onClick={() => setShowConfirmDialog(true)}
+        text={text}
+        height="var(--volunteer-profile-opportunities-accordion-actions-button-height)"
+        textFontSize="var(--volunteer-profile-opportunities-accordion-actions-button-textFontSize)"
+        textColor="var(--color-aubergine)"
+        backgroundcolor="var(--color-white)"
+        border="var(--volunteer-profile-opportunities-accordion-actions-button-border)"
+      />
     </>
   );
 };

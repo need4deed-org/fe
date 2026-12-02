@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 
 import styled from "styled-components";
 
-import { Button } from "../../../core/buttons";
+import { Button } from "../../../core/button";
 import { CustomHeading } from "../../../styled/text";
 
 const ContentDiv = styled.div`
@@ -63,12 +63,14 @@ export default function HeroContent() {
 
         <HeroButtonsContainer>
           <Button
+            backgroundcolor="var(--color-orchid-light)"
+            textColor="var(--color-midnight)"
             onClick={() => router.push(ROUTES.volunteerForm(i18n.language))}
-            label={t("dashboard.heroSection.buttonJoinVolunteer")}
+            text={t("dashboard.heroSection.buttonJoinVolunteer")}
           />
           <Button
             onClick={() => router.push(ROUTES.registerOrganization(i18n.language))}
-            label={t("dashboard.heroSection.buttonJoinRefugeeCenter")}
+            text={t("dashboard.heroSection.buttonJoinRefugeeCenter")}
           />
         </HeroButtonsContainer>
       </ContentContainer>

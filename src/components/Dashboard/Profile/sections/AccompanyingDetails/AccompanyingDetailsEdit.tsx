@@ -1,4 +1,4 @@
-import { Button } from "@/components/core/buttons/Button";
+import Button from "@/components/core/button/Button/Button";
 import { DatePickerWithLabel } from "@/components/core/common/DatePicker";
 import { EditableField } from "@/components/EditableField/EditableField";
 import { Locale } from "date-fns";
@@ -205,10 +205,20 @@ export const AccompanyingDetailsEdit = ({
 
       {!hideButtons && (
         <ButtonRow>
-          <Button label={t("dashboard.opportunityProfile.accompanyingDetails.cancel")} onClick={onCancel} />
           <Button
-            label={t("dashboard.opportunityProfile.accompanyingDetails.saveChanges")}
+            text={t("dashboard.opportunityProfile.accompanyingDetails.cancel")}
+            onClick={onCancel}
+            width="auto"
+            padding="var(--volunteer-profile-section-card-header-button-padding)"
+            backgroundcolor="var(--color-white)"
+            textColor="var(--color-aubergine)"
+            border="var(--volunteer-profile-section-card-header-button-border)"
+          />
+          <Button
+            text={t("dashboard.opportunityProfile.accompanyingDetails.saveChanges")}
             onClick={onSubmit}
+            width="auto"
+            padding="var(--volunteer-profile-section-card-header-button-padding)"
             disabled={!isDirty || !isValid || isPending || saveDisabled}
           />
         </ButtonRow>

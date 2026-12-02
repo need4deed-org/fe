@@ -4,7 +4,6 @@ import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useTranslation } from "react-i18next";
 import { ROUTES } from "@/constants/routes";
 import Link from "next/link";
-import { LinkButton } from "@/components/core/buttons";
 
 export const AuthButton = () => {
   const {
@@ -14,8 +13,29 @@ export const AuthButton = () => {
   const user = useCurrentUser();
 
   return user ? (
-    <LinkButton color="blue" href={ROUTES.dashboard(language)} label={t("website.header.dashboard")} />
+    <Button href={ROUTES.dashboard(language)}>{t("website.header.dashboard")}</Button>
   ) : (
-    <LinkButton color="blue" href={ROUTES.login(language)} label={t("website.header.login")} />
+    <Button href={ROUTES.login(language)}>{t("website.header.login")}</Button>
   );
 };
+
+const Button = styled(Link)`
+  display: -webkit-flex;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: var(--field-size);
+  padding-left: var(--large-spacing);
+  padding-right: var(--large-spacing);
+  background-color: var(--blue);
+  border-radius: var(--pill-field-border-radius);
+  font-weight: var(--bold);
+  color: var(--white);
+
+  &:hover,
+  &:active,
+  &:focus-visible {
+    background-color: var(--medium-blue);
+  }
+`;

@@ -1,7 +1,7 @@
 "use client";
 
 import { ROUTES } from "@/constants/routes";
-import { Button } from "@/components/core/buttons";
+import { Button } from "@/components/core/button";
 import { apiPathOption } from "@/config/constants";
 import { useRegisterVolunteer } from "@/hooks/useRegisterVolunteer";
 import { useRouteLang } from "@/hooks/use-route-lang";
@@ -191,7 +191,14 @@ export function ProfileCompletion() {
             {step > 1 ? (
               <formVolunteer.Subscribe selector={(state) => state.isSubmitting}>
                 {(isSubmitting) => (
-                  <Button label={t("volunteerRegistration.back")} onClick={handleBack} disabled={isSubmitting} />
+                  <Button
+                    text={t("volunteerRegistration.back")}
+                    backgroundcolor="var(--color-white)"
+                    textColor="var(--color-aubergine)"
+                    border="1px solid var(--color-aubergine)"
+                    onClick={handleBack}
+                    disabled={isSubmitting}
+                  />
                 )}
               </formVolunteer.Subscribe>
             ) : (
@@ -203,7 +210,9 @@ export function ProfileCompletion() {
                 {(isSubmitting) => (
                   <Button
                     type="submit"
-                    label={t("volunteerRegistration.submit")}
+                    text={t("volunteerRegistration.submit")}
+                    backgroundcolor="var(--color-aubergine)"
+                    textColor="var(--color-white)"
                     disabled={isSubmitting || tokenMissing}
                   />
                 )}
@@ -211,7 +220,9 @@ export function ProfileCompletion() {
             ) : (
               <Button
                 type="button"
-                label={t("volunteerRegistration.next")}
+                text={t("volunteerRegistration.next")}
+                backgroundcolor="var(--color-aubergine)"
+                textColor="var(--color-white)"
                 onClick={handleNext}
                 disabled={tokenMissing || (step === 1 && plz.blocksSubmit)}
               />

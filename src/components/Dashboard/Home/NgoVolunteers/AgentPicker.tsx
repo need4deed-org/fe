@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/core/buttons";
+import { Button } from "@/components/core/button";
 import { FormInput } from "@/components/core/common";
 import { Heading4, Paragraph } from "@/components/styled/text";
 import { AgentOption, useAgentSearch } from "@/hooks/useAgentSearch";
@@ -28,7 +28,8 @@ export function AgentPicker({ selected, onSelect, hideInactive }: Props) {
       <SelectedRow>
         <Heading4 margin={0}>{selected.title}</Heading4>
         <Button
-          label={t(`${i18nPrefix}.change`)}
+          text={t(`${i18nPrefix}.change`)}
+          width="auto"
           onClick={() => {
             setSearch("");
             onSelect(undefined);

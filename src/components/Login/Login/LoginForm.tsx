@@ -6,7 +6,7 @@ import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 import { FormInput } from "../../core/common";
-import { Button, Checkbox } from "../../core/buttons";
+import { Button, Checkbox } from "../../core/button";
 import { useMutationQuery } from "@/hooks";
 import { apiPathLogin, LOGIN_ERROR_TOAST_ID } from "@/config/constants";
 import { getLoginErrorKey } from "@/utils/apiErrors";
@@ -143,7 +143,15 @@ export const LoginForm = ({ onLoginSuccess }: LoginFormProps) => {
       </FormActions>
 
       <SubmitRow>
-        <Button type="submit" label={t("dashboard.login.login")} disabled={!canSubmit} />
+        <Button
+          type="submit"
+          width="100%"
+          text={t("dashboard.login.login")}
+          backgroundcolor={canSubmit ? "var(--color-aubergine)" : "var(--color-grey-50)"}
+          textColor={canSubmit ? "var(--color-white)" : "var(--color-grey-400)"}
+          textHoverColor="var(--color-magnolia)"
+          disabled={!canSubmit}
+        />
       </SubmitRow>
     </LoginFormLayout>
   );

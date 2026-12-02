@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@/components/core/buttons/Button";
-import { Checkbox } from "@/components/core/buttons/Checkbox/Checkbox";
+import Button from "@/components/core/button/Button/Button";
+import { Checkbox } from "@/components/core/button/Checkbox/Checkbox";
 import { EditableField } from "@/components/EditableField/EditableField";
 import { eventRegisterAnchor } from "@/config/constants";
 import { Heading2, Paragraph } from "@/components/styled/text";
@@ -175,7 +175,14 @@ export function EventRegistrationForm({ event }: { event: ApiEventN4DGetList }) 
           )}
         />
       )}
-      <Button type="submit" label={t("eventRegistration.submit")} disabled={isPending} />
+      <Button
+        type="submit"
+        text={t("eventRegistration.submit")}
+        width="100%"
+        disabled={isPending}
+        backgroundcolor="var(--color-aubergine)"
+        textColor="var(--color-white)"
+      />
     </Form>
   );
 }

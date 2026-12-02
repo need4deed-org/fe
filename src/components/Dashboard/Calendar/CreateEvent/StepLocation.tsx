@@ -1,5 +1,5 @@
 "use client";
-import { Button } from "@/components/core/buttons/Button";
+import Button from "@/components/core/button/Button/Button";
 import { ErrorMessage, PLZChip } from "@/components/core/common";
 import { Heading2 } from "@/components/styled/text";
 import { PLZCheckStatus } from "@/utils/plz-check";
@@ -116,8 +116,22 @@ export function StepLocation({
       <HelperText>{t("dashboard.calendar.createForm.locationHelper")}</HelperText>
 
       <ButtonRow>
-        <Button label={t("dashboard.calendar.createForm.back")} onClick={onBack} />
-        <Button label={t("dashboard.calendar.createForm.next")} onClick={onNext} disabled={!isNextEnabled} />
+        <Button
+          text={t("dashboard.calendar.createForm.back")}
+          onClick={onBack}
+          backgroundcolor="transparent"
+          border="var(--border-width-medium) solid var(--color-aubergine)"
+          textColor="var(--color-aubergine)"
+          width="auto"
+          padding="var(--button-padding)"
+        />
+        <Button
+          text={t("dashboard.calendar.createForm.next")}
+          onClick={onNext}
+          disabled={!isNextEnabled}
+          width="auto"
+          padding="var(--button-padding)"
+        />
       </ButtonRow>
     </>
   );

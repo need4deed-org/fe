@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/core/buttons";
+import { Button } from "@/components/core/button";
 import { ErrorMessage, TextArea } from "@/components/core/common";
 import { Select } from "@/components/core/common/select";
 import { Paragraph } from "@/components/styled/text";
@@ -248,15 +248,24 @@ export function TemplateEditor({ template, onDirtyChange, onSavingChange }: Prop
               )}
               <Actions>
                 {!hasNewerVersion && (
-                  <Button label={t("dashboard.admin.emailTemplates.checkAgain")} onClick={() => reload(base.name)} />
+                  <Button
+                    text={t("dashboard.admin.emailTemplates.checkAgain")}
+                    width="auto"
+                    onClick={() => reload(base.name)}
+                  />
                 )}
                 <Button
-                  label={t("dashboard.admin.emailTemplates.loadLatest")}
+                  text={t("dashboard.admin.emailTemplates.loadLatest")}
+                  width="auto"
                   disabled={!hasNewerVersion}
                   onClick={loadLatest}
                 />
                 <Button
-                  label={t("dashboard.admin.emailTemplates.keepMine")}
+                  text={t("dashboard.admin.emailTemplates.keepMine")}
+                  width="auto"
+                  backgroundcolor="var(--color-white)"
+                  textColor="var(--color-midnight)"
+                  border="1px solid var(--color-midnight)"
                   disabled={!hasNewerVersion}
                   onClick={keepMine}
                 />
@@ -284,13 +293,18 @@ export function TemplateEditor({ template, onDirtyChange, onSavingChange }: Prop
 
           <Actions>
             <Button
-              label={t("dashboard.admin.emailTemplates.save")}
+              text={t("dashboard.admin.emailTemplates.save")}
+              width="auto"
               disabled={!dirty || isSaving || isConflict}
               onClick={save}
             />
             {dirty && !isConflict && (
               <Button
-                label={t("dashboard.admin.emailTemplates.discard")}
+                text={t("dashboard.admin.emailTemplates.discard")}
+                width="auto"
+                backgroundcolor="var(--color-white)"
+                textColor="var(--color-midnight)"
+                border="1px solid var(--color-midnight)"
                 disabled={isSaving}
                 onClick={() => {
                   edit(base.template);

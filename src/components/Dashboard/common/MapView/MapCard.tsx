@@ -40,7 +40,7 @@ import {
 } from "./styles";
 import { useGetDistrictGeometry } from "@/hooks/useGetDistrictGeometry";
 import { EntityMarker, MapEntity, SingleMarker } from "./types";
-import { Button } from "@/components/core/buttons";
+import { Button } from "@/components/core/button";
 import { useGetAggregateDistricts } from "@/hooks/useGetAggregateDistricts";
 import { useGetMapMarkers } from "@/hooks/useGetMapMarkers";
 
@@ -241,7 +241,11 @@ const MapCard = ({
               </DistrictMapStatus>
             )}
           </div>
-          <Button label={t("dashboard.map.backToOverview")} onClick={handleBackToOverview} />
+          <Button
+            text={t("dashboard.map.backToOverview")}
+            textColor="var(--color-white)"
+            onClick={handleBackToOverview}
+          />
         </DistrictSelectedHeader>
       )}
       {hasMapError && <DistrictMapStatus role="alert">{t("dashboard.map.loadError")}</DistrictMapStatus>}

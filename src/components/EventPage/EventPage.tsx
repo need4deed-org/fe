@@ -1,6 +1,6 @@
 "use client";
 import { ROUTES } from "@/constants/routes";
-import { Button } from "@/components/core/buttons";
+import { Button } from "@/components/core/button";
 import { Card, CardGrid } from "@/components/styled/card-grid";
 import { Body, Description, Detail, Details, EventCard, Hero, PageContent } from "@/components/styled/eventPageLayout";
 import { Heading1, Heading2, Paragraph } from "@/components/styled/text";
@@ -188,7 +188,8 @@ function EventDetails({ event }: { event: ApiEventN4DGetList }) {
           </Detail>
           {externalRegistrationUrl ? (
             <Button
-              label={t("eventPage.register")}
+              text={t("eventPage.register")}
+              width="100%"
               onClick={() => window.open(externalRegistrationUrl, "_blank", "noopener,noreferrer")}
             />
           ) : (

@@ -1,4 +1,4 @@
-import { Button } from "@/components/core/buttons/Button";
+import Button from "@/components/core/button/Button/Button";
 import { EditableField } from "@/components/EditableField/EditableField";
 import { ApiOrganizationContact } from "need4deed-sdk";
 import { Controller, useFormContext } from "react-hook-form";
@@ -67,10 +67,20 @@ export const OrganizationContactDetailsEdit = ({ contacts, onCancel, onSubmit, i
       </FormDetails>
 
       <FormButtonRow>
-        <Button label={t(`${i18nPrefix}.cancel`)} onClick={onCancel} />
         <Button
-          label={t(`${i18nPrefix}.saveChanges`)}
+          text={t(`${i18nPrefix}.cancel`)}
+          onClick={onCancel}
+          width="auto"
+          padding="var(--volunteer-profile-section-card-header-button-padding)"
+          backgroundcolor="var(--color-white)"
+          textColor="var(--color-aubergine)"
+          border="var(--volunteer-profile-section-card-header-button-border)"
+        />
+        <Button
+          text={t(`${i18nPrefix}.saveChanges`)}
           onClick={onSubmit}
+          width="auto"
+          padding="var(--volunteer-profile-section-card-header-button-padding)"
           disabled={!isDirty || !isValid || isPending}
         />
       </FormButtonRow>

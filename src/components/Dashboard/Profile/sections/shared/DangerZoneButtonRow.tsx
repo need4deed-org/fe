@@ -1,4 +1,4 @@
-import { Button } from "@/components/core/buttons";
+import { Button } from "@/components/core/button";
 import { useId } from "react";
 
 import styled from "styled-components";
@@ -43,13 +43,23 @@ export const DangerZoneButtonRow = ({
 
   return (
     <Row>
-      {transferButtonText && onTransferClick && <Button label={transferButtonText} onClick={onTransferClick} />}
+      {transferButtonText && onTransferClick && (
+        <Button
+          text={transferButtonText}
+          onClick={onTransferClick}
+          backgroundcolor="transparent"
+          textColor="var(--color-aubergine)"
+          border="var(--border-width-medium) solid var(--color-aubergine)"
+        />
+      )}
       <DeleteColumn>
         <Button
-          label={deleteButtonText}
+          text={deleteButtonText}
           onClick={onDeleteClick}
+          backgroundcolor="var(--color-aubergine)"
+          textColor="var(--color-white)"
           disabled={deleteDisabled}
-          aria={{ describedBy: deleteDisabled && blockedMessage ? blockedReasonId : undefined }}
+          aria-describedby={deleteDisabled && blockedMessage ? blockedReasonId : undefined}
         />
         {deleteDisabled && blockedMessage && <HelperText id={blockedReasonId}>{blockedMessage}</HelperText>}
       </DeleteColumn>

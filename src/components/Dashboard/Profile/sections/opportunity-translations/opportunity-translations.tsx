@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/core/buttons/Button";
+import Button from "@/components/core/button/Button/Button";
 import { Select } from "@/components/core/common/select";
 import { TextArea } from "@/components/core/common/TextArea";
 import { ErrorMessage } from "@/components/core/common/ErrorMessage";
@@ -47,7 +47,11 @@ import {
 } from "./styles";
 
 const actionProps = {
+  width: "auto",
+  height: "var(--translation-action-height)",
   padding: "var(--translation-action-padding)",
+  textFontSize: "var(--translation-action-font-size)",
+  textFontWeight: 600,
 };
 type Draft = { title: string; info: string };
 
@@ -437,7 +441,7 @@ function TranslationReview({
                       </ReviewButton>
                       <Button
                         {...actionProps}
-                        label={t("opportunityTranslations.save")}
+                        text={t("opportunityTranslations.save")}
                         type="submit"
                         disabled={busy || changedDuringEdit || loadError}
                       />
@@ -452,7 +456,7 @@ function TranslationReview({
                       {machineWrites.length > 0 && (
                         <Button
                           {...actionProps}
-                          label={t("opportunityTranslations.confirm")}
+                          text={t("opportunityTranslations.confirm")}
                           disabled={busy || loadError}
                           onClick={confirmTranslations}
                         />

@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import styled from "styled-components";
 import { ButtonSpan, Paragraph } from "@/components/styled/text";
 import CircleArrow from "@/components/svg/CircleArrow";
-import { Checkbox, CheckButton } from "@/components/core/buttons";
+import { Checkbox, CheckButton } from "@/components/core/button";
 import { FilterItem } from "./types";
 import { useDropdownFocus } from "@/hooks/useDropdownFocus";
 

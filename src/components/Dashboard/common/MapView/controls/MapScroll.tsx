@@ -4,7 +4,7 @@ import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { useMap } from "react-leaflet";
 import { LegendCard, ScrollZoomContainer } from "../styles";
-import { Checkbox } from "@/components/core/buttons";
+import { Checkbox } from "@/components/core/button";
 
 type Props = {
   enableScroll: boolean;

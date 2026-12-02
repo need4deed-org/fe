@@ -1,5 +1,5 @@
 import { opportunityFieldStackingThreshold } from "@/config/constants";
-import { Button } from "@/components/core/buttons/Button";
+import Button from "@/components/core/button/Button/Button";
 import { ErrorMessage } from "@/components/core/common";
 import { EditableField } from "@/components/EditableField/EditableField";
 import { AvailabilityGrid } from "@/components/forms/AvailabilityGrid/AvailabilityGrid";
@@ -302,10 +302,20 @@ export function OpportunityDetailsEdit({ opportunity, onCancel }: Props) {
         </FormDetails>
 
         <FormButtonRow>
-          <Button label={t(`${prefix}.cancel`)} onClick={handleCancel} />
           <Button
-            label={t(`${prefix}.saveChanges`)}
+            text={t(`${prefix}.cancel`)}
+            onClick={handleCancel}
+            width="auto"
+            padding="var(--volunteer-profile-section-card-header-button-padding)"
+            backgroundcolor="var(--color-white)"
+            textColor="var(--color-aubergine)"
+            border="var(--volunteer-profile-section-card-header-button-border)"
+          />
+          <Button
+            text={t(`${prefix}.saveChanges`)}
             onClick={handleSubmit(onSubmit)}
+            width="auto"
+            padding="var(--volunteer-profile-section-card-header-button-padding)"
             disabled={Object.keys(errors).length > 0}
           />
         </FormButtonRow>

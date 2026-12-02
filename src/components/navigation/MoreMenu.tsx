@@ -1,7 +1,7 @@
 "use client";
 import styled from "styled-components";
 import { useState, useEffect, ReactNode, useRef, MouseEvent } from "react";
-import { IconButton } from "@/components/core/buttons/IconButton";
+import { IconButton } from "@/components/fields/IconButton";
 import { useTranslation } from "react-i18next";
 import { XIcon } from "@phosphor-icons/react";
 import { InlineNeed4DeedLogo } from "@/components/svg/InlineNeed4DeedLogo";

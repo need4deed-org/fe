@@ -1,4 +1,4 @@
-import { Button } from "@/components/core/buttons";
+import { Button } from "@/components/core/button";
 import { DatePickerWithLabel } from "@/components/core/common/DatePicker";
 import { Modal } from "@/components/core/modal";
 import { de, enUS, Locale } from "date-fns/locale";
@@ -303,13 +303,22 @@ export function AppreciationDialog({
 
         <DialogButtonGroup>
           <Button
-            label={t("dashboard.appreciationSection.cancel")}
+            text={t("dashboard.appreciationSection.cancel")}
             onClick={(e) => {
               e.preventDefault();
               onClose();
             }}
+            backgroundcolor="transparent"
+            textColor="var(--color-aubergine)"
+            border="var(--border-width-medium) solid var(--color-aubergine)"
           />
-          <Button label={t("dashboard.appreciationSection.save")} onClick={handleSubmit} disabled={!isFormValid} />
+          <Button
+            text={t("dashboard.appreciationSection.save")}
+            onClick={handleSubmit}
+            backgroundcolor={isFormValid ? "var(--color-aubergine)" : "var(--color-grey-50)"}
+            textColor={isFormValid ? "var(--color-white)" : "var(--color-grey-400)"}
+            disabled={!isFormValid}
+          />
         </DialogButtonGroup>
       </DialogForm>
     </Modal>

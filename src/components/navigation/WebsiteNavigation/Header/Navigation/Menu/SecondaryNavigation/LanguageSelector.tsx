@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { usePathname } from "next/navigation";
 import { Lang } from "need4deed-sdk";
 import { useSearchParams } from "next/navigation";
-import { IconButton } from "@/components/core/buttons/IconButton";
+import { IconButton } from "@/components/navigation/WebsiteNavigation/Header/Navigation/Menu/SecondaryNavigation/IconButton";
 
 type LanguageSelectorProps = {
   breakpoint: number;
@@ -73,15 +73,12 @@ export const LanguageSelector = ({ breakpoint }: LanguageSelectorProps) => {
   return (
     <Wrapper onKeyDown={handleKeyDown} onBlur={handleBlur}>
       <IconButton
-        color="blue"
         ref={toggleRef}
         Icon={TranslateIcon}
-        aria={{
-          label: t("website.header.language"),
-          expanded: open,
-          controls: listId,
-        }}
+        label={t("website.header.language")}
         selected={open}
+        expanded={open}
+        controls={listId}
         onClick={() => setOpen(!open)}
       />
       <MenuWrapper $open={open} $breakpoint={breakpoint}>

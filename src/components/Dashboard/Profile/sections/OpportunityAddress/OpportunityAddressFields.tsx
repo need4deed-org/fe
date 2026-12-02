@@ -1,4 +1,4 @@
-import Checkbox from "@/components/core/buttons/Checkbox/Checkbox";
+import Checkbox from "@/components/core/button/Checkbox/Checkbox";
 import { PLZChip } from "@/components/core/common";
 import { EditableField } from "@/components/EditableField/EditableField";
 import { Controller, useFormContext } from "react-hook-form";

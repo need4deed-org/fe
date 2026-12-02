@@ -1,6 +1,6 @@
 "use client";
-import { Button } from "@/components/core/buttons/Button";
-import { Checkbox } from "@/components/core/buttons/Checkbox/Checkbox";
+import Button from "@/components/core/button/Button/Button";
+import { Checkbox } from "@/components/core/button/Checkbox/Checkbox";
 import { Heading2 } from "@/components/styled/text";
 import { useTranslation } from "react-i18next";
 import { EventFormData } from "./CreateEvent";
@@ -72,8 +72,22 @@ export function StepDateTime({
       </FieldGroup>
 
       <ButtonRow>
-        <Button label={t("dashboard.calendar.createForm.back")} onClick={onBack} />
-        <Button label={submitLabel} onClick={onSubmit} disabled={!isSubmitEnabled} />
+        <Button
+          text={t("dashboard.calendar.createForm.back")}
+          onClick={onBack}
+          backgroundcolor="transparent"
+          border="var(--border-width-medium) solid var(--color-aubergine)"
+          textColor="var(--color-aubergine)"
+          width="auto"
+          padding="var(--button-padding)"
+        />
+        <Button
+          text={submitLabel}
+          onClick={onSubmit}
+          disabled={!isSubmitEnabled}
+          width="auto"
+          padding="var(--button-padding)"
+        />
       </ButtonRow>
     </>
   );
