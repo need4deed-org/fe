@@ -1,7 +1,8 @@
 import axios from "axios";
 import { TFunction } from "i18next";
 import { ApiVolunteerApplicationEmailError, ApplicationEmailFailureReason } from "need4deed-sdk";
-import { CONTACT_EMAIL, LOGIN_ERROR_KEYS } from "@/config/constants";
+import { LOGIN_ERROR_KEYS } from "@/config/constants";
+import { EMAILS } from "@/constants/emails";
 
 type ApiErrorBody = { error?: string; message?: string };
 
@@ -109,7 +110,7 @@ export function getLocalizedErrorMessage(error: unknown, t: TFunction): string {
   const message = body?.message ?? (typeof data === "string" ? data : undefined);
 
   const key = body?.error ? ERROR_CLASS_KEYS[body.error] : undefined;
-  if (key) return t(key, { email: CONTACT_EMAIL });
+  if (key) return t(key, { email: EMAILS.contact });
   if (status === 429) return t("message.apiErrors.tooManyRequests");
   if (!status || status >= 500) return t("message.errorGeneric");
 
