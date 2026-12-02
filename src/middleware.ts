@@ -4,14 +4,13 @@ import { userAgent } from "next/server";
 import { defaultRouteLang, langCookieName, supportedLangs } from "./config/constants";
 import { Lang, UserRole } from "need4deed-sdk";
 import { decodeJwtPayload, getPathLanguage, getPathLanguagePrefix, localizedPath } from "./utils/helpers";
-import { ROUTES } from "./constants/routes";
+import { APP_SECTIONS, ROUTES } from "./constants/routes";
 
 const DEFAULT_DEVICE_TYPE = "desktop";
 const DEVICE_HEADER_NAME = "x-device-type";
 const REFRESH = "refresh";
 
-const appSections =
-  "dashboard|opportunities|volunteers|organizations|discussions|calendar|metrics|settings|accounts|emails|help";
+const appSections = APP_SECTIONS.join("|");
 
 const authorizedRoutes = {
   AGENT: { regex: /^(?:\/[a-z]{2})?\/organizations\/([0-9]+)$/, redirect: ROUTES.organizations },

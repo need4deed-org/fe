@@ -66,6 +66,7 @@ const nextConfig: NextConfig = {
       { from: "dashboard/profile", to: "settings" },
       { from: "dashboard/posts", to: "discussions" },
       { from: "dashboard/agents/:path*", to: "organizations/:path*" },
+      { from: "dashboard/organizations/:path*", to: "organizations/operators/:path*" },
       { from: "dashboard/calendar/:path*", to: "calendar/:path*" },
       { from: "dashboard/opportunities/:path*", to: "opportunities/:path*" },
       { from: "dashboard/volunteers/:path*", to: "volunteers/:path*" },

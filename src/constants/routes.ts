@@ -42,3 +42,17 @@ export const ROUTES = {
   domains: (lang: string) => `/${lang}/organizations/domains`,
   ngoVolunteers: (lang: string) => `/${lang}/organizations/volunteers`,
 } as const;
+
+export const APP_SECTIONS = [
+  "dashboard",
+  "opportunities",
+  "volunteers",
+  "organizations",
+  "discussions",
+  "calendar",
+  "metrics",
+  "settings",
+  "accounts",
+  "emails",
+  "help",
+];
