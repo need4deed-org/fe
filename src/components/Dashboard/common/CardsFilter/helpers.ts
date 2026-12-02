@@ -89,3 +89,14 @@ export const STATUS_PARAM = "status";
 export const getStatusOrEngagementMap = (filter: SupportedCardsFilter): Record<string, boolean> => {
   return QueryParamsKeys.ENGAGEMENT in filter ? filter[QueryParamsKeys.ENGAGEMENT] : filter.status;
 };
+
+export function createViewFilterParams(searchParams: URLSearchParams, view: string, searchInput?: string) {
+  const params = new URLSearchParams(searchParams);
+  params.delete("page");
+  params.set("view", view);
+  if (searchInput !== undefined) {
+    if (searchInput) params.set(QueryParamsKeys.SEARCH, searchInput);
+    else params.delete(QueryParamsKeys.SEARCH);
+  }
+  return params;
+}

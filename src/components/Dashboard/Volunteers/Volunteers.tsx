@@ -29,9 +29,13 @@ import {
   VolunteerStateEngagementType,
 } from "need4deed-sdk";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import Filters from "../common/CardsFilter/Filters";
 import CardsHeader from "../common/CardsHeader/CardsHeader";
-import { EMPTY_LIST, getClearFilter, getClearSingleFilter } from "../common/CardsFilter/helpers";
+import {
+  createViewFilterParams,
+  EMPTY_LIST,
+  getClearFilter,
+  getClearSingleFilter,
+} from "../common/CardsFilter/helpers";
 import {
   applyMatchingPrefill,
   clearCommutePrefill,
@@ -80,7 +84,6 @@ export function Volunteers() {
   const { t, i18n } = useTranslation();
   const { mutate: exportCsv, isPending: isExporting } = useCsvExport<ApiAgentVolunteerExportQuery>();
   const { traegerId } = useGetCurrentAgent();
-  const [isFiltersOpen, setIsFiltersOpen] = useState(false);
   const [numOfVols, setNumOfVols] = useState(0);
   const [sortOrder, setSortOrder] = useState(SortOrder.NewToOld);
   const { data: apiFilterOptions } = useGetQuery<ApiOptionLists>({ queryKey: ["options"], apiPath: apiPathOption });
@@ -183,12 +186,10 @@ export function Volunteers() {
     setSortOrder(sortOrder as SortOrder);
   };
 
-  const handleTabChange = (index: number) => {
+  const handleTabChange = (index: number, searchInput?: string) => {
     const targetViewMode = VIEW_MODE_BY_TAB[index] ?? ViewMode.LIST;
 
-    const params = new URLSearchParams(searchParams.toString());
-    params.delete("page");
-    params.set("view", targetViewMode);
+    const params = createViewFilterParams(searchParams, targetViewMode, searchInput);
 
     router.push(pathname + questionMark + params.toString(), { scroll: false });
   };
@@ -227,7 +228,11 @@ export function Volunteers() {
 
   const handleClearAllFilters = () => {
     defaultAppliedRef.current = true;
-    const cleared = getClearFilter(cardsFilter);
+    const cleared = {
+      ...getClearFilter(cardsFilter),
+      search: cardsFilter.search,
+      hasCommuteSource: cardsFilter.hasCommuteSource,
+    };
     pushFilterUrl(serializeWithDefaultMarker(cleared));
   };
 
@@ -325,7 +330,15 @@ export function Volunteers() {
           tabs={tabs}
           selectedTabIndex={selectedTabIndex}
           setSelectedTabIndex={handleTabChange}
-          setIsFiltersOpen={setIsFiltersOpen}
+          showSort={viewMode !== ViewMode.MAP}
+          filtersContent={
+            <FiltersContent
+              setFilter={handleFilterUpdate}
+              filter={cardsFilter}
+              viewMode={viewMode}
+              isMatchMode={!!opportunityId}
+            />
+          }
           onSearchInputChange={handleSearchInputChange}
           searchValue={cardsFilter.search}
           showSearch={!isAgent || isMyVolunteers}
@@ -358,18 +371,6 @@ export function Volunteers() {
             opportunityFilter={opportunityFilter}
             defaultEngagements={defaultEngagements}
             ownerAgents={ownerAgents}
-          />
-          <Filters
-            isFiltersOpen={isFiltersOpen}
-            setIsFiltersOpen={setIsFiltersOpen}
-            filtersContent={
-              <FiltersContent
-                setFilter={handleFilterUpdate}
-                filter={cardsFilter}
-                viewMode={viewMode}
-                isMatchMode={!!opportunityId}
-              />
-            }
           />
         </ContentRow>
       </VolunteersContainer>

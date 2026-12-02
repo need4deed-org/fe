@@ -25,9 +25,13 @@ import {
   UserRole,
 } from "need4deed-sdk";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import Filters from "../common/CardsFilter/Filters";
 import CardsHeader from "../common/CardsHeader/CardsHeader";
-import { EMPTY_LIST, getClearFilter, getClearSingleFilter } from "../common/CardsFilter/helpers";
+import {
+  createViewFilterParams,
+  EMPTY_LIST,
+  getClearFilter,
+  getClearSingleFilter,
+} from "../common/CardsFilter/helpers";
 import {
   applyMatchingPrefill,
   clearCommutePrefill,
@@ -75,7 +79,6 @@ export function Opportunities() {
   const { t, i18n } = useTranslation();
   const { mutate: exportCsv, isPending: isExporting } = useCsvExport<ApiAgentOpportunityExportQuery>();
   const { traegerId } = useGetCurrentAgent();
-  const [isFiltersOpen, setIsFiltersOpen] = useState(false);
   const [numOfOpps, setNumOfOpps] = useState(0);
   const { data: apiFilterOptions } = useGetQuery<ApiOptionLists>({ queryKey: ["options"], apiPath: apiPathOption });
   const searchParams = useSearchParams();
@@ -197,13 +200,11 @@ export function Opportunities() {
     router.push(pathname + questionMark + params.toString());
   };
 
-  const handleTabChange = (index: number) => {
+  const handleTabChange = (index: number, searchInput?: string) => {
     const targetViewMode =
       index === VIEW_MODE_BY_TAB.length ? OTHER_OPPORTUNITIES_VIEW : (VIEW_MODE_BY_TAB[index] ?? ViewMode.LIST);
 
-    const params = new URLSearchParams(searchParams.toString());
-    params.delete("page");
-    params.set("view", targetViewMode);
+    const params = createViewFilterParams(searchParams, targetViewMode, searchInput);
 
     router.push(pathname + questionMark + params.toString());
   };
@@ -246,10 +247,12 @@ export function Opportunities() {
 
   const handleClearAllFilters = () => {
     defaultAppliedRef.current = true;
-    const cleared = getClearFilter(cardsFilter);
-    const params = serializeWithDefaultMarker(cleared);
-    params.delete(SORT_PARAM);
-    pushFilterUrl(params);
+    const cleared = {
+      ...getClearFilter(cardsFilter),
+      search: cardsFilter.search,
+      hasCommuteSource: cardsFilter.hasCommuteSource,
+    };
+    pushFilterUrl(serializeWithDefaultMarker(cleared));
   };
 
   const activeFilters = createSelectedOpportunityFiltersAsFlatArray(cardsFilter, handleFilterUpdate, t).filter(
@@ -266,7 +269,15 @@ export function Opportunities() {
           tabs={tabs}
           selectedTabIndex={selectedTabIndex}
           setSelectedTabIndex={handleTabChange}
-          setIsFiltersOpen={setIsFiltersOpen}
+          showSort={viewMode !== ViewMode.MAP}
+          filtersContent={
+            <FiltersContent
+              setFilter={handleFilterUpdate}
+              filter={cardsFilter}
+              viewMode={viewMode}
+              isMatchMode={!!volunteerId}
+            />
+          }
           onSearchInputChange={handleSearchInputChange}
           searchValue={cardsFilter.search}
           searchPlaceholder={t("dashboard.opportunities.card.search")}
@@ -314,18 +325,6 @@ export function Opportunities() {
               volunteerFilter={volunteerFilter}
               defaultStatuses={defaultStatuses}
               agentId={projectId}
-            />
-            <Filters
-              isFiltersOpen={isFiltersOpen}
-              setIsFiltersOpen={setIsFiltersOpen}
-              filtersContent={
-                <FiltersContent
-                  setFilter={handleFilterUpdate}
-                  filter={cardsFilter}
-                  viewMode={viewMode}
-                  isMatchMode={!!volunteerId}
-                />
-              }
             />
           </ContentRow>
         )}
