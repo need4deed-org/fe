@@ -45,7 +45,7 @@ export default function Page() {
             return;
           }
           if (searchParams.get("role") === "agent") {
-            router.push(`/${lang}/register/agent/complete?token=${encodeURIComponent(token)}`);
+            router.push(`${ROUTES.registerOrganizationComplete(lang)}?token=${encodeURIComponent(token)}`);
             return;
           }
           goToLogin();
