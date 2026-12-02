@@ -9,13 +9,14 @@ const NEW_AGENT = "new";
 
 type Props = {
   options: DomainOptions;
+  chosenTraegerTitle?: string;
   organizations: ApiOrganizationGetList[];
   onJoin: (agentId: number) => void;
   onCreate: (traegerTitle: string) => void;
   isSubmitting: boolean;
 };
 
-export function DomainChoice({ options, organizations, onJoin, onCreate, isSubmitting }: Props) {
+export function DomainChoice({ options, chosenTraegerTitle, organizations, onJoin, onCreate, isSubmitting }: Props) {
   const { t } = useTranslation();
   const domainTraegerIds = useMemo(() => new Set(options.organizations.map((o) => o.id)), [options.organizations]);
   const traegerOptions = useMemo(
@@ -27,9 +28,11 @@ export function DomainChoice({ options, organizations, onJoin, onCreate, isSubmi
     ],
     [options.organizations, organizations, domainTraegerIds],
   );
-  const [traegerId, setTraegerId] = useState(
-    options.organizations.length === 1 ? String(options.organizations[0].id) : "",
-  );
+  const [traegerId, setTraegerId] = useState(() => {
+    const chosen = traegerOptions.find((o) => o.title === chosenTraegerTitle);
+    if (chosen) return String(chosen.id);
+    return options.organizations.length === 1 ? String(options.organizations[0].id) : "";
+  });
   const [agentChoice, setAgentChoice] = useState("");
 
   const agents = options.agents;

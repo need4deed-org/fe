@@ -353,6 +353,7 @@ export function ProfileCompletion() {
         {showDomainChoice && (
           <DomainChoice
             options={domainOptions ?? { domain: "", organizations: [], agents: [] }}
+            chosenTraegerTitle={formData.operator}
             organizations={organizations}
             onJoin={submitJoin}
             onCreate={startNewAgent}
