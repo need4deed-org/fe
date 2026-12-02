@@ -10,7 +10,7 @@ import {
   StopCircleIcon,
   TranslateIcon,
 } from "@phosphor-icons/react";
-import { ApiVolunteerOpportunityGetList, OpportunityStatusType, ProfileVolunteeringType } from "need4deed-sdk";
+import { OpportunityStatusType, ProfileVolunteeringType } from "need4deed-sdk";
 import { JSX } from "react";
 
 export enum OpportunityMatchStatusType {
@@ -29,13 +29,6 @@ export type MatchStatusDisplay = OpportunityMatchStatusType | typeof NO_MATCH_FO
 export function getMatchStatusDisplay(statusMatch?: string, noMatchFound?: boolean): MatchStatusDisplay | undefined {
   if (noMatchFound) return NO_MATCH_FOUND;
   return statusMatch as OpportunityMatchStatusType | undefined;
-}
-
-export function formatAvailability(availability: ApiVolunteerOpportunityGetList["availability"]): string {
-  const first = availability[0];
-  if (!first) return "";
-  const parts = [first.day, first.daytime].filter(Boolean);
-  return parts.join(", ");
 }
 
 export const statusColorMap: Record<OpportunityStatusType, string> = {

@@ -3819,6 +3819,7 @@
       "fileTooLarge": "Die Datei ist zu groß. Bitte wählen Sie eine kleinere Datei.",
       "tooManyRequests": "Zu viele Versuche. Bitte warten Sie einige Minuten und versuchen Sie es erneut.",
       "alreadyUsedToken": "Dieser Link wurde bereits verwendet.",
+      "commuteOutsideArea": "Für diese Postleitzahl können wir keine Pendelzeit berechnen. Entferne den Filter „Max. Pendelzeit“.",
       "personAlreadyRegistered": "Für diese E-Mail-Adresse gibt es bereits ein Konto. Bitte melden Sie sich stattdessen an.",
       "accountDeactivated": "Dieses Konto wurde deaktiviert. Bitte kontaktieren Sie uns unter {{email}}, wenn Sie es wieder nutzen möchten.",
       "emailNoteNotSent": "Der Status wurde gespeichert, aber die E-Mail mit Deinem Text wurde nicht gesendet.",
