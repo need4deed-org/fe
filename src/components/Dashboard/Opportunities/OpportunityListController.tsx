@@ -113,6 +113,7 @@ function OpportunityListControllerContent({
     staleTime: cacheTTL,
     enabled: isRoleKnown && (!isMapView || hasUnsupportedMapFilters),
     keepPreviousData: isMapView,
+    toastOnError: false,
   });
 
   const rawOpportunities: ApiVolunteerOpportunityGetList[] = data || [];

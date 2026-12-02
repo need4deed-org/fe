@@ -99,6 +99,7 @@ function VolunteerListControllerContent({
     staleTime: cacheTTL,
     enabled: !hasNoOwnerAgents && (!isMapView || hasUnsupportedMapFilters),
     keepPreviousData: isMapView,
+    toastOnError: false,
   });
   const volunteers = hasNoOwnerAgents ? [] : data || [];
   const volunteerCount = hasNoOwnerAgents ? 0 : count;
