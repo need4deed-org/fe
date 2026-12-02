@@ -64,3 +64,26 @@ export const MatchActions = styled.div`
     overflow-wrap: anywhere;
   }
 `;
+
+export const DomainAgentRow = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  padding: 12px 16px;
+  margin-top: var(--spacing-8);
+  border: 1px solid var(--color-grey-200);
+  border-radius: 8px;
+  background: var(--color-white);
+`;
+
+export const DomainAgentTitle = styled.p`
+  font-weight: 600;
+  color: var(--color-midnight);
+  overflow-wrap: anywhere;
+`;
+
+export const DomainAgentAddress = styled.p`
+  font-size: 0.875rem;
+  color: var(--color-grey-500);
+`;

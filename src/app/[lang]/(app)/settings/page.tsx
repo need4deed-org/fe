@@ -1,10 +1,14 @@
 "use client";
 import CenteredWrapper from "@/components/core/common/CenteredWrapper";
+import { Button } from "@/components/core/button";
 import { MultipleProfilesController } from "@/components/Dashboard/Profile/MultipleProfilesController";
 import ProfileLayout from "@/components/Dashboard/Profile/ProfileLayout";
 import { Paragraph } from "@/components/styled/text";
 import { useGetCurrentAgent } from "@/hooks/useGetCurrentAgent";
+import { apiPathAgentRegister } from "@/config/constants";
+import { useMutationQuery } from "@/hooks/useMutationQuery";
 import { UserRole } from "need4deed-sdk";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 
@@ -32,6 +36,33 @@ const ProfilePageContainer = styled.div`
 const ProfileState = ({ children }: { children: React.ReactNode }) => (
   <ProfileStateContainer>{children}</ProfileStateContainer>
 );
+
+const SetupPrompt = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-16);
+`;
+
+const AgentNotSetUp = () => {
+  const { t } = useTranslation();
+  const [sent, setSent] = useState(false);
+  const { mutate: sendLink, isPending } = useMutationQuery<undefined, unknown>({
+    apiPath: `${apiPathAgentRegister}/link`,
+    method: "post",
+    onSuccessCallback: () => setSent(true),
+  });
+  return (
+    <ProfileState>
+      <SetupPrompt>
+        <Paragraph>{t(sent ? "dashboard.profile.setupLinkSent" : "dashboard.profile.notSetUp")}</Paragraph>
+        {!sent && (
+          <Button text={t("dashboard.profile.finishSetup")} onClick={() => sendLink(undefined)} disabled={isPending} />
+        )}
+      </SetupPrompt>
+    </ProfileState>
+  );
+};
 
 export default function DashboardProfilePage() {
   return (
@@ -62,7 +93,9 @@ function ProfileContent() {
   }
 
   if (!agentId && agentIds.length === 0 && !volunteerId) {
-    return (
+    return userRole === UserRole.AGENT ? (
+      <AgentNotSetUp />
+    ) : (
       <ProfileState>
         <Paragraph>{t("dashboard.profile.notSetUp")}</Paragraph>
       </ProfileState>

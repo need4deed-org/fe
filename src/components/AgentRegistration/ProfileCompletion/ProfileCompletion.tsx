@@ -13,12 +13,12 @@ import {
   ApiOptionLists,
 } from "need4deed-sdk";
 import { useCheckPLZ } from "@/hooks/use-check-plz";
-import { useCurrentUser } from "@/hooks/useCurrentUser";
+import { useCurrentUserQuery } from "@/hooks/useCurrentUser";
 import { AgentMembershipStatus, ApiAgentRegister, ApiAgentRegisterNew, ApiAgentRegisterResponse } from "../types";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { validateCompletionStep } from "../helpers";
+import { registerPath, validateCompletionStep } from "../helpers";
 import { ProgressBar } from "../ProgressBar";
 import { AddressStep } from "../steps/AddressStep";
 import { OrgInfoStep } from "../steps/OrgInfoStep";
@@ -38,7 +38,8 @@ import {
   SuccessWrapper,
   Wrapper,
 } from "../styled";
-import { defaultProfileCompletionData, ProfileCompletionData, TOTAL_COMPLETION_STEPS } from "../types";
+import { defaultProfileCompletionData, DomainOptions, ProfileCompletionData, TOTAL_COMPLETION_STEPS } from "../types";
+import { DomainChoice } from "./DomainChoice";
 import { CheckMark, MatchBanner, MatchActions, MatchListCopy, MatchRow } from "./styled";
 import { useAgentAddressLookup } from "./useAgentAddressLookup";
 import { useGetRegistrationOrganizations } from "@/hooks/useGetRegistrationOrganizations";
@@ -72,15 +73,27 @@ export function ProfileCompletion() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [pending, setPending] = useState(false);
   const [submittedRegistration, setSubmittedRegistration] = useState<ApiAgentRegisterStatus | null>(null);
-  const currentUser = useCurrentUser(true);
+  const { data: currentUser } = useCurrentUserQuery(true);
+  const hasAccess = Boolean(token);
+  const accessMissing = !token;
   const registrationQuery = useGetQuery<ApiAgentRegisterStatus>({
-    queryKey: ["agent-register-status", token ?? ""],
-    apiPath: `${apiPathAgentRegister}/status?token=${encodeURIComponent(token ?? "")}`,
-    enabled: Boolean(token),
+    queryKey: ["agent-register-status", token ?? "session"],
+    apiPath: registerPath(`${apiPathAgentRegister}/status`, token),
+    enabled: hasAccess,
     staleTime: 0,
     toastOnError: false,
   });
   const registration = submittedRegistration ?? registrationQuery.data;
+  const domainQuery = useGetQuery<DomainOptions>({
+    queryKey: ["agent-register-domain", token ?? "session"],
+    apiPath: registerPath(`${apiPathAgentRegister}/domain`, token),
+    enabled: hasAccess,
+    staleTime: 0,
+    toastOnError: false,
+  });
+  const domainOptions = domainQuery.data;
+  const [createNew, setCreateNew] = useState(false);
+  const showDomainChoice = !createNew;
   const [conflict, setConflict] = useState<ApiAgentAddressConflict | null>(null);
   const errorBannerRef = useRef<HTMLDivElement>(null);
 
@@ -92,7 +105,7 @@ export function ProfileCompletion() {
     organizations,
     isLoading: isOperatorListLoading,
     isError: isOperatorListError,
-  } = useGetRegistrationOrganizations(token);
+  } = useGetRegistrationOrganizations(token, hasAccess);
   const operatorListState = isOperatorListError ? "error" : isOperatorListLoading ? "loading" : "ready";
   const operatorTitles = organizations.map((organization) => organization.title);
   const operatorId = organizations.find((organization) => organization.title === formData.operator.trim())?.id;
@@ -100,10 +113,17 @@ export function ProfileCompletion() {
   const { matches, selectedAgent, showBanner, selectMatch, dismissMatch } = useAgentAddressLookup(
     formData.addressStreet,
     token,
+    hasAccess,
     (m) => m.title && update({ addressStreet: m.title }),
   );
 
   const plz = useCheckPLZ(formData.addressPostcode);
+
+  const startNewAgent = (traegerTitle: string) => {
+    setFormData((prev) => ({ ...prev, operator: traegerTitle }));
+    setCreateNew(true);
+    setStep(1);
+  };
 
   const showSubmitError = useCallback((message: string) => {
     setSubmitError(message);
@@ -113,8 +133,8 @@ export function ProfileCompletion() {
   }, []);
 
   useEffect(() => {
-    if (!token) showSubmitError(t("agentRegistration.errors.missingToken"));
-  }, [token, t, showSubmitError]);
+    if (accessMissing) showSubmitError(t("agentRegistration.errors.missingToken"));
+  }, [accessMissing, t, showSubmitError]);
 
   const update = (fields: Partial<ProfileCompletionData>) => {
     setFormData((prev) => ({ ...prev, ...fields }));
@@ -129,7 +149,7 @@ export function ProfileCompletion() {
   };
 
   const submit = async (body: ApiAgentRegister) => {
-    if (!token) {
+    if (!hasAccess) {
       showSubmitError(t("agentRegistration.errors.missingToken"));
       return;
     }
@@ -138,7 +158,7 @@ export function ProfileCompletion() {
     setIsSubmitting(true);
     try {
       const { data } = await axios.post<{ message: string; data: ApiAgentRegisterResponse }>(
-        `${apiPathAgentRegister}?token=${encodeURIComponent(token)}`,
+        registerPath(apiPathAgentRegister, token),
         body,
       );
       const status = data?.data?.membershipStatus;
@@ -208,6 +228,10 @@ export function ProfileCompletion() {
 
   const handleBack = () => {
     setErrors({});
+    if (step === 1) {
+      setCreateNew(false);
+      return;
+    }
     setStep((s) => s - 1);
   };
 
@@ -245,8 +269,14 @@ export function ProfileCompletion() {
     );
   }
 
-  if (!token || registrationQuery.isLoading || registrationQuery.isError || !registration) {
-    const error = !token
+  if (
+    !hasAccess ||
+    registrationQuery.isLoading ||
+    domainQuery.isLoading ||
+    registrationQuery.isError ||
+    !registration
+  ) {
+    const error = accessMissing
       ? t("agentRegistration.errors.missingToken")
       : registrationQuery.isError
         ? axios.isAxiosError(registrationQuery.error) && registrationQuery.error.response?.status === 401
@@ -268,7 +298,7 @@ export function ProfileCompletion() {
 
   const isJoining = !!selectedAgent;
   const isLastStep = step === TOTAL_COMPLETION_STEPS;
-  const tokenMissing = !token;
+  const tokenMissing = !hasAccess;
 
   return (
     <Wrapper>
@@ -276,14 +306,14 @@ export function ProfileCompletion() {
         <PageTitle>{t("agentRegistration.completion.title")}</PageTitle>
         <PageSubtitle>{t("agentRegistration.completion.subtitle")}</PageSubtitle>
 
-        {!tokenMissing && !submitError && (
+        {!!token && !submitError && (
           <MatchBanner $matched role="status">
             <CheckMark>✓</CheckMark>
             <span>{t("agentRegistration.completion.emailConfirmed")}</span>
           </MatchBanner>
         )}
 
-        {!isJoining && <ProgressBar currentStep={step} totalSteps={TOTAL_COMPLETION_STEPS} />}
+        {!isJoining && !showDomainChoice && <ProgressBar currentStep={step} totalSteps={TOTAL_COMPLETION_STEPS} />}
 
         {submitError && <ErrorBanner ref={errorBannerRef}>{submitError}</ErrorBanner>}
 
@@ -321,7 +351,19 @@ export function ProfileCompletion() {
           </>
         )}
 
-        {step === 1 &&
+        {showDomainChoice && (
+          <DomainChoice
+            options={domainOptions ?? { domain: "", organizations: [], agents: [] }}
+            chosenTraegerTitle={formData.operator}
+            organizations={organizations}
+            onJoin={submitJoin}
+            onCreate={startNewAgent}
+            isSubmitting={isSubmitting}
+          />
+        )}
+
+        {!showDomainChoice &&
+          step === 1 &&
           (isJoining ? (
             <div>
               <StepTitle>{t("agentRegistration.completion.joinTitle")}</StepTitle>
@@ -376,7 +418,7 @@ export function ProfileCompletion() {
             </div>
           ))}
 
-        {!isJoining && step === 2 && (
+        {!showDomainChoice && !isJoining && step === 2 && (
           <OrgInfoStep
             data={formData}
             onChange={update}
@@ -385,40 +427,44 @@ export function ProfileCompletion() {
             operatorTitles={operatorTitles}
           />
         )}
-        {!isJoining && step === 3 && <ServicesStep data={formData} onChange={update} optionLists={optionLists} />}
+        {!showDomainChoice && !isJoining && step === 3 && (
+          <ServicesStep data={formData} onChange={update} optionLists={optionLists} />
+        )}
 
-        <Actions>
-          {!isJoining && step > 1 ? (
-            <Button
-              text={t("agentRegistration.back")}
-              backgroundcolor="var(--color-white)"
-              textColor="var(--color-aubergine)"
-              border="1px solid var(--color-aubergine)"
-              onClick={handleBack}
-              disabled={isSubmitting}
-            />
-          ) : (
-            <div />
-          )}
+        {!showDomainChoice && (
+          <Actions>
+            {!isJoining ? (
+              <Button
+                text={t("agentRegistration.back")}
+                backgroundcolor="var(--color-white)"
+                textColor="var(--color-aubergine)"
+                border="1px solid var(--color-aubergine)"
+                onClick={handleBack}
+                disabled={isSubmitting}
+              />
+            ) : (
+              <div />
+            )}
 
-          {isJoining || isLastStep ? (
-            <Button
-              text={isJoining ? t("agentRegistration.completion.requestToJoin") : t("agentRegistration.submit")}
-              backgroundcolor="var(--color-aubergine)"
-              textColor="var(--color-white)"
-              onClick={handleSubmit}
-              disabled={isSubmitting || tokenMissing}
-            />
-          ) : (
-            <Button
-              text={t("agentRegistration.next")}
-              backgroundcolor="var(--color-aubergine)"
-              textColor="var(--color-white)"
-              onClick={handleNext}
-              disabled={tokenMissing || (step === 1 && (showBanner || plz.blocksSubmit))}
-            />
-          )}
-        </Actions>
+            {isJoining || isLastStep ? (
+              <Button
+                text={isJoining ? t("agentRegistration.completion.requestToJoin") : t("agentRegistration.submit")}
+                backgroundcolor="var(--color-aubergine)"
+                textColor="var(--color-white)"
+                onClick={handleSubmit}
+                disabled={isSubmitting || tokenMissing}
+              />
+            ) : (
+              <Button
+                text={t("agentRegistration.next")}
+                backgroundcolor="var(--color-aubergine)"
+                textColor="var(--color-white)"
+                onClick={handleNext}
+                disabled={tokenMissing || (step === 1 && (showBanner || plz.blocksSubmit))}
+              />
+            )}
+          </Actions>
+        )}
       </Card>
     </Wrapper>
   );

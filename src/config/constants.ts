@@ -19,7 +19,6 @@ export const apiPathPost = `/${apiPrefix}/post`;
 export const apiPathLogin = `/${apiPrefix}/auth/login`;
 export const apiPathAuthRefresh = `/${apiPrefix}/auth/refresh`;
 export const apiPathAuthLogout = `/${apiPrefix}/auth/logout`;
-export const apiPathAuthEmailDomain = `/${apiPrefix}/auth-email-domain/`;
 export const apiPathOpportunity = `/${apiPrefix}/opportunity`;
 export const apiPathTranslation = `/${apiPrefix}/translation`;
 export const apiPathAgent = `/${apiPrefix}/agent`;

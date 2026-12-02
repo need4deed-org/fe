@@ -2,6 +2,7 @@ import { apiPathAgentRegister, cacheTTL } from "@/config/constants";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useGetQuery } from "@/hooks";
 import { useState } from "react";
+import { registerPath } from "../helpers";
 
 // `title` is omitted when the registrant's email domain doesn't match the org
 // (be#1041), so the picker can offer to join without naming it.
@@ -10,19 +11,18 @@ type AgentSearchMatch = { id: number; title?: string };
 export function useAgentAddressLookup(
   addressStreet: string,
   token: string | null,
+  hasAccess: boolean,
   onConfirm?: (matched: AgentSearchMatch) => void,
 ) {
   const [selectedAgent, setSelectedAgent] = useState<AgentSearchMatch | null>(null);
   const [dismissedAddress, setDismissedAddress] = useState<string | null>(null);
   const debouncedAddress = useDebounce(addressStreet.trim(), 400);
 
-  const enabled = debouncedAddress.length >= 3 && !!token;
+  const enabled = debouncedAddress.length >= 3 && hasAccess;
 
   const { data } = useGetQuery<AgentSearchMatch[]>({
     queryKey: ["agent-register-search", debouncedAddress],
-    apiPath: `${apiPathAgentRegister}/search?token=${encodeURIComponent(
-      token ?? "",
-    )}&street=${encodeURIComponent(debouncedAddress)}`,
+    apiPath: registerPath(`${apiPathAgentRegister}/search`, token, `street=${encodeURIComponent(debouncedAddress)}`),
     staleTime: cacheTTL,
     enabled,
   });
