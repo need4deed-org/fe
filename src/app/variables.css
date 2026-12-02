@@ -4,20 +4,20 @@
   --grey: rgb(102, 112, 133);
   --scarlet: #e03100; /* For errors and notification badges */
 
-  --lavender: rgb(145, 99, 242);
-  --medium-lavender: color-mix(in srgb, var(--lavender) 75%, white);
-  --pale-lavender: color-mix(in srgb, var(--lavender) 25%, white);
-  --misty-lavender: color-mix(in srgb, var(--lavender) 15%, white);
+  --lavender: var(--color-aubergine);
+  --medium-lavender: var(--color-aubergine-light);
+  --pale-lavender: var(--color-orchid);
+  --misty-lavender: var(--color-orchid-subtle);
 
-  --mint: rgb(65, 242, 141);
-  --medium-mint: color-mix(in srgb, var(--mint) 75%, white);
-  --pale-mint: color-mix(in srgb, var(--mint) 25%, white);
-  --misty-mint: color-mix(in srgb, var(--mint) 15%, white);
+  --mint: var(--color-green-800);
+  --medium-mint: var(--color-green-500);
+  --pale-mint: var(--color-green-200);
+  --misty-mint: var(--color-green-50);
 
-  --blue: rgb(5, 64, 242);
-  --medium-blue: color-mix(in srgb, var(--blue) 75%, white);
-  --pale-blue: color-mix(in srgb, var(--blue) 25%, white);
-  --misty-blue: color-mix(in srgb, var(--blue) 15%, white);
+  --blue: var(--color-midnight);
+  --medium-blue: var(--color-midnight-light);
+  --pale-blue: var(--color-orchid-light);
+  --misty-blue: var(--color-orchid-light);
 
   /* Text */
   --small-font-size: 16px; /* For if --medium-font-size is too large */
