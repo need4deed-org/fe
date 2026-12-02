@@ -61,3 +61,8 @@ export function validateCompletionStep(
 
   return errors;
 }
+
+export const registerPath = (path: string, token: string | null, extra = "") => {
+  const params = [token ? `token=${encodeURIComponent(token)}` : "", extra].filter(Boolean).join("&");
+  return params ? `${path}?${params}` : path;
+};
