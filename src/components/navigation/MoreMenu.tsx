@@ -27,13 +27,31 @@ export const MoreMenu = ({ id, breakpoint, open, onRequestClose, children }: Mor
     if (open) {
       openButtonRef.current = document.activeElement as HTMLButtonElement;
       setAnimating(true);
-      document.body.style.overflow = "hidden";
     } else {
       openButtonRef.current?.focus();
       openButtonRef.current = null;
-      document.body.style.overflow = "";
     }
   }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  // Above the breakpoint the menu is no longer an overlay, so close it
+  useEffect(() => {
+    if (!open) return;
+    const mediaQuery = window.matchMedia(`(max-width: ${breakpoint}px)`);
+    const handleChange = () => {
+      if (!mediaQuery.matches) onRequestClose();
+    };
+
+    mediaQuery.addEventListener("change", handleChange);
+    return () => mediaQuery.removeEventListener("change", handleChange);
+  }, [open, breakpoint, onRequestClose]);
 
   useEffect(() => {
     if (internalOpen) closeButtonRef.current?.focus();
