@@ -13,6 +13,7 @@ import {
   HandHeartIcon,
   Icon,
   SquaresFourIcon,
+  UsersFourIcon,
   UsersThreeIcon,
   UserCircleIcon,
   SignOutIcon,
@@ -112,6 +113,13 @@ export const useAppNavigation = ({ t, language, user }: Props): Items => {
         Icon: UserCircleIcon,
         label: t("dashboard.home.sidebar.accounts"),
         roles: [UserRole.COORDINATOR, UserRole.ADMIN],
+      },
+      {
+        type: "link",
+        route: ROUTES.groups(language),
+        Icon: UsersFourIcon,
+        label: t("dashboard.home.sidebar.groups"),
+        roles: [UserRole.ADMIN],
       },
       {
         type: "link",

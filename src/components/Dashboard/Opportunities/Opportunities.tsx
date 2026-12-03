@@ -259,73 +259,73 @@ export function Opportunities() {
   );
 
   return (
-      <OpportunitiesContainer data-testid="opportunities-container">
-        <CardsHeader
-          header={t("dashboard.opportunities.opportunities")}
-          resultCounter={numOfOpps}
-          resultText={t("dashboard.home.sidebar.opportunities")}
-          tabs={tabs}
-          selectedTabIndex={selectedTabIndex}
-          setSelectedTabIndex={handleTabChange}
-          showSort={viewMode !== ViewMode.MAP}
-          filtersContent={
-            <FiltersContent
-              setFilter={handleFilterUpdate}
-              filter={cardsFilter}
-              viewMode={viewMode}
-              isMatchMode={!!volunteerId}
-            />
-          }
-          onSearchInputChange={handleSearchInputChange}
-          searchValue={cardsFilter.search}
-          searchPlaceholder={t("dashboard.opportunities.card.search")}
-          sortOrder={sortOrder}
-          onSortOrderChange={handleSortChange}
-          extraSortOptions={extraSortOptions}
-          activeFilters={isOtherTab ? [] : activeFilters}
-          onClearAllFilters={handleClearAllFilters}
-          onClearFilter={handleClearFilter}
-          entityFilter={
-            volunteerFilter && !isOtherTab ? { ...volunteerFilter, onRemove: handleRemoveVolunteerFilter } : undefined
-          }
-          showListControls={!isOtherTab}
-          headerAction={
-            isStaff && (
-              <CircleIconLink
-                href={ROUTES.newOpportunity(i18n.language)}
-                aria-label={t("dashboard.home.createOpportunity")}
-              >
-                <PlusIcon size={16} weight="bold" />
-              </CircleIconLink>
-            )
-          }
-        />
-        {!isOtherTab && isAgent && (
-          <ToolbarRow>
-            {!isMapView && <ProjectPicker />}
-            <ExportSlot>
-              <CsvExportButton onClick={handleExport} disabled={isExporting || exportAgents.length === 0} />
-            </ExportSlot>
-          </ToolbarRow>
-        )}
-        {isOtherTab ? (
-          <OtherOpportunities search={cardsFilter.search} setCount={setNumOfOpps} />
-        ) : (
-          <ContentRow>
-            <OpportunityListController
-              setNumOfOpps={setNumOfOpps}
-              sortOrder={sortOrder}
-              filter={cardsFilter}
-              setFilter={handleFilterUpdate}
-              apiFilterOptions={apiFilterOptions}
-              volunteerId={volunteerId}
-              viewMode={viewMode}
-              volunteerFilter={volunteerFilter}
-              defaultStatuses={defaultStatuses}
-              agentId={projectId}
-            />
-          </ContentRow>
-        )}
-      </OpportunitiesContainer>
+    <OpportunitiesContainer data-testid="opportunities-container">
+      <CardsHeader
+        header={t("dashboard.opportunities.opportunities")}
+        resultCounter={numOfOpps}
+        resultText={t("dashboard.home.sidebar.opportunities")}
+        tabs={tabs}
+        selectedTabIndex={selectedTabIndex}
+        setSelectedTabIndex={handleTabChange}
+        showSort={viewMode !== ViewMode.MAP}
+        filtersContent={
+          <FiltersContent
+            setFilter={handleFilterUpdate}
+            filter={cardsFilter}
+            viewMode={viewMode}
+            isMatchMode={!!volunteerId}
+          />
+        }
+        onSearchInputChange={handleSearchInputChange}
+        searchValue={cardsFilter.search}
+        searchPlaceholder={t("dashboard.opportunities.card.search")}
+        sortOrder={sortOrder}
+        onSortOrderChange={handleSortChange}
+        extraSortOptions={extraSortOptions}
+        activeFilters={isOtherTab ? [] : activeFilters}
+        onClearAllFilters={handleClearAllFilters}
+        onClearFilter={handleClearFilter}
+        entityFilter={
+          volunteerFilter && !isOtherTab ? { ...volunteerFilter, onRemove: handleRemoveVolunteerFilter } : undefined
+        }
+        showListControls={!isOtherTab}
+        headerAction={
+          isStaff && (
+            <CircleIconLink
+              href={ROUTES.newOpportunity(i18n.language)}
+              aria-label={t("dashboard.home.createOpportunity")}
+            >
+              <PlusIcon size={16} weight="bold" />
+            </CircleIconLink>
+          )
+        }
+      />
+      {!isOtherTab && isAgent && (
+        <ToolbarRow>
+          {!isMapView && <ProjectPicker />}
+          <ExportSlot>
+            <CsvExportButton onClick={handleExport} disabled={isExporting || exportAgents.length === 0} />
+          </ExportSlot>
+        </ToolbarRow>
+      )}
+      {isOtherTab ? (
+        <OtherOpportunities search={cardsFilter.search} setCount={setNumOfOpps} />
+      ) : (
+        <ContentRow>
+          <OpportunityListController
+            setNumOfOpps={setNumOfOpps}
+            sortOrder={sortOrder}
+            filter={cardsFilter}
+            setFilter={handleFilterUpdate}
+            apiFilterOptions={apiFilterOptions}
+            volunteerId={volunteerId}
+            viewMode={viewMode}
+            volunteerFilter={volunteerFilter}
+            defaultStatuses={defaultStatuses}
+            agentId={projectId}
+          />
+        </ContentRow>
+      )}
+    </OpportunitiesContainer>
   );
 }

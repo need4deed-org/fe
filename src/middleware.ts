@@ -65,12 +65,17 @@ export function middleware(request: NextRequest) {
 
   if (token) {
     const userObject = decodeJwtPayload(token);
-    const isAuthorized =
-      (userObject && userObject.role === UserRole.ADMIN) || (userObject && userObject.role === UserRole.COORDINATOR);
+    const isAdmin = userObject?.role === UserRole.ADMIN;
+    const isAuthorized = isAdmin || userObject?.role === UserRole.COORDINATOR;
 
     const adminOnlyRegex =
       /^(?:\/[a-z]{2})?\/(?:metrics|accounts|emails|organizations\/(?:domains|volunteers))(?:\/|$)/;
     if (!isAuthorized && adminOnlyRegex.test(pathname)) {
+      return redirectTo(ROUTES.dashboard(lang));
+    }
+
+    const groupsAdminOnlyRegex = /^(?:\/[a-z]{2})?\/groups(?:\/|$)/;
+    if (!isAdmin && groupsAdminOnlyRegex.test(pathname)) {
       return redirectTo(ROUTES.dashboard(lang));
     }
 
