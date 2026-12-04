@@ -28,16 +28,16 @@ const makeEvent = (overrides) => ({
   ...overrides,
 });
 
-const referenceNow = new Date(2026, 11, 4, 12, 0, 0); // 2026-12-04 12:00 local
+const referenceNow = new Date("2026-12-04T12:00:00+01:00"); // 2026-12-04 12:00 Europe/Berlin
 
 test("getPastEvents and getUpcomingEvents split active listed events around start of today", () => {
   const events = [
-    makeEvent({ id: 1, date: new Date(2026, 9, 10, 18, 0) }), // Oct 10 (past)
-    makeEvent({ id: 2, date: new Date(2026, 10, 20, 18, 0) }), // Nov 20 (past)
-    makeEvent({ id: 3, date: new Date(2026, 11, 4, 9, 0) }), // Dec 4 (today -> upcoming)
-    makeEvent({ id: 4, date: new Date(2026, 11, 10, 18, 0) }), // Dec 10 (upcoming)
-    makeEvent({ id: 5, active: false, date: new Date(2026, 9, 5, 18, 0) }), // inactive past
-    makeEvent({ id: 6, listed: false, date: new Date(2026, 9, 6, 18, 0) }), // unlisted past
+    makeEvent({ id: 1, date: "2026-10-10T18:00:00+02:00" }), // Oct 10 (past)
+    makeEvent({ id: 2, date: "2026-11-20T18:00:00+01:00" }), // Nov 20 (past)
+    makeEvent({ id: 3, date: "2026-12-04T09:00:00+01:00" }), // Dec 4 (today -> upcoming)
+    makeEvent({ id: 4, date: "2026-12-10T18:00:00+01:00" }), // Dec 10 (upcoming)
+    makeEvent({ id: 5, active: false, date: "2026-10-05T18:00:00+02:00" }), // inactive past
+    makeEvent({ id: 6, listed: false, date: "2026-10-06T18:00:00+02:00" }), // unlisted past
   ];
 
   const past = getPastEvents(events, referenceNow);
@@ -57,13 +57,13 @@ test("getPastEvents uses dateEnd when set to determine if a multi-day event has 
   const events = [
     makeEvent({
       id: 1,
-      date: new Date(2026, 11, 2, 10, 0),
-      dateEnd: new Date(2026, 11, 4, 18, 0), // ends today -> still upcoming
+      date: "2026-12-02T10:00:00+01:00",
+      dateEnd: "2026-12-04T18:00:00+01:00", // ends today in Berlin -> still upcoming
     }),
     makeEvent({
       id: 2,
-      date: new Date(2026, 11, 1, 10, 0),
-      dateEnd: new Date(2026, 11, 3, 23, 59), // ended yesterday -> past
+      date: "2026-12-01T10:00:00+01:00",
+      dateEnd: "2026-12-03T23:59:00+01:00", // ended yesterday in Berlin -> past
     }),
   ];
 
