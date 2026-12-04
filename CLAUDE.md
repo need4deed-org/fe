@@ -35,7 +35,7 @@ To pick up a new SDK release: `yarn upgrade need4deed-sdk --latest` (see API con
 
 **Stack:** Next.js 15 App Router, React 19, TypeScript strict, Styled Components, TanStack Query v5, React Hook Form + TanStack Form, Zod, Axios, i18next (en/de).
 
-**Routing:** All routes are under `src/app/[lang]/` — the middleware injects the language prefix automatically, using the `preferred-lang` cookie, then the browser's `Accept-Language` header, then `en`. A language already in the URL always wins and is saved to the cookie. Device type (mobile/tablet/desktop) is also detected in middleware and available via `DeviceContext`.
+**Routing:** All routes are under `src/app/[lang]/` — the middleware injects the language prefix automatically, using the `preferred-lang` cookie, then the browser's `Accept-Language` header, then `en`. A language already in the URL always wins and is saved to the cookie. The middleware forwards the URL language to the root layout in the `x-lang` request header for `<html lang>`. Device type (mobile/tablet/desktop) is read from the user-agent in the root layout and available via `DeviceContext`.
 
 **API layer:**
 

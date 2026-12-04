@@ -1,4 +1,5 @@
 "use client";
+import { PageLayout } from "@/components/Layout";
 import { ROUTES } from "@/constants/routes";
 import { useTranslation } from "react-i18next";
 import { EMAILS } from "@/constants/emails";
@@ -62,46 +63,48 @@ function FAQs() {
   const lang = i18n.language;
 
   return (
-    <Container>
-      <Heading>{t("faqs.title")}</Heading>
+    <PageLayout background="var(--color-magnolia)">
+      <Container>
+        <Heading>{t("faqs.title")}</Heading>
 
-      <ContentSection>
-        {SECTIONS.map((section) => (
-          <SectionBlock key={section.key}>
-            <SectionHeader>{t(`faqs.${section.key}.heading`)}</SectionHeader>
-            <ItemsList>
-              {section.items.map((item, index) => {
-                const prefix = `faqs.${section.key}.${item.key}`;
-                return (
-                  <Item key={item.key}>
-                    <QuestionRow>
-                      <Badge>{index + 1}</Badge>
-                      <ItemTitle>{t(`${prefix}.question`)}</ItemTitle>
-                    </QuestionRow>
-                    <AnswerRow>
-                      <DashContainer>
-                        <Dash />
-                      </DashContainer>
-                      <ItemBody>
-                        {t(`${prefix}.answer`)}
-                        {item.link && (
-                          <>
-                            {" "}
-                            <TextLink href={typeof item.link === "string" ? item.link : item.link(lang)}>
-                              {item.link === MAILTO ? EMAILS.contact : t(`${prefix}.link`)}
-                            </TextLink>
-                          </>
-                        )}
-                      </ItemBody>
-                    </AnswerRow>
-                  </Item>
-                );
-              })}
-            </ItemsList>
-          </SectionBlock>
-        ))}
-      </ContentSection>
-    </Container>
+        <ContentSection>
+          {SECTIONS.map((section) => (
+            <SectionBlock key={section.key}>
+              <SectionHeader>{t(`faqs.${section.key}.heading`)}</SectionHeader>
+              <ItemsList>
+                {section.items.map((item, index) => {
+                  const prefix = `faqs.${section.key}.${item.key}`;
+                  return (
+                    <Item key={item.key}>
+                      <QuestionRow>
+                        <Badge>{index + 1}</Badge>
+                        <ItemTitle>{t(`${prefix}.question`)}</ItemTitle>
+                      </QuestionRow>
+                      <AnswerRow>
+                        <DashContainer>
+                          <Dash />
+                        </DashContainer>
+                        <ItemBody>
+                          {t(`${prefix}.answer`)}
+                          {item.link && (
+                            <>
+                              {" "}
+                              <TextLink href={typeof item.link === "string" ? item.link : item.link(lang)}>
+                                {item.link === MAILTO ? EMAILS.contact : t(`${prefix}.link`)}
+                              </TextLink>
+                            </>
+                          )}
+                        </ItemBody>
+                      </AnswerRow>
+                    </Item>
+                  );
+                })}
+              </ItemsList>
+            </SectionBlock>
+          ))}
+        </ContentSection>
+      </Container>
+    </PageLayout>
   );
 }
 

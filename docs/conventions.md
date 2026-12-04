@@ -28,8 +28,8 @@ All routing must use constructor methods in [/constants/routes.ts](../src/consta
 
 - Components should be exported as non default
 - Modules should be names after the component in them: `Sidebar.tsx`
-- Complex modules should be nested into directories: `/components/navigation/AppNavigation/Sidebar/Navigation/Navigation.tsx`
-  - Add an index.ts file to export root component: `/components/navigation/AppNavigation/Sidebar/Navigation.index.ts`
-    - Export root component: `export * from "./Navigation"`
-  - Supporting components get placed at the level they are consumed. Example: `/components/navigation/AppNavigation/Sidebar/NotificationBadge.tsx`
+- Complex modules should be nested into directories: `/components/Layout/DashboardLayout/DashboardLayout.tsx`
+  - Add an index.ts file to export root component: `/components/Layout/DashboardLayout/index.ts`
+    - Export root component: `export * from "./DashboardLayout"`
+  - Supporting components get placed at the level they are consumed. Example: `/components/Layout/DashboardLayout/NotificationBadge.tsx`
 - Components should be placed higher than all of the modules they are consumed in

@@ -3,7 +3,7 @@
 import { Env } from "@/types";
 import i18next from "i18next";
 import { Lang } from "need4deed-sdk";
-import { useMemo } from "react";
+import { useMemo, useEffect } from "react";
 import { I18nextProvider, initReactI18next } from "react-i18next";
 import deTranslation from "../../public/locales/de/translations.json";
 import enTranslation from "../../public/locales/en/translations.json";
@@ -28,6 +28,10 @@ export function I18nProvider({ children, initialLang }: I18nProviderProps) {
     if (i18next.language !== initialLang) {
       i18next.changeLanguage(initialLang);
     }
+  }, [initialLang]);
+
+  useEffect(() => {
+    document.documentElement.lang = initialLang;
   }, [initialLang]);
 
   return <I18nextProvider i18n={i18next}>{children}</I18nextProvider>;

@@ -1,8 +1,10 @@
 "use client";
+import Link from "next/link";
 import styled from "styled-components";
-import { LinkButton } from "./fields/LinkButton";
-import { ROUTES } from "@/constants/routes";
 import { useTranslation } from "react-i18next";
+import { PageLayout } from "@/components/Layout";
+import { Heading1, Paragraph } from "@/components/styled/text";
+import { ROUTES } from "@/constants/routes";
 
 export const NotFound = () => {
   const {
@@ -11,31 +13,26 @@ export const NotFound = () => {
   } = useTranslation();
 
   return (
-    <Background>
-      <Heading>404</Heading>
-      <Message>{t("notFound.message")}</Message>
-      <LinkButton inline href={ROUTES.home(language)} label={t("notFound.goHome")} />
-    </Background>
+    <PageLayout>
+      <Container>
+        <Heading1>404</Heading1>
+        <Paragraph>{t("notFound.message")}</Paragraph>
+        <HomeLink href={ROUTES.home(language)}>{t("notFound.goHome")}</HomeLink>
+      </Container>
+    </PageLayout>
   );
 };
 
-const Background = styled.div`
-  display: -webkit-flex;
+const Container = styled.div`
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  gap: var(--small-spacing);
-  width: 100dvw;
-  height: 100dvh;
-  background-color: var(--sand-20);
+  gap: var(--spacing-16);
+  padding: var(--spacing-48) var(--spacing-16);
+  text-align: center;
 `;
 
-const Heading = styled.h1`
-  font-size: 44px;
-  font-weight: var(--bold);
-`;
-
-const Message = styled.p`
-  font-weight: var(--bold);
+const HomeLink = styled(Link)`
+  color: var(--color-midnight);
+  font-weight: var(--font-weight-semi-bold);
 `;
