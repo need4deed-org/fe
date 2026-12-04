@@ -5,7 +5,6 @@ import { FlexColumn } from "@/components/styled/FlexColumn";
 import { Paragraph } from "@/components/styled/text";
 import { formatEventDate, groupEventsByMonth } from "@/utils/events";
 import { CalendarBlankIcon, MapPinIcon, UsersThreeIcon } from "@phosphor-icons/react";
-import type { TFunction } from "i18next";
 import { ApiEventN4DGetList, EventN4DType } from "need4deed-sdk";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -19,14 +18,7 @@ import {
   MonthHeading,
   ResponsiveHeading2,
 } from "./styles";
-
-export type ArchiveFilter = "all" | EventN4DType;
-
-export function getEventTypeLabel(type: EventN4DType, t: TFunction) {
-  return type === EventN4DType.PARTY
-    ? t("dashboard.calendar.createForm.typeParty")
-    : t("dashboard.calendar.createForm.typeWorkshop");
-}
+import { ArchiveFilter, getEventTypeLabel } from "./helpers";
 
 interface PastEventsArchiveProps {
   events: ApiEventN4DGetList[];

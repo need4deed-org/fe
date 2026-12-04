@@ -13,9 +13,10 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { EventRegistrationForm } from "./EventRegistrationForm";
-import { getEventTypeLabel, PastEventsArchive } from "./PastEventsArchive";
+import { PastEventsArchive } from "./PastEventsArchive";
 import { CardMeta, EventType, MetaRow, ResponsiveHeading2 } from "./styles";
 import styled from "styled-components";
+import { getEventTypeLabel } from "./helpers";
 
 const Subtitle = styled(Paragraph)`
   margin-top: var(--spacing-12);
