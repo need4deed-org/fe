@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
-import { getAdminNavItems, isPathActive } from "./navItems";
+import { getAdminNavItems, isPathActive } from "./nav-items";
 
 export function AdminNav() {
   const { t, i18n } = useTranslation();

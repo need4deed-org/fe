@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 import { Paragraph } from "@/components/styled/text";
-import { getAdminRoutes, isPathActive } from "@/components/Dashboard/Admin/navItems";
+import { getAdminRoutes, isPathActive } from "@/components/Dashboard/Admin/nav-items";
 import { ROUTES } from "@/constants/routes";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import {

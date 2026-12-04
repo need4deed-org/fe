@@ -24,7 +24,6 @@
   --medium-font-size: 18px; /* Font size of body text, text inputs, and buttons */
   --heading-font-size: 24px; /* For section/card headings */
   --sans-serif: var(--font-figtree), sans-serif;
-  --condensed-sans-serif: var(--font-barlow-condensed), sans-serif;
   --bold: 600;
   --line-height: 1.4;
 

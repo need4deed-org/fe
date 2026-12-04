@@ -22,9 +22,7 @@ const Overlay = styled.div<{ $isOpen: boolean; $zIndex: number }>`
 `;
 
 export function DialogOverlay({ isOpen, onClose, children, zIndex }: Props) {
-  const defaultZIndex = parseInt(
-    getComputedStyle(document.documentElement).getPropertyValue("--document-dialog-overlay-z-index") || "10001",
-  );
+  const defaultZIndex = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--document-dialog-overlay-z-index') || '10001');
   if (!isOpen) return null;
 
   return (

@@ -100,7 +100,7 @@ Operator (Träger)                 a label, nothing more
 - Role checks: [`useAuth`](../src/hooks/useAuth.ts)
 - Route protection: [`middleware.ts`](../src/middleware.ts)
 - Sidebar links per role: [`NavigationBar.tsx`](../src/components/Layout/DashboardLayout/NavigationBar.tsx)
-- Admin tabs per role: [`navItems.ts`](../src/components/Dashboard/Admin/navItems.ts)
+- Admin tabs per role: [`nav-items.ts`](../src/components/Dashboard/Admin/nav-items.ts)
 - Dashboard per role: [`HomeContentController.tsx`](../src/components/Dashboard/Home/HomeContentController.tsx)
 
 The backend enforces the real permissions. This page describes what the frontend shows.

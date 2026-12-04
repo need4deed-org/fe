@@ -27,7 +27,7 @@ const {
 
 const { ROUTES } = loadModule("src/constants/routes.ts");
 
-const { getAdminNavItems } = loadModule("src/components/Dashboard/Admin/navItems.ts");
+const { getAdminNavItems } = loadModule("src/components/Dashboard/Admin/nav-items.ts");
 
 const { middleware } = loadModule("src/middleware.ts");
 

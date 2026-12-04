@@ -6,7 +6,7 @@ import { loadModule } from "./helpers/load-module.mjs";
 const packageRequire = createRequire(import.meta.url);
 const { NextRequest } = packageRequire("next/server");
 
-const { getAdminRoutes, isPathActive } = loadModule("src/components/Dashboard/Admin/navItems.ts");
+const { getAdminRoutes, isPathActive } = loadModule("src/components/Dashboard/Admin/nav-items.ts");
 const { ROUTES } = loadModule("src/constants/routes.ts");
 const { middleware } = loadModule("src/middleware.ts");
 

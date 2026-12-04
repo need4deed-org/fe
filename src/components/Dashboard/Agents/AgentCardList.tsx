@@ -15,15 +15,7 @@ type Props = {
   onSelect?: (agent: ApiAgentGetList) => void;
 };
 
-export function AgentCardList({
-  agents,
-  count,
-  itemsPerPage,
-  currentPage,
-  setCurrentPage,
-  districtsList,
-  onSelect,
-}: Props) {
+export function AgentCardList({ agents, count, itemsPerPage, currentPage, setCurrentPage, districtsList, onSelect }: Props) {
   const { isAuthorized } = useAuth();
 
   const items = agents.map((agent) =>
