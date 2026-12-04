@@ -1,38 +1,20 @@
 "use client";
 
-import { ROUTES } from "@/constants/routes";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
-import { UserRole } from "need4deed-sdk";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
-
-type AdminNavItem = { route: (lang: string) => string; labelKey: string; adminOnly?: boolean };
-
-const NAV_ITEMS: AdminNavItem[] = [
-  { route: ROUTES.domains, labelKey: "dashboard.admin.nav.domains" },
-  { route: ROUTES.metrics, labelKey: "dashboard.admin.nav.stats" },
-  { route: ROUTES.ngoVolunteers, labelKey: "dashboard.admin.nav.ngoVolunteers" },
-  { route: ROUTES.accounts, labelKey: "dashboard.admin.nav.accounts" },
-  { route: ROUTES.emails, labelKey: "dashboard.admin.nav.emailTemplates" },
-  { route: ROUTES.groups, labelKey: "dashboard.admin.nav.groups", adminOnly: true },
-];
-
-export const isPathActive = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
-
-export const getAdminRoutes = (lang: string) => NAV_ITEMS.map(({ route }) => route(lang));
+import { getAdminNavItems, isPathActive } from "./navItems";
 
 export function AdminNav() {
   const { t, i18n } = useTranslation();
   const pathname = usePathname();
   const user = useCurrentUser();
-  const items = NAV_ITEMS.filter(({ adminOnly }) => !adminOnly || user?.role === UserRole.ADMIN);
 
   return (
     <Nav aria-label={t("dashboard.admin.title")}>
-      {items.map(({ route, labelKey }) => {
-        const href = route(i18n.language);
+      {getAdminNavItems(i18n.language, user?.role).map(({ href, labelKey }) => {
         const isActive = isPathActive(pathname, href);
 
         return (

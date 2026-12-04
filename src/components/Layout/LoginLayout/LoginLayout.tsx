@@ -1,4 +1,5 @@
 "use client";
+import { PageLayout } from "../PageLayout";
 import { ROUTES } from "@/constants/routes";
 import Image from "next/image";
 import { getImageUrl } from "@/utils";
@@ -30,37 +31,41 @@ export function LoginLayout({ children, heading, showRegistration = false }: Pro
   const registrationHeadingId = useId();
 
   return (
-    <LoginPage>
-      <LoginSection aria-labelledby={headingId}>
-        <LoginHeading id={headingId} $compact={!showRegistration}>
-          {heading}
-        </LoginHeading>
-        {children}
-      </LoginSection>
-      <RegistrationSection
-        $illustrationOnly={!showRegistration}
-        as={showRegistration ? "section" : "div"}
-        aria-labelledby={showRegistration ? registrationHeadingId : undefined}
-      >
-        <Illustration>
-          <Image src={getImageUrl("animals-on-transparent.webp")} alt="" width={671} height={669} />
-        </Illustration>
-        {showRegistration && (
-          <>
-            <RegistrationHeading id={registrationHeadingId}>{t("dashboard.login.newToNeed4Deed")}</RegistrationHeading>
-            <RegistrationLinks>
-              <RegistrationLink href={ROUTES.registerOrganization(lang)}>
-                {t("dashboard.login.createNgoAccount")}
-                <ArrowRight size={28} aria-hidden="true" />
-              </RegistrationLink>
-              <RegistrationLink href={ROUTES.registerVolunteer(lang)}>
-                {t("dashboard.login.createVolunteerAccount")}
-                <ArrowRight size={28} aria-hidden="true" />
-              </RegistrationLink>
-            </RegistrationLinks>
-          </>
-        )}
-      </RegistrationSection>
-    </LoginPage>
+    <PageLayout background="var(--color-white)">
+      <LoginPage>
+        <LoginSection aria-labelledby={headingId}>
+          <LoginHeading id={headingId} $compact={!showRegistration}>
+            {heading}
+          </LoginHeading>
+          {children}
+        </LoginSection>
+        <RegistrationSection
+          $illustrationOnly={!showRegistration}
+          as={showRegistration ? "section" : "div"}
+          aria-labelledby={showRegistration ? registrationHeadingId : undefined}
+        >
+          <Illustration>
+            <Image src={getImageUrl("animals-on-transparent.webp")} alt="" width={671} height={669} />
+          </Illustration>
+          {showRegistration && (
+            <>
+              <RegistrationHeading id={registrationHeadingId}>
+                {t("dashboard.login.newToNeed4Deed")}
+              </RegistrationHeading>
+              <RegistrationLinks>
+                <RegistrationLink href={ROUTES.registerOrganization(lang)}>
+                  {t("dashboard.login.createNgoAccount")}
+                  <ArrowRight size={28} aria-hidden="true" />
+                </RegistrationLink>
+                <RegistrationLink href={ROUTES.registerVolunteer(lang)}>
+                  {t("dashboard.login.createVolunteerAccount")}
+                  <ArrowRight size={28} aria-hidden="true" />
+                </RegistrationLink>
+              </RegistrationLinks>
+            </>
+          )}
+        </RegistrationSection>
+      </LoginPage>
+    </PageLayout>
   );
 }

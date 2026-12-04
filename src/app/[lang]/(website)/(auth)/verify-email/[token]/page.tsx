@@ -1,5 +1,4 @@
 "use client";
-import styled from "styled-components";
 import { ROUTES } from "@/constants/routes";
 import { EMAILS } from "@/constants/emails";
 import { getAccountDeactivatedKey } from "@/utils/apiErrors";
@@ -92,7 +91,7 @@ export default function Page() {
 
   return (
     <div>
-      <Heading>Email Verification</Heading>
+      <h1>Email Verification</h1>
       {verifying ? (
         "Verifying..."
       ) : (
@@ -107,8 +106,3 @@ export default function Page() {
     </div>
   );
 }
-
-const Heading = styled.h1`
-  font-size: 28px;
-  font-weight: bolder;
-`;

@@ -45,16 +45,20 @@ export const PrimaryButton = styled.button<{ $disabled?: boolean }>`
   font-size: var(--document-dialog-button-font-size);
   line-height: var(--document-dialog-button-line-height);
   color: var(--color-white);
-  background: ${(props) => (props.$disabled ? "var(--document-dialog-button-disabled-color)" : "var(--color-aubergine)")};
-  border: var(--document-dialog-button-border-width) solid ${(props) => (props.$disabled ? "var(--document-dialog-button-disabled-color)" : "var(--color-aubergine)")};
+  background: ${(props) =>
+    props.$disabled ? "var(--document-dialog-button-disabled-color)" : "var(--color-aubergine)"};
+  border: var(--document-dialog-button-border-width) solid
+    ${(props) => (props.$disabled ? "var(--document-dialog-button-disabled-color)" : "var(--color-aubergine)")};
   border-radius: var(--document-dialog-button-border-radius);
   padding: var(--document-dialog-button-padding);
   cursor: ${(props) => (props.$disabled ? "not-allowed" : "pointer")};
   transition: var(--transition-all);
 
   &:hover {
-    background: ${(props) => (props.$disabled ? "var(--document-dialog-button-disabled-color)" : "var(--color-aubergine-light)")};
-    border-color: ${(props) => (props.$disabled ? "var(--document-dialog-button-disabled-color)" : "var(--color-aubergine-light)")};
+    background: ${(props) =>
+      props.$disabled ? "var(--document-dialog-button-disabled-color)" : "var(--color-aubergine-light)"};
+    border-color: ${(props) =>
+      props.$disabled ? "var(--document-dialog-button-disabled-color)" : "var(--color-aubergine-light)"};
   }
 `;
 

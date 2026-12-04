@@ -9,10 +9,7 @@ type EnumTranslation<T extends string> = {
   keysToLabels: (keys: T[]) => string[];
 };
 
-export function useEnumTranslation<T extends string>(
-  enumValues: T[],
-  translationPrefix: string,
-): EnumTranslation<T> {
+export function useEnumTranslation<T extends string>(enumValues: T[], translationPrefix: string): EnumTranslation<T> {
   const { t } = useTranslation();
 
   return useMemo(() => {
@@ -31,8 +28,7 @@ export function useEnumTranslation<T extends string>(
       options,
       toLabel: (key: T) => keyToLabel.get(key) ?? key,
       toKey: (label: string) => labelToKey.get(label) ?? (label as T),
-      labelsToKeys: (labels: (string | number)[]) =>
-        labels.map((l) => labelToKey.get(String(l)) ?? (String(l) as T)),
+      labelsToKeys: (labels: (string | number)[]) => labels.map((l) => labelToKey.get(String(l)) ?? (String(l) as T)),
       keysToLabels: (keys: T[]) => keys.map((k) => keyToLabel.get(k) ?? k),
     };
   }, [enumValues, translationPrefix, t]);

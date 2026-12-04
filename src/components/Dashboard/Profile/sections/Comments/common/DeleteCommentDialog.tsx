@@ -98,12 +98,8 @@ export function DeleteCommentDialog({ isOpen, authorName, onCancel, onConfirm }:
         <Title>{t("dashboard.commentsSection.deleteDialog.title")}</Title>
         <Message>{t("dashboard.commentsSection.deleteDialog.message", { authorName })}</Message>
         <ButtonGroup>
-          <CancelButton onClick={onCancel}>
-            {t("dashboard.commentsSection.deleteDialog.cancel")}
-          </CancelButton>
-          <DeleteButton onClick={onConfirm}>
-            {t("dashboard.commentsSection.deleteDialog.delete")}
-          </DeleteButton>
+          <CancelButton onClick={onCancel}>{t("dashboard.commentsSection.deleteDialog.cancel")}</CancelButton>
+          <DeleteButton onClick={onConfirm}>{t("dashboard.commentsSection.deleteDialog.delete")}</DeleteButton>
         </ButtonGroup>
       </Dialog>
     </Overlay>

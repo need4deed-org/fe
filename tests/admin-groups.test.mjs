@@ -27,14 +27,7 @@ const {
 
 const { ROUTES } = loadModule("src/constants/routes.ts");
 
-const iconProxy = new Proxy({}, { get: () => () => null });
-
-const { useAppNavigation } = loadModule("src/hooks/useAppNavigation.ts", {
-  react: { useMemo: (fn) => fn() },
-  "@phosphor-icons/react": iconProxy,
-  "@/components/navigation/AppNavigation/Sidebar/Navigation/NotificationBadge": { NotificationBadge: () => null },
-  "./useLogout": { useLogout: () => ({ mutate: () => {} }) },
-});
+const { getAdminNavItems } = loadModule("src/components/Dashboard/Admin/navItems.ts");
 
 const { middleware } = loadModule("src/middleware.ts");
 
@@ -172,9 +165,8 @@ test("getCreateGroupErrorKey maps backend 409 conflicts and orphanage 400 errors
   assert.equal(getCreateGroupErrorKey(new Error("boom")), undefined);
 });
 
-test("useAppNavigation places Groups next to Accounts and shows it only to admins", () => {
-  const routesFor = (role) =>
-    useAppNavigation({ t: (k) => k, language: "en", user: { role } }).main.map(({ route }) => route);
+test("admin tabs place Groups next to Accounts and show it only to admins", () => {
+  const routesFor = (role) => getAdminNavItems("en", role).map(({ href }) => href);
 
   const adminRoutes = routesFor(UserRole.ADMIN);
   const accountsIndex = adminRoutes.indexOf(ROUTES.accounts("en"));

@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 import { Paragraph } from "@/components/styled/text";
-import { getAdminRoutes, isPathActive } from "@/components/Dashboard/Admin/AdminNav";
+import { getAdminRoutes, isPathActive } from "@/components/Dashboard/Admin/navItems";
 import { ROUTES } from "@/constants/routes";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import {
@@ -186,7 +186,6 @@ interface BarOptions {
   label: string;
   Icon?: ElementType;
   route: string;
-  /** Routes that count as this option being current (defaults to the option's own route). */
   activeRoutes?: string[];
   text?: string;
 }

@@ -3,11 +3,7 @@ import { useState, useRef, DragEvent, ChangeEvent } from "react";
 import styled from "styled-components";
 import { UploadSimple, FilePlus } from "@phosphor-icons/react";
 import { DialogOverlay } from "./shared/DialogOverlay";
-import {
-  DialogButtonGroup,
-  PrimaryCancelButton,
-  LargePrimaryButton,
-} from "./shared/DialogButtonGroup";
+import { DialogButtonGroup, PrimaryCancelButton, LargePrimaryButton } from "./shared/DialogButtonGroup";
 
 type Props = {
   isOpen: boolean;
@@ -44,17 +40,12 @@ const Subtitle = styled.p`
 
 const DropZone = styled.div<{ $isDragging: boolean; $hasFile: boolean }>`
   border: var(--document-upload-dropzone-border-width) dashed
-    ${(props) =>
-      props.$isDragging
-        ? "var(--color-aubergine)"
-        : "var(--document-upload-dropzone-border-color)"};
+    ${(props) => (props.$isDragging ? "var(--color-aubergine)" : "var(--document-upload-dropzone-border-color)")};
   border-radius: var(--document-upload-dropzone-border-radius);
   padding: var(--document-upload-dropzone-padding);
   text-align: center;
   background: ${(props) =>
-    props.$isDragging
-      ? "var(--color-aubergine-subtle)"
-      : "var(--document-upload-dropzone-background)"};
+    props.$isDragging ? "var(--color-aubergine-subtle)" : "var(--document-upload-dropzone-background)"};
   cursor: pointer;
   transition: var(--transition-all);
   margin-bottom: var(--document-upload-dropzone-margin-bottom);
@@ -128,13 +119,7 @@ const HiddenInput = styled.input`
   display: none;
 `;
 
-export function UploadDocumentDialog({
-  isOpen,
-  documentName,
-  onCancel,
-  onUpload,
-  isUploading,
-}: Props) {
+export function UploadDocumentDialog({ isOpen, documentName, onCancel, onUpload, isUploading }: Props) {
   const { t } = useTranslation();
   const [isDragging, setIsDragging] = useState(false);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -186,15 +171,8 @@ export function UploadDocumentDialog({
   return (
     <DialogOverlay isOpen={isOpen} onClose={handleClose}>
       <Dialog onClick={(e) => e.stopPropagation()}>
-        <Title>
-          {t("dashboard.documentSection.uploadDialog.title")}
-        </Title>
-        <Subtitle>
-          {t(
-            "dashboard.documentSection.uploadDialog.documentType",
-            { documentName }
-          )}
-        </Subtitle>
+        <Title>{t("dashboard.documentSection.uploadDialog.title")}</Title>
+        <Subtitle>{t("dashboard.documentSection.uploadDialog.documentType", { documentName })}</Subtitle>
 
         <DropZone
           $isDragging={isDragging}
@@ -207,24 +185,11 @@ export function UploadDocumentDialog({
           <IconContainer>
             <UploadSimple size={48} weight="regular" />
           </IconContainer>
-          <DropZoneText>
-            {t(
-              "dashboard.documentSection.uploadDialog.dragDropText"
-            )}
-          </DropZoneText>
-          <DropZoneHint>
-            {t(
-              "dashboard.documentSection.uploadDialog.dragDropHint"
-            )}
-          </DropZoneHint>
+          <DropZoneText>{t("dashboard.documentSection.uploadDialog.dragDropText")}</DropZoneText>
+          <DropZoneHint>{t("dashboard.documentSection.uploadDialog.dragDropHint")}</DropZoneHint>
         </DropZone>
 
-        <HiddenInput
-          ref={fileInputRef}
-          type="file"
-          accept=".pdf,.jpg,.jpeg,.png"
-          onChange={handleFileInputChange}
-        />
+        <HiddenInput ref={fileInputRef} type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={handleFileInputChange} />
 
         {selectedFile && (
           <SelectedFile>
@@ -232,11 +197,7 @@ export function UploadDocumentDialog({
               <FilePlus size={24} weight="fill" />
             </SelectedFileIcon>
             <SelectedFileText>
-              <SelectedFileLabel>
-                {t(
-                  "dashboard.documentSection.uploadDialog.selectedFile"
-                )}
-              </SelectedFileLabel>
+              <SelectedFileLabel>{t("dashboard.documentSection.uploadDialog.selectedFile")}</SelectedFileLabel>
               <SelectedFileName>{selectedFile.name}</SelectedFileName>
             </SelectedFileText>
           </SelectedFile>
@@ -252,12 +213,8 @@ export function UploadDocumentDialog({
             disabled={!selectedFile || isUploading}
           >
             {isUploading
-              ? t(
-                  "dashboard.documentSection.uploadDialog.uploading"
-                )
-              : t(
-                  "dashboard.documentSection.uploadDialog.upload"
-                )}
+              ? t("dashboard.documentSection.uploadDialog.uploading")
+              : t("dashboard.documentSection.uploadDialog.upload")}
           </LargePrimaryButton>
         </DialogButtonGroup>
       </Dialog>

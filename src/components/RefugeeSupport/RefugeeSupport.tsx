@@ -11,7 +11,7 @@ const IFrame = styled.iframe`
 
 export function RefugeeSupport() {
   const { t } = useTranslation();
-  const translationTextJsonPath = "homepage.iframeTitles.howToVolunteer";
+  const translationTextJsonPath = "website.iframeTitles.howToVolunteer";
   const youtubeVideoUrl = "https://www.youtube.com/embed/tk5akHPd9oo?si=k01Klx7SxIWwKHO_&rel=0&autoplay=0";
 
   return (

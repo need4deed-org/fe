@@ -1,5 +1,10 @@
+import { AdminLayout } from "@/components/Dashboard/Admin";
 import { GroupsHome } from "@/components/Dashboard";
 
 export default function AdminGroupsPage() {
-  return <GroupsHome />;
+  return (
+    <AdminLayout>
+      <GroupsHome />
+    </AdminLayout>
+  );
 }
