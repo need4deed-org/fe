@@ -6,28 +6,16 @@ import { Body, Description, Detail, Details, EventCard, Hero, PageContent } from
 import { Heading1, Heading2, Paragraph } from "@/components/styled/text";
 import { useEvent, useEvents } from "@/hooks/useEvents";
 import { eventDateRange } from "@/utils/calendar";
-import { getHttpUrl, getUpcomingEvents } from "@/utils/events";
+import { getHttpUrl, getPastEvents, getUpcomingEvents } from "@/utils/events";
 import { ArrowLeftIcon, ArrowRightIcon, CalendarBlankIcon, MapPinIcon } from "@phosphor-icons/react";
-import { ApiEventN4DGetList, EventN4DType } from "need4deed-sdk";
-import type { TFunction } from "i18next";
+import { ApiEventN4DGetList } from "need4deed-sdk";
 import Link from "next/link";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { EventRegistrationForm } from "./EventRegistrationForm";
+import { getEventTypeLabel, PastEventsArchive } from "./PastEventsArchive";
+import { CardMeta, EventType, MetaRow, ResponsiveHeading2 } from "./styles";
 import styled from "styled-components";
-
-const EventType = styled.span`
-  display: inline-flex;
-  align-self: flex-start;
-  margin-bottom: var(--spacing-20);
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: var(--color-midnight);
-  color: var(--color-white);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
-  text-transform: capitalize;
-`;
 
 const Subtitle = styled(Paragraph)`
   margin-top: var(--spacing-12);
@@ -74,26 +62,6 @@ const MoreEvents = styled.section`
   gap: var(--spacing-20);
 `;
 
-const UpcomingMeta = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-8);
-  color: var(--color-grey-500);
-`;
-
-const MetaRow = styled.span`
-  display: grid;
-  grid-template-columns: 20px minmax(0, 1fr);
-  min-width: 0;
-  gap: var(--spacing-8);
-  align-items: start;
-
-  > span {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-`;
-
 const DetailsLink = styled(Link)`
   display: inline-flex;
   align-items: center;
@@ -117,22 +85,12 @@ const ResponsiveHeading1 = styled(Heading1)`
   }
 `;
 
-const ResponsiveHeading2 = styled(Heading2)`
-  overflow-wrap: anywhere;
-`;
-
 const BackLink = styled(DetailsLink)`
   margin-bottom: var(--spacing-24);
 `;
 
 interface EventPageProps {
   eventId?: number;
-}
-
-function getEventTypeLabel(type: EventN4DType, t: TFunction) {
-  return type === EventN4DType.PARTY
-    ? t("dashboard.calendar.createForm.typeParty")
-    : t("dashboard.calendar.createForm.typeWorkshop");
 }
 
 function EventDetails({ event }: { event: ApiEventN4DGetList }) {
@@ -208,9 +166,10 @@ export function EventPage({ eventId }: EventPageProps) {
   const { data: linkedEvent, isLoading: isLinkedLoading } = useEvent(eventId);
   const isLoading = isListLoading || isLinkedLoading;
   const upcomingEvents = useMemo(() => getUpcomingEvents(events), [events]);
+  const pastEvents = getPastEvents(events);
   const selectedEvent = hasEventId ? linkedEvent : upcomingEvents[0];
   const additionalEvents = hasEventId ? [] : upcomingEvents.slice(1);
-
+  const showArchive = !hasEventId && pastEvents.length > 0;
   return (
     <PageContent>
       {isLoading ? (
@@ -247,7 +206,7 @@ export function EventPage({ eventId }: EventPageProps) {
                     <EventType>{getEventTypeLabel(event.type, t)}</EventType>
                     <ResponsiveHeading2 margin={0}>{event.title}</ResponsiveHeading2>
                     <Paragraph margin={0}>{event.shortDescription}</Paragraph>
-                    <UpcomingMeta>
+                    <CardMeta>
                       <MetaRow>
                         <CalendarBlankIcon size={20} aria-hidden />
                         <span>
@@ -258,7 +217,7 @@ export function EventPage({ eventId }: EventPageProps) {
                         <MapPinIcon size={20} aria-hidden />
                         <span>{event.address}</span>
                       </MetaRow>
-                    </UpcomingMeta>
+                    </CardMeta>
                     <DetailsLink href={ROUTES.event(i18n.language, event.id)}>
                       {t("eventPage.viewDetails")}
                       <ArrowRightIcon size={18} aria-hidden />
@@ -268,6 +227,23 @@ export function EventPage({ eventId }: EventPageProps) {
               </CardGrid>
             </MoreEvents>
           )}
+
+          {showArchive && <PastEventsArchive events={pastEvents} />}
+        </EventStack>
+      ) : showArchive ? (
+        <EventStack>
+          <PageHeader>
+            <Eyebrow>{t("eventPage.eyebrow")}</Eyebrow>
+            <ResponsiveHeading1 margin={0}>{t("eventPage.heading")}</ResponsiveHeading1>
+            <Paragraph margin="var(--spacing-12) 0 0">{t("eventPage.intro")}</Paragraph>
+          </PageHeader>
+
+          <EmptyState aria-live="polite">
+            <Heading2>{t("eventPage.empty")}</Heading2>
+            <Paragraph margin="var(--spacing-12) 0 0">{t("eventPage.emptyDescription")}</Paragraph>
+          </EmptyState>
+
+          <PastEventsArchive events={pastEvents} />
         </EventStack>
       ) : (
         <EmptyState aria-live="polite">
