@@ -1,20 +1,4 @@
-* {
-  font-size: var(--medium-font-size);
-  line-height: var(--line-height);
-}
-
-a:focus-visible,
-button:focus-visible,
-select:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible {
-  outline: var(--outline);
-  outline-offset: var(--outline-offset);
-}
-
 body {
-  background-color: var(--white);
   font-family: "Figtree", sans-serif !important;
   width: 100%;
   margin: 0;
