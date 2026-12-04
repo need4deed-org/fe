@@ -29,7 +29,7 @@ function ActivityRow({ item }: { item: ApiMyActivityItem }) {
     <TagRow $isRead>
       <Link
         href={{
-          pathname: `/${i18n.language}${processEntity[item.entityType].linkUrl}/${item.entityId}`,
+          pathname: processEntity[item.entityType].linkUrl(i18n.language, item.entityId),
           query: item.kind === MyActivityKind.COMMENT ? { scrollTo: "coordinator-comments" } : undefined,
         }}
       >
