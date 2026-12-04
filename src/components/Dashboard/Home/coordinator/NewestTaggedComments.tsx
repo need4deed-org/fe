@@ -52,7 +52,7 @@ export function NewestTaggedComments() {
         entityId={comment.entityId!}
         authorName={comment.authorName}
         apiPath={processEntity[entityType].path}
-        link={`/${i18n.language}${processEntity[entityType].linkUrl}/${comment.entityId}`}
+        link={processEntity[entityType].linkUrl(i18n.language, comment.entityId!)}
         personId={personId}
         commentId={comment.id}
         isRead={handleIsRead(comment)}
