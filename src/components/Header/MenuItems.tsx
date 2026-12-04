@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 import MenuitemList from "./MenuitemList";
-import { MenuItemType } from "@/types";
+import { MenuItemType } from "@/types/MenuItem";
 
 const DesktopMenuItemsContainer = styled.div`
   display: flex;

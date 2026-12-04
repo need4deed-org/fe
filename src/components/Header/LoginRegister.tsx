@@ -3,7 +3,7 @@ import { Button } from "../core/button";
 import { useTranslation } from "react-i18next";
 import { useRouter } from "next/navigation";
 import { useRouteLang } from "@/hooks/use-route-lang";
-import { localizedPath } from "@/utils/helpers";
+import { ROUTES } from "@/constants/routes";
 
 const LoginRegisterContainer = styled.div`
   display: flex;
@@ -19,7 +19,7 @@ export function LoginRegister() {
   return (
     <LoginRegisterContainer>
       <Button
-        onClick={() => router.push(localizedPath(lang, "/login"))}
+        onClick={() => router.push(ROUTES.login(lang))}
         text={t("dashboard.header.button.login")}
         height="var(--layout-static-page-header-button-height)"
         textFontSize="var(--layout-static-page-header-button-text-font-size)"

@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import { ROUTES } from "@/constants/routes";
 import N4DLogoFlat from "@/components/svg/N4DLogoFlat";
 import { ScreenTypes } from "@/config/constants";
 import { useScreenType } from "@/context/DeviceContext";
@@ -15,6 +17,7 @@ export function N4DLogo() {
   const [logoWidth, setLogoWidth] = useState(logoSizeMap[screenType].width);
   const [logoHeight, setLogoHeight] = useState(logoSizeMap[screenType].height);
   const router = useRouter();
+  const { i18n } = useTranslation();
 
   useEffect(() => {
     const computedWidth = getComputedStyle(document.documentElement).getPropertyValue(
@@ -34,7 +37,7 @@ export function N4DLogo() {
       width={logoWidth}
       height={logoHeight}
       onClick={() => {
-        router.push("/");
+        router.push(ROUTES.home(i18n.language));
       }}
     />
   );

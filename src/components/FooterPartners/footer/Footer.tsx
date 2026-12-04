@@ -4,7 +4,7 @@ import ContactSocials from "./ContactSocials";
 import FooterLinks from "./FooterLinks";
 import { useScreenType } from "@/context/DeviceContext";
 import { ScreenTypes } from "@/config/constants";
-import { FooterLink } from "@/types";
+import { FooterLink } from "@/types/FooterLink";
 import { ROUTES } from "@/constants/routes";
 import { useTranslation } from "react-i18next";
 

@@ -5,7 +5,7 @@ import styled from "styled-components";
 
 import { ROUTES } from "@/constants/routes";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
-import { MenuItemType } from "@/types";
+import { MenuItemType } from "@/types/MenuItem";
 import BurgerMenuItems from "./BurgerMenuItems";
 import LoginRegister from "./LoginRegister";
 import MenuItems from "./MenuItems";

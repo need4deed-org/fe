@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { defaultRouteLang, LANG_HEADER_NAME, langCookieName, supportedLangs } from "./config/constants";
+import { defaultRouteLang, langCookieName, supportedLangs } from "./config/constants";
+import { LANG_HEADER_NAME } from "./constants/headers";
 import { Lang, UserRole } from "need4deed-sdk";
 import { decodeJwtPayload, getPathLanguage, getPathLanguagePrefix, localizedPath } from "./utils/helpers";
 import { APP_SECTIONS, ROUTES } from "./constants/routes";

@@ -2,7 +2,7 @@ import { XIcon } from "@phosphor-icons/react";
 import styled, { css, keyframes } from "styled-components";
 
 import MenuitemList from "./MenuitemList";
-import { MenuItemType } from "@/types";
+import { MenuItemType } from "@/types/MenuItem";
 import N4DLogoFlat from "../svg/N4DLogoFlat";
 
 const slideIn = keyframes`

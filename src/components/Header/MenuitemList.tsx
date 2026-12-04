@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import MenuItem from "./MenuItem";
-import { MenuItemType } from "@/types";
+import { MenuItemType } from "@/types/MenuItem";
 
 interface Props {
   items: MenuItemType[];

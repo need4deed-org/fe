@@ -97,8 +97,6 @@ export const defaultRouteLang = Lang.EN;
 
 export const langCookieName = "preferred-lang";
 
-export const LANG_HEADER_NAME = "x-lang";
-
 export const EMPTY_PLACEHOLDER_VALUE = "–";
 
 export const PHONE_NUMBER_REGEX = /^[+\d\s\-()/]+$/;

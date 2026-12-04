@@ -12,7 +12,8 @@ import "react-toastify/dist/ReactToastify.css";
 import "./globals.css";
 import { ReactNode } from "react";
 import { getScreenType } from "@/utils/screen-type";
-import { defaultRouteLang, LANG_HEADER_NAME, supportedLangs } from "@/config/constants";
+import { defaultRouteLang, supportedLangs } from "@/config/constants";
+import { LANG_HEADER_NAME } from "@/constants/headers";
 
 const figtree = Figtree({
   subsets: ["latin"],
