@@ -74,5 +74,3 @@ export function PageLayout({ children, background }: Props) {
     </PageContainer>
   );
 }
-
-export default PageLayout;

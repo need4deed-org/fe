@@ -28,4 +28,3 @@ export function FooterPartnersSection() {
     </FullWidthContainer>
   );
 }
-export default FooterPartnersSection;

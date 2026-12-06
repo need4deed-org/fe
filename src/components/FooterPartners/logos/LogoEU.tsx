@@ -29,5 +29,3 @@ export function LogoEU() {
 
   return <FunderLogoEU width={logoWidth} height={logoHeight} />;
 }
-
-export default LogoEU;

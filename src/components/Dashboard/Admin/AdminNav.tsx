@@ -27,8 +27,6 @@ export function AdminNav() {
   );
 }
 
-export default AdminNav;
-
 const Nav = styled.nav`
   display: flex;
   flex-wrap: wrap;

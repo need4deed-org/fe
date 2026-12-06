@@ -23,8 +23,6 @@ export function AdminLayout({ children }: { children: ReactNode }) {
   );
 }
 
-export default AdminLayout;
-
 const AdminContainer = styled.div`
   display: flex;
   flex-direction: column;

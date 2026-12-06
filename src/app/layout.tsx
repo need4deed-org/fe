@@ -36,7 +36,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
   const lang = langHeader && supportedLangs.includes(langHeader) ? langHeader : defaultRouteLang;
 
   return (
-    <html lang={lang}>
+    <html lang={lang} className={figtree.variable}>
       <head>
         <link
           href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
@@ -46,7 +46,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
         />
       </head>
       <AxiosInitializer />
-      <body className={figtree.variable}>
+      <body>
         <StyledComponentsRegistry>
           <QueryProvider>
             <DeviceProvider initialScreenType={initialScreenType}>{children}</DeviceProvider>

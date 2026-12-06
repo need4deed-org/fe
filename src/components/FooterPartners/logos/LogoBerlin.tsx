@@ -29,5 +29,3 @@ export function LogoBerlin() {
 
   return <FunderLogoBerlin width={logoWidth} height={logoHeight} />;
 }
-
-export default LogoBerlin;

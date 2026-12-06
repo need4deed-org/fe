@@ -44,5 +44,3 @@ export function LogoClubDialog() {
     </ClubDialogDiv>
   );
 }
-
-export default LogoClubDialog;

@@ -29,5 +29,3 @@ export function LogoN4D() {
 
   return <N4DLogoIcon width={logoWidth} height={logoHeight} />;
 }
-
-export default LogoN4D;

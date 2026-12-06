@@ -18,4 +18,3 @@ export function DashboardLayout({ children, background }: Props) {
     </PageLayout>
   );
 }
-export default DashboardLayout;

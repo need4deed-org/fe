@@ -73,5 +73,3 @@ export function Partners() {
 
   return <PartnersContainer>{partnerLogos[screenType]}</PartnersContainer>;
 }
-
-export default Partners;
