@@ -2,7 +2,26 @@ name: build-fe
 
 on:
   workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch, tag or commit SHA of fe to build
+        type: string
+        default: develop
+      tag:
+        description: Image tag to push
+        type: choice
+        options: [staging-next, develop]
+        default: staging-next
   workflow_call:
+    inputs:
+      ref:
+        description: Branch, tag or commit SHA of fe to build
+        type: string
+        default: develop
+      tag:
+        description: Image tag to push (develop for prod releases, staging-next for deploy-aits)
+        type: string
+        default: develop
     outputs:
       digest:
         description: Digest of the pushed fe image
@@ -23,7 +42,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: need4deed-org/fe
-          ref: develop
+          ref: ${{ inputs.ref || 'develop' }}
 
       # github.sha would be the CALLER's commit in a cross-repo
       # workflow_call, not this repo's - resolve the real one explicitly
@@ -43,7 +62,7 @@ jobs:
         with:
           context: .
           load: true
-          tags: ghcr.io/need4deed-org/fe:develop
+          tags: ghcr.io/need4deed-org/fe:${{ inputs.tag || 'develop' }}
           build-args: |
             API_URL=http://be:8000
             NEXT_PUBLIC_CLOUDFRONT_URL=https://cdn.need4deed.org/images
@@ -54,7 +73,7 @@ jobs:
       # on /health never reaches the registry.
       - name: Check /health reports the built commit
         env:
-          IMAGE: ghcr.io/need4deed-org/fe:develop
+          IMAGE: ghcr.io/need4deed-org/fe:${{ inputs.tag || 'develop' }}
           EXPECTED: ${{ steps.sha.outputs.sha }}
         run: |
           docker run -d --name fe-health -p 3000:3000 "$IMAGE"
@@ -73,7 +92,7 @@ jobs:
         with:
           context: .
           push: true
-          tags: ghcr.io/need4deed-org/fe:develop
+          tags: ghcr.io/need4deed-org/fe:${{ inputs.tag || 'develop' }}
           build-args: |
             API_URL=http://be:8000
             NEXT_PUBLIC_CLOUDFRONT_URL=https://cdn.need4deed.org/images
