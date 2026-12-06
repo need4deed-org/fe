@@ -10,8 +10,8 @@ on:
       tag:
         description: Image tag to push
         type: choice
-        options: [staging, develop]
-        default: staging
+        options: [staging-next, develop]
+        default: staging-next
   workflow_call:
     inputs:
       ref:
