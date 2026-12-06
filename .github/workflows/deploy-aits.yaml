@@ -1,42 +1,29 @@
 name: deploy-aits
 
-# Staging (dev.need4deed.org, n4d-dev on AITS): build fe and roll it out.
-# - push to develop: stages that exact commit
-# - manual run: stages any branch (default develop), for checking a fe branch
-#   on staging before it reaches prod
-# The image is pushed as fe:staging, a tag only this workflow writes (prod
-# releases build fe:develop and pin by digest), so a staged branch stays on
-# staging until the next deploy here: a push to develop puts develop back.
 on:
   push:
     branches: [develop]
   workflow_dispatch:
     inputs:
       branch:
-        description: fe branch to deploy to staging (dev.need4deed.org)
+        description: fe branch to deploy to staging (dev.need4deed.org); run this from develop
         type: string
         default: develop
 
-# Jobs get only what they declare (build asks for packages: write).
 permissions: {}
 
-# Never two deploys at once: a later one waits instead of racing the
-# fe:staging tag or the rollout.
+# Separate per event: a queued develop deploy is never cancelled by a manual one.
 concurrency:
-  group: deploy-aits
+  group: deploy-aits-${{ github.event_name }}
   cancel-in-progress: false
 
 jobs:
   build:
-    # A called workflow's token is capped by the caller's permissions.
     permissions:
       contents: read
       packages: write
     uses: ./.github/workflows/build-fe.yaml
     with:
-      # On push, the pushed commit itself, so a later push can't change what
-      # this run builds.
-      # A manual run with the branch field cleared still means develop.
       ref: ${{ github.event_name == 'workflow_dispatch' && (inputs.branch || 'develop') || github.sha }}
       tag: staging
 
@@ -44,16 +31,18 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - name: Roll out new image on AITS
+      - name: Roll out the built image on AITS
         uses: appleboy/ssh-action@v1
+        env:
+          IMAGE: ghcr.io/need4deed-org/fe@${{ needs.build.outputs.digest }}
         with:
           host: ${{ secrets.AITS_HOST }}
           username: ubuntu
           key: ${{ secrets.AITS_SSH_KEY }}
-          # fe runs the mutable :staging tag with imagePullPolicy Always
-          # (infra overlays/dev), so a restart pulls the image just pushed.
-          # rollout status fails the job if the new pod never becomes Ready.
+          envs: IMAGE
+          # Pinning the digest makes rollout status prove this exact build is running.
           script: |
             set -euo pipefail
-            kubectl rollout restart deployment/fe -n n4d-dev
+            case "$IMAGE" in *@sha256:*) ;; *) echo "bad image ref: $IMAGE"; exit 1 ;; esac
+            kubectl set image deployment/fe fe="$IMAGE" -n n4d-dev
             kubectl rollout status deployment/fe -n n4d-dev --timeout=300s

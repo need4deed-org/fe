@@ -8,8 +8,9 @@ on:
         type: string
         default: develop
       tag:
-        description: Image tag to push (develop for prod releases, staging for deploy-aits)
-        type: string
+        description: Image tag to push
+        type: choice
+        options: [develop, staging]
         default: develop
   workflow_call:
     inputs:
@@ -38,8 +39,6 @@ jobs:
       # Explicit repository+ref: a reusable workflow called cross-repo
       # (infra's release-prod.yaml does) checks out the CALLER's repo by
       # default, not this one.
-      # ref defaults to develop, so infra's release-prod (no inputs) still
-      # builds develop; deploy-aits.yaml passes the commit/branch to stage.
       - uses: actions/checkout@v4
         with:
           repository: need4deed-org/fe
