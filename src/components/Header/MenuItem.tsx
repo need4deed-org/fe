@@ -14,7 +14,7 @@ const MenuItemDiv = styled.div`
   width: fit-content;
 `;
 
-export default function MenuItem({ text, color, onClick, fontWeight }: Props) {
+export function MenuItem({ text, color, onClick, fontWeight }: Props) {
   return (
     <MenuItemDiv>
       <CustomHeading

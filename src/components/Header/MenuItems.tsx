@@ -1,6 +1,6 @@
 import styled from "styled-components";
 
-import MenuitemList from "./MenuitemList";
+import { MenuitemList } from "./MenuitemList";
 import { MenuItemType } from "@/types/MenuItem";
 
 const DesktopMenuItemsContainer = styled.div`
@@ -18,7 +18,7 @@ interface Props {
   menuItemColor: string;
 }
 
-export default function MenuItems({ items, menuItemColor }: Props) {
+export function MenuItems({ items, menuItemColor }: Props) {
   return (
     <DesktopMenuItemsContainer>
       <MenuitemList items={items} menuItemColor={menuItemColor} />

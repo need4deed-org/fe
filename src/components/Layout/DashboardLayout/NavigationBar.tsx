@@ -19,7 +19,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ElementType, useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { NotificationBadge } from "./NotificationBadge";
+import { NotificationBadge, useUnreadMentionsCount } from "./NotificationBadge";
 import { UserRole } from "need4deed-sdk";
 
 const BarContainer = styled.div`
@@ -184,13 +184,14 @@ const NavLabel = styled(Paragraph)`
 
 interface BarOptions {
   label: string;
+  ariaLabel?: string;
   Icon?: ElementType;
   route: string;
   activeRoutes?: string[];
   text?: string;
 }
 
-export default function NavigationBar() {
+export function NavigationBar() {
   const [isMoreOpen, setIsMoreOpen] = useState(false);
 
   const { t, i18n } = useTranslation();
@@ -198,6 +199,7 @@ export default function NavigationBar() {
   const user = useCurrentUser();
   const lang = i18n.language;
   const adminRoutes = getAdminRoutes(lang);
+  const unreadMentionsCount = useUnreadMentionsCount();
   const navigationRef = useRef<HTMLDivElement>(null);
 
   const isAgent = user?.role === UserRole.AGENT;
@@ -216,7 +218,14 @@ export default function NavigationBar() {
     : user?.firstName?.[0]?.toUpperCase() || "";
 
   const options: BarOptions[] = [
-    { label: t("dashboard.home.sidebar.home"), Icon: HouseIcon, route: ROUTES.dashboard(lang) },
+    {
+      label: t("dashboard.home.sidebar.home"),
+      ariaLabel: unreadMentionsCount
+        ? `${t("dashboard.home.sidebar.home")}, ${t("dashboard.home.sidebar.unreadMentions", { count: unreadMentionsCount })}`
+        : undefined,
+      Icon: HouseIcon,
+      route: ROUTES.dashboard(lang),
+    },
     ...(isVolunteer
       ? []
       : [
@@ -320,13 +329,13 @@ export default function NavigationBar() {
       {isMoreOpen && (
         <MoreMenu>
           {moreOptions.map((option) => {
-            const { label, Icon, text, route } = option;
+            const { label, ariaLabel, Icon, text, route } = option;
             const isSelected = isSelectedOption(option);
             return (
               <MoreMenuOption
                 href={route}
                 aria-current={isSelected ? "page" : undefined}
-                aria-label={label}
+                aria-label={ariaLabel ?? label}
                 key={label}
                 onClick={closeMoreMenu}
               >
@@ -342,7 +351,7 @@ export default function NavigationBar() {
       )}
       <BarContainer>
         {options.map((option) => {
-          const { label, Icon, text, route } = option;
+          const { label, ariaLabel, Icon, text, route } = option;
           const isSelected = isSelectedOption(option);
           const mobileOrder = primaryRoutes.indexOf(route);
 
@@ -352,7 +361,7 @@ export default function NavigationBar() {
               $mobileOrder={mobileOrder}
               href={route}
               aria-current={isSelected ? "page" : undefined}
-              aria-label={label}
+              aria-label={ariaLabel ?? label}
               key={label}
             >
               <IconDiv $isSelected={isSelected}>

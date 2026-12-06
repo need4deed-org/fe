@@ -1,7 +1,7 @@
 import styled from "styled-components";
 import { LogoN4D } from "../logos";
-import ContactSocials from "./ContactSocials";
-import FooterLinks from "./FooterLinks";
+import { ContactSocials } from "./ContactSocials";
+import { FooterLinks } from "./FooterLinks";
 import { useScreenType } from "@/context/DeviceContext";
 import { ScreenTypes } from "@/config/constants";
 import { FooterLink } from "@/types/FooterLink";

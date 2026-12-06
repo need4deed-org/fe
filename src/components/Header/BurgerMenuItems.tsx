@@ -1,7 +1,8 @@
+import { useTranslation } from "react-i18next";
 import { XIcon } from "@phosphor-icons/react";
 import styled, { css, keyframes } from "styled-components";
 
-import MenuitemList from "./MenuitemList";
+import { MenuitemList } from "./MenuitemList";
 import { MenuItemType } from "@/types/MenuItem";
 import N4DLogoFlat from "../svg/N4DLogoFlat";
 
@@ -79,6 +80,15 @@ const BurgerMenuHeader = styled.div`
   justify-content: space-between;
 `;
 
+const CloseButton = styled.button`
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+`;
+
 interface Props {
   isOpen: boolean;
   items: MenuItemType[];
@@ -86,12 +96,15 @@ interface Props {
   menuItemColor?: string;
 }
 
-export default function BurgerMenuItems({ isOpen, items, setIsOpen, menuItemColor }: Props) {
+export function BurgerMenuItems({ isOpen, items, setIsOpen, menuItemColor }: Props) {
+  const { t } = useTranslation();
   return (
     <BurgerMenuItemsContainer $isOpen={isOpen}>
       <BurgerMenuHeader>
         <N4DLogoFlat width="146" height="38" />
-        <XIcon size={32} onClick={() => setIsOpen(false)} />
+        <CloseButton type="button" aria-label={t("website.header.closeMenu")} onClick={() => setIsOpen(false)}>
+          <XIcon size={32} aria-hidden="true" />
+        </CloseButton>
       </BurgerMenuHeader>
       <MenuitemList items={items} menuItemColor={menuItemColor} />
     </BurgerMenuItemsContainer>

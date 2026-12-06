@@ -13,7 +13,7 @@ const FrameContainer = styled.div`
   gap: var(--homepage-footer-partners-section-footer-frame-container-gap);
 `;
 
-export default function FooterLinks({ links }: FooterLinkProps) {
+export function FooterLinks({ links }: FooterLinkProps) {
   const { t } = useTranslation();
 
   return (

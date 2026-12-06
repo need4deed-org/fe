@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
-import MenuItem from "./MenuItem";
+import { MenuItem } from "./MenuItem";
 import { Paragraph } from "../styled/text";
 
 const en = "EN";
@@ -16,11 +16,18 @@ const LanguageSwitcherContainer = styled.div`
   gap: var(--app-header-language-switcher-gap);
 `;
 
+const LangButton = styled.button`
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+`;
+
 interface Props {
   textColor?: string;
 }
 
-export default function LanguageSwitcher({ textColor }: Props) {
+export function LanguageSwitcher({ textColor }: Props) {
   const { i18n } = useTranslation();
   const router = useRouter();
   const pathname = usePathname();
@@ -43,14 +50,22 @@ export default function LanguageSwitcher({ textColor }: Props) {
 
   return (
     <LanguageSwitcherContainer>
-      <MenuItem
-        text={en}
-        color={textColor}
+      <LangButton
+        type="button"
+        lang={Lang.EN}
+        aria-label="English"
+        aria-current={i18n.language === Lang.EN ? "true" : undefined}
         onClick={() => handleLangChange(Lang.EN)}
-        fontWeight={i18n.language !== Lang.EN ? "var(--app-header-menu-item-fontWeight-secondary)" : undefined}
-      />
+      >
+        <MenuItem
+          text={en}
+          color={textColor}
+          fontWeight={i18n.language !== Lang.EN ? "var(--app-header-menu-item-fontWeight-secondary)" : undefined}
+        />
+      </LangButton>
 
       <Paragraph
+        aria-hidden="true"
         color={textColor}
         fontWeight={"var(--app-header-menu-item-fontWeight-secondary)"}
         fontSize="var(--homepage-hero-section-header-menu-item-fontSize)"
@@ -58,12 +73,19 @@ export default function LanguageSwitcher({ textColor }: Props) {
         |
       </Paragraph>
 
-      <MenuItem
-        text={de}
-        color={textColor}
+      <LangButton
+        type="button"
+        lang={Lang.DE}
+        aria-label="Deutsch"
+        aria-current={i18n.language === Lang.DE ? "true" : undefined}
         onClick={() => handleLangChange(Lang.DE)}
-        fontWeight={i18n.language !== Lang.DE ? "var(--app-header-menu-item-fontWeight-secondary)" : undefined}
-      />
+      >
+        <MenuItem
+          text={de}
+          color={textColor}
+          fontWeight={i18n.language !== Lang.DE ? "var(--app-header-menu-item-fontWeight-secondary)" : undefined}
+        />
+      </LangButton>
     </LanguageSwitcherContainer>
   );
 }

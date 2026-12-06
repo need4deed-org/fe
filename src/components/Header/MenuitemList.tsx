@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import MenuItem from "./MenuItem";
+import { MenuItem } from "./MenuItem";
 import { MenuItemType } from "@/types/MenuItem";
 
 interface Props {
@@ -8,7 +8,7 @@ interface Props {
   menuItemColor?: string;
 }
 
-export default function MenuitemList({ items, menuItemColor }: Props) {
+export function MenuitemList({ items, menuItemColor }: Props) {
   return (
     <>
       {items.map(([label, linkUrl]) => (

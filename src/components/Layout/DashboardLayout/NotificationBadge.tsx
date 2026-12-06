@@ -21,7 +21,7 @@ const NotificationCircle = styled.div`
   color: var(--dashboard-notification-text-color);
 `;
 
-export function NotificationBadge() {
+export function useUnreadMentionsCount() {
   const user = useCurrentUser();
   const personId = (user as typeof user & { personId?: number })?.personId ?? -1;
 
@@ -31,15 +31,19 @@ export function NotificationBadge() {
     ?.flatMap((comment) => comment.taggedPersons)
     ?.filter((comment) => !comment.readAt && personId === comment.id);
 
-  const count = unreadTaggedComments?.length || 0;
+  return isLoading || isError ? 0 : unreadTaggedComments?.length || 0;
+}
 
-  if (isLoading || isError || count === 0) {
+export function NotificationBadge() {
+  const count = useUnreadMentionsCount();
+
+  if (count === 0) {
     return null;
   }
 
   return (
     <NotificationBadgeContainer>
-      <NotificationCircle>{count}</NotificationCircle>
+      <NotificationCircle aria-hidden="true">{count}</NotificationCircle>
     </NotificationBadgeContainer>
   );
 }

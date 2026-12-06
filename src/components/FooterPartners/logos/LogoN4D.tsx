@@ -1,7 +1,7 @@
 import { ScreenTypes } from "@/config/constants";
 import { useScreenType } from "@/context/DeviceContext";
 import { useState, useEffect } from "react";
-import N4DLogoIcon from "../../svg/N4DLogoIcon";
+import { N4DLogoIcon } from "../../svg/N4DLogoIcon";
 
 const logoSizeMap = {
   [ScreenTypes.DESKTOP]: { width: "100", height: "132" },

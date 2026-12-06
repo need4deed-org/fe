@@ -46,15 +46,17 @@ function Contact() {
         {t("homepage.footer.contact")}:
       </Paragraph>
 
-      <Paragraph
-        key="email"
-        color="var(--color-magnolia)"
-        fontWeight="var(--homepage-footer-partners-section-p-fontWeight-small)"
-        fontSize="var(--homepage-footer-partners-section-p-fontSize)"
-        lineheight="var(--homepage-footer-partners-section-p-fontSize)"
-      >
-        {EMAILS.contact}
-      </Paragraph>
+      <ATag href={`mailto:${EMAILS.contact}`}>
+        <Paragraph
+          key="email"
+          color="var(--color-magnolia)"
+          fontWeight="var(--homepage-footer-partners-section-p-fontWeight-small)"
+          fontSize="var(--homepage-footer-partners-section-p-fontSize)"
+          lineheight="var(--homepage-footer-partners-section-p-fontSize)"
+        >
+          {EMAILS.contact}
+        </Paragraph>
+      </ATag>
     </ContactContainer>
   );
 }
@@ -75,7 +77,7 @@ function Socials() {
   );
 }
 
-export default function ContactSocials() {
+export function ContactSocials() {
   return (
     <ContactSocialsContainer>
       <Contact />

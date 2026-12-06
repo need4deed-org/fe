@@ -6,13 +6,13 @@ import styled from "styled-components";
 import { ROUTES } from "@/constants/routes";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { MenuItemType } from "@/types/MenuItem";
-import BurgerMenuItems from "./BurgerMenuItems";
+import { BurgerMenuItems } from "./BurgerMenuItems";
 import LoginRegister from "./LoginRegister";
-import MenuItems from "./MenuItems";
+import { MenuItems } from "./MenuItems";
 import UserProfile from "./UserProfile";
-import MenuItem from "./MenuItem";
+import { MenuItem } from "./MenuItem";
 import Link from "next/link";
-import LanguageSwitcher from "./LanguageSwitcher";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
 interface HeaderContainerProps {
   height?: string;
