@@ -1,0 +1,54 @@
+name: deploy-aits
+
+# Staging (dev.need4deed.org, n4d-dev on AITS): build fe and roll it out.
+# - push to develop: stages that exact commit
+# - manual run: stages any branch (default develop), for checking a fe branch
+#   on staging before it reaches prod
+# The image is pushed as fe:develop, so staging runs whatever was deployed
+# last; the next push to develop puts develop back.
+on:
+  push:
+    branches: [develop]
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: fe branch to deploy to staging (dev.need4deed.org)
+        type: string
+        default: develop
+
+# Never two deploys at once: a later one waits instead of racing the
+# fe:develop tag or the rollout.
+concurrency:
+  group: deploy-aits
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # A called workflow's token is capped by the caller's permissions.
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/build-fe.yaml
+    with:
+      # On push, the pushed commit itself, so a later push can't change what
+      # this run builds.
+      ref: ${{ github.event_name == 'workflow_dispatch' && inputs.branch || github.sha }}
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Roll out new image on AITS
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.AITS_HOST }}
+          username: ubuntu
+          key: ${{ secrets.AITS_SSH_KEY }}
+          script_stop: true
+          # fe runs the mutable :develop tag with imagePullPolicy Always
+          # (infra overlays/dev), so a restart pulls the image just pushed.
+          # rollout status fails the job if the new pod never becomes Ready.
+          script: |
+            set -e
+            kubectl rollout restart deployment/fe -n n4d-dev
+            kubectl rollout status deployment/fe -n n4d-dev --timeout=300s

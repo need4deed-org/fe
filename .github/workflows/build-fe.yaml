@@ -2,7 +2,17 @@ name: build-fe
 
 on:
   workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch, tag or commit SHA of fe to build
+        type: string
+        default: develop
   workflow_call:
+    inputs:
+      ref:
+        description: Branch, tag or commit SHA of fe to build
+        type: string
+        default: develop
     outputs:
       digest:
         description: Digest of the pushed fe image
@@ -20,10 +30,12 @@ jobs:
       # Explicit repository+ref: a reusable workflow called cross-repo
       # (infra's release-prod.yaml does) checks out the CALLER's repo by
       # default, not this one.
+      # ref defaults to develop, so infra's release-prod (no inputs) still
+      # builds develop; deploy-aits.yaml passes the commit/branch to stage.
       - uses: actions/checkout@v4
         with:
           repository: need4deed-org/fe
-          ref: develop
+          ref: ${{ inputs.ref || 'develop' }}
 
       # github.sha would be the CALLER's commit in a cross-repo
       # workflow_call, not this repo's - resolve the real one explicitly
