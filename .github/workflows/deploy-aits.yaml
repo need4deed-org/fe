@@ -12,13 +12,15 @@ on:
 
 permissions: {}
 
-# Separate per event: a queued develop deploy is never cancelled by a manual one.
+# One deploy at a time; GitHub keeps only the newest pending run, older pending ones show as cancelled.
 concurrency:
-  group: deploy-aits-${{ github.event_name }}
+  group: deploy-aits
   cancel-in-progress: false
 
 jobs:
   build:
+    # Manual runs must start from develop, so the current build-fe.yaml is used.
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/develop'
     permissions:
       contents: read
       packages: write
