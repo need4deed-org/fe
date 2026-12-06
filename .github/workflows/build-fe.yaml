@@ -7,10 +7,18 @@ on:
         description: Branch, tag or commit SHA of fe to build
         type: string
         default: develop
+      tag:
+        description: Image tag to push (develop for prod releases, staging for deploy-aits)
+        type: string
+        default: develop
   workflow_call:
     inputs:
       ref:
         description: Branch, tag or commit SHA of fe to build
+        type: string
+        default: develop
+      tag:
+        description: Image tag to push (develop for prod releases, staging for deploy-aits)
         type: string
         default: develop
     outputs:
@@ -55,7 +63,7 @@ jobs:
         with:
           context: .
           load: true
-          tags: ghcr.io/need4deed-org/fe:develop
+          tags: ghcr.io/need4deed-org/fe:${{ inputs.tag || 'develop' }}
           build-args: |
             API_URL=http://be:8000
             NEXT_PUBLIC_CLOUDFRONT_URL=https://cdn.need4deed.org/images
@@ -66,7 +74,7 @@ jobs:
       # on /health never reaches the registry.
       - name: Check /health reports the built commit
         env:
-          IMAGE: ghcr.io/need4deed-org/fe:develop
+          IMAGE: ghcr.io/need4deed-org/fe:${{ inputs.tag || 'develop' }}
           EXPECTED: ${{ steps.sha.outputs.sha }}
         run: |
           docker run -d --name fe-health -p 3000:3000 "$IMAGE"
@@ -85,7 +93,7 @@ jobs:
         with:
           context: .
           push: true
-          tags: ghcr.io/need4deed-org/fe:develop
+          tags: ghcr.io/need4deed-org/fe:${{ inputs.tag || 'develop' }}
           build-args: |
             API_URL=http://be:8000
             NEXT_PUBLIC_CLOUDFRONT_URL=https://cdn.need4deed.org/images

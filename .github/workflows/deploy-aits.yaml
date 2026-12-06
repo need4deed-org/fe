@@ -4,8 +4,9 @@ name: deploy-aits
 # - push to develop: stages that exact commit
 # - manual run: stages any branch (default develop), for checking a fe branch
 #   on staging before it reaches prod
-# The image is pushed as fe:develop, so staging runs whatever was deployed
-# last; the next push to develop puts develop back.
+# The image is pushed as fe:staging, a tag only this workflow writes (prod
+# releases build fe:develop and pin by digest), so a staged branch stays on
+# staging until the next deploy here: a push to develop puts develop back.
 on:
   push:
     branches: [develop]
@@ -16,8 +17,11 @@ on:
         type: string
         default: develop
 
+# Jobs get only what they declare (build asks for packages: write).
+permissions: {}
+
 # Never two deploys at once: a later one waits instead of racing the
-# fe:develop tag or the rollout.
+# fe:staging tag or the rollout.
 concurrency:
   group: deploy-aits
   cancel-in-progress: false
@@ -32,7 +36,9 @@ jobs:
     with:
       # On push, the pushed commit itself, so a later push can't change what
       # this run builds.
-      ref: ${{ github.event_name == 'workflow_dispatch' && inputs.branch || github.sha }}
+      # A manual run with the branch field cleared still means develop.
+      ref: ${{ github.event_name == 'workflow_dispatch' && (inputs.branch || 'develop') || github.sha }}
+      tag: staging
 
   deploy:
     needs: build
@@ -44,11 +50,10 @@ jobs:
           host: ${{ secrets.AITS_HOST }}
           username: ubuntu
           key: ${{ secrets.AITS_SSH_KEY }}
-          script_stop: true
-          # fe runs the mutable :develop tag with imagePullPolicy Always
+          # fe runs the mutable :staging tag with imagePullPolicy Always
           # (infra overlays/dev), so a restart pulls the image just pushed.
           # rollout status fails the job if the new pod never becomes Ready.
           script: |
-            set -e
+            set -euo pipefail
             kubectl rollout restart deployment/fe -n n4d-dev
             kubectl rollout status deployment/fe -n n4d-dev --timeout=300s
