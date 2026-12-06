@@ -19,7 +19,7 @@ on:
         type: string
         default: develop
       tag:
-        description: Image tag to push (develop for prod releases, staging for deploy-aits)
+        description: Image tag to push (develop for prod releases, staging-next for deploy-aits)
         type: string
         default: develop
     outputs:
