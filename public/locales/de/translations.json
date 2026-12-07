@@ -1672,7 +1672,8 @@
           "operatorPlaceholder": "Geben Sie die ersten drei Buchstaben des Trägers ein"
         },
         "addressStreet": "Straße",
-        "addressPostcode": "PLZ"
+        "addressPostcode": "PLZ",
+        "noOperatorFound": "Kein Träger mit diesem Namen gefunden."
       },
       "opportunitiesSec": {
         "postOpportunity": "Einsatz posten",

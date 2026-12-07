@@ -1,6 +1,7 @@
 import { TypePLZ } from "@/components/forms/types";
 import { isValidPLZ } from "@/components/forms/utils";
 import { AgentRegistrationData, ProfileCompletionData } from "./types";
+import { canonicalOperator } from "@/utils/match-operators";
 
 export function validateStep(
   step: number,
@@ -53,7 +54,7 @@ export function validateCompletionStep(
         errors.operator = t("agentRegistration.errors.operatorListLoading");
       } else if (operatorListState === "error") {
         errors.operator = t("agentRegistration.errors.operatorListUnavailable");
-      } else if (!operatorTitles.includes(data.operator.trim())) {
+      } else if (!canonicalOperator(operatorTitles, data.operator)) {
         errors.operator = t("dashboard.agentProfile.organisationDetails.validation.operatorInvalid");
       }
     }
