@@ -233,6 +233,13 @@ const FieldSupport = styled.div<{ $stacked?: boolean; $stackAt: number }>`
   ${fieldSupportingTextStyles}
 `;
 
+const NoOptions = styled.p`
+  margin: 0;
+  padding: var(--spacing-12) var(--spacing-16);
+  color: var(--color-grey-500);
+  cursor: default;
+`;
+
 const Text = styled.span`
   flex: 1;
   white-space: normal;
@@ -302,6 +309,7 @@ interface EditableFieldProps<T = string | number | string[]> {
   labels?: string[];
   displayValue?: string;
   isAutocomplete?: boolean;
+  noOptionsText?: string;
   dropdownDirection?: "up" | "down";
   stacked?: boolean;
   stackAt?: number;
@@ -325,6 +333,7 @@ export const EditableField = forwardRef(function EditableField<T extends string 
     labels,
     displayValue,
     isAutocomplete = false,
+    noOptionsText,
     dropdownDirection = "down",
     stacked = false,
     stackAt = screenSizeThresholds.tablet,
@@ -536,7 +545,7 @@ export const EditableField = forwardRef(function EditableField<T extends string 
             <DropdownButton
               $hasError={!!errorMessage}
               onClick={() => {
-                if (isAutocomplete && localValue) setOpen((o) => !o);
+                if (isAutocomplete && localValue) setOpen(true);
                 else if (!isAutocomplete) setOpen((o) => !o);
               }}
             >
@@ -587,7 +596,18 @@ export const EditableField = forwardRef(function EditableField<T extends string 
               )}
             </DropdownButton>
 
-            {open && (
+            {isAutocomplete && (
+              <span role="status" className="visually-hidden">
+                {open && options.length === 0 ? (noOptionsText ?? "") : ""}
+              </span>
+            )}
+            {open && isAutocomplete && options.length === 0 && noOptionsText && (
+              <DropdownList $direction={dropdownDirection} aria-hidden="true">
+                <NoOptions>{noOptionsText}</NoOptions>
+              </DropdownList>
+            )}
+
+            {open && (!isAutocomplete || options.length > 0) && (
               <DropdownList $direction={dropdownDirection}>
                 {options.map((option, idx) => {
                   const isSelected =

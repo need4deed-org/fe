@@ -1,12 +1,15 @@
 import { apiPathAgent } from "@/config/constants";
 import { useMutationQuery } from "@/hooks";
-import { ApiAgentContactPost, ApiAgentMembership } from "need4deed-sdk";
+import { ApiAgentContactGet, ApiAgentContactPost } from "need4deed-sdk";
+import { useContactSavedToast } from "./useContactSavedToast";
 
 export const useCreateAgentContact = (agentId: string) => {
-  return useMutationQuery<ApiAgentContactPost, ApiAgentMembership>({
+  const showSavedToast = useContactSavedToast(false);
+  return useMutationQuery<ApiAgentContactPost, { message: string; data: ApiAgentContactGet }>({
     apiPath: `${apiPathAgent}/${agentId}/contact`,
     method: "post",
-    successMessage: "dashboard.agentProfile.contactDetails.addContact.success",
+    noToast: true,
+    onSuccessCallback: showSavedToast,
     queryKeyToInvalidate: ["agent", agentId],
   });
 };

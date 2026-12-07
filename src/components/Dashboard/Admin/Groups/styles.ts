@@ -49,7 +49,6 @@ export const GroupContainer = styled.div`
   flex-direction: column;
   gap: var(--spacing-24);
   max-width: var(--dashboard-admin-group-container-max-width);
-  padding: var(--large-spacing);
 `;
 
 export const TopRow = styled.div`

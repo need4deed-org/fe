@@ -659,7 +659,9 @@
         "vol-matched": "Matched",
         "vol-needs-rematch": "Needs rematch",
         "vol-past": "Past"
-      }
+      },
+      "importVolunteers": "Import volunteers",
+      "importTarget": "Organisation to import into"
     },
     "home": {
       "ngoVolunteers": "NGO Volunteers",
@@ -704,7 +706,11 @@
         "legal": "Legal",
         "privacy": "Privacy",
         "agreement": "Volunteer Agreement",
-        "help": "Help"
+        "help": "Help",
+        "agents": "NGOs",
+        "home": "Home",
+        "posts": "Posts",
+        "profile": "Profile"
       },
       "createOpportunity": "Create New Opportunity"
     },
@@ -1027,7 +1033,8 @@
           "none": "No NGO: platform volunteer",
           "save": "Save",
           "cancel": "Cancel"
-        }
+        },
+        "owner_platform": "need4deed"
       },
       "opportunitiesSec": {
         "tabs": {
@@ -1628,6 +1635,10 @@
           "fullNameRequired": "Name is required",
           "fullNameInvalid": "Please enter a valid name",
           "landlineInvalid": "Landline number must start with + and contain only digits and spaces"
+        },
+        "linkedExistingUser": {
+          "named": "{{name}} already has a Need4Deed account and is linked to this organisation. Their name and contact details come from their own profile.",
+          "unnamed": "This person already has a Need4Deed account and is linked to this organisation. Their name and contact details come from their own profile."
         }
       },
       "organisationDetails": {
@@ -1660,7 +1671,8 @@
           "operatorPlaceholder": "Type the first three letters of the operator"
         },
         "addressStreet": "Street",
-        "addressPostcode": "Postcode"
+        "addressPostcode": "Postcode",
+        "noOperatorFound": "No Träger found with this name."
       },
       "opportunitiesSec": {
         "postOpportunity": "Post opportunity",
@@ -2263,7 +2275,8 @@
           "suggestionaccompanying": "Accompanying suggestion",
           "tagged": "Tagged in a comment",
           "update": "Opportunity update",
-          "verification": "Email verification"
+          "verification": "Email verification",
+          "agent-access": "Access to an organisation"
         }
       },
       "nav": {
@@ -2271,7 +2284,8 @@
         "stats": "Statistics",
         "ngoVolunteers": "NGO volunteers",
         "accounts": "Accounts",
-        "emailTemplates": "Email templates"
+        "emailTemplates": "Email templates",
+        "groups": "Groups"
       },
       "ngoVolunteers": {
         "helper": "Pick an NGO to give its volunteers a registration link or to import its existing volunteers.",
@@ -2290,7 +2304,7 @@
         "inactive": "{{title}} (inactive)",
         "import": {
           "title": "Import existing volunteers",
-          "helper": "Load a CSV file with the columns firstName, lastName, email, phone and postcode (comma or semicolon separated). Preview first: nothing is written until the preview has no invalid rows. Existing volunteers are skipped.",
+          "helper": "Download the template, fill in your volunteers and upload the file here. Column order and names are flexible (e.g. First name, E-mail, Postcode); unknown columns are ignored. Only first name and e-mail are required. Delete the example row before uploading. Preview first: nothing is saved until the preview has no invalid rows. Existing volunteers are skipped.",
           "file": "CSV file",
           "tooMany": "At most {{max}} rows per import.",
           "missingColumns": "Missing columns: {{columns}}",
@@ -2322,7 +2336,19 @@
             "postcode": "Postcode is unknown",
             "registered": "Email belongs to a registered account",
             "otherPerson": "Email belongs to a different person"
-          }
+          },
+          "template": "Download template",
+          "templateFile": "volunteers-template.csv",
+          "warningsTitle": "Notes",
+          "warnings": {
+            "opportunityStatus": "\"{{title}}\" not taken over: status {{status}} (only matched or active)",
+            "availability": "Availability \"{{value}}\" not recognised",
+            "unknownOption": "\"{{value}}\" is unknown and was left out",
+            "unknownPostcode": "Postcode \"{{value}}\" is unknown"
+          },
+          "target": "Importing into: {{title}}",
+          "overLimit": "These cells are too long or have too many entries: {{cells}}. Please shorten them and upload again.",
+          "exampleSkipped": "The template's example row was skipped."
         },
         "owner": {
           "title": "Assign a volunteer",
@@ -3302,6 +3328,23 @@
           ]
         }
       }
+    },
+    "opportunityFeedback": {
+      "title": "Feedback",
+      "placeholder": "Write your feedback on this opportunity …",
+      "add": "Send feedback",
+      "empty": "No feedback yet.",
+      "edit": "Edit feedback",
+      "save": "Save",
+      "cancel": "Cancel",
+      "added": "Feedback saved",
+      "updated": "Feedback updated",
+      "roles": {
+        "volunteer": "Volunteer",
+        "ngo": "Organisation",
+        "need4deed": "need4deed"
+      },
+      "edited": "edited"
     }
   },
   "aboutus": {
@@ -4052,5 +4095,24 @@
       "message": "At most 500 characters"
     },
     "title": "Sign up"
+  },
+  "homepage": {
+    "footer": {
+      "about": "ABOUT",
+      "contact": "Contact",
+      "faq": "FAQ",
+      "forOrganisations": "FOR ORGANISATIONS",
+      "legalNotice": "Legal notice",
+      "privacy": "Privacy",
+      "vpa": "Volunteer Participation Agreement"
+    },
+    "heroSection": {
+      "menuItems": {
+        "about": "ABOUT",
+        "events": "EVENTS",
+        "openMenu": "Open menu",
+        "volunteeringOpportunities": "VOLUNTEERING OPPORTUNITIES"
+      }
+    }
   }
 }

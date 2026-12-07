@@ -1,13 +1,11 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { userAgent } from "next/server";
 import { defaultRouteLang, langCookieName, supportedLangs } from "./config/constants";
+import { LANG_HEADER_NAME } from "./constants/headers";
 import { Lang, UserRole } from "need4deed-sdk";
 import { decodeJwtPayload, getPathLanguage, getPathLanguagePrefix, localizedPath } from "./utils/helpers";
 import { APP_SECTIONS, ROUTES } from "./constants/routes";
 
-const DEFAULT_DEVICE_TYPE = "desktop";
-const DEVICE_HEADER_NAME = "x-device-type";
 const REFRESH = "refresh";
 
 const appSections = APP_SECTIONS.join("|");
@@ -69,13 +67,8 @@ export function middleware(request: NextRequest) {
     const isAuthorized = isAdmin || userObject?.role === UserRole.COORDINATOR;
 
     const adminOnlyRegex =
-      /^(?:\/[a-z]{2})?\/(?:metrics|accounts|emails|organizations\/(?:domains|volunteers))(?:\/|$)/;
-    if (!isAuthorized && adminOnlyRegex.test(pathname)) {
-      return redirectTo(ROUTES.dashboard(lang));
-    }
-
-    const groupsAdminOnlyRegex = /^(?:\/[a-z]{2})?\/groups(?:\/|$)/;
-    if (!isAdmin && groupsAdminOnlyRegex.test(pathname)) {
+      /^(?:\/[a-z]{2})?\/(?:metrics|accounts|emails|groups|organizations\/(?:domains|volunteers))(?:\/|$)/;
+    if (!isAdmin && adminOnlyRegex.test(pathname)) {
       return redirectTo(ROUTES.dashboard(lang));
     }
 
@@ -106,15 +99,14 @@ export function middleware(request: NextRequest) {
     return redirectTo(localizedPath(preferredLocale, unprefixedPath));
   }
 
-  const response = NextResponse.next();
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set(LANG_HEADER_NAME, currentLocale);
+  const response = NextResponse.next({ request: { headers: requestHeaders } });
   response.cookies.set(langCookieName, currentLocale, {
     path: "/",
     maxAge: 60 * 60 * 24 * 365,
     sameSite: "lax",
   });
-
-  const { device } = userAgent({ headers: request.headers });
-  response.headers.set(DEVICE_HEADER_NAME, device.type || DEFAULT_DEVICE_TYPE);
 
   return response;
 }

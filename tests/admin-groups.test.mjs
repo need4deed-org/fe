@@ -27,14 +27,7 @@ const {
 
 const { ROUTES } = loadModule("src/constants/routes.ts");
 
-const iconProxy = new Proxy({}, { get: () => () => null });
-
-const { useAppNavigation } = loadModule("src/hooks/useAppNavigation.ts", {
-  react: { useMemo: (fn) => fn() },
-  "@phosphor-icons/react": iconProxy,
-  "@/components/navigation/AppNavigation/Sidebar/Navigation/NotificationBadge": { NotificationBadge: () => null },
-  "./useLogout": { useLogout: () => ({ mutate: () => {} }) },
-});
+const { getAdminNavItems } = loadModule("src/components/Dashboard/Admin/nav-items.ts");
 
 const { middleware } = loadModule("src/middleware.ts");
 
@@ -172,18 +165,23 @@ test("getCreateGroupErrorKey maps backend 409 conflicts and orphanage 400 errors
   assert.equal(getCreateGroupErrorKey(new Error("boom")), undefined);
 });
 
-test("useAppNavigation places Groups next to Accounts and shows it only to admins", () => {
-  const routesFor = (role) =>
-    useAppNavigation({ t: (k) => k, language: "en", user: { role } }).main.map(({ route }) => route);
-
-  const adminRoutes = routesFor(UserRole.ADMIN);
+test("admin tabs place Groups next to Accounts", () => {
+  const adminRoutes = getAdminNavItems("en").map(({ href }) => href);
   const accountsIndex = adminRoutes.indexOf(ROUTES.accounts("en"));
-  const groupsIndex = adminRoutes.indexOf(ROUTES.groups("en"));
   assert.ok(accountsIndex >= 0);
-  assert.equal(groupsIndex, accountsIndex + 1);
+  assert.equal(adminRoutes.indexOf(ROUTES.groups("en")), accountsIndex + 1);
+});
 
-  for (const role of [UserRole.COORDINATOR, UserRole.AGENT, UserRole.VOLUNTEER]) {
-    assert.equal(routesFor(role).includes(ROUTES.groups("en")), false, `unexpected for ${role}`);
+test("middleware restricts every admin page to ADMIN only", () => {
+  for (const route of getAdminNavItems("en").map(({ href }) => href)) {
+    assert.equal(middleware(makeRequest(route, UserRole.ADMIN)).headers.get("location"), null, route);
+    for (const role of [UserRole.COORDINATOR, UserRole.AGENT, UserRole.VOLUNTEER]) {
+      assert.equal(
+        middleware(makeRequest(route, role)).headers.get("location"),
+        "https://app.need4deed.org/en/dashboard",
+        `${role} ${route}`,
+      );
+    }
   }
 });
 

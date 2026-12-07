@@ -66,11 +66,7 @@ export function PastEventsArchive({ events }: PastEventsArchiveProps) {
                 textFontWeight="var(--font-weight-semibold)"
                 backgroundcolor={isSelected ? "var(--color-midnight)" : "var(--color-white)"}
                 textColor={isSelected ? "var(--color-white)" : "var(--color-midnight)"}
-                border={
-                  isSelected
-                    ? "1px solid var(--color-midnight)"
-                    : "1px solid var(--color-orchid-light, var(--color-orchid))"
-                }
+                border={isSelected ? "1px solid var(--color-midnight)" : "1px solid var(--color-orchid-light)"}
               />
             );
           })}

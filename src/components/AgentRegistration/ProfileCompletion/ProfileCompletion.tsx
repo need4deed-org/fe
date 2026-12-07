@@ -45,6 +45,7 @@ import { useAgentAddressLookup } from "./useAgentAddressLookup";
 import { useGetRegistrationOrganizations } from "@/hooks/useGetRegistrationOrganizations";
 import { useRouteLang } from "@/hooks/use-route-lang";
 import { setAuthHint } from "@/utils/helpers";
+import { canonicalOperator } from "@/utils/match-operators";
 
 function buildNewAgent(formData: ProfileCompletionData, organizationId?: number): ApiAgentRegisterNew {
   return {
@@ -108,7 +109,11 @@ export function ProfileCompletion() {
   } = useGetRegistrationOrganizations(token, hasAccess);
   const operatorListState = isOperatorListError ? "error" : isOperatorListLoading ? "loading" : "ready";
   const operatorTitles = organizations.map((organization) => organization.title);
-  const operatorId = organizations.find((organization) => organization.title === formData.operator.trim())?.id;
+  const operatorTitle = canonicalOperator(
+    organizations.map((organization) => organization.title),
+    formData.operator,
+  );
+  const operatorId = organizations.find((organization) => organization.title === operatorTitle)?.id;
 
   const { matches, selectedAgent, showBanner, selectMatch, dismissMatch } = useAgentAddressLookup(
     formData.addressStreet,

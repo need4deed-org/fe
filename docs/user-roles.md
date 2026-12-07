@@ -36,6 +36,7 @@ Names differ between the screen and the code:
 | Discussions       |   ✓   |      ✓      | ✓                    | —         |
 | Calendar (events) |   ✓   |      ✓      | —                    | —         |
 | Account / profile |   ✓   |      ✓      | ✓ their organization | ✓ own     |
+| Admin panel       |   ✓   |      —      | —                    | —         |
 
 ### Admin and Coordinator
 
@@ -48,7 +49,7 @@ The Need4Deed team. They see everything and can edit everything:
 - Publish events to the public `/event-page` through the Calendar
 - Read and write internal coordinator comments
 
-**Only an admin** can change which organization a volunteer belongs to.
+**Only an admin** can change which organization a volunteer belongs to, and only admins see the Admin panel (accounts, groups, statistics, email templates, trusted domains, NGO volunteers).
 
 ### Agent
 
@@ -99,7 +100,8 @@ Operator (Träger)                 a label, nothing more
 
 - Role checks: [`useAuth`](../src/hooks/useAuth.ts)
 - Route protection: [`middleware.ts`](../src/middleware.ts)
-- Sidebar links per role: [`Navigation.tsx`](../src/components/navigation/AppNavigation/Sidebar/Navigation/Navigation.tsx)
+- Sidebar links per role: [`NavigationBar.tsx`](../src/components/Layout/DashboardLayout/NavigationBar.tsx)
+- Admin tabs: [`nav-items.ts`](../src/components/Dashboard/Admin/nav-items.ts)
 - Dashboard per role: [`HomeContentController.tsx`](../src/components/Dashboard/Home/HomeContentController.tsx)
 
 The backend enforces the real permissions. This page describes what the frontend shows.

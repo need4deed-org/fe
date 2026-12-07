@@ -9,6 +9,7 @@ import { useTranslation } from "react-i18next";
 import { FormButtonRow, FormDetails } from "../shared/styles";
 import { useCallback } from "react";
 import { OrganisationDetailsFormData } from "./agentOrganisationDetailsSchema";
+import { isOperatorNotFound, matchOperators } from "@/utils/match-operators";
 
 const i18nPrefix = "dashboard.agentProfile.organisationDetails";
 
@@ -36,16 +37,7 @@ export const OrganisationDetailsEdit = ({
   } = useFormContext<OrganisationDetailsFormData>();
   const plz = usePLZField(control, "addressPostcode");
 
-  const displayOperators = useCallback(
-    (value: string) => {
-      if (value?.length >= 3) {
-        return operatorOptions.filter((op) => op.toLowerCase().includes(value.toLowerCase()));
-      } else {
-        return [];
-      }
-    },
-    [operatorOptions],
-  );
+  const displayOperators = useCallback((value: string) => matchOperators(operatorOptions, value), [operatorOptions]);
   return (
     <>
       <FormDetails data-testid="organisation-details-edit">
@@ -147,6 +139,11 @@ export const OrganisationDetailsEdit = ({
               setValue={field.onChange}
               errorMessage={errors.operator?.message}
               options={displayOperators(field.value)}
+              noOptionsText={
+                isOperatorNotFound(operatorOptions, field.value)
+                  ? t("dashboard.agentProfile.organisationDetails.noOperatorFound")
+                  : undefined
+              }
               placeholder={t(`${i18nPrefix}.placeholders.operatorPlaceholder`)}
               hint={t(`dashboard.agentProfile.organisationDetails.validation.operatorHint`)}
               isAutocomplete={true}

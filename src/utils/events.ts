@@ -69,6 +69,16 @@ export function getUpcomingEvents(
     .sort((first, second) => new Date(first.date).getTime() - new Date(second.date).getTime());
 }
 
+const isRecentEvent = (input: Date, now = new Date()) => {
+  const target = new Date(input);
+  if (Number.isNaN(target.getTime())) return false;
+
+  const cutOff = new Date(now);
+  cutOff.setMonth(cutOff.getMonth() - 12);
+
+  return target >= cutOff && target <= now;
+};
+
 export function getPastEvents(
   events?: ApiEventN4DGetList[],
   now: Date = new Date(),
@@ -76,10 +86,9 @@ export function getPastEvents(
 ) {
   const formatter = getDatePartsFormatter(timeZone);
   const todayKey = getDateKey(now, formatter);
-
   return (events ?? [])
     .filter((event) => {
-      if (!event.active || event.listed === false) return false;
+      if (!event.active || event.listed === false || !isRecentEvent(event.date, now)) return false;
       const endDate = getEventEndDate(event);
       return endDate !== null && getDateKey(endDate, formatter) < todayKey;
     })

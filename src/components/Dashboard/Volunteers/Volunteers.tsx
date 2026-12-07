@@ -1,5 +1,6 @@
 "use client";
 
+import { DashboardLayout } from "@/components/Layout";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
@@ -14,7 +15,7 @@ import {
 import { getReducedFilter, useGetOpportunity, useGetQuery } from "@/hooks";
 import { useCsvExport } from "@/hooks/useCsvExport";
 import { useGetCurrentAgent } from "@/hooks/useGetCurrentAgent";
-import { exportAgentIds } from "@/utils/agent-options";
+import { exportAgentIds, sortAgentOptions } from "@/utils/agent-options";
 import {
   ApiAgentVolunteerExportQuery,
   ApiOptionLists,
@@ -64,6 +65,9 @@ import { useScreenType } from "@/context/DeviceContext";
 import { usePrefillFilters } from "../common/CardsFilter/usePrefillFilters";
 import { ProjectPicker, useProjectParam } from "../common/ProjectPicker/ProjectPicker";
 import { CsvExportButton } from "../common/CsvExportButton";
+import { Modal } from "@/components/core/modal";
+import { VolunteerImport } from "../Home/NgoVolunteers/VolunteerImport";
+import { Select } from "@/components/core/common/select";
 import { ExportSlot, ToolbarRow } from "../common/styles";
 import { buildVolunteerListFilter } from "./buildVolunteerListFilter";
 
@@ -82,8 +86,10 @@ export function Volunteers() {
   const screenType = useScreenType();
   const { t, i18n } = useTranslation();
   const { mutate: exportCsv, isPending: isExporting } = useCsvExport<ApiAgentVolunteerExportQuery>();
-  const { traegerId } = useGetCurrentAgent();
+  const { traegerId, agentIds: memberAgentIds, currentAgents } = useGetCurrentAgent();
   const [numOfVols, setNumOfVols] = useState(0);
+  const [isImportOpen, setIsImportOpen] = useState(false);
+  const [importTarget, setImportTarget] = useState<number>();
   const [sortOrder, setSortOrder] = useState(SortOrder.NewToOld);
   const { data: apiFilterOptions } = useGetQuery<ApiOptionLists>({ queryKey: ["options"], apiPath: apiPathOption });
   const searchParams = useSearchParams();
@@ -131,6 +137,9 @@ export function Volunteers() {
     isReady: Boolean(user),
   });
 
+  const importAgent = importTarget ?? pickedProjectId ?? memberAgentIds[0];
+  const importAgentOptions = sortAgentOptions(memberAgentIds, currentAgents);
+  const importAgentTitle = importAgentOptions.find(({ id }) => id === importAgent)?.title;
   const exportAgents = exportAgentIds(
     projectId,
     (user?.agentMemberships ?? []).map(({ agentId }) => agentId),
@@ -287,93 +296,142 @@ export function Volunteers() {
   const activeFilters = createSelectedFilterItemsAsFlatArray(cardsFilter, handleFilterUpdate, t);
 
   if (isUserLoading) {
-    return <DashboardListLoading />;
+    return (
+      <DashboardLayout>
+        <DashboardListLoading />
+      </DashboardLayout>
+    );
   }
 
   if (isUserError || !user) {
     return (
-      <VolunteersContainer role="alert">
-        <ErrorMessage message={t("message.errorGeneric")} />
-        <Button
-          text={t("dashboard.volunteers.retry")}
-          onClick={() => queryClient.invalidateQueries({ queryKey: USER_QUERY_KEY })}
-        />
-      </VolunteersContainer>
+      <DashboardLayout>
+        <VolunteersContainer role="alert">
+          <ErrorMessage message={t("message.errorGeneric")} />
+          <Button
+            text={t("dashboard.volunteers.retry")}
+            onClick={() => queryClient.invalidateQueries({ queryKey: USER_QUERY_KEY })}
+          />
+        </VolunteersContainer>
+      </DashboardLayout>
     );
   }
 
   return (
-    <VolunteersContainer>
-      <CardsHeader
-        header={t("dashboard.volunteers.volunteers")}
-        headlineOptions={
-          isAgent
-            ? [
-                { key: VolunteerScope.MINE, label: t("dashboard.volunteers.myVolunteers") },
-                { key: VolunteerScope.NEED4DEED, label: t("dashboard.volunteers.need4deedVolunteers") },
-              ]
-            : undefined
-        }
-        selectedHeadline={scope}
-        onHeadlineChange={handleScopeChange}
-        subheader={isAgent && !isMyVolunteers ? t("dashboard.volunteers.askNeed4deedToContact") : undefined}
-        resultCounter={numOfVols}
-        resultText={t("dashboard.home.sidebar.volunteers")}
-        tabs={tabs}
-        selectedTabIndex={selectedTabIndex}
-        setSelectedTabIndex={handleTabChange}
-        showSort={viewMode !== ViewMode.MAP}
-        filtersContent={
-          <FiltersContent
-            setFilter={handleFilterUpdate}
-            filter={cardsFilter}
-            viewMode={viewMode}
-            isMatchMode={!!opportunityId}
-          />
-        }
-        onSearchInputChange={handleSearchInputChange}
-        searchValue={cardsFilter.search}
-        showSearch={!isAgent || isMyVolunteers}
-        sortOrder={sortOrder}
-        onSortOrderChange={handleSortChange}
-        activeFilters={activeFilters}
-        onClearAllFilters={handleClearAllFilters}
-        onClearFilter={handleClearFilter}
-        entityFilter={opportunityFilter ? { ...opportunityFilter, onRemove: handleRemoveOpportunityFilter } : undefined}
-      />
-      {isMyVolunteers && (
-        <ToolbarRow>
-          {!isMapView && <ProjectPicker />}
-          <ExportSlot>
-            <CsvExportButton onClick={handleExport} disabled={isExporting || exportAgents.length === 0} />
-          </ExportSlot>
-        </ToolbarRow>
-      )}
-      <ContentRow>
-        <VolunteerListController
-          setNumOfVols={setNumOfVols}
+    <DashboardLayout>
+      <VolunteersContainer>
+        <CardsHeader
+          header={t("dashboard.volunteers.volunteers")}
+          headlineOptions={
+            isAgent
+              ? [
+                  { key: VolunteerScope.MINE, label: t("dashboard.volunteers.myVolunteers") },
+                  { key: VolunteerScope.NEED4DEED, label: t("dashboard.volunteers.need4deedVolunteers") },
+                ]
+              : undefined
+          }
+          selectedHeadline={scope}
+          onHeadlineChange={handleScopeChange}
+          subheader={isAgent && !isMyVolunteers ? t("dashboard.volunteers.askNeed4deedToContact") : undefined}
+          resultCounter={numOfVols}
+          resultText={t("dashboard.home.sidebar.volunteers")}
+          tabs={tabs}
+          selectedTabIndex={selectedTabIndex}
+          setSelectedTabIndex={handleTabChange}
+          showSort={viewMode !== ViewMode.MAP}
+          filtersContent={
+            <FiltersContent
+              setFilter={handleFilterUpdate}
+              filter={cardsFilter}
+              viewMode={viewMode}
+              isMatchMode={!!opportunityId}
+            />
+          }
+          onSearchInputChange={handleSearchInputChange}
+          searchValue={cardsFilter.search}
+          showSearch={!isAgent || isMyVolunteers}
           sortOrder={sortOrder}
-          filter={cardsFilter}
-          setFilter={handleFilterUpdate}
-          apiFilterOptions={apiFilterOptions}
-          opportunityId={opportunityId}
-          viewMode={viewMode}
-          opportunityFilter={opportunityFilter}
-          defaultEngagements={defaultEngagements}
-          ownerAgents={ownerAgents}
+          onSortOrderChange={handleSortChange}
+          activeFilters={activeFilters}
+          onClearAllFilters={handleClearAllFilters}
+          onClearFilter={handleClearFilter}
+          entityFilter={
+            opportunityFilter ? { ...opportunityFilter, onRemove: handleRemoveOpportunityFilter } : undefined
+          }
         />
-      </ContentRow>
-    </VolunteersContainer>
+        {isMyVolunteers && (
+          <ToolbarRow>
+            {!isMapView && <ProjectPicker />}
+            <ExportSlot>
+              <ToolbarActions>
+                {importAgent && (
+                  <TextButton type="button" onClick={() => setIsImportOpen(true)}>
+                    {t("dashboard.volunteers.importVolunteers")}
+                  </TextButton>
+                )}
+                <CsvExportButton onClick={handleExport} disabled={isExporting || exportAgents.length === 0} />
+              </ToolbarActions>
+            </ExportSlot>
+          </ToolbarRow>
+        )}
+        <ContentRow>
+          <VolunteerListController
+            setNumOfVols={setNumOfVols}
+            sortOrder={sortOrder}
+            filter={cardsFilter}
+            setFilter={handleFilterUpdate}
+            apiFilterOptions={apiFilterOptions}
+            opportunityId={opportunityId}
+            viewMode={viewMode}
+            opportunityFilter={opportunityFilter}
+            defaultEngagements={defaultEngagements}
+            ownerAgents={ownerAgents}
+          />
+        </ContentRow>
+      </VolunteersContainer>
+      {isImportOpen && importAgent && (
+        <Modal isOpen onClose={() => setIsImportOpen(false)} closeOnOutsideClick={false}>
+          {importAgentOptions.length > 1 && (
+            <Select
+              aria-label={t("dashboard.volunteers.importTarget")}
+              value={importAgent}
+              onChange={(event) => setImportTarget(Number(event.target.value))}
+            >
+              {importAgentOptions.map((option) => (
+                <option key={option.id} value={option.id}>
+                  {option.title}
+                </option>
+              ))}
+            </Select>
+          )}
+          <VolunteerImport key={importAgent} agentId={importAgent} agentTitle={importAgentTitle} />
+        </Modal>
+      )}
+    </DashboardLayout>
   );
 }
 
 export default Volunteers;
 
+const ToolbarActions = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-16);
+`;
+
+const TextButton = styled.button`
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+`;
+
 const VolunteersContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: var(--dashboard-volunteers-container-gap);
-  padding: var(--large-spacing);
 `;
 
 const ContentRow = styled.div`

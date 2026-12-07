@@ -1,4 +1,5 @@
 "use client";
+import { DashboardLayout } from "@/components/Layout";
 import { ROUTES } from "@/constants/routes";
 import { PlusIcon } from "@phosphor-icons/react";
 import { AgentListController } from "./AgentListController";
@@ -27,8 +28,6 @@ import { useGetOpportunity } from "@/hooks/useGetOpportunity";
 import { useTransferOpportunityToAgent } from "@/hooks/useTransferOpportunityToAgent";
 import { ConfirmationDialog } from "@/components/core/common/ConfirmationDialog";
 import { useScreenType } from "@/context/DeviceContext";
-import { LinkButton } from "@/components/fields/LinkButton";
-import styled from "styled-components";
 
 export const Agents = () => {
   const user = useCurrentUser(true);
@@ -126,18 +125,8 @@ export const Agents = () => {
   const activeFilters = createSelectedAgentFiltersAsFlatArray(cardsFilter, setCardsFilter, t);
 
   return (
-    <>
+    <DashboardLayout>
       <AgentsContainer data-testid="agents-container">
-        {user && (
-          <ButtonContainer>
-            {[UserRole.COORDINATOR, UserRole.ADMIN].includes(user.role) && (
-              <LinkButton href={ROUTES.domains(i18n.language)} inline label={t("dashboard.agents.trustedDomains")} />
-            )}
-            {[UserRole.COORDINATOR, UserRole.ADMIN].includes(user.role) && (
-              <LinkButton inline href={ROUTES.ngoVolunteers(i18n.language)} label={t("dashboard.home.ngoVolunteers")} />
-            )}
-          </ButtonContainer>
-        )}
         <CardsHeader
           header={
             transferOpportunityId
@@ -145,7 +134,7 @@ export const Agents = () => {
               : t("dashboard.agents.agents")
           }
           resultCounter={numOfAgents}
-          resultText={t("dashboard.home.sidebar.organizations")}
+          resultText={t("dashboard.home.sidebar.agents")}
           tabs={tabs}
           selectedTabIndex={selectedTabIndex}
           setSelectedTabIndex={handleTabChange}
@@ -197,13 +186,6 @@ export const Agents = () => {
         />
       )}
       {canCreateAgent && <CreateAgentDialog isOpen={isCreateAgentOpen} onClose={() => setIsCreateAgentOpen(false)} />}
-    </>
+    </DashboardLayout>
   );
 };
-
-const ButtonContainer = styled.div`
-  display: -webkit-flex;
-  display: flex;
-  gap: var(--small-spacing);
-  flex-wrap: wrap;
-`;

@@ -10,11 +10,24 @@ const interactivePinkBackground = css`
 export const PostsContainer = styled.div`
   display: flex;
   flex-direction: column;
-  height: 100dvh;
-  padding: var(--large-spacing);
+  height: max(
+    520px,
+    calc(
+      100dvh - var(--layout-static-page-header-height) - var(--dashboard-base-container-padding-top) - var(
+          --dashboard-base-container-padding-bottom
+        )
+    )
+  );
 
-  @media (max-width: 1000px) {
-    height: calc(100vh - var(--mobile-footer-menu-height));
+  @media (max-width: 767px) {
+    height: max(
+      520px,
+      calc(
+        100dvh - var(--layout-static-page-header-height) - var(--dashboard-base-container-padding-top) - var(
+            --dashboard-base-container-padding-bottom
+          ) - var(--dashboard-navigation-bar-mobile-height)
+      )
+    );
   }
 `;
 
