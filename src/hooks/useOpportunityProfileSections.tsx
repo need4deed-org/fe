@@ -5,6 +5,9 @@ import { isAccompanyingType } from "@/components/Dashboard/Profile/sections/Acco
 import { Comments } from "@/components/Dashboard/Profile/sections/Comments";
 import { ContactDetails } from "@/components/Dashboard/Profile/sections/ContactDetails";
 import { OpportunityDetails } from "@/components/Dashboard/Profile/sections/OpportunityDetails";
+import { OpportunityFeedback } from "@/components/Dashboard/Profile/sections/OpportunityFeedback";
+import { canSeeFeedback } from "@/components/Dashboard/Profile/sections/OpportunityFeedback/helpers";
+import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { OpportunityTranslations } from "@/components/Dashboard/Profile/sections/opportunity-translations/opportunity-translations";
 import { OpportunityVolunteers } from "@/components/Dashboard/Profile/sections/OpportunityVolunteers";
 import { RecommendedVolunteers } from "@/components/Dashboard/Profile/sections/RecommendedMatches";
@@ -30,6 +33,7 @@ export const useOpportunityProfileSections = (opportunity: ApiOpportunityGet | u
   const router = useRouter();
   const searchParams = useSearchParams();
   const { isAuthorized, isOwnProfile, isUserLoaded, isAgent } = useAuth({ agentId: opportunity?.agent?.id });
+  const currentUser = useCurrentUser();
   const hasEditingRights = isAuthorized || isOwnProfile;
 
   const opportunityContactDetailsRef = useRef<EditableSectionRef>(null);
@@ -192,6 +196,21 @@ export const useOpportunityProfileSections = (opportunity: ApiOpportunityGet | u
         ),
       },
     );
+  }
+
+  if (
+    canSeeFeedback({
+      isStaff: isAuthorized,
+      isOpportunityNgo: isAgent && isOwnProfile,
+      role: currentUser?.role,
+      myMatchStatus: opportunity.myMatchStatus,
+    })
+  ) {
+    sections.push({
+      iconName: IconName.ChatsTeardrop,
+      title: t("dashboard.opportunityFeedback.title"),
+      subComponent: <OpportunityFeedback opportunityId={Number(opportunity.id)} />,
+    });
   }
 
   if (isAgent && isOwnProfile) {

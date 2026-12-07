@@ -3317,6 +3317,22 @@
           ]
         }
       }
+    },
+    "opportunityFeedback": {
+      "title": "Feedback",
+      "placeholder": "Schreib Dein Feedback zu dieser Möglichkeit …",
+      "add": "Feedback senden",
+      "empty": "Noch kein Feedback.",
+      "edit": "Feedback bearbeiten",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "added": "Feedback gespeichert",
+      "updated": "Feedback aktualisiert",
+      "roles": {
+        "volunteer": "Freiwillige*r",
+        "ngo": "Einrichtung",
+        "need4deed": "need4deed"
+      }
     }
   },
   "aboutus": {
