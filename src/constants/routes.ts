@@ -39,6 +39,7 @@ export const ROUTES = {
   settings: (lang: string) => `/${lang}/settings`,
   accounts: (lang: string) => `/${lang}/accounts`,
   groups: (lang: string) => `/${lang}/groups`,
+  groupConsole: (lang: string) => `/${lang}/group`,
   emails: (lang: string) => `/${lang}/emails`,
   help: (lang: string) => `/${lang}/help`,
   domains: (lang: string) => `/${lang}/organizations/domains`,
@@ -57,6 +58,7 @@ export const APP_SECTIONS = [
   "settings",
   "accounts",
   "groups",
+  "group",
   "emails",
   "help",
 ];

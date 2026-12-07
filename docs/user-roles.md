@@ -84,7 +84,7 @@ Operator (Träger)                 a label, nothing more
         └── Volunteers            the ones it "owns"
 ```
 
-**Agent ↔ organization.** An agent joins an organization through a _membership_ with a job title (social worker, manager, …). If the organization already exists, the membership stays _pending_ until Need4Deed staff approve it. One agent can belong to several organizations, and one organization can have several agents.
+**Agent ↔ organization.** An agent joins an organization through a _membership_ with a job title (social worker, manager, …). If the organization already exists, the membership stays _pending_ until Need4Deed staff approve it. A group's managers can approve, decline and remove memberships of the group's organizations too, except their own and manager memberships, which stay with staff. One agent can belong to several organizations, and one organization can have several agents.
 
 **Volunteer ↔ organization.** Each volunteer is owned by one organization, or by Need4Deed itself if no organization owns them. Volunteers are matched to opportunities, which is how they connect to other organizations.
 

@@ -15,6 +15,7 @@ import {
   ShieldCheckIcon,
   ShootingStarIcon,
   UserCheckIcon,
+  UsersThreeIcon,
 } from "@phosphor-icons/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -22,6 +23,7 @@ import { ElementType, useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { NotificationBadge, useUnreadMentionsCount } from "./NotificationBadge";
 import { UserRole } from "need4deed-sdk";
+import { managedGroups } from "@/utils/group-membership";
 
 const BarContainer = styled.div`
   display: flex;
@@ -266,6 +268,15 @@ export function NavigationBar() {
             label: t("dashboard.home.sidebar.calendar"),
             Icon: CalendarDotsIcon,
             route: ROUTES.calendar(lang),
+          },
+        ]
+      : []),
+    ...(isAgent && managedGroups(user).length > 0
+      ? [
+          {
+            label: t("dashboard.home.sidebar.group"),
+            Icon: UsersThreeIcon,
+            route: ROUTES.groupConsole(lang),
           },
         ]
       : []),
