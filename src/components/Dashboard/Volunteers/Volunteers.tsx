@@ -65,6 +65,8 @@ import { useScreenType } from "@/context/DeviceContext";
 import { usePrefillFilters } from "../common/CardsFilter/usePrefillFilters";
 import { ProjectPicker, useProjectParam } from "../common/ProjectPicker/ProjectPicker";
 import { CsvExportButton } from "../common/CsvExportButton";
+import { Modal } from "@/components/core/modal";
+import { VolunteerImport } from "../Home/NgoVolunteers/VolunteerImport";
 import { ExportSlot, ToolbarRow } from "../common/styles";
 import { buildVolunteerListFilter } from "./buildVolunteerListFilter";
 
@@ -85,6 +87,7 @@ export function Volunteers() {
   const { mutate: exportCsv, isPending: isExporting } = useCsvExport<ApiAgentVolunteerExportQuery>();
   const { traegerId } = useGetCurrentAgent();
   const [numOfVols, setNumOfVols] = useState(0);
+  const [isImportOpen, setIsImportOpen] = useState(false);
   const [sortOrder, setSortOrder] = useState(SortOrder.NewToOld);
   const { data: apiFilterOptions } = useGetQuery<ApiOptionLists>({ queryKey: ["options"], apiPath: apiPathOption });
   const searchParams = useSearchParams();
@@ -132,6 +135,7 @@ export function Volunteers() {
     isReady: Boolean(user),
   });
 
+  const importAgent = projectId ?? user?.agentMemberships?.[0]?.agentId;
   const exportAgents = exportAgentIds(
     projectId,
     (user?.agentMemberships ?? []).map(({ agentId }) => agentId),
@@ -355,7 +359,14 @@ export function Volunteers() {
           <ToolbarRow>
             {!isMapView && <ProjectPicker />}
             <ExportSlot>
-              <CsvExportButton onClick={handleExport} disabled={isExporting || exportAgents.length === 0} />
+              <ToolbarActions>
+                {importAgent && (
+                  <TextButton type="button" onClick={() => setIsImportOpen(true)}>
+                    {t("dashboard.volunteers.importVolunteers")}
+                  </TextButton>
+                )}
+                <CsvExportButton onClick={handleExport} disabled={isExporting || exportAgents.length === 0} />
+              </ToolbarActions>
             </ExportSlot>
           </ToolbarRow>
         )}
@@ -374,11 +385,31 @@ export function Volunteers() {
           />
         </ContentRow>
       </VolunteersContainer>
+      {isImportOpen && importAgent && (
+        <Modal isOpen onClose={() => setIsImportOpen(false)} closeOnOutsideClick={false}>
+          <VolunteerImport agentId={importAgent} />
+        </Modal>
+      )}
     </DashboardLayout>
   );
 }
 
 export default Volunteers;
+
+const ToolbarActions = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-16);
+`;
+
+const TextButton = styled.button`
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+`;
 
 const VolunteersContainer = styled.div`
   display: flex;
