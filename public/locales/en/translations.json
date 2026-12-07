@@ -700,7 +700,8 @@
         "agents": "NGOs",
         "home": "Home",
         "posts": "Posts",
-        "profile": "Profile"
+        "profile": "Profile",
+        "statistics": "Statistics"
       },
       "createOpportunity": "Create New Opportunity"
     },
@@ -3335,6 +3336,35 @@
         "need4deed": "need4deed"
       },
       "edited": "edited"
+    },
+    "ngoStatistics": {
+      "title": "Statistics",
+      "noNgo": "Statistics are available to NGO members.",
+      "range": "Date range",
+      "from": "From",
+      "to": "To",
+      "lastTwelveMonths": "Last 12 months",
+      "invalidRange": "The start date must be on or before the end date.",
+      "loadError": "Could not load the statistics. Please reload the page.",
+      "totals": "In this period",
+      "current": "Right now",
+      "matchesNote": "Matches count by when they were created. Volunteers with hours count each person once for the whole period.",
+      "activeVolunteers": "Volunteers in an active match",
+      "ownVolunteers": "Your volunteers",
+      "opportunitiesByStatus": "Opportunities by status",
+      "perMonth": "Per month",
+      "number": "Number",
+      "month": "Month",
+      "showTable": "Show as table",
+      "hideTable": "Hide table",
+      "empty": "No data for this period.",
+      "numbers": {
+        "newOpportunities": "New opportunities",
+        "newMatches": "New matches",
+        "hoursLogged": "Hours logged",
+        "volunteersWithHours": "Volunteers with hours",
+        "newOwnVolunteers": "New volunteers of yours"
+      }
     }
   },
   "aboutus": {

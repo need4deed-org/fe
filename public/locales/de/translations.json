@@ -708,7 +708,8 @@
         "agents": "Einrichtungen / Projekte",
         "home": "Startseite",
         "posts": "Beiträge",
-        "profile": "Profil"
+        "profile": "Profil",
+        "statistics": "Statistiken"
       },
       "createOpportunity": "Neuen Einsatz erstellen"
     },
@@ -3349,6 +3350,35 @@
         "need4deed": "need4deed"
       },
       "edited": "bearbeitet"
+    },
+    "ngoStatistics": {
+      "title": "Statistiken",
+      "noNgo": "Statistiken gibt es für Mitglieder einer Einrichtung.",
+      "range": "Datumsbereich",
+      "from": "Von",
+      "to": "Bis",
+      "lastTwelveMonths": "Letzte 12 Monate",
+      "invalidRange": "Das Startdatum muss vor oder auf dem Enddatum liegen.",
+      "loadError": "Die Statistiken konnten nicht geladen werden. Bitte lade die Seite neu.",
+      "totals": "Im Zeitraum",
+      "current": "Aktuell",
+      "matchesNote": "Vermittlungen zählen nach ihrem Anlegedatum. Freiwillige mit Stunden zählen jede Person für den ganzen Zeitraum einmal.",
+      "activeVolunteers": "Freiwillige in aktiven Einsätzen",
+      "ownVolunteers": "Deine Freiwilligen",
+      "opportunitiesByStatus": "Einsätze nach Status",
+      "perMonth": "Pro Monat",
+      "number": "Kennzahl",
+      "month": "Monat",
+      "showTable": "Als Tabelle anzeigen",
+      "hideTable": "Tabelle ausblenden",
+      "empty": "Keine Daten für diesen Zeitraum.",
+      "numbers": {
+        "newOpportunities": "Neue Einsätze",
+        "newMatches": "Neue Vermittlungen",
+        "hoursLogged": "Geleistete Stunden",
+        "volunteersWithHours": "Freiwillige mit Stunden",
+        "newOwnVolunteers": "Neue eigene Freiwillige"
+      }
     }
   },
   "aboutus": {
