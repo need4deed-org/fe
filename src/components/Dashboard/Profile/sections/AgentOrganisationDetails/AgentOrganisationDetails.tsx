@@ -20,6 +20,7 @@ import { createOrganisationDetailsSchema, OrganisationDetailsFormData } from "./
 import { OrganisationDetailsEdit } from "./AgentOrganisationDetailsEdit";
 import { OrganisationDetailsDisplay } from "./AgentOrganisationDetailsDisplay";
 import { useUpdateAgentOrganization } from "@/hooks/useUpdateAgentOrganizationDetails";
+import { canonicalOperator } from "@/utils/match-operators";
 
 type Props = {
   agent: ApiAgentProfileGet;
@@ -101,7 +102,11 @@ export const OrganisationDetails = forwardRef<EditableSectionRef, Props>(functio
     const serviceIds = values.services
       .map((title) => serviceMapping.titleToId[title])
       .filter((id): id is number => id !== undefined);
-    const organizationId = organizationMapping.titleToId[values.operator];
+    const operatorTitle = canonicalOperator(
+      organizations.map((org) => org.title),
+      values.operator,
+    );
+    const organizationId = operatorTitle ? organizationMapping.titleToId[operatorTitle] : undefined;
 
     updateOrganization(
       {

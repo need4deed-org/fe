@@ -9,7 +9,7 @@ import { useTranslation } from "react-i18next";
 import { FormButtonRow, FormDetails } from "../shared/styles";
 import { useCallback } from "react";
 import { OrganisationDetailsFormData } from "./agentOrganisationDetailsSchema";
-import { hasOperatorQuery, matchOperators } from "@/utils/match-operators";
+import { isOperatorNotFound, matchOperators } from "@/utils/match-operators";
 
 const i18nPrefix = "dashboard.agentProfile.organisationDetails";
 
@@ -140,7 +140,7 @@ export const OrganisationDetailsEdit = ({
               errorMessage={errors.operator?.message}
               options={displayOperators(field.value)}
               noOptionsText={
-                hasOperatorQuery(field.value)
+                isOperatorNotFound(operatorOptions, field.value)
                   ? t("dashboard.agentProfile.organisationDetails.noOperatorFound")
                   : undefined
               }

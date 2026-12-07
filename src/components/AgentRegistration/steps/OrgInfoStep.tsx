@@ -5,7 +5,7 @@ import { ApiOptionLists, EntityTableName } from "need4deed-sdk";
 import { useTranslation } from "react-i18next";
 import { FieldLabel, FieldWrapper, StepDescription, StepTitle, StyledSelect, StyledTextarea } from "../styled";
 import { ProfileCompletionData } from "../types";
-import { hasOperatorQuery, matchOperators } from "@/utils/match-operators";
+import { isOperatorNotFound, matchOperators } from "@/utils/match-operators";
 
 type OrgData = Pick<ProfileCompletionData, "organizationName" | "operator" | "organizationType" | "about" | "website">;
 
@@ -45,7 +45,7 @@ export function OrgInfoStep({ data, onChange, errors, optionLists, operatorTitle
           setValue={(operator) => onChange({ operator: String(operator) })}
           options={matchOperators(operatorTitles, data.operator)}
           noOptionsText={
-            hasOperatorQuery(data.operator)
+            isOperatorNotFound(operatorTitles, data.operator)
               ? t("dashboard.agentProfile.organisationDetails.noOperatorFound")
               : undefined
           }
