@@ -5,6 +5,7 @@ import { ApiOptionLists, EntityTableName } from "need4deed-sdk";
 import { useTranslation } from "react-i18next";
 import { FieldLabel, FieldWrapper, StepDescription, StepTitle, StyledSelect, StyledTextarea } from "../styled";
 import { ProfileCompletionData } from "../types";
+import { hasOperatorQuery, matchOperators } from "@/utils/match-operators";
 
 type OrgData = Pick<ProfileCompletionData, "organizationName" | "operator" | "organizationType" | "about" | "website">;
 
@@ -15,8 +16,6 @@ type Props = {
   optionLists?: ApiOptionLists;
   operatorTitles: string[];
 };
-
-const OPERATOR_MIN_CHARS = 3;
 
 export function OrgInfoStep({ data, onChange, errors, optionLists, operatorTitles }: Props) {
   const { t } = useTranslation();
@@ -44,10 +43,11 @@ export function OrgInfoStep({ data, onChange, errors, optionLists, operatorTitle
           label={`${t("dashboard.agentProfile.organisationDetails.operator")} (${t("agentRegistration.optional")})`}
           value={data.operator}
           setValue={(operator) => onChange({ operator: String(operator) })}
-          options={
-            data.operator.length >= OPERATOR_MIN_CHARS
-              ? operatorTitles.filter((title) => title.toLowerCase().includes(data.operator.toLowerCase()))
-              : []
+          options={matchOperators(operatorTitles, data.operator)}
+          noOptionsText={
+            hasOperatorQuery(data.operator)
+              ? t("dashboard.agentProfile.organisationDetails.noOperatorFound")
+              : undefined
           }
           placeholder={t("dashboard.agentProfile.organisationDetails.placeholders.operatorPlaceholder")}
           hint={t("dashboard.agentProfile.organisationDetails.validation.operatorHint")}

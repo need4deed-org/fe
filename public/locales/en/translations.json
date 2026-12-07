@@ -1658,7 +1658,8 @@
           "operatorPlaceholder": "Type the first three letters of the operator"
         },
         "addressStreet": "Street",
-        "addressPostcode": "Postcode"
+        "addressPostcode": "Postcode",
+        "noOperatorFound": "No Träger found with this name."
       },
       "opportunitiesSec": {
         "postOpportunity": "Post opportunity",

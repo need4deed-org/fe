@@ -302,6 +302,7 @@ interface EditableFieldProps<T = string | number | string[]> {
   labels?: string[];
   displayValue?: string;
   isAutocomplete?: boolean;
+  noOptionsText?: string;
   dropdownDirection?: "up" | "down";
   stacked?: boolean;
   stackAt?: number;
@@ -325,6 +326,7 @@ export const EditableField = forwardRef(function EditableField<T extends string 
     labels,
     displayValue,
     isAutocomplete = false,
+    noOptionsText,
     dropdownDirection = "down",
     stacked = false,
     stackAt = screenSizeThresholds.tablet,
@@ -587,7 +589,15 @@ export const EditableField = forwardRef(function EditableField<T extends string 
               )}
             </DropdownButton>
 
-            {open && (
+            {open && isAutocomplete && options.length === 0 && noOptionsText && (
+              <DropdownList $direction={dropdownDirection} role="status">
+                <OptionRow $isSelected={false}>
+                  <Text>{noOptionsText}</Text>
+                </OptionRow>
+              </DropdownList>
+            )}
+
+            {open && (!isAutocomplete || options.length > 0) && (
               <DropdownList $direction={dropdownDirection}>
                 {options.map((option, idx) => {
                   const isSelected =
