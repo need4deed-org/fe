@@ -16,11 +16,19 @@ test("contactSavedToast keeps the plain success messages for new or edited conta
   assert.equal(contactSavedToast(undefined, true).key, "dashboard.agentProfile.contactDetails.editContact.success");
 });
 
-test("contactSavedToast says the contact was linked to an existing account", () => {
-  assert.deepEqual(contactSavedToast(linked, false), {
+test("contactSavedToast says the contact was linked to an existing account, on add and edit alike", () => {
+  const expected = {
     kind: "info",
-    key: "dashboard.agentProfile.contactDetails.linkedExistingUser.added",
+    key: "dashboard.agentProfile.contactDetails.linkedExistingUser.named",
     params: { name: "Ada Lovelace" },
+  };
+  assert.deepEqual(contactSavedToast(linked, false), expected);
+  assert.deepEqual(contactSavedToast(linked, true), expected);
+});
+
+test("contactSavedToast falls back to a message without a name", () => {
+  assert.deepEqual(contactSavedToast({ data: { linkedExistingUser: true, person: { firstName: "" } } }, true), {
+    kind: "info",
+    key: "dashboard.agentProfile.contactDetails.linkedExistingUser.unnamed",
   });
-  assert.equal(contactSavedToast(linked, true).key, "dashboard.agentProfile.contactDetails.linkedExistingUser.edited");
 });

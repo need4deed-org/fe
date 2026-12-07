@@ -1638,8 +1638,8 @@
           "landlineInvalid": "Die Festnetznummer muss mit + beginnen und darf nur Ziffern und Leerzeichen enthalten"
         },
         "linkedExistingUser": {
-          "added": "{{name}} hat schon ein Need4Deed-Konto und ist jetzt mit dieser Einrichtung verknüpft.",
-          "edited": "{{name}} hat schon ein Need4Deed-Konto und ist jetzt mit dieser Einrichtung verknüpft. Die übrigen Angaben kommen aus dem eigenen Profil der Person."
+          "named": "{{name}} hat schon ein Need4Deed-Konto und ist mit dieser Einrichtung verknüpft. Name und Kontaktdaten kommen aus dem eigenen Profil der Person.",
+          "unnamed": "Diese Person hat schon ein Need4Deed-Konto und ist mit dieser Einrichtung verknüpft. Name und Kontaktdaten kommen aus ihrem eigenen Profil."
         }
       },
       "organisationDetails": {

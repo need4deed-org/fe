@@ -19,9 +19,7 @@ export function contactSavedToast(response: ContactSavedResponse | undefined, is
     return { kind: "success", key: isEdit ? `${PREFIX}.editContact.success` : `${PREFIX}.addContact.success` };
   }
   const name = [contact.person?.firstName, contact.person?.lastName].filter(Boolean).join(" ");
-  return {
-    kind: "info",
-    key: isEdit ? `${PREFIX}.linkedExistingUser.edited` : `${PREFIX}.linkedExistingUser.added`,
-    params: { name },
-  };
+  return name
+    ? { kind: "info", key: `${PREFIX}.linkedExistingUser.named`, params: { name } }
+    : { kind: "info", key: `${PREFIX}.linkedExistingUser.unnamed` };
 }
