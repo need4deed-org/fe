@@ -4,8 +4,19 @@ import { Button } from "@/components/core/button";
 import { Table, TableBody, TableCell, TableContainer, TableRow } from "@/components/core/common/Table";
 import { Heading4, Paragraph } from "@/components/styled/text";
 import { useImportVolunteers } from "@/hooks/useImportVolunteers";
-import { parseVolunteerCsv } from "@/utils/parseVolunteerCsv";
-import { ApiVolunteerImportResult, ApiVolunteerImportRow, VOLUNTEER_IMPORT_MAX_ROWS } from "need4deed-sdk";
+import { apiPathOption } from "@/config/constants";
+import { useGetQuery } from "@/hooks/useGetQuery";
+import { useGetMultiOpportunityLinked } from "@/hooks/useGetMultiOpportunityLinked";
+import { saveFile, toCsvText } from "@/utils/csv-file";
+import { parseVolunteerCsv, VolunteerCsvWarning } from "@/utils/parseVolunteerCsv";
+import { volunteerTemplateRows } from "@/utils/volunteer-csv-template";
+import {
+  ApiOptionLists,
+  ApiVolunteerImportResult,
+  ApiVolunteerImportRow,
+  Lang,
+  VOLUNTEER_IMPORT_MAX_ROWS,
+} from "need4deed-sdk";
 import { TFunction } from "i18next";
 import { ChangeEvent, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -26,14 +37,25 @@ const translateRowError = (error: string, t: TFunction) => {
   return key ? t(`${i18nPrefix}.rowErrors.${key}`) : error;
 };
 
-type LoadedFile = { rows: ApiVolunteerImportRow[]; lines: number[] };
+type LoadedFile = { rows: ApiVolunteerImportRow[]; lines: number[]; warnings: VolunteerCsvWarning[][] };
+
+const translateWarning = (warning: VolunteerCsvWarning, t: TFunction) =>
+  warning.kind === "opportunityStatus"
+    ? t(`${i18nPrefix}.warnings.opportunityStatus`, { title: warning.title, status: warning.status })
+    : t(`${i18nPrefix}.warnings.availability`, { value: warning.value });
+
+const optionTitles = (items: { title?: string }[] | undefined | null) =>
+  (items ?? []).map(({ title }) => title).filter((title): title is string => Boolean(title));
 
 export function VolunteerImport({ agentId }: { agentId: number }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const { data: options } = useGetQuery<ApiOptionLists>({ queryKey: ["options"], apiPath: apiPathOption });
+  const { allLinkedOpportunities } = useGetMultiOpportunityLinked([agentId]);
   const [file, setFile] = useState<LoadedFile>();
   const [fileError, setFileError] = useState<string>();
   const [report, setReport] = useState<ApiVolunteerImportResult>();
   const [reportLines, setReportLines] = useState<number[]>([]);
+  const [reportWarnings, setReportWarnings] = useState<VolunteerCsvWarning[][]>([]);
   const version = useRef(0);
   const reportVersion = useRef(0);
 
@@ -65,7 +87,7 @@ export function VolunteerImport({ agentId }: { agentId: number }) {
     } else if (parsed.rows.length > VOLUNTEER_IMPORT_MAX_ROWS) {
       setFileError(t(`${i18nPrefix}.tooMany`, { max: VOLUNTEER_IMPORT_MAX_ROWS }));
     } else {
-      setFile({ rows: parsed.rows, lines: parsed.lines });
+      setFile({ rows: parsed.rows, lines: parsed.lines, warnings: parsed.warnings });
     }
   };
 
@@ -73,7 +95,20 @@ export function VolunteerImport({ agentId }: { agentId: number }) {
     if (!file) return;
     reportVersion.current = version.current;
     setReportLines(file.lines);
+    setReportWarnings(file.warnings);
     runImport(dryRun ? { rows: file.rows, dryRun } : { rows: file.rows });
+  };
+
+  const downloadTemplate = () => {
+    const lang = i18n.language === Lang.EN ? Lang.EN : Lang.DE;
+    const rows = volunteerTemplateRows(lang, {
+      languages: optionTitles(options?.language),
+      activities: optionTitles(options?.activity),
+      skills: optionTitles(options?.skill),
+      districts: optionTitles(options?.district),
+      opportunities: optionTitles(allLinkedOpportunities as { title?: string }[]),
+    });
+    saveFile(new Blob([toCsvText(rows)], { type: "text/csv;charset=utf-8" }), t(`${i18nPrefix}.templateFile`));
   };
 
   const canImport = Boolean(file) && report?.dryRun === true && report.invalid === 0 && report.created > 0;
@@ -82,6 +117,7 @@ export function VolunteerImport({ agentId }: { agentId: number }) {
     <Section>
       <Heading4 margin={0}>{t(`${i18nPrefix}.title`)}</Heading4>
       <Paragraph>{t(`${i18nPrefix}.helper`)}</Paragraph>
+      <Button text={t(`${i18nPrefix}.template`)} width="auto" onClick={downloadTemplate} />
       <input type="file" accept=".csv,text/csv" aria-label={t(`${i18nPrefix}.file`)} onChange={handleFile} />
       {fileError && <Paragraph color="var(--color-red-600)">{fileError}</Paragraph>}
       {file && <Paragraph>{t(`${i18nPrefix}.rowsLoaded`, { count: file.rows.length })}</Paragraph>}
@@ -91,12 +127,20 @@ export function VolunteerImport({ agentId }: { agentId: number }) {
       {canImport && (
         <Button text={t(`${i18nPrefix}.import`)} width="auto" disabled={isPending} onClick={() => submit(false)} />
       )}
-      {report && <ImportReport report={report} lines={reportLines} />}
+      {report && <ImportReport report={report} lines={reportLines} warnings={reportWarnings} />}
     </Section>
   );
 }
 
-function ImportReport({ report, lines }: { report: ApiVolunteerImportResult; lines: number[] }) {
+function ImportReport({
+  report,
+  lines,
+  warnings,
+}: {
+  report: ApiVolunteerImportResult;
+  lines: number[];
+  warnings: VolunteerCsvWarning[][];
+}) {
   const { t } = useTranslation();
   const summaryKey = report.invalid > 0 && !report.dryRun ? "rejected" : report.dryRun ? "summary" : "imported";
 
@@ -117,6 +161,7 @@ function ImportReport({ report, lines }: { report: ApiVolunteerImportResult; lin
               <TableCell>{t(`${i18nPrefix}.email`)}</TableCell>
               <TableCell>{t(`${i18nPrefix}.outcome`)}</TableCell>
               <TableCell>{t(`${i18nPrefix}.details`)}</TableCell>
+              <TableCell>{t(`${i18nPrefix}.warningsTitle`)}</TableCell>
             </TableRow>
             {report.rows.map((row, index) => (
               <TableRow key={row.row} $isLast={index === report.rows.length - 1}>
@@ -127,6 +172,12 @@ function ImportReport({ report, lines }: { report: ApiVolunteerImportResult; lin
                   {row.skipReason
                     ? t(`${i18nPrefix}.skipReasons.${row.skipReason}`)
                     : (row.errors ?? []).map((error) => translateRowError(error, t)).join("; ")}
+                </TableCell>
+                <TableCell>
+                  {[
+                    ...(warnings[row.row] ?? []).map((warning) => translateWarning(warning, t)),
+                    ...(row.warnings ?? []),
+                  ].join("; ")}
                 </TableCell>
               </TableRow>
             ))}
