@@ -10,6 +10,7 @@ test("parses comma CSV with headers in any order and case", () => {
     status: "ok",
     rows: [{ firstName: "Anna", lastName: "Berg", email: "anna@x.de", postcode: "10115", phone: "+49 30 1" }],
     lines: [2],
+    warnings: [[]],
   });
 });
 
@@ -19,6 +20,7 @@ test("parses semicolon CSV with quotes, a BOM and CRLF", () => {
     status: "ok",
     rows: [{ firstName: "Müller; Jo", email: "jo@x.de", postcode: "01067" }],
     lines: [2],
+    warnings: [[]],
   });
 });
 
@@ -31,7 +33,7 @@ test("keeps empty required cells as empty strings for the server to flag", () =>
 test("reports missing required columns", () => {
   assert.deepEqual(parseVolunteerCsv("firstName,phone\nAnna,1\n"), {
     status: "missing-columns",
-    columns: ["email", "postcode"],
+    columns: ["email"],
   });
 });
 
@@ -58,4 +60,66 @@ test("reports a repeated column", () => {
     status: "duplicate-columns",
     columns: ["email"],
   });
+});
+
+test("reads an export with German headers, lists, pairs and the formula guard", () => {
+  const header =
+    "Vorname;Nachname;E-Mail;PLZ;Sprachen;Tätigkeiten;Verfügbarkeit;Art des Engagements;Führungszeugnis;Über mich;Einsätze;Stunden gesamt";
+  const line = [
+    "Anna",
+    "Berg",
+    "anna@x.de",
+    "10115",
+    "Deutsch:native|Englisch:fluent",
+    "Nachhilfe|Sport",
+    "Monday:08-11|occasionally:weekends",
+    "regular",
+    "yes",
+    "'=SUM(1)",
+    "Garten:opp-active|Küche:opp-pending",
+    "12",
+  ].join(";");
+  const result = parseVolunteerCsv(`${header}\n${line}\n`);
+  assert.equal(result.status, "ok");
+  assert.deepEqual(result.rows[0], {
+    firstName: "Anna",
+    lastName: "Berg",
+    email: "anna@x.de",
+    postcode: "10115",
+    languages: [
+      { title: "Deutsch", proficiency: "native" },
+      { title: "Englisch", proficiency: "fluent" },
+    ],
+    activities: ["Nachhilfe", "Sport"],
+    availability: [
+      { day: "Monday", daytime: "08-11" },
+      { day: "occasionally", daytime: "weekends" },
+    ],
+    statusTypes: ["regular"],
+    goodConductCertificate: "yes",
+    infoAbout: "=SUM(1)",
+    opportunities: [{ title: "Garten", status: "opp-active" }],
+  });
+  assert.deepEqual(result.warnings[0], [{ kind: "opportunityStatus", title: "Küche", status: "opp-pending" }]);
+});
+
+test("accepts common aliases and comma-separated lists, and ignores unknown columns", () => {
+  const result = parseVolunteerCsv(
+    'Name;Mail;Postleitzahl;Handy;Sprache;Notizen\nBo;bo@x.de;10117;0151 1;"Deutsch, Arabisch";egal\n',
+  );
+  assert.equal(result.status, "ok");
+  assert.deepEqual(result.rows[0], {
+    firstName: "Bo",
+    email: "bo@x.de",
+    postcode: "10117",
+    phone: "0151 1",
+    languages: [{ title: "Deutsch" }, { title: "Arabisch" }],
+  });
+});
+
+test("defaults an opportunity without status to matched and warns about unreadable availability", () => {
+  const result = parseVolunteerCsv("firstName,email,opportunities,availability\nAnna,a@x.de,Garten,someday\n");
+  assert.equal(result.status, "ok");
+  assert.deepEqual(result.rows[0].opportunities, [{ title: "Garten", status: "opp-matched" }]);
+  assert.deepEqual(result.warnings[0], [{ kind: "availability", value: "someday" }]);
 });
