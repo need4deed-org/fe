@@ -67,13 +67,8 @@ export function middleware(request: NextRequest) {
     const isAuthorized = isAdmin || userObject?.role === UserRole.COORDINATOR;
 
     const adminOnlyRegex =
-      /^(?:\/[a-z]{2})?\/(?:metrics|accounts|emails|organizations\/(?:domains|volunteers))(?:\/|$)/;
-    if (!isAuthorized && adminOnlyRegex.test(pathname)) {
-      return redirectTo(ROUTES.dashboard(lang));
-    }
-
-    const groupsAdminOnlyRegex = /^(?:\/[a-z]{2})?\/groups(?:\/|$)/;
-    if (!isAdmin && groupsAdminOnlyRegex.test(pathname)) {
+      /^(?:\/[a-z]{2})?\/(?:metrics|accounts|emails|groups|organizations\/(?:domains|volunteers))(?:\/|$)/;
+    if (!isAdmin && adminOnlyRegex.test(pathname)) {
       return redirectTo(ROUTES.dashboard(lang));
     }
 

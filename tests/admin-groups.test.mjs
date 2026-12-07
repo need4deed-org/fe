@@ -165,17 +165,23 @@ test("getCreateGroupErrorKey maps backend 409 conflicts and orphanage 400 errors
   assert.equal(getCreateGroupErrorKey(new Error("boom")), undefined);
 });
 
-test("admin tabs place Groups next to Accounts and show it only to admins", () => {
-  const routesFor = (role) => getAdminNavItems("en", role).map(({ href }) => href);
-
-  const adminRoutes = routesFor(UserRole.ADMIN);
+test("admin tabs place Groups next to Accounts", () => {
+  const adminRoutes = getAdminNavItems("en").map(({ href }) => href);
   const accountsIndex = adminRoutes.indexOf(ROUTES.accounts("en"));
-  const groupsIndex = adminRoutes.indexOf(ROUTES.groups("en"));
   assert.ok(accountsIndex >= 0);
-  assert.equal(groupsIndex, accountsIndex + 1);
+  assert.equal(adminRoutes.indexOf(ROUTES.groups("en")), accountsIndex + 1);
+});
 
-  for (const role of [UserRole.COORDINATOR, UserRole.AGENT, UserRole.VOLUNTEER]) {
-    assert.equal(routesFor(role).includes(ROUTES.groups("en")), false, `unexpected for ${role}`);
+test("middleware restricts every admin page to ADMIN only", () => {
+  for (const route of getAdminNavItems("en").map(({ href }) => href)) {
+    assert.equal(middleware(makeRequest(route, UserRole.ADMIN)).headers.get("location"), null, route);
+    for (const role of [UserRole.COORDINATOR, UserRole.AGENT, UserRole.VOLUNTEER]) {
+      assert.equal(
+        middleware(makeRequest(route, role)).headers.get("location"),
+        "https://app.need4deed.org/en/dashboard",
+        `${role} ${route}`,
+      );
+    }
   }
 });
 

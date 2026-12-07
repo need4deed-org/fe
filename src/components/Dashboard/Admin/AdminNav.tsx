@@ -1,6 +1,5 @@
 "use client";
 
-import { useCurrentUser } from "@/hooks/useCurrentUser";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslation } from "react-i18next";
@@ -10,11 +9,10 @@ import { getAdminNavItems, isPathActive } from "./nav-items";
 export function AdminNav() {
   const { t, i18n } = useTranslation();
   const pathname = usePathname();
-  const user = useCurrentUser();
 
   return (
     <Nav aria-label={t("dashboard.admin.title")}>
-      {getAdminNavItems(i18n.language, user?.role).map(({ href, labelKey }) => {
+      {getAdminNavItems(i18n.language).map(({ href, labelKey }) => {
         const isActive = isPathActive(pathname, href);
 
         return (
