@@ -11,6 +11,8 @@ test("parses comma CSV with headers in any order and case", () => {
     rows: [{ firstName: "Anna", lastName: "Berg", email: "anna@x.de", postcode: "10115", phone: "+49 30 1" }],
     lines: [2],
     warnings: [[]],
+    overLimit: [],
+    skippedExample: false,
   });
 });
 
@@ -21,6 +23,8 @@ test("parses semicolon CSV with quotes, a BOM and CRLF", () => {
     rows: [{ firstName: "Müller; Jo", email: "jo@x.de", postcode: "01067" }],
     lines: [2],
     warnings: [[]],
+    overLimit: [],
+    skippedExample: false,
   });
 });
 
@@ -105,7 +109,7 @@ test("reads an export with German headers, lists, pairs and the formula guard", 
 
 test("accepts common aliases and comma-separated lists, and ignores unknown columns", () => {
   const result = parseVolunteerCsv(
-    'Name;Mail;Postleitzahl;Handy;Sprache;Notizen\nBo;bo@x.de;10117;0151 1;"Deutsch, Arabisch";egal\n',
+    'Vorname;Name;Mail;Postleitzahl;Handy;Sprache;Notizen\nBo;Berg;bo@x.de;10117;0151 1;"Deutsch, Arabisch";egal\n',
   );
   assert.equal(result.status, "ok");
   assert.deepEqual(result.rows[0], {
@@ -122,4 +126,16 @@ test("defaults an opportunity without status to matched and warns about unreadab
   assert.equal(result.status, "ok");
   assert.deepEqual(result.rows[0].opportunities, [{ title: "Garten", status: "opp-matched" }]);
   assert.deepEqual(result.warnings[0], [{ kind: "availability", value: "someday" }]);
+});
+
+test("keeps a cell that is exactly one known title with a comma in one piece", () => {
+  const result = parseVolunteerCsv('firstName,email,activities\nAnna,a@x.de,"Kinderbetreuung, Spielen"\n', {
+    activities: ["Kinderbetreuung, Spielen"],
+  });
+  assert.deepEqual(result.rows[0].activities, ["Kinderbetreuung, Spielen"]);
+});
+
+test("reports cells over the server's limits with their line", () => {
+  const result = parseVolunteerCsv(`firstName,email,infoAbout\nAnna,a@x.de,${"x".repeat(5001)}\n`);
+  assert.deepEqual(result.overLimit, [{ line: 2, column: "infoAbout" }]);
 });

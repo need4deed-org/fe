@@ -658,7 +658,8 @@
         "vol-needs-rematch": "Erneute Zuordnung erforderlich",
         "vol-past": "Vergangen"
       },
-      "importVolunteers": "Ehrenamtliche importieren"
+      "importVolunteers": "Ehrenamtliche importieren",
+      "importTarget": "Einrichtung für den Import"
     },
     "home": {
       "ngoVolunteers": "NGO-Freiwillige",
@@ -2345,8 +2346,13 @@
           "warningsTitle": "Hinweise",
           "warnings": {
             "opportunityStatus": "„{{title}}“ nicht übernommen: Status {{status}} (nur vermittelt oder aktiv)",
-            "availability": "Verfügbarkeit „{{value}}“ nicht erkannt"
-          }
+            "availability": "Verfügbarkeit „{{value}}“ nicht erkannt",
+            "unknownOption": "„{{value}}“ ist unbekannt und wurde ausgelassen",
+            "unknownPostcode": "PLZ „{{value}}“ ist unbekannt"
+          },
+          "target": "Import für: {{title}}",
+          "overLimit": "Diese Zellen sind zu lang oder haben zu viele Einträge: {{cells}}. Bitte kürzen und erneut hochladen.",
+          "exampleSkipped": "Die Beispielzeile der Vorlage wurde übersprungen."
         },
         "owner": {
           "title": "Ehrenamtliche*n zuordnen",

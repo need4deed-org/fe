@@ -15,6 +15,10 @@ import {
   VolunteerCsvColumn,
 } from "need4deed-sdk";
 
+import { TEMPLATE_EXAMPLE_EMAIL } from "./parseVolunteerCsv";
+
+const MAX_TEMPLATE_OPPORTUNITIES = 10;
+
 export type VolunteerTemplateOptions = {
   languages: string[];
   activities: string[];
@@ -27,7 +31,7 @@ const EXAMPLE: Record<Lang, Partial<Record<VolunteerCsvColumn, string>>> = {
   [Lang.DE]: {
     firstName: "Max",
     lastName: "Mustermann",
-    email: "max.mustermann@example.org",
+    email: TEMPLATE_EXAMPLE_EMAIL,
     phone: "+49 30 1234567",
     postcode: "10115",
     infoAbout: "Ich helfe gern bei Hausaufgaben.",
@@ -36,7 +40,7 @@ const EXAMPLE: Record<Lang, Partial<Record<VolunteerCsvColumn, string>>> = {
   [Lang.EN]: {
     firstName: "Max",
     lastName: "Mustermann",
-    email: "max.mustermann@example.org",
+    email: TEMPLATE_EXAMPLE_EMAIL,
     phone: "+49 30 1234567",
     postcode: "10115",
     infoAbout: "I like helping with homework.",
@@ -65,7 +69,9 @@ export function volunteerTemplateRows(lang: Lang, options: VolunteerTemplateOpti
     goodConductCertificate: DocumentStatusType.UNDEFINED,
     measlesVaccination: DocumentStatusType.UNDEFINED,
     opportunities: joinCsvList(
-      options.opportunities.map((title) => joinCsvPair(title, OpportunityVolunteerStatusType.MATCHED)),
+      options.opportunities
+        .slice(0, MAX_TEMPLATE_OPPORTUNITIES)
+        .map((title) => joinCsvPair(title, OpportunityVolunteerStatusType.MATCHED)),
     ),
   };
   return [

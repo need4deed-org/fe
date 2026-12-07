@@ -650,7 +650,8 @@
         "vol-needs-rematch": "Needs rematch",
         "vol-past": "Past"
       },
-      "importVolunteers": "Import volunteers"
+      "importVolunteers": "Import volunteers",
+      "importTarget": "Organisation to import into"
     },
     "home": {
       "ngoVolunteers": "NGO Volunteers",
@@ -2331,8 +2332,13 @@
           "warningsTitle": "Notes",
           "warnings": {
             "opportunityStatus": "\"{{title}}\" not taken over: status {{status}} (only matched or active)",
-            "availability": "Availability \"{{value}}\" not recognised"
-          }
+            "availability": "Availability \"{{value}}\" not recognised",
+            "unknownOption": "\"{{value}}\" is unknown and was left out",
+            "unknownPostcode": "Postcode \"{{value}}\" is unknown"
+          },
+          "target": "Importing into: {{title}}",
+          "overLimit": "These cells are too long or have too many entries: {{cells}}. Please shorten them and upload again.",
+          "exampleSkipped": "The template's example row was skipped."
         },
         "owner": {
           "title": "Assign a volunteer",

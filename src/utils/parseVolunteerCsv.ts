@@ -26,8 +26,21 @@ export type VolunteerCsvWarning =
   | { kind: "opportunityStatus"; title: string; status: string }
   | { kind: "availability"; value: string };
 
+export type VolunteerCsvKnownTitles = Partial<Record<"languages" | "activities" | "skills" | "districts", string[]>>;
+
+export type VolunteerCsvOverLimit = { line: number; column: VolunteerCsvColumn };
+
+export const TEMPLATE_EXAMPLE_EMAIL = "max.mustermann@example.org";
+
 export type VolunteerCsvResult =
-  | { status: "ok"; rows: ApiVolunteerImportRow[]; lines: number[]; warnings: VolunteerCsvWarning[][] }
+  | {
+      status: "ok";
+      rows: ApiVolunteerImportRow[];
+      lines: number[];
+      warnings: VolunteerCsvWarning[][];
+      overLimit: VolunteerCsvOverLimit[];
+      skippedExample: boolean;
+    }
   | { status: "missing-columns"; columns: string[] }
   | { status: "duplicate-columns"; columns: string[] }
   | { status: "empty" };
@@ -41,7 +54,6 @@ const normalizeHeader = (header: string) =>
     .replace(/[\s_-]/g, "");
 
 const ALIASES: Record<string, VolunteerCsvColumn> = {
-  name: "firstName",
   givenname: "firstName",
   surname: "lastName",
   familyname: "lastName",
@@ -138,13 +150,41 @@ function readRecords(text: string, delimiter: string): Record_[] {
   return records;
 }
 
-const listOf = (cell: string, commaSeparated = true): string[] =>
-  !cell.includes("|") && commaSeparated
-    ? cell
-        .split(",")
-        .map((item) => item.trim())
-        .filter(Boolean)
-    : splitCsvList(cell);
+const listOf = (cell: string, commaSeparated = true, known: string[] = []): string[] => {
+  if (cell.includes("|") || !commaSeparated) return splitCsvList(cell);
+  if (known.some((title) => title.toLowerCase() === cell.toLowerCase())) return [cell];
+  return cell
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+};
+
+type LimitedValue = (row: ApiVolunteerImportRow) => string | string[] | undefined;
+
+const LIMITS: [VolunteerCsvColumn, LimitedValue, { items?: number; length: number }][] = [
+  ["languages", (row) => row.languages?.map(({ title }) => title), { items: 50, length: 200 }],
+  ["activities", (row) => row.activities, { items: 50, length: 200 }],
+  ["skills", (row) => row.skills, { items: 50, length: 200 }],
+  ["districts", (row) => row.districts, { items: 50, length: 200 }],
+  ["availability", (row) => row.availability?.map(({ day }) => day), { items: 50, length: 50 }],
+  ["statusTypes", (row) => row.statusTypes, { items: 10, length: 50 }],
+  ["opportunities", (row) => row.opportunities?.map(({ title }) => title), { items: 50, length: 500 }],
+  ["statusEngagement", (row) => row.statusEngagement, { length: 50 }],
+  ["goodConductCertificate", (row) => row.goodConductCertificate, { length: 50 }],
+  ["measlesVaccination", (row) => row.measlesVaccination, { length: 50 }],
+  ["infoAbout", (row) => row.infoAbout, { length: 5000 }],
+  ["infoExperience", (row) => row.infoExperience, { length: 5000 }],
+];
+
+function overLimitColumns(row: ApiVolunteerImportRow): VolunteerCsvColumn[] {
+  return LIMITS.filter(([, valueOf, { items, length }]) => {
+    const value = valueOf(row);
+    if (Array.isArray(value)) {
+      return (items !== undefined && value.length > items) || value.some((text) => text.length > length);
+    }
+    return typeof value === "string" && value.length > length;
+  }).map(([column]) => column);
+}
 
 const PROFICIENCIES = Object.values(LangProficiency) as string[];
 const DAYTIMES = [...Object.values(TimeSlot), ...Object.values(OccasionalType)] as string[];
@@ -155,8 +195,8 @@ const IMPORTABLE_STATUSES = VOLUNTEER_IMPORT_OPPORTUNITY_STATUSES as readonly st
 const caseInsensitive = (values: string[], value: string) =>
   values.find((known) => known.toLowerCase() === value.trim().toLowerCase());
 
-function languagesOf(cell: string): ApiVolunteerImportLanguage[] {
-  return listOf(cell).map((item) => {
+function languagesOf(cell: string, known?: string[]): ApiVolunteerImportLanguage[] {
+  return listOf(cell, true, known).map((item) => {
     const [title, proficiency] = splitCsvPair(item, PROFICIENCIES);
     return proficiency ? { title, proficiency: proficiency as LangProficiency } : { title };
   });
@@ -193,15 +233,16 @@ function setCell(
   column: VolunteerCsvColumn,
   cell: string,
   warnings: VolunteerCsvWarning[],
+  known: VolunteerCsvKnownTitles,
 ): void {
   switch (column) {
     case "languages":
-      row.languages = languagesOf(cell);
+      row.languages = languagesOf(cell, known.languages);
       return;
     case "activities":
     case "skills":
     case "districts":
-      row[column] = listOf(cell);
+      row[column] = listOf(cell, true, known[column]);
       return;
     case "availability":
       row.availability = availabilityOf(cell, warnings);
@@ -224,7 +265,7 @@ function setCell(
   }
 }
 
-export function parseVolunteerCsv(input: string): VolunteerCsvResult {
+export function parseVolunteerCsv(input: string, known: VolunteerCsvKnownTitles = {}): VolunteerCsvResult {
   const text = input.replace(/^\uFEFF/, "");
   const [header, ...data] = readRecords(text, headerDelimiter(text));
   if (!header || data.length === 0) {
@@ -239,18 +280,32 @@ export function parseVolunteerCsv(input: string): VolunteerCsvResult {
   if (missing.length > 0) {
     return { status: "missing-columns", columns: missing };
   }
+  const rows: ApiVolunteerImportRow[] = [];
+  const lines: number[] = [];
   const warnings: VolunteerCsvWarning[][] = [];
-  const rows = data.map(({ cells }) => {
+  const overLimit: VolunteerCsvOverLimit[] = [];
+  let skippedExample = false;
+  for (const { cells, line } of data) {
     const row: Partial<ApiVolunteerImportRow> = {};
     const rowWarnings: VolunteerCsvWarning[] = [];
     columns.forEach((column, index) => {
       const cell = fromCsvCell(cells[index] ?? "").trim();
       if (column && cell) {
-        setCell(row, column, cell, rowWarnings);
+        setCell(row, column, cell, rowWarnings, known);
       }
     });
+    const complete = { firstName: "", email: "", ...row } as ApiVolunteerImportRow;
+    if (complete.email.trim().toLowerCase() === TEMPLATE_EXAMPLE_EMAIL) {
+      skippedExample = true;
+      continue;
+    }
+    overLimitColumns(complete).forEach((column) => overLimit.push({ line, column }));
+    rows.push(complete);
+    lines.push(line);
     warnings.push(rowWarnings);
-    return { firstName: "", email: "", ...row } as ApiVolunteerImportRow;
-  });
-  return { status: "ok", rows, lines: data.map(({ line }) => line), warnings };
+  }
+  if (rows.length === 0) {
+    return { status: "empty" };
+  }
+  return { status: "ok", rows, lines, warnings, overLimit, skippedExample };
 }

@@ -11,7 +11,9 @@ import { saveFile, toCsvText } from "@/utils/csv-file";
 import { parseVolunteerCsv, VolunteerCsvWarning } from "@/utils/parseVolunteerCsv";
 import { volunteerTemplateRows } from "@/utils/volunteer-csv-template";
 import {
+  ApiOpportunityGetList,
   ApiOptionLists,
+  VOLUNTEER_EXPORT_CSV_HEADERS,
   ApiVolunteerImportResult,
   ApiVolunteerImportRow,
   Lang,
@@ -21,6 +23,7 @@ import { TFunction } from "i18next";
 import { ChangeEvent, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Section } from "./styles";
+import { OPEN_OPPORTUNITY_STATUSES } from "@/constants/opportunity-statuses";
 
 const i18nPrefix = "dashboard.admin.ngoVolunteers.import";
 
@@ -44,11 +47,30 @@ const translateWarning = (warning: VolunteerCsvWarning, t: TFunction) =>
     ? t(`${i18nPrefix}.warnings.opportunityStatus`, { title: warning.title, status: warning.status })
     : t(`${i18nPrefix}.warnings.availability`, { value: warning.value });
 
+const BACKEND_WARNINGS: [RegExp, string][] = [
+  [/^(language|activity|skill|district) "(.+)" is unknown$/, "unknownOption"],
+  [/^postcode "(.+)" is unknown$/, "unknownPostcode"],
+];
+
+const translateBackendWarning = (warning: string, t: TFunction) => {
+  for (const [pattern, key] of BACKEND_WARNINGS) {
+    const match = warning.match(pattern);
+    if (match) {
+      const [, first, second] = match;
+      return key === "unknownPostcode"
+        ? t(`${i18nPrefix}.warnings.unknownPostcode`, { value: first })
+        : t(`${i18nPrefix}.warnings.unknownOption`, { value: second });
+    }
+  }
+  return warning;
+};
+
 const optionTitles = (items: { title?: string }[] | undefined | null) =>
   (items ?? []).map(({ title }) => title).filter((title): title is string => Boolean(title));
 
-export function VolunteerImport({ agentId }: { agentId: number }) {
+export function VolunteerImport({ agentId, agentTitle }: { agentId: number; agentTitle?: string }) {
   const { t, i18n } = useTranslation();
+  const lang = i18n.language === Lang.EN ? Lang.EN : Lang.DE;
   const { data: options } = useGetQuery<ApiOptionLists>({ queryKey: ["options"], apiPath: apiPathOption });
   const { allLinkedOpportunities } = useGetMultiOpportunityLinked([agentId]);
   const [file, setFile] = useState<LoadedFile>();
@@ -56,6 +78,16 @@ export function VolunteerImport({ agentId }: { agentId: number }) {
   const [report, setReport] = useState<ApiVolunteerImportResult>();
   const [reportLines, setReportLines] = useState<number[]>([]);
   const [reportWarnings, setReportWarnings] = useState<VolunteerCsvWarning[][]>([]);
+  const [skippedExample, setSkippedExample] = useState(false);
+  const knownTitles = {
+    languages: optionTitles(options?.language),
+    activities: optionTitles(options?.activity),
+    skills: optionTitles(options?.skill),
+    districts: optionTitles(options?.district),
+  };
+  const openOpportunityTitles = (allLinkedOpportunities as ApiOpportunityGetList[])
+    .filter(({ statusOpportunity }) => OPEN_OPPORTUNITY_STATUSES.includes(statusOpportunity))
+    .map(({ title }) => title);
   const version = useRef(0);
   const reportVersion = useRef(0);
 
@@ -77,13 +109,24 @@ export function VolunteerImport({ agentId }: { agentId: number }) {
     input.value = "";
     if (current !== version.current) return;
 
-    const parsed = parseVolunteerCsv(text);
+    const parsed = parseVolunteerCsv(text, knownTitles);
+    setSkippedExample(parsed.status === "ok" && parsed.skippedExample);
     if (parsed.status === "empty") {
       setFileError(t(`${i18nPrefix}.empty`));
     } else if (parsed.status === "missing-columns") {
       setFileError(t(`${i18nPrefix}.missingColumns`, { columns: parsed.columns.join(", ") }));
     } else if (parsed.status === "duplicate-columns") {
       setFileError(t(`${i18nPrefix}.duplicateColumns`, { columns: parsed.columns.join(", ") }));
+    } else if (parsed.overLimit.length > 0) {
+      setFileError(
+        t(`${i18nPrefix}.overLimit`, {
+          cells: parsed.overLimit
+            .map(
+              ({ line, column }) => `${t(`${i18nPrefix}.line`)} ${line}: ${VOLUNTEER_EXPORT_CSV_HEADERS[lang][column]}`,
+            )
+            .join(", "),
+        }),
+      );
     } else if (parsed.rows.length > VOLUNTEER_IMPORT_MAX_ROWS) {
       setFileError(t(`${i18nPrefix}.tooMany`, { max: VOLUNTEER_IMPORT_MAX_ROWS }));
     } else {
@@ -100,14 +143,9 @@ export function VolunteerImport({ agentId }: { agentId: number }) {
   };
 
   const downloadTemplate = () => {
-    const lang = i18n.language === Lang.EN ? Lang.EN : Lang.DE;
-    const rows = volunteerTemplateRows(lang, {
-      languages: optionTitles(options?.language),
-      activities: optionTitles(options?.activity),
-      skills: optionTitles(options?.skill),
-      districts: optionTitles(options?.district),
-      opportunities: optionTitles(allLinkedOpportunities as { title?: string }[]),
-    });
+    const rows = volunteerTemplateRows(lang, { ...knownTitles, opportunities: openOpportunityTitles } as Required<
+      typeof knownTitles
+    > & { opportunities: string[] });
     saveFile(new Blob([toCsvText(rows)], { type: "text/csv;charset=utf-8" }), t(`${i18nPrefix}.templateFile`));
   };
 
@@ -116,11 +154,13 @@ export function VolunteerImport({ agentId }: { agentId: number }) {
   return (
     <Section>
       <Heading4 margin={0}>{t(`${i18nPrefix}.title`)}</Heading4>
+      {agentTitle && <Paragraph>{t(`${i18nPrefix}.target`, { title: agentTitle })}</Paragraph>}
       <Paragraph>{t(`${i18nPrefix}.helper`)}</Paragraph>
       <Button text={t(`${i18nPrefix}.template`)} width="auto" onClick={downloadTemplate} />
       <input type="file" accept=".csv,text/csv" aria-label={t(`${i18nPrefix}.file`)} onChange={handleFile} />
       {fileError && <Paragraph color="var(--color-red-600)">{fileError}</Paragraph>}
       {file && <Paragraph>{t(`${i18nPrefix}.rowsLoaded`, { count: file.rows.length })}</Paragraph>}
+      {skippedExample && <Paragraph>{t(`${i18nPrefix}.exampleSkipped`)}</Paragraph>}
       {file && (
         <Button text={t(`${i18nPrefix}.preview`)} width="auto" disabled={isPending} onClick={() => submit(true)} />
       )}
@@ -176,7 +216,7 @@ function ImportReport({
                 <TableCell>
                   {[
                     ...(warnings[row.row] ?? []).map((warning) => translateWarning(warning, t)),
-                    ...(row.warnings ?? []),
+                    ...(row.warnings ?? []).map((warning) => translateBackendWarning(warning, t)),
                   ].join("; ")}
                 </TableCell>
               </TableRow>
