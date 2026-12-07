@@ -649,7 +649,8 @@
         "vol-matched": "Matched",
         "vol-needs-rematch": "Needs rematch",
         "vol-past": "Past"
-      }
+      },
+      "importVolunteers": "Import volunteers"
     },
     "home": {
       "ngoVolunteers": "NGO Volunteers",
@@ -1021,7 +1022,8 @@
           "none": "No NGO: platform volunteer",
           "save": "Save",
           "cancel": "Cancel"
-        }
+        },
+        "owner_platform": "need4deed"
       },
       "opportunitiesSec": {
         "tabs": {
@@ -2291,7 +2293,7 @@
         "inactive": "{{title}} (inactive)",
         "import": {
           "title": "Import existing volunteers",
-          "helper": "Load a CSV file with the columns firstName, lastName, email, phone and postcode (comma or semicolon separated). Preview first: nothing is written until the preview has no invalid rows. Existing volunteers are skipped.",
+          "helper": "Download the template, fill in your volunteers and upload the file here. Column order and names are flexible (e.g. First name, E-mail, Postcode); unknown columns are ignored. Only first name and e-mail are required. Delete the example row before uploading. Preview first: nothing is saved until the preview has no invalid rows. Existing volunteers are skipped.",
           "file": "CSV file",
           "tooMany": "At most {{max}} rows per import.",
           "missingColumns": "Missing columns: {{columns}}",
@@ -2323,6 +2325,13 @@
             "postcode": "Postcode is unknown",
             "registered": "Email belongs to a registered account",
             "otherPerson": "Email belongs to a different person"
+          },
+          "template": "Download template",
+          "templateFile": "volunteers-template.csv",
+          "warningsTitle": "Notes",
+          "warnings": {
+            "opportunityStatus": "\"{{title}}\" not taken over: status {{status}} (only matched or active)",
+            "availability": "Availability \"{{value}}\" not recognised"
           }
         },
         "owner": {
