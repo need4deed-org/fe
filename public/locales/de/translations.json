@@ -709,7 +709,8 @@
         "home": "Startseite",
         "posts": "Beiträge",
         "profile": "Profil",
-        "statistics": "Statistiken"
+        "statistics": "Statistiken",
+        "group": "Gruppe"
       },
       "createOpportunity": "Neuen Einsatz erstellen"
     },
@@ -1229,7 +1230,8 @@
         "approve": "Genehmigen",
         "reject": "Ablehnen",
         "approved": "Beitrittsanfrage genehmigt",
-        "rejected": "Beitrittsanfrage abgelehnt"
+        "rejected": "Beitrittsanfrage abgelehnt",
+        "staffOnly": "Anfragen als Leitung genehmigt need4deed."
       },
       "transferMode": {
         "header": "Wähle eine Einrichtung, an die \"{{name}}\" übertragen werden soll",
@@ -3380,6 +3382,25 @@
         "newOwnVolunteers": "Neue eigene Freiwillige"
       },
       "ngo": "Einrichtung"
+    },
+    "groupConsole": {
+      "title": "Gruppe",
+      "titleOf": "Gruppe: {{group}}",
+      "noGroup": "Diese Seite ist für die Leitung einer Gruppe.",
+      "group": "Gruppe",
+      "volunteers": "Freiwillige der Gruppe",
+      "statistics": "Statistiken",
+      "loadError": "Die Mitglieder konnten nicht geladen werden. Bitte lade die Seite neu.",
+      "addMember": "Kontakt hinzufügen",
+      "noMembers": "Noch keine Mitglieder.",
+      "roleOf": "Rolle von {{name}}",
+      "remove": "Entfernen",
+      "you": "du",
+      "removeTitle": "Dieses Mitglied entfernen?",
+      "removeMessage": "{{name}} ist dann kein Mitglied von {{org}} mehr. Das Konto und andere Mitgliedschaften bleiben bestehen.",
+      "cancel": "Abbrechen",
+      "roleChanged": "Rolle geändert",
+      "removed": "Mitglied entfernt"
     }
   },
   "aboutus": {

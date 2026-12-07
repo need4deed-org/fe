@@ -701,7 +701,8 @@
         "home": "Home",
         "posts": "Posts",
         "profile": "Profile",
-        "statistics": "Statistics"
+        "statistics": "Statistics",
+        "group": "Group"
       },
       "createOpportunity": "Create New Opportunity"
     },
@@ -1276,7 +1277,8 @@
         "approve": "Approve",
         "reject": "Reject",
         "approved": "Join request approved",
-        "rejected": "Join request rejected"
+        "rejected": "Join request rejected",
+        "staffOnly": "need4deed approves manager requests."
       },
       "transferMode": {
         "header": "Select an NGO to transfer \"{{name}}\" to",
@@ -3366,6 +3368,25 @@
         "newOwnVolunteers": "New volunteers of yours"
       },
       "ngo": "NGO"
+    },
+    "groupConsole": {
+      "title": "Group",
+      "titleOf": "Group: {{group}}",
+      "noGroup": "This page is for the managers of a group.",
+      "group": "Group",
+      "volunteers": "Volunteers of the group",
+      "statistics": "Statistics",
+      "loadError": "Could not load the members. Please reload the page.",
+      "addMember": "Add a contact",
+      "noMembers": "No members yet.",
+      "roleOf": "Role of {{name}}",
+      "remove": "Remove",
+      "you": "you",
+      "removeTitle": "Remove this member?",
+      "removeMessage": "{{name}} will no longer be a member of {{org}}. Their account and other memberships stay as they are.",
+      "cancel": "Cancel",
+      "roleChanged": "Role changed",
+      "removed": "Member removed"
     }
   },
   "aboutus": {
