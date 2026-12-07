@@ -1,4 +1,5 @@
 "use client";
+import { PageLayout } from "@/components/Layout";
 import { ROUTES } from "@/constants/routes";
 import { Button } from "@/components/core/button";
 import { apiPathUser } from "@/config/constants";
@@ -99,43 +100,47 @@ export function AgentRegistration() {
 
   if (isSuccess) {
     return (
-      <PageWrapper>
-        <Card>
-          <SuccessWrapper>
-            <SuccessTitle>{t("agentRegistration.checkEmail.title")}</SuccessTitle>
-            <SuccessText>{t("agentRegistration.checkEmail.description")}</SuccessText>
-          </SuccessWrapper>
-        </Card>
-      </PageWrapper>
+      <PageLayout>
+        <PageWrapper>
+          <Card>
+            <SuccessWrapper>
+              <SuccessTitle>{t("agentRegistration.checkEmail.title")}</SuccessTitle>
+              <SuccessText>{t("agentRegistration.checkEmail.description")}</SuccessText>
+            </SuccessWrapper>
+          </Card>
+        </PageWrapper>
+      </PageLayout>
     );
   }
 
   return (
-    <PageWrapper>
-      <Card>
-        <PageTitle>{t("agentRegistration.title")}</PageTitle>
-        <PageSubtitle>{t("agentRegistration.subtitle")}</PageSubtitle>
+    <PageLayout>
+      <PageWrapper>
+        <Card>
+          <PageTitle>{t("agentRegistration.title")}</PageTitle>
+          <PageSubtitle>{t("agentRegistration.subtitle")}</PageSubtitle>
 
-        <ExistingUserWrapper>
-          <ExistingUserText>{t("agentRegistration.alreadyUser")}</ExistingUserText>
-          <Link href={ROUTES.login(lang)}>{t("agentRegistration.loginLink")}</Link>
-        </ExistingUserWrapper>
+          <ExistingUserWrapper>
+            <ExistingUserText>{t("agentRegistration.alreadyUser")}</ExistingUserText>
+            <Link href={ROUTES.login(lang)}>{t("agentRegistration.loginLink")}</Link>
+          </ExistingUserWrapper>
 
-        {submitError && <ErrorBanner>{submitError}</ErrorBanner>}
+          {submitError && <ErrorBanner>{submitError}</ErrorBanner>}
 
-        <AccountStep data={formData} onChange={update} errors={errors} />
+          <AccountStep data={formData} onChange={update} errors={errors} />
 
-        <Actions>
-          <div />
-          <Button
-            text={t("agentRegistration.next")}
-            backgroundcolor="var(--color-aubergine)"
-            textColor="var(--color-white)"
-            onClick={handleSubmit}
-            disabled={isSubmitting}
-          />
-        </Actions>
-      </Card>
-    </PageWrapper>
+          <Actions>
+            <div />
+            <Button
+              text={t("agentRegistration.next")}
+              backgroundcolor="var(--color-aubergine)"
+              textColor="var(--color-white)"
+              onClick={handleSubmit}
+              disabled={isSubmitting}
+            />
+          </Actions>
+        </Card>
+      </PageWrapper>
+    </PageLayout>
   );
 }

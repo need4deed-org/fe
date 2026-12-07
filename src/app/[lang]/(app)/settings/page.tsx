@@ -3,6 +3,7 @@ import CenteredWrapper from "@/components/core/common/CenteredWrapper";
 import { Button } from "@/components/core/button";
 import { MultipleProfilesController } from "@/components/Dashboard/Profile/MultipleProfilesController";
 import ProfileLayout from "@/components/Dashboard/Profile/ProfileLayout";
+import { DashboardLayout } from "@/components/Layout";
 import { Paragraph } from "@/components/styled/text";
 import { useGetCurrentAgent } from "@/hooks/useGetCurrentAgent";
 import { apiPathAgentRegister } from "@/config/constants";
@@ -27,14 +28,10 @@ const ProfileStateContainer = styled(CenteredWrapper)`
   }
 `;
 
-const ProfilePageContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-`;
-
 const ProfileState = ({ children }: { children: React.ReactNode }) => (
-  <ProfileStateContainer>{children}</ProfileStateContainer>
+  <DashboardLayout background="var(--layout-static-page-background-default)">
+    <ProfileStateContainer>{children}</ProfileStateContainer>
+  </DashboardLayout>
 );
 
 const SetupPrompt = styled.div`
@@ -65,14 +62,6 @@ const AgentNotSetUp = () => {
 };
 
 export default function DashboardProfilePage() {
-  return (
-    <ProfilePageContainer>
-      <ProfileContent />
-    </ProfilePageContainer>
-  );
-}
-
-function ProfileContent() {
   const { t } = useTranslation();
   const { agentId, agentIds, traegerId, volunteerId, userRole, isLoading } = useGetCurrentAgent();
 

@@ -694,7 +694,11 @@
         "legal": "Legal",
         "privacy": "Privacy",
         "agreement": "Volunteer Agreement",
-        "help": "Help"
+        "help": "Help",
+        "agents": "NGOs",
+        "home": "Home",
+        "posts": "Posts",
+        "profile": "Profile"
       },
       "createOpportunity": "Create New Opportunity"
     },
@@ -2261,7 +2265,8 @@
         "stats": "Statistics",
         "ngoVolunteers": "NGO volunteers",
         "accounts": "Accounts",
-        "emailTemplates": "Email templates"
+        "emailTemplates": "Email templates",
+        "groups": "Groups"
       },
       "ngoVolunteers": {
         "helper": "Pick an NGO to give its volunteers a registration link or to import its existing volunteers.",
@@ -4042,5 +4047,24 @@
       "message": "At most 500 characters"
     },
     "title": "Sign up"
+  },
+  "homepage": {
+    "footer": {
+      "about": "ABOUT",
+      "contact": "Contact",
+      "faq": "FAQ",
+      "forOrganisations": "FOR ORGANISATIONS",
+      "legalNotice": "Legal notice",
+      "privacy": "Privacy",
+      "vpa": "Volunteer Participation Agreement"
+    },
+    "heroSection": {
+      "menuItems": {
+        "about": "ABOUT",
+        "events": "EVENTS",
+        "openMenu": "Open menu",
+        "volunteeringOpportunities": "VOLUNTEERING OPPORTUNITIES"
+      }
+    }
   }
 }

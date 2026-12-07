@@ -702,7 +702,11 @@
         "legal": "Rechtliches",
         "privacy": "Datenschutz",
         "agreement": "Ehrenamtliche Vereinbarung",
-        "help": "Hilfe"
+        "help": "Hilfe",
+        "agents": "Einrichtungen / Projekte",
+        "home": "Startseite",
+        "posts": "Beiträge",
+        "profile": "Profil"
       },
       "createOpportunity": "Neuen Einsatz erstellen"
     },
@@ -2275,7 +2279,8 @@
         "stats": "Statistiken",
         "ngoVolunteers": "Freiwillige der NGOs",
         "accounts": "Konten",
-        "emailTemplates": "E-Mail-Vorlagen"
+        "emailTemplates": "E-Mail-Vorlagen",
+        "groups": "Gruppen"
       },
       "ngoVolunteers": {
         "helper": "Wählen Sie eine NGO, um ihren Freiwilligen einen Registrierungslink zu geben oder ihre bestehenden Freiwilligen zu importieren.",
@@ -4399,5 +4404,24 @@
       "message": "Höchstens 500 Zeichen"
     },
     "title": "Anmeldung"
+  },
+  "homepage": {
+    "footer": {
+      "about": "ÜBER",
+      "contact": "Kontakt",
+      "faq": "FAQ",
+      "forOrganisations": "FÜR ORGANISATIONEN",
+      "legalNotice": "Rechtlicher Hinweis",
+      "privacy": "Datenschutz",
+      "vpa": "Ehrenamtliche Vereinbarung"
+    },
+    "heroSection": {
+      "menuItems": {
+        "about": "ÜBER UNS",
+        "events": "VERANSTALTUNGEN",
+        "openMenu": "Menü öffnen",
+        "volunteeringOpportunities": "Ehrenamtsbedarfe"
+      }
+    }
   }
 }

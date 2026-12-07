@@ -1,4 +1,5 @@
 "use client";
+import { PageLayout } from "@/components/Layout";
 import { ROUTES } from "@/constants/routes";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -229,81 +230,87 @@ export function CreateEvent({ eventId }: Props) {
 
   if (eventId && isLoading)
     return (
-      <PageContent>
-        <StateMessage role="status">{t("dashboard.calendar.editLoading")}</StateMessage>
-      </PageContent>
+      <PageLayout background="var(--color-orchid-subtle)">
+        <PageContent>
+          <StateMessage role="status">{t("dashboard.calendar.editLoading")}</StateMessage>
+        </PageContent>
+      </PageLayout>
     );
   if (eventId && !isLoading && (isError || !editingEvent))
     return (
-      <PageContent>
-        <StateMessage role="alert">
-          <p>{t("dashboard.calendar.editLoadError")}</p>
-          <Button
-            text={t("dashboard.calendar.backToCalendar")}
-            onClick={returnToEvents}
-            width="auto"
-            padding="var(--button-padding)"
-          />
-        </StateMessage>
-      </PageContent>
+      <PageLayout background="var(--color-orchid-subtle)">
+        <PageContent>
+          <StateMessage role="alert">
+            <p>{t("dashboard.calendar.editLoadError")}</p>
+            <Button
+              text={t("dashboard.calendar.backToCalendar")}
+              onClick={returnToEvents}
+              width="auto"
+              padding="var(--button-padding)"
+            />
+          </StateMessage>
+        </PageContent>
+      </PageLayout>
     );
 
   return (
-    <PageContent>
-      <ProgressBar>
-        {Array.from({ length: TOTAL_STEPS }).map((_, i) => (
-          <ProgressSegment key={i} $active={i < step} />
-        ))}
-      </ProgressBar>
+    <PageLayout background="var(--color-orchid-subtle)">
+      <PageContent>
+        <ProgressBar>
+          {Array.from({ length: TOTAL_STEPS }).map((_, i) => (
+            <ProgressSegment key={i} $active={i < step} />
+          ))}
+        </ProgressBar>
 
-      <Card>
-        {step === 1 && (
-          <StepTitle
-            type={formData.type}
-            title={formData.title}
-            description={formData.description}
-            hostName={formData.hostName}
-            onChange={update}
-            onNext={handleNext}
-            onCancel={handleCancel}
-            isNextEnabled={isNextEnabled()}
-          />
-        )}
-        {step === 2 && (
-          <StepLocation
-            street={formData.street}
-            houseNumber={formData.houseNumber}
-            postcode={formData.postcode}
-            plzStatus={plz.status}
-            showPostcodeError={showPostcodeError}
-            registrationLink={formData.registrationLink}
-            signUpQuestion={formData.signUpQuestion}
-            onChange={update}
-            onNext={handleNext}
-            onBack={handleBack}
-            isNextEnabled={isNextEnabled()}
-          />
-        )}
-        {step === 3 && (
-          <StepDateTime
-            startDate={formData.startDate}
-            startTime={formData.startTime}
-            endDate={formData.endDate}
-            endTime={formData.endTime}
-            listed={formData.listed}
-            onChange={update}
-            onBack={handleBack}
-            onSubmit={handleSubmit}
-            submitLabel={t(
-              editingEvent?.active
-                ? "dashboard.calendar.createForm.saveChanges"
-                : "dashboard.calendar.createForm.saveDraft",
-            )}
-            isSubmitEnabled={isNextEnabled() && !createEvent.isPending && !updateEvent.isPending}
-          />
-        )}
-      </Card>
-    </PageContent>
+        <Card>
+          {step === 1 && (
+            <StepTitle
+              type={formData.type}
+              title={formData.title}
+              description={formData.description}
+              hostName={formData.hostName}
+              onChange={update}
+              onNext={handleNext}
+              onCancel={handleCancel}
+              isNextEnabled={isNextEnabled()}
+            />
+          )}
+          {step === 2 && (
+            <StepLocation
+              street={formData.street}
+              houseNumber={formData.houseNumber}
+              postcode={formData.postcode}
+              plzStatus={plz.status}
+              showPostcodeError={showPostcodeError}
+              registrationLink={formData.registrationLink}
+              signUpQuestion={formData.signUpQuestion}
+              onChange={update}
+              onNext={handleNext}
+              onBack={handleBack}
+              isNextEnabled={isNextEnabled()}
+            />
+          )}
+          {step === 3 && (
+            <StepDateTime
+              startDate={formData.startDate}
+              startTime={formData.startTime}
+              endDate={formData.endDate}
+              endTime={formData.endTime}
+              listed={formData.listed}
+              onChange={update}
+              onBack={handleBack}
+              onSubmit={handleSubmit}
+              submitLabel={t(
+                editingEvent?.active
+                  ? "dashboard.calendar.createForm.saveChanges"
+                  : "dashboard.calendar.createForm.saveDraft",
+              )}
+              isSubmitEnabled={isNextEnabled() && !createEvent.isPending && !updateEvent.isPending}
+            />
+          )}
+        </Card>
+      </PageContent>
+    </PageLayout>
   );
 }
 
