@@ -7,6 +7,7 @@ import { useCurrentUser } from "@/hooks/useCurrentUser";
 import {
   BookOpenTextIcon,
   CalendarDotsIcon,
+  ChartBarIcon,
   DotsThreeCircleIcon,
   HouseIcon,
   NotepadIcon,
@@ -265,6 +266,15 @@ export function NavigationBar() {
             label: t("dashboard.home.sidebar.calendar"),
             Icon: CalendarDotsIcon,
             route: ROUTES.calendar(lang),
+          },
+        ]
+      : []),
+    ...(isAgent
+      ? [
+          {
+            label: t("dashboard.home.sidebar.statistics"),
+            Icon: ChartBarIcon,
+            route: ROUTES.statistics(lang),
           },
         ]
       : []),
