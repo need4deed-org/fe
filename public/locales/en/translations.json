@@ -4147,7 +4147,8 @@
       "forOrganisations": "FOR ORGANISATIONS",
       "legalNotice": "Legal notice",
       "privacy": "Privacy",
-      "vpa": "Volunteer Participation Agreement"
+      "vpa": "Volunteer Participation Agreement",
+      "appreciation": "APPRECIATION"
     },
     "heroSection": {
       "menuItems": {
@@ -4155,6 +4156,52 @@
         "events": "EVENTS",
         "openMenu": "Open menu",
         "volunteeringOpportunities": "VOLUNTEERING OPPORTUNITIES"
+      }
+    }
+  },
+  "appreciation": {
+    "heading": "Appreciation",
+    "tagline": "Because every moment you give matters.",
+    "intro": "At Need4Deed, supporting newcomers in need comes first. As part of the volunteering community, we also believe connection and appreciation should be ongoing, visible and meaningful. Here is how we do that:",
+    "sectionStart": "From the start",
+    "sectionLater": "After about 3 months of volunteering or 3 accompaniments (1:1)",
+    "laterNote": "Your hours are recorded in our volunteering hours tracker. We use it to see when you can get the perks below. If you have questions about your hours, just contact us.",
+    "items": {
+      "start": {
+        "title": "You start volunteering",
+        "body": "Whether you volunteer regularly or accompany people to appointments, you will soon receive a small token of appreciation to say thank you!"
+      },
+      "events": {
+        "title": "Join our events",
+        "body": "Almost every month we host something, either a cozy VolunTea or a larger gathering, with drinks, snacks and a great way to connect with other volunteers and the team."
+      },
+      "workshops": {
+        "title": "Attend our workshops",
+        "body": "Several times a year, usually alongside the VolunTeas, we offer workshops to help you build skills, confidence and tools to support others, and yourself, even better."
+      },
+      "certificate": {
+        "title": "Want a certificate?",
+        "body": "If you have been active for about 3 months or done 3 accompaniments (1:1) and need a volunteering certificate, just write to us!"
+      },
+      "fashion": {
+        "title": "Need4Deed fashion",
+        "body": "After about 3 months of volunteering or 3 accompaniments (1:1), you can get our yearly Need4Deed design to wear."
+      },
+      "checkIn": {
+        "title": "Check-ins",
+        "body": "If we haven't seen you at our events for a while, we will call to see whether you need any support to keep volunteering."
+      },
+      "support": {
+        "title": "Support",
+        "body": "Depending on the project and your needs, this can be organisational (a different location or activity) or financial (material costs, commute)."
+      },
+      "freiwilligenpass": {
+        "title": "Freiwilligenpass (Berlin volunteer certificate)",
+        "body": "You may be eligible for the official Berlin Freiwilligenpass. We check it with you and handle the application."
+      },
+      "ehrenamtskarte": {
+        "title": "Ehrenamtskarte (yearly volunteer discount card)",
+        "body": "This card gives you discounts in many cultural and leisure places. We check your eligibility and apply for you!"
       }
     }
   }

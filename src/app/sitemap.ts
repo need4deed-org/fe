@@ -10,6 +10,7 @@ const publicPages: ((lang: string) => string)[] = [
   ROUTES.volunteerForm,
   ROUTES.events,
   ROUTES.racGuidelines,
+  ROUTES.appreciation,
   ROUTES.forOrganizations,
   ROUTES.agreement,
   ROUTES.legal,
