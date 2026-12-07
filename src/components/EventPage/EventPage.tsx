@@ -183,7 +183,7 @@ export function EventPage({ eventId }: EventPageProps) {
           <EmptyState role="alert">
             <Heading2>{t("eventPage.loadError")}</Heading2>
           </EmptyState>
-        ) : selectedEvent ? (
+        ) : selectedEvent || showArchive ? (
           <EventStack>
             {hasEventId ? (
               <BackLink href={ROUTES.events(i18n.language)}>
@@ -198,55 +198,49 @@ export function EventPage({ eventId }: EventPageProps) {
               </PageHeader>
             )}
 
-            <EventDetails event={selectedEvent} />
+            {selectedEvent ? (
+              <>
+                <EventDetails event={selectedEvent} />
 
-            {additionalEvents.length > 0 && (
-              <MoreEvents>
-                <ResponsiveHeading2 margin={0}>{t("eventPage.moreEvents")}</ResponsiveHeading2>
-                <CardGrid>
-                  {additionalEvents.map((event) => (
-                    <Card key={event.id}>
-                      <EventType>{getEventTypeLabel(event.type, t)}</EventType>
-                      <ResponsiveHeading2 margin={0}>{event.title}</ResponsiveHeading2>
-                      <Paragraph margin={0}>{event.shortDescription}</Paragraph>
-                      <CardMeta>
-                        <MetaRow>
-                          <CalendarBlankIcon size={20} aria-hidden />
-                          <span>
-                            {eventDateRange(event, i18n.language, "Europe/Berlin")} {t("eventPage.berlinTime")}
-                          </span>
-                        </MetaRow>
-                        <MetaRow>
-                          <MapPinIcon size={20} aria-hidden />
-                          <span>{event.address}</span>
-                        </MetaRow>
-                      </CardMeta>
-                      <DetailsLink href={ROUTES.event(i18n.language, event.id)}>
-                        {t("eventPage.viewDetails")}
-                        <ArrowRightIcon size={18} aria-hidden />
-                      </DetailsLink>
-                    </Card>
-                  ))}
-                </CardGrid>
-              </MoreEvents>
+                {additionalEvents.length > 0 && (
+                  <MoreEvents>
+                    <ResponsiveHeading2 margin={0}>{t("eventPage.moreEvents")}</ResponsiveHeading2>
+                    <CardGrid>
+                      {additionalEvents.map((event) => (
+                        <Card key={event.id}>
+                          <EventType>{getEventTypeLabel(event.type, t)}</EventType>
+                          <ResponsiveHeading2 margin={0}>{event.title}</ResponsiveHeading2>
+                          <Paragraph margin={0}>{event.shortDescription}</Paragraph>
+                          <CardMeta>
+                            <MetaRow>
+                              <CalendarBlankIcon size={20} aria-hidden />
+                              <span>
+                                {eventDateRange(event, i18n.language, "Europe/Berlin")} {t("eventPage.berlinTime")}
+                              </span>
+                            </MetaRow>
+                            <MetaRow>
+                              <MapPinIcon size={20} aria-hidden />
+                              <span>{event.address}</span>
+                            </MetaRow>
+                          </CardMeta>
+                          <DetailsLink href={ROUTES.event(i18n.language, event.id)}>
+                            {t("eventPage.viewDetails")}
+                            <ArrowRightIcon size={18} aria-hidden />
+                          </DetailsLink>
+                        </Card>
+                      ))}
+                    </CardGrid>
+                  </MoreEvents>
+                )}
+              </>
+            ) : (
+              <EmptyState aria-live="polite">
+                <Heading2>{t("eventPage.empty")}</Heading2>
+                <Paragraph margin="var(--spacing-12) 0 0">{t("eventPage.emptyDescription")}</Paragraph>
+              </EmptyState>
             )}
 
             {showArchive && <PastEventsArchive events={pastEvents} />}
-          </EventStack>
-        ) : showArchive ? (
-          <EventStack>
-            <PageHeader>
-              <Eyebrow>{t("eventPage.eyebrow")}</Eyebrow>
-              <ResponsiveHeading1 margin={0}>{t("eventPage.heading")}</ResponsiveHeading1>
-              <Paragraph margin="var(--spacing-12) 0 0">{t("eventPage.intro")}</Paragraph>
-            </PageHeader>
-
-            <EmptyState aria-live="polite">
-              <Heading2>{t("eventPage.empty")}</Heading2>
-              <Paragraph margin="var(--spacing-12) 0 0">{t("eventPage.emptyDescription")}</Paragraph>
-            </EmptyState>
-
-            <PastEventsArchive events={pastEvents} />
           </EventStack>
         ) : (
           <EmptyState aria-live="polite">

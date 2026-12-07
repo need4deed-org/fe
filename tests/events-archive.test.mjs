@@ -94,6 +94,25 @@ test("getPastEvents falls back to date when dateEnd is empty and uses Europe/Ber
   );
 });
 
+test("getPastEvents caps archive to events ended within the last 12 months", () => {
+  const historicalNow = new Date("2024-06-15T12:00:00+02:00");
+  const events = [
+    makeEvent({ id: 1, date: "2023-06-14T18:00:00+02:00" }), // > 12 months ago -> excluded
+    makeEvent({ id: 2, date: "2023-06-15T09:00:00+02:00" }), // exactly 12 months ago -> included
+    makeEvent({
+      id: 3,
+      date: "2023-06-14T10:00:00+02:00",
+      dateEnd: "2023-06-15T18:00:00+02:00", // started > 12 months ago, ended within 12 months -> included
+    }),
+    makeEvent({ id: 4, date: "2024-01-10T18:00:00+01:00" }), // 5 months ago -> included
+  ];
+
+  assert.deepEqual(
+    getPastEvents(events, historicalNow).map((event) => event.id),
+    [4, 2, 3],
+  );
+});
+
 test("groupEventsByMonth groups newest-first events by Berlin month and year in en and de", () => {
   const past = getPastEvents(
     [

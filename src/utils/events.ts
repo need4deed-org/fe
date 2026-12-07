@@ -69,15 +69,11 @@ export function getUpcomingEvents(
     .sort((first, second) => new Date(first.date).getTime() - new Date(second.date).getTime());
 }
 
-const isRecentEvent = (input: Date, now = new Date()) => {
-  const target = new Date(input);
-  if (Number.isNaN(target.getTime())) return false;
-
-  const cutOff = new Date(now);
-  cutOff.setMonth(cutOff.getMonth() - 12);
-
-  return target >= cutOff && target <= now;
-};
+function isRecentEvent(endDateKey: string, now: Date, formatter: Intl.DateTimeFormat) {
+  const { year, month, day } = getDateParts(now, formatter);
+  const cutOffKey = `${Number(year) - 1}-${month}-${day}`;
+  return endDateKey >= cutOffKey;
+}
 
 export function getPastEvents(
   events?: ApiEventN4DGetList[],
@@ -86,11 +82,14 @@ export function getPastEvents(
 ) {
   const formatter = getDatePartsFormatter(timeZone);
   const todayKey = getDateKey(now, formatter);
+
   return (events ?? [])
     .filter((event) => {
-      if (!event.active || event.listed === false || !isRecentEvent(event.date, now)) return false;
+      if (!event.active || event.listed === false) return false;
       const endDate = getEventEndDate(event);
-      return endDate !== null && getDateKey(endDate, formatter) < todayKey;
+      if (endDate === null) return false;
+      const endDateKey = getDateKey(endDate, formatter);
+      return endDateKey < todayKey && isRecentEvent(endDateKey, now, formatter);
     })
     .sort((first, second) => new Date(second.date).getTime() - new Date(first.date).getTime());
 }
