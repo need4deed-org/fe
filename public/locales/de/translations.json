@@ -1636,6 +1636,10 @@
           "fullNameRequired": "Vollständiger Name ist erforderlich",
           "fullNameInvalid": "Bitte geben Sie einen gültigen Namen ein",
           "landlineInvalid": "Die Festnetznummer muss mit + beginnen und darf nur Ziffern und Leerzeichen enthalten"
+        },
+        "linkedExistingUser": {
+          "added": "{{name}} hat schon ein Need4Deed-Konto und ist jetzt mit dieser Einrichtung verknüpft.",
+          "edited": "{{name}} hat schon ein Need4Deed-Konto und ist jetzt mit dieser Einrichtung verknüpft. Die übrigen Angaben kommen aus dem eigenen Profil der Person."
         }
       },
       "organisationDetails": {
@@ -2271,7 +2275,8 @@
           "suggestionaccompanying": "Vorschlag einer Begleitung",
           "tagged": "In einem Kommentar markiert",
           "update": "Aktualisierung eines Angebots",
-          "verification": "E-Mail-Bestätigung"
+          "verification": "E-Mail-Bestätigung",
+          "agent-access": "Zugang zu einer Einrichtung"
         }
       },
       "nav": {

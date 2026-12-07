@@ -1622,6 +1622,10 @@
           "fullNameRequired": "Name is required",
           "fullNameInvalid": "Please enter a valid name",
           "landlineInvalid": "Landline number must start with + and contain only digits and spaces"
+        },
+        "linkedExistingUser": {
+          "added": "{{name}} already has a Need4Deed account and is now linked to this organisation.",
+          "edited": "{{name}} already has a Need4Deed account and is now linked to this organisation. The other details come from their own profile."
         }
       },
       "organisationDetails": {
@@ -2257,7 +2261,8 @@
           "suggestionaccompanying": "Accompanying suggestion",
           "tagged": "Tagged in a comment",
           "update": "Opportunity update",
-          "verification": "Email verification"
+          "verification": "Email verification",
+          "agent-access": "Access to an organisation"
         }
       },
       "nav": {
