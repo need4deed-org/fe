@@ -4451,7 +4451,8 @@
       "forOrganisations": "FÜR ORGANISATIONEN",
       "legalNotice": "Rechtlicher Hinweis",
       "privacy": "Datenschutz",
-      "vpa": "Ehrenamtliche Vereinbarung"
+      "vpa": "Ehrenamtliche Vereinbarung",
+      "appreciation": "WERTSCHÄTZUNG"
     },
     "heroSection": {
       "menuItems": {
@@ -4459,6 +4460,52 @@
         "events": "VERANSTALTUNGEN",
         "openMenu": "Menü öffnen",
         "volunteeringOpportunities": "Ehrenamtsbedarfe"
+      }
+    }
+  },
+  "appreciation": {
+    "heading": "Wertschätzung",
+    "tagline": "Denn jede Minute, die du schenkst, zählt.",
+    "intro": "Bei Need4Deed steht die Unterstützung von Geflüchteten und Migrant*innen im Mittelpunkt. Gleichzeitig glauben wir als Teil der Ehrenamts-Community, dass Verbindung und Wertschätzung kontinuierlich, sichtbar und bedeutungsvoll sein sollten. So setzen wir das um:",
+    "sectionStart": "Von Anfang an",
+    "sectionLater": "Nach ca. 3 Monaten Engagement oder 3 Begleitungen (1:1)",
+    "laterNote": "Wir arbeiten an einem Stunden-Tracker und Need4Deed-Coins auf unserer Website. Bis dahin kannst du uns gerne wegen deiner Stunden kontaktieren, wir stimmen uns dann mit der Unterkunft oder unserem Team ab.",
+    "items": {
+      "start": {
+        "title": "Du beginnst mit dem Ehrenamt",
+        "body": "Ob du regelmäßig oder bei Begleitungen aktiv bist: schon bald bekommst du ein kleines Dankeschön als Zeichen unserer Wertschätzung!"
+      },
+      "events": {
+        "title": "Nimm an unseren Veranstaltungen teil",
+        "body": "Fast jeden Monat organisieren wir etwas, entweder ein gemütliches VolunTea oder ein größeres Treffen. Dabei gibt es Getränke, Snacks und die Möglichkeit, dich mit anderen Ehrenamtlichen und dem Team zu vernetzen."
+      },
+      "workshops": {
+        "title": "Besuche unsere Workshops",
+        "body": "Mehrmals im Jahr, oft zusammen mit den VolunTeas, bieten wir Workshops an. Sie stärken deine Fähigkeiten, dein Selbstvertrauen und deine Werkzeuge, um andere (und dich selbst) noch besser zu unterstützen."
+      },
+      "certificate": {
+        "title": "Möchtest du eine Bescheinigung?",
+        "body": "Wenn du seit ca. 3 Monaten aktiv bist oder 3 Begleitungen (1:1) gemacht hast und eine Ehrenamtsbescheinigung brauchst, schreib uns einfach!"
+      },
+      "fashion": {
+        "title": "Need4Deed-Mode",
+        "body": "Nach ca. 3 Monaten Ehrenamt oder 3 Begleitungen (1:1) kannst du dir unser jährlich wechselndes Need4Deed-Design zum Tragen sichern."
+      },
+      "checkIn": {
+        "title": "Check-in",
+        "body": "Wenn wir dich eine Zeit lang nicht bei unseren Veranstaltungen sehen, rufen wir dich an und fragen, ob du Unterstützung brauchst, um weiter aktiv zu bleiben."
+      },
+      "support": {
+        "title": "Unterstützung",
+        "body": "Je nach Projekt und deinen Bedürfnissen kann das organisatorisch sein (z. B. anderer Ort, andere Aktivität) oder finanziell (z. B. Materialkosten, Fahrtkosten)."
+      },
+      "freiwilligenpass": {
+        "title": "Freiwilligenpass (Berliner Ehrenamtsnachweis)",
+        "body": "Vielleicht hast du Anspruch auf den offiziellen Berliner Freiwilligenpass. Wir prüfen das mit dir und übernehmen die Beantragung."
+      },
+      "ehrenamtskarte": {
+        "title": "Ehrenamtskarte (jährliche Vergünstigungskarte)",
+        "body": "Mit dieser Karte bekommst du Rabatte in vielen Kultur- und Freizeitbereichen. Wir prüfen, ob du sie bekommen kannst, und beantragen sie für dich!"
       }
     }
   }
