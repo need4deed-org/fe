@@ -657,7 +657,9 @@
         "vol-matched": "Zugeordnet",
         "vol-needs-rematch": "Erneute Zuordnung erforderlich",
         "vol-past": "Vergangen"
-      }
+      },
+      "importVolunteers": "Ehrenamtliche importieren",
+      "importTarget": "Einrichtung für den Import"
     },
     "home": {
       "ngoVolunteers": "NGO-Freiwillige",
@@ -1030,7 +1032,8 @@
           "none": "Keine Einrichtung: Plattform-Freiwillige*r",
           "save": "Speichern",
           "cancel": "Abbrechen"
-        }
+        },
+        "owner_platform": "need4deed"
       },
       "opportunitiesSec": {
         "tabs": {
@@ -2305,7 +2308,7 @@
         "inactive": "{{title}} (inaktiv)",
         "import": {
           "title": "Bestehende Freiwillige importieren",
-          "helper": "Laden Sie eine CSV-Datei mit den Spalten firstName, lastName, email, phone und postcode (Komma oder Semikolon getrennt). Zuerst die Vorschau: Es wird nichts gespeichert, solange die Vorschau ungültige Zeilen hat. Bestehende Freiwillige werden übersprungen.",
+          "helper": "Lade die Vorlage herunter, trag Deine Ehrenamtlichen ein und lade die Datei hier hoch. Spaltenreihenfolge und -namen sind flexibel (z. B. Vorname, E-Mail, PLZ); unbekannte Spalten werden ignoriert. Pflicht sind nur Vorname und E-Mail. Lösch die Beispielzeile vor dem Hochladen. Zuerst kommt die Vorschau: Gespeichert wird erst, wenn sie keine ungültigen Zeilen hat. Bestehende Ehrenamtliche werden übersprungen.",
           "file": "CSV-Datei",
           "tooMany": "Höchstens {{max}} Zeilen pro Import.",
           "missingColumns": "Fehlende Spalten: {{columns}}",
@@ -2337,7 +2340,19 @@
             "postcode": "Postleitzahl ist unbekannt",
             "registered": "E-Mail gehört zu einem registrierten Konto",
             "otherPerson": "E-Mail gehört zu einer anderen Person"
-          }
+          },
+          "template": "Vorlage herunterladen",
+          "templateFile": "ehrenamtliche-vorlage.csv",
+          "warningsTitle": "Hinweise",
+          "warnings": {
+            "opportunityStatus": "„{{title}}“ nicht übernommen: Status {{status}} (nur vermittelt oder aktiv)",
+            "availability": "Verfügbarkeit „{{value}}“ nicht erkannt",
+            "unknownOption": "„{{value}}“ ist unbekannt und wurde ausgelassen",
+            "unknownPostcode": "PLZ „{{value}}“ ist unbekannt"
+          },
+          "target": "Import für: {{title}}",
+          "overLimit": "Diese Zellen sind zu lang oder haben zu viele Einträge: {{cells}}. Bitte kürzen und erneut hochladen.",
+          "exampleSkipped": "Die Beispielzeile der Vorlage wurde übersprungen."
         },
         "owner": {
           "title": "Ehrenamtliche*n zuordnen",

@@ -166,6 +166,18 @@ export const VolunteerHeader = ({ volunteer }: Props) => {
               <AgentLink href={ROUTES.organizationDetail(i18n.language, currentOwner.id)}>
                 {currentOwner.title}
               </AgentLink>
+            ) : volunteer.linkedAgents?.length ? (
+              <span>
+                {t("dashboard.volunteerProfile.volunteerHeader.owner_platform")}
+                {volunteer.linkedAgents.map((agent) => (
+                  <span key={agent.id}>
+                    {" · "}
+                    <AgentLink href={ROUTES.organizationDetail(i18n.language, Number(agent.id))}>
+                      {agent.title}
+                    </AgentLink>
+                  </span>
+                ))}
+              </span>
             ) : (
               <span>{t("dashboard.volunteerProfile.volunteerHeader.owner_none")}</span>
             )

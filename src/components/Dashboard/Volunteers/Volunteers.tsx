@@ -15,7 +15,7 @@ import {
 import { getReducedFilter, useGetOpportunity, useGetQuery } from "@/hooks";
 import { useCsvExport } from "@/hooks/useCsvExport";
 import { useGetCurrentAgent } from "@/hooks/useGetCurrentAgent";
-import { exportAgentIds } from "@/utils/agent-options";
+import { exportAgentIds, sortAgentOptions } from "@/utils/agent-options";
 import {
   ApiAgentVolunteerExportQuery,
   ApiOptionLists,
@@ -65,6 +65,9 @@ import { useScreenType } from "@/context/DeviceContext";
 import { usePrefillFilters } from "../common/CardsFilter/usePrefillFilters";
 import { ProjectPicker, useProjectParam } from "../common/ProjectPicker/ProjectPicker";
 import { CsvExportButton } from "../common/CsvExportButton";
+import { Modal } from "@/components/core/modal";
+import { VolunteerImport } from "../Home/NgoVolunteers/VolunteerImport";
+import { Select } from "@/components/core/common/select";
 import { ExportSlot, ToolbarRow } from "../common/styles";
 import { buildVolunteerListFilter } from "./buildVolunteerListFilter";
 
@@ -83,8 +86,10 @@ export function Volunteers() {
   const screenType = useScreenType();
   const { t, i18n } = useTranslation();
   const { mutate: exportCsv, isPending: isExporting } = useCsvExport<ApiAgentVolunteerExportQuery>();
-  const { traegerId } = useGetCurrentAgent();
+  const { traegerId, agentIds: memberAgentIds, currentAgents } = useGetCurrentAgent();
   const [numOfVols, setNumOfVols] = useState(0);
+  const [isImportOpen, setIsImportOpen] = useState(false);
+  const [importTarget, setImportTarget] = useState<number>();
   const [sortOrder, setSortOrder] = useState(SortOrder.NewToOld);
   const { data: apiFilterOptions } = useGetQuery<ApiOptionLists>({ queryKey: ["options"], apiPath: apiPathOption });
   const searchParams = useSearchParams();
@@ -132,6 +137,9 @@ export function Volunteers() {
     isReady: Boolean(user),
   });
 
+  const importAgent = importTarget ?? pickedProjectId ?? memberAgentIds[0];
+  const importAgentOptions = sortAgentOptions(memberAgentIds, currentAgents);
+  const importAgentTitle = importAgentOptions.find(({ id }) => id === importAgent)?.title;
   const exportAgents = exportAgentIds(
     projectId,
     (user?.agentMemberships ?? []).map(({ agentId }) => agentId),
@@ -355,7 +363,14 @@ export function Volunteers() {
           <ToolbarRow>
             {!isMapView && <ProjectPicker />}
             <ExportSlot>
-              <CsvExportButton onClick={handleExport} disabled={isExporting || exportAgents.length === 0} />
+              <ToolbarActions>
+                {importAgent && (
+                  <TextButton type="button" onClick={() => setIsImportOpen(true)}>
+                    {t("dashboard.volunteers.importVolunteers")}
+                  </TextButton>
+                )}
+                <CsvExportButton onClick={handleExport} disabled={isExporting || exportAgents.length === 0} />
+              </ToolbarActions>
             </ExportSlot>
           </ToolbarRow>
         )}
@@ -374,11 +389,44 @@ export function Volunteers() {
           />
         </ContentRow>
       </VolunteersContainer>
+      {isImportOpen && importAgent && (
+        <Modal isOpen onClose={() => setIsImportOpen(false)} closeOnOutsideClick={false}>
+          {importAgentOptions.length > 1 && (
+            <Select
+              aria-label={t("dashboard.volunteers.importTarget")}
+              value={importAgent}
+              onChange={(event) => setImportTarget(Number(event.target.value))}
+            >
+              {importAgentOptions.map((option) => (
+                <option key={option.id} value={option.id}>
+                  {option.title}
+                </option>
+              ))}
+            </Select>
+          )}
+          <VolunteerImport key={importAgent} agentId={importAgent} agentTitle={importAgentTitle} />
+        </Modal>
+      )}
     </DashboardLayout>
   );
 }
 
 export default Volunteers;
+
+const ToolbarActions = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-16);
+`;
+
+const TextButton = styled.button`
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+`;
 
 const VolunteersContainer = styled.div`
   display: flex;
