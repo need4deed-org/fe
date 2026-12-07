@@ -6,3 +6,4 @@ export * from "./Calendar";
 export * from "./Posts";
 export * from "./Admin";
 export * from "./Help";
+export * from "./NgoStatistics";

@@ -21,9 +21,10 @@ type Props = {
   rows: ChartRow[];
   series: ChartSeries[];
   ariaLabel: string;
+  formatValue?: (value: number) => string;
 };
 
-export function StatisticsChart({ rows, series, ariaLabel }: Props) {
+export function StatisticsChart({ rows, series, ariaLabel, formatValue = String }: Props) {
   const plotWidth = WIDTH - MARGIN.left - MARGIN.right;
   const plotHeight = HEIGHT - MARGIN.top - MARGIN.bottom;
   const plotBottom = MARGIN.top + plotHeight;
@@ -54,7 +55,7 @@ export function StatisticsChart({ rows, series, ariaLabel }: Props) {
           let stacked = 0;
           return (
             <g key={row.period} className="bar">
-              <title>{`${row.label}: ${row.total}`}</title>
+              <title>{`${row.label}: ${formatValue(row.total)}`}</title>
               {series.map(({ key, label, color }) => {
                 const value = row.values[key] ?? 0;
                 if (!value) return null;
@@ -69,7 +70,7 @@ export function StatisticsChart({ rows, series, ariaLabel }: Props) {
                     height={height}
                     style={{ fill: color }}
                   >
-                    <title>{`${row.label} · ${label}: ${value}`}</title>
+                    <title>{`${row.label} · ${label}: ${formatValue(value)}`}</title>
                   </rect>
                 );
               })}
