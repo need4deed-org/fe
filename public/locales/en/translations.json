@@ -3303,6 +3303,23 @@
           ]
         }
       }
+    },
+    "opportunityFeedback": {
+      "title": "Feedback",
+      "placeholder": "Write your feedback on this opportunity …",
+      "add": "Send feedback",
+      "empty": "No feedback yet.",
+      "edit": "Edit feedback",
+      "save": "Save",
+      "cancel": "Cancel",
+      "added": "Feedback saved",
+      "updated": "Feedback updated",
+      "roles": {
+        "volunteer": "Volunteer",
+        "ngo": "Organisation",
+        "need4deed": "need4deed"
+      },
+      "edited": "edited"
     }
   },
   "aboutus": {
