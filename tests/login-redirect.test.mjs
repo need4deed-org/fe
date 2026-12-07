@@ -84,13 +84,12 @@ test("signed-out visitors to metrics go to login", () => {
   assertRedirect("/metrics", undefined, "/en/login");
 });
 
-test("staff reach metrics", () => {
+test("only admins reach metrics", () => {
   const origin = "http://localhost:3000";
-  for (const role of [UserRole.ADMIN, UserRole.COORDINATOR]) {
-    const headers = { cookie: `preferred-lang=en; refresh=${roleToken(role)}` };
-    const response = middleware(new NextRequest(`${origin}/de/metrics`, { headers }));
-    assert.equal(response.status, 200);
-  }
+  const request = (role) =>
+    new NextRequest(`${origin}/de/metrics`, { headers: { cookie: `preferred-lang=en; refresh=${roleToken(role)}` } });
+  assert.equal(middleware(request(UserRole.ADMIN)).status, 200);
+  assert.equal(middleware(request(UserRole.COORDINATOR)).headers.get("location"), `${origin}/de/dashboard`);
 });
 
 test("role redirects without a supported route language reach the localized destination in one hop", () => {

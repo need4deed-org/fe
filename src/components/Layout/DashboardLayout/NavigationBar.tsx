@@ -109,12 +109,12 @@ const Option = styled(Link)<{ $hideOnMobile?: boolean; $mobileOrder?: number }>`
   }
 `;
 
-const MoreButton = styled.button`
+const MoreButton = styled.button<{ $mobileOrder: number }>`
   display: none;
 
   @media (max-width: 767px) {
     display: flex;
-    order: 2;
+    order: ${({ $mobileOrder }) => $mobileOrder};
     flex: 1 1 0;
     min-width: 0;
     flex-direction: column;
@@ -206,6 +206,7 @@ export function NavigationBar() {
   const isVolunteer = user?.role === UserRole.VOLUNTEER;
   const canSeeStaffNav = !isAgent && !isVolunteer;
   const isStaff = user?.role === UserRole.COORDINATOR || user?.role === UserRole.ADMIN;
+  const isAdmin = user?.role === UserRole.ADMIN;
 
   const userInitials = user?.fullName
     ? user.fullName
@@ -267,7 +268,7 @@ export function NavigationBar() {
           },
         ]
       : []),
-    ...(isStaff
+    ...(isAdmin
       ? [
           {
             label: t("dashboard.home.sidebar.admin"),
@@ -293,7 +294,9 @@ export function NavigationBar() {
         ]),
   ];
 
-  const primaryRoutes = [ROUTES.dashboard(lang), isStaff ? adminRoutes[0] : ROUTES.settings(lang)];
+  const primaryRoutes = isStaff
+    ? [ROUTES.dashboard(lang), ROUTES.volunteers(lang), ROUTES.opportunities(lang)]
+    : [ROUTES.dashboard(lang), ROUTES.settings(lang)];
 
   // Admin pages live under other sections' URLs (e.g. /organizations/domains), so they only highlight "Admin".
   const isSelectedOption = ({ route, activeRoutes }: BarOptions) =>
@@ -374,6 +377,7 @@ export function NavigationBar() {
           );
         })}
         <MoreButton
+          $mobileOrder={primaryRoutes.length}
           type="button"
           aria-expanded={isMoreOpen}
           aria-label={t("dashboard.home.sidebar.more")}
