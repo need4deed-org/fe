@@ -8,9 +8,11 @@ import { DashboardLayout } from "@/components/Layout";
 import { Button } from "@/components/core/button";
 import { Heading2, Heading4, Paragraph } from "@/components/styled/text";
 import { apiPathAgent } from "@/config/constants";
-import { useAgentStatistics } from "@/hooks/useAgentStatistics";
+import { useAgentStatistics } from "@/hooks/use-agent-statistics";
 import { useCsvExport } from "@/hooks/useCsvExport";
 import { useGetCurrentAgent } from "@/hooks/useGetCurrentAgent";
+import { sortAgentOptions } from "@/utils/agent-options";
+import { startOfMonth } from "date-fns";
 import { de, enUS } from "date-fns/locale";
 import { ApiAgentStatisticsCounts, ApiAgentStatisticsQuery, Lang, UserRole } from "need4deed-sdk";
 import { useMemo, useState } from "react";
@@ -48,17 +50,20 @@ export function NgoStatistics() {
   const { t, i18n } = useTranslation();
   const lang = i18n.language as Lang;
   const locale = lang === Lang.DE ? de : enUS;
-  const { agentIds, userRole, isLoading: isAgentLoading } = useGetCurrentAgent();
-  const { projectId } = useProjectParam();
+  const { agentIds, currentAgents, traegerId, userRole, isLoading: isAgentLoading } = useGetCurrentAgent();
+  const { projectId, isTraegerUser } = useProjectParam();
+  const [pickedNgo, setPickedNgo] = useState<number>();
+  const canPickNgo = !isTraegerUser && agentIds.length > 1;
   const isAgent = userRole === UserRole.AGENT;
 
   const [from, setFrom] = useState<Date>();
   const [to, setTo] = useState<Date>();
   const [number, setNumber] = useState<MonthlyNumber>(MONTHLY_NUMBERS[0]);
   const [showTable, setShowTable] = useState(false);
-  const isRangeValid = !from || !to || from <= to;
+  const isRangeValid = !from || !to || startOfMonth(from) <= startOfMonth(to);
 
-  const { agentId, scope } = statisticsTarget(projectId, agentIds);
+  const { agentId, scope } = statisticsTarget(projectId ?? (canPickNgo ? pickedNgo : undefined), agentIds);
+  const exportName = !projectId && traegerId ? `traeger-${traegerId}` : `agent-${agentId}`;
   const query: ApiAgentStatisticsQuery = { ...scope, ...toAgentStatisticsRange(from, to) };
   const { statistics, isLoading, isError, isRefetching } = useAgentStatistics(agentId, query, isRangeValid);
   const { mutate: exportCsv, isPending: isExporting } = useCsvExport<ApiAgentStatisticsQuery>();
@@ -75,7 +80,7 @@ export function NgoStatistics() {
     if (agentId === undefined) return;
     exportCsv({
       apiPath: `${apiPathAgent}/${agentId}/statistics/export`,
-      filename: `statistics-agent-${agentId}.csv`,
+      filename: `statistics-${exportName}.csv`,
       params: { ...query, language: lang },
     });
   };
@@ -97,6 +102,22 @@ export function NgoStatistics() {
         ) : (
           <Container>
             <ProjectPicker />
+            {canPickNgo && (
+              <Field>
+                <FieldLabel htmlFor="ngo-statistics-ngo">{t(`${KEY}.ngo`)}</FieldLabel>
+                <Select
+                  id="ngo-statistics-ngo"
+                  value={agentId ?? ""}
+                  onChange={(event) => setPickedNgo(Number(event.target.value))}
+                >
+                  {sortAgentOptions(agentIds, currentAgents).map((option) => (
+                    <option key={option.id} value={option.id}>
+                      {option.title}
+                    </option>
+                  ))}
+                </Select>
+              </Field>
+            )}
             <FiltersRow>
               <Field role="group" aria-labelledby="ngo-statistics-range">
                 <FieldLabel as="span" id="ngo-statistics-range">
@@ -155,7 +176,7 @@ export function NgoStatistics() {
                   <Note>{t(`${KEY}.matchesNote`)}</Note>
                 </Card>
 
-                <Card aria-labelledby="ngo-statistics-current">
+                <Card aria-labelledby="ngo-statistics-current" aria-busy={isRefetching} $isDimmed={isRefetching}>
                   <Heading4 id="ngo-statistics-current" margin={0}>
                     {t(`${KEY}.current`)}
                   </Heading4>
@@ -210,7 +231,12 @@ export function NgoStatistics() {
                   {!chart || chart.isEmpty ? (
                     <Paragraph color="var(--color-grey-500)">{t(`${KEY}.empty`)}</Paragraph>
                   ) : (
-                    <StatisticsChart rows={chart.rows} series={chart.series} ariaLabel={numberLabel(number)} />
+                    <StatisticsChart
+                      rows={chart.rows}
+                      series={chart.series}
+                      ariaLabel={numberLabel(number)}
+                      formatValue={(value) => formatNumber(number, value)}
+                    />
                   )}
                   {showTable && chart && (
                     <TableScroll>
@@ -248,5 +274,3 @@ export function NgoStatistics() {
     </DashboardLayout>
   );
 }
-
-export default NgoStatistics;
