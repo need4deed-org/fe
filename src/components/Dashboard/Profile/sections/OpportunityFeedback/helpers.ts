@@ -2,22 +2,19 @@ import { OpportunityVolunteerStatusType, UserRole } from "need4deed-sdk";
 
 export const OPPORTUNITY_FEEDBACK_MAX_LENGTH = 5000;
 
-const FEEDBACK_MATCH_STATUSES: OpportunityVolunteerStatusType[] = [
-  OpportunityVolunteerStatusType.MATCHED,
-  OpportunityVolunteerStatusType.ACTIVE,
-  OpportunityVolunteerStatusType.PAST,
-];
-
 type FeedbackViewer = {
   isStaff: boolean;
-  isOpportunityNgo: boolean;
   role?: UserRole;
   myMatchStatus?: OpportunityVolunteerStatusType | null;
 };
 
-export function canSeeFeedback({ isStaff, isOpportunityNgo, role, myMatchStatus }: FeedbackViewer): boolean {
-  if (isStaff || isOpportunityNgo) return true;
-  return role === UserRole.VOLUNTEER && !!myMatchStatus && FEEDBACK_MATCH_STATUSES.includes(myMatchStatus);
+export function shouldLoadFeedback({ isStaff, role, myMatchStatus }: FeedbackViewer): boolean {
+  if (isStaff || role === UserRole.AGENT) return true;
+  return role === UserRole.VOLUNTEER && !!myMatchStatus;
+}
+
+export function isEdited({ createdAt, updatedAt }: { createdAt: Date | string; updatedAt: Date | string }): boolean {
+  return new Date(updatedAt).getTime() - new Date(createdAt).getTime() > 1000;
 }
 
 export function feedbackRoleLabelKey(role: UserRole): string {

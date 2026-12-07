@@ -3320,7 +3320,7 @@
     },
     "opportunityFeedback": {
       "title": "Feedback",
-      "placeholder": "Schreib Dein Feedback zu dieser Möglichkeit …",
+      "placeholder": "Schreib Dein Feedback zu diesem Einsatz …",
       "add": "Feedback senden",
       "empty": "Noch kein Feedback.",
       "edit": "Feedback bearbeiten",
@@ -3332,7 +3332,8 @@
         "volunteer": "Freiwillige*r",
         "ngo": "Einrichtung",
         "need4deed": "need4deed"
-      }
+      },
+      "edited": "bearbeitet"
     }
   },
   "aboutus": {

@@ -7,10 +7,15 @@ export const useOpportunityFeedback = (opportunityId: number, enabled: boolean) 
   const apiPath = `${apiPathOpportunity}/${opportunityId}/feedback`;
   const queryKey = ["opportunity", String(opportunityId), "feedback"];
 
-  const { data: feedback = [], isLoading } = useGetQuery<ApiOpportunityFeedbackGet[]>({
+  const {
+    data: feedback = [],
+    isLoading,
+    isError,
+  } = useGetQuery<ApiOpportunityFeedbackGet[]>({
     queryKey,
     apiPath,
     enabled,
+    toastOnError: false,
   });
 
   const { mutate: addFeedback, isPending: isAdding } = useMutationQuery<ApiOpportunityFeedbackPost, unknown>({
@@ -29,5 +34,12 @@ export const useOpportunityFeedback = (opportunityId: number, enabled: boolean) 
     queryKeyToInvalidate: queryKey,
   });
 
-  return { feedback, isLoading, addFeedback, isAdding, editFeedback, isEditing };
+  return {
+    feedback,
+    isLoaded: enabled && !isLoading && !isError,
+    addFeedback,
+    isAdding,
+    editFeedback,
+    isEditing,
+  };
 };

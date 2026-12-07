@@ -2,22 +2,21 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { loadModule } from "./helpers/load-module.mjs";
 
-const { canSeeFeedback, feedbackRoleLabelKey } = loadModule(
+const { shouldLoadFeedback, isEdited, feedbackRoleLabelKey } = loadModule(
   "src/components/Dashboard/Profile/sections/OpportunityFeedback/helpers.ts",
 );
 
-test("canSeeFeedback: staff and the opportunity's NGO always see the section", () => {
-  assert.equal(canSeeFeedback({ isStaff: true, isOpportunityNgo: false }), true);
-  assert.equal(canSeeFeedback({ isStaff: false, isOpportunityNgo: true }), true);
+test("shouldLoadFeedback asks the be for staff, NGO users and volunteers with a match", () => {
+  assert.equal(shouldLoadFeedback({ isStaff: true }), true);
+  assert.equal(shouldLoadFeedback({ isStaff: false, role: "agent" }), true);
+  assert.equal(shouldLoadFeedback({ isStaff: false, role: "volunteer", myMatchStatus: "opp-past" }), true);
+  assert.equal(shouldLoadFeedback({ isStaff: false, role: "volunteer", myMatchStatus: null }), false);
+  assert.equal(shouldLoadFeedback({ isStaff: false, role: "user" }), false);
 });
 
-test("canSeeFeedback: volunteers only with a matched, active or past match", () => {
-  const volunteer = { isStaff: false, isOpportunityNgo: false, role: "volunteer" };
-  assert.equal(canSeeFeedback({ ...volunteer, myMatchStatus: "opp-matched" }), true);
-  assert.equal(canSeeFeedback({ ...volunteer, myMatchStatus: "opp-past" }), true);
-  assert.equal(canSeeFeedback({ ...volunteer, myMatchStatus: "opp-pending" }), false);
-  assert.equal(canSeeFeedback({ ...volunteer, myMatchStatus: null }), false);
-  assert.equal(canSeeFeedback({ isStaff: false, isOpportunityNgo: false, role: "agent" }), false);
+test("isEdited ignores the save itself and flags later changes", () => {
+  assert.equal(isEdited({ createdAt: "2026-12-01T10:00:00Z", updatedAt: "2026-12-01T10:00:00.300Z" }), false);
+  assert.equal(isEdited({ createdAt: "2026-12-01T10:00:00Z", updatedAt: "2026-12-05T09:00:00Z" }), true);
 });
 
 test("feedbackRoleLabelKey names volunteers, NGOs and need4deed", () => {

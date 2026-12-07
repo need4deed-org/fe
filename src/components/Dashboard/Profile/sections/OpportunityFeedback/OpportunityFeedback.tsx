@@ -24,13 +24,14 @@ import {
 } from "../Comments/common/styles";
 import { SectionEmptyState } from "../shared/styles";
 import { formatDate } from "../shared/utils/formatDate";
-import { feedbackRoleLabelKey, OPPORTUNITY_FEEDBACK_MAX_LENGTH } from "./helpers";
+import { feedbackRoleLabelKey, isEdited, OPPORTUNITY_FEEDBACK_MAX_LENGTH } from "./helpers";
 
 type Props = {
   opportunityId: number;
+  canWrite: boolean;
 };
 
-export function OpportunityFeedback({ opportunityId }: Props) {
+export function OpportunityFeedback({ opportunityId, canWrite }: Props) {
   const { t } = useTranslation();
   const currentUser = useCurrentUser();
   const { feedback, addFeedback, isAdding, editFeedback, isEditing } = useOpportunityFeedback(opportunityId, true);
@@ -57,19 +58,21 @@ export function OpportunityFeedback({ opportunityId }: Props) {
 
   return (
     <Container data-testid="opportunity-feedback-container">
-      <NewCommentSection>
-        <TextArea
-          value={newText}
-          maxLength={OPPORTUNITY_FEEDBACK_MAX_LENGTH}
-          placeholder={t("dashboard.opportunityFeedback.placeholder")}
-          aria-label={t("dashboard.opportunityFeedback.placeholder")}
-          onChange={(e) => setNewText(e.target.value)}
-          data-testid="opportunity-feedback-textarea"
-        />
-        <AddCommentButton onClick={handleAdd} disabled={!newText.trim() || isAdding}>
-          {t("dashboard.opportunityFeedback.add")}
-        </AddCommentButton>
-      </NewCommentSection>
+      {canWrite && (
+        <NewCommentSection>
+          <TextArea
+            value={newText}
+            maxLength={OPPORTUNITY_FEEDBACK_MAX_LENGTH}
+            placeholder={t("dashboard.opportunityFeedback.placeholder")}
+            aria-label={t("dashboard.opportunityFeedback.placeholder")}
+            onChange={(e) => setNewText(e.target.value)}
+            data-testid="opportunity-feedback-textarea"
+          />
+          <AddCommentButton onClick={handleAdd} disabled={!newText.trim() || isAdding}>
+            {t("dashboard.opportunityFeedback.add")}
+          </AddCommentButton>
+        </NewCommentSection>
+      )}
 
       {feedback.length === 0 ? (
         <SectionEmptyState>{t("dashboard.opportunityFeedback.empty")}</SectionEmptyState>
@@ -84,7 +87,10 @@ export function OpportunityFeedback({ opportunityId }: Props) {
                   <AuthorName>
                     {entry.authorName} · {t(feedbackRoleLabelKey(entry.authorRole))}
                   </AuthorName>
-                  <Timestamp>{formatDate(entry.createdAt)}</Timestamp>
+                  <Timestamp>
+                    {formatDate(entry.createdAt)}
+                    {isEdited(entry) && ` · ${t("dashboard.opportunityFeedback.edited")}`}
+                  </Timestamp>
                 </TopInfo>
                 {isEditingEntry ? (
                   <>
@@ -107,7 +113,7 @@ export function OpportunityFeedback({ opportunityId }: Props) {
                   <CommentText>{entry.text}</CommentText>
                 )}
               </CommentContent>
-              {isOwn && !isEditingEntry && (
+              {canWrite && isOwn && editingId === undefined && (
                 <ActionButton
                   onClick={() => startEdit(entry)}
                   aria-label={t("dashboard.opportunityFeedback.edit")}

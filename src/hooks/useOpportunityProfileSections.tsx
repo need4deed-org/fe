@@ -6,7 +6,9 @@ import { Comments } from "@/components/Dashboard/Profile/sections/Comments";
 import { ContactDetails } from "@/components/Dashboard/Profile/sections/ContactDetails";
 import { OpportunityDetails } from "@/components/Dashboard/Profile/sections/OpportunityDetails";
 import { OpportunityFeedback } from "@/components/Dashboard/Profile/sections/OpportunityFeedback";
-import { canSeeFeedback } from "@/components/Dashboard/Profile/sections/OpportunityFeedback/helpers";
+import { shouldLoadFeedback } from "@/components/Dashboard/Profile/sections/OpportunityFeedback/helpers";
+import { useGetCurrentAgent } from "@/hooks/useGetCurrentAgent";
+import { useOpportunityFeedback } from "@/hooks/useOpportunityFeedback";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { OpportunityTranslations } from "@/components/Dashboard/Profile/sections/opportunity-translations/opportunity-translations";
 import { OpportunityVolunteers } from "@/components/Dashboard/Profile/sections/OpportunityVolunteers";
@@ -21,7 +23,7 @@ import { IconName } from "@/components/Dashboard/Profile/types";
 import { useDeleteOpportunity } from "@/hooks/useDeleteOpportunity";
 import { useGetVolunteer } from "@/hooks/useGetVolunteer";
 import { useSuggestVolunteerOpportunity } from "@/hooks/useSuggestVolunteerOpportunity";
-import { ApiOpportunityGet, OpportunityVolunteerStatusType } from "need4deed-sdk";
+import { AgentEngagementStatusType, ApiOpportunityGet, OpportunityVolunteerStatusType } from "need4deed-sdk";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -34,6 +36,21 @@ export const useOpportunityProfileSections = (opportunity: ApiOpportunityGet | u
   const searchParams = useSearchParams();
   const { isAuthorized, isOwnProfile, isUserLoaded, isAgent } = useAuth({ agentId: opportunity?.agent?.id });
   const currentUser = useCurrentUser();
+  const { currentAgents } = useGetCurrentAgent();
+  const isOwnNgoInactive =
+    !isAuthorized &&
+    currentAgents.find((agent) => agent?.id === opportunity?.agent?.id)?.statusEngagement ===
+      AgentEngagementStatusType.INACTIVE;
+  const { isLoaded: isFeedbackLoaded } = useOpportunityFeedback(
+    Number(opportunity?.id),
+    isUserLoaded &&
+      Boolean(opportunity?.id) &&
+      shouldLoadFeedback({
+        isStaff: isAuthorized,
+        role: currentUser?.role,
+        myMatchStatus: opportunity?.myMatchStatus,
+      }),
+  );
   const hasEditingRights = isAuthorized || isOwnProfile;
 
   const opportunityContactDetailsRef = useRef<EditableSectionRef>(null);
@@ -198,18 +215,11 @@ export const useOpportunityProfileSections = (opportunity: ApiOpportunityGet | u
     );
   }
 
-  if (
-    canSeeFeedback({
-      isStaff: isAuthorized,
-      isOpportunityNgo: isAgent && isOwnProfile,
-      role: currentUser?.role,
-      myMatchStatus: opportunity.myMatchStatus,
-    })
-  ) {
+  if (isAuthorized || isFeedbackLoaded) {
     sections.push({
       iconName: IconName.ChatsTeardrop,
       title: t("dashboard.opportunityFeedback.title"),
-      subComponent: <OpportunityFeedback opportunityId={Number(opportunity.id)} />,
+      subComponent: <OpportunityFeedback opportunityId={Number(opportunity.id)} canWrite={!isOwnNgoInactive} />,
     });
   }
 
