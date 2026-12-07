@@ -1,7 +1,7 @@
-import { apiPathAgent, apiPathAgentMembership, cacheTTL } from "@/config/constants";
+import { apiPathAgentMembership } from "@/config/constants";
+import { agentQueryOptions } from "@/hooks/agent-query";
 import { useGetQuery } from "@/hooks/useGetQuery";
 import { useQueries } from "@tanstack/react-query";
-import axios from "axios";
 import { AgentMembershipStatus, ApiAgentGet, ApiAgentMembership, Lang } from "need4deed-sdk";
 import { useParams } from "next/navigation";
 
@@ -18,12 +18,10 @@ export const useActiveMemberships = (enabled: boolean) =>
 export const useAgentTitles = (agentIds: number[]) => {
   const { lang } = useParams<{ lang: Lang }>();
   const queries = useQueries({
-    queries: agentIds.map((id) => ({
-      queryKey: ["agent", String(id), lang],
-      queryFn: async () => (await axios.get<{ data: ApiAgentGet }>(`${apiPathAgent}/${id}`)).data,
-      staleTime: cacheTTL,
-    })),
+    queries: agentIds.map((id) => agentQueryOptions(id, lang)),
   });
-  const titles = new Map(agentIds.map((id, index) => [id, queries[index]?.data?.data?.title]));
+  const titles = new Map(
+    agentIds.map((id, index) => [id, (queries[index]?.data as { data?: ApiAgentGet } | undefined)?.data?.title]),
+  );
   return (agentId: number) => titles.get(agentId);
 };

@@ -37,7 +37,7 @@ export function canManageMember(
   membership: Pick<ApiAgentMembership, "person" | "role">,
   personId: number | null | undefined,
 ): boolean {
-  return membership.person?.id !== personId && membership.role !== AgentRoleType.MANAGER;
+  return personId != null && membership.person?.id !== personId && membership.role !== AgentRoleType.MANAGER;
 }
 
 export const MANAGEABLE_ROLES = Object.values(AgentRoleType).filter((role) => role !== AgentRoleType.MANAGER);

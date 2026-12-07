@@ -42,6 +42,7 @@ export function GroupConsole() {
   const group = groups.find(({ groupId }) => groupId === pickedGroupId) ?? groups[0];
   const { toLabel } = useEnumTranslation(ROLE_KEYS, "dashboard.agentProfile.contactDetails.roles");
   const [removing, setRemoving] = useState<ApiAgentMembership>();
+  const [pendingRoles, setPendingRoles] = useState<Record<number, AgentRoleType>>({});
 
   const { data: memberships, isLoading, isError } = useActiveMemberships(groups.length > 0);
   const titleOf = useAgentTitles(group?.agentIds ?? []);
@@ -51,12 +52,12 @@ export function GroupConsole() {
     mutationFn: ({ membership, role }) =>
       axios.patch(`${apiPathAgent}/${membership.agentId}/contact/${membership.id}`, { role }).then((r) => r.data),
     successMessage: `${KEY}.roleChanged`,
-    queryKeyToInvalidate: MEMBERSHIPS_ACTIVE_KEY,
+    queryKeyToInvalidate: [MEMBERSHIPS_ACTIVE_KEY, ["agent"]],
   });
   const remove = useMutationQuery<number, unknown>({
     mutationFn: (id) => axios.delete(`${apiPathAgentMembership}/${id}`).then((r) => r.data),
     successMessage: `${KEY}.removed`,
-    queryKeyToInvalidate: MEMBERSHIPS_ACTIVE_KEY,
+    queryKeyToInvalidate: [MEMBERSHIPS_ACTIVE_KEY, ["agent"]],
   });
   const isBusy = changeRole.isPending || remove.isPending;
 
@@ -92,7 +93,7 @@ export function GroupConsole() {
               <Link href={ROUTES.statistics(lang)}>{t(`${KEY}.statistics`)}</Link>
             </Links>
 
-            <PendingMemberships />
+            <PendingMemberships agentIds={group.agentIds} />
 
             {isLoading ? (
               <DashboardListLoading />
@@ -123,11 +124,23 @@ export function GroupConsole() {
                               <>
                                 <Select
                                   aria-label={t(`${KEY}.roleOf`, { name: memberName(membership) })}
-                                  value={membership.role}
+                                  value={pendingRoles[membership.id] ?? membership.role}
                                   disabled={isBusy}
-                                  onChange={(event) =>
-                                    changeRole.mutate({ membership, role: event.target.value as AgentRoleType })
-                                  }
+                                  onChange={(event) => {
+                                    const role = event.target.value as AgentRoleType;
+                                    setPendingRoles((roles) => ({ ...roles, [membership.id]: role }));
+                                    changeRole.mutate(
+                                      { membership, role },
+                                      {
+                                        onError: () =>
+                                          setPendingRoles((roles) => {
+                                            const next = { ...roles };
+                                            delete next[membership.id];
+                                            return next;
+                                          }),
+                                      },
+                                    );
+                                  }}
                                 >
                                   {MANAGEABLE_ROLES.map((role) => (
                                     <option key={role} value={role}>
@@ -168,6 +181,8 @@ export function GroupConsole() {
             confirmText={t(`${KEY}.remove`)}
             cancelText={t(`${KEY}.cancel`)}
             onCancel={() => setRemoving(undefined)}
+            confirmDisabled={remove.isPending}
+            cancelDisabled={remove.isPending}
             onConfirm={() => remove.mutate(removing.id, { onSuccess: () => setRemoving(undefined) })}
           />
         )}

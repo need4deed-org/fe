@@ -12,7 +12,9 @@ import { Actions, Meta, Panel, Row, Title } from "./styled";
 
 const PENDING_KEY = MEMBERSHIPS_PENDING_KEY;
 
-export function PendingMemberships() {
+type Props = { agentIds?: number[] };
+
+export function PendingMemberships({ agentIds }: Props = {}) {
   const { t } = useTranslation();
 
   const user = useCurrentUser(true);
@@ -38,7 +40,7 @@ export function PendingMemberships() {
     queryKeyToInvalidate: PENDING_KEY,
   });
 
-  const memberships = data ?? [];
+  const memberships = (data ?? []).filter(({ agentId }) => !agentIds || agentIds.includes(agentId));
   if (!canModerate || memberships.length === 0) return null;
 
   const busy = approve.isPending || reject.isPending;
@@ -55,8 +57,14 @@ export function PendingMemberships() {
               <span>{t("dashboard.agents.pendingMemberships.requestsToJoin", { org: m.agentTitle })}</span>
               <span>{m.person?.email}</span>
             </Meta>
-            {!isStaff && m.role === AgentRoleType.MANAGER ? (
-              <span>{t("dashboard.agents.pendingMemberships.staffOnly")}</span>
+            {!isStaff && (m.role === AgentRoleType.MANAGER || m.person?.id === user?.personId) ? (
+              <span>
+                {t(
+                  m.person?.id === user?.personId
+                    ? "dashboard.agents.pendingMemberships.ownRequest"
+                    : "dashboard.agents.pendingMemberships.staffOnly",
+                )}
+              </span>
             ) : (
               <Actions>
                 <Button

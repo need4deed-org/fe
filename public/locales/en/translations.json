@@ -1278,7 +1278,8 @@
         "reject": "Reject",
         "approved": "Join request approved",
         "rejected": "Join request rejected",
-        "staffOnly": "need4deed approves manager requests."
+        "staffOnly": "need4deed approves requests to become a manager.",
+        "ownRequest": "Your own request: someone else approves it."
       },
       "transferMode": {
         "header": "Select an NGO to transfer \"{{name}}\" to",
