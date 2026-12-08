@@ -33,3 +33,14 @@ All routing must use constructor methods in [/constants/routes.ts](../src/consta
     - Export root component: `export * from "./DashboardLayout"`
   - Supporting components get placed at the level they are consumed. Example: `/components/Layout/DashboardLayout/NotificationBadge.tsx`
 - Components should be placed higher than all of the modules they are consumed in
+- Place Styled Components in a sibling `styles.ts` file (e.g. `/components/Layout/DashboardLayout/styles.ts`), not inside `Component.tsx`, for readability
+
+## React
+
+- Do not wrap small functions, trivial event handlers, or cheap derived values in `useMemo` or `useCallback`; use them only for genuinely expensive computations (e.g. filtering or sorting large lists) or when referential stability is required by a `memo()` child, a `useEffect` dependency, or a context value
+- Compute derived values during render instead of storing them in `useState` and syncing via `useEffect`, and run user-triggered side effects directly in event handlers
+- Never define components inside another component; declare them at module scope and pass props
+- Lazy-load heavy client-only components (such as Leaflet maps) with `next/dynamic` (`{ ssr: false }`)
+- Use `.toSorted()` instead of `.sort()` so React state and TanStack Query cached arrays are never mutated in place
+- Use explicit ternaries (`count > 0 ? <Badge /> : null`) instead of `&&` when the condition can be `0` or `NaN`
+- Never store request- or user-scoped mutable state at module scope during SSR/RSC
