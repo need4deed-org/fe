@@ -4562,6 +4562,7 @@
       "about": "ÜBER",
       "contact": "Kontakt",
       "faq": "FAQ",
+      "openSource": "OPEN SOURCE",
       "forOrganisations": "FÜR ORGANISATIONEN",
       "legalNotice": "Rechtlicher Hinweis",
       "privacy": "Datenschutz",
@@ -4576,6 +4577,44 @@
         "volunteeringOpportunities": "Ehrenamtsbedarfe"
       }
     }
+  },
+  "openSource": {
+    "heading": "Open Source",
+    "tagline": "Offen entwickelt, vor allem von Freiwilligen.",
+    "intro": "need4deed ist Open Source. Die ganze Plattform, von der Website über das Dashboard bis zur API dahinter, ist öffentlich auf GitHub, und das meiste davon haben freiwillige Entwickler*innen in ihrer Freizeit geschrieben.",
+    "sectionRepos": "Unsere Repositories",
+    "repos": {
+      "fe": "Die Website und das Dashboard",
+      "be": "Die API und die Datenbank",
+      "sdk": "Der gemeinsame Vertrag zwischen beiden"
+    },
+    "sectionProcess": "So arbeiten wir",
+    "steps": {
+      "issue": {
+        "title": "Jede Änderung beginnt als Issue",
+        "body": "Bugs und Features werden zuerst als GitHub-Issue beschrieben, damit alle sehen, was geplant ist und warum."
+      },
+      "helpOut": {
+        "title": "„Help out“-Issues sind für Dich offen",
+        "body": "Issues mit dem Label Help out sind bereit für Freiwillige. Such Dir eins aus, trag Dich ein und sag Hallo in den Kommentaren."
+      },
+      "contract": {
+        "title": "Vertrag zuerst",
+        "body": "Änderungen an der API werden zuerst im SDK festgelegt und veröffentlicht, dann folgen Backend und Frontend."
+      },
+      "pullRequest": {
+        "title": "Pull Request und Review",
+        "body": "Du erstellst einen Branch von develop und öffnest einen Pull Request. Jemand aus dem Team prüft ihn, und wenn er freigegeben ist, wird er gemergt."
+      },
+      "release": {
+        "title": "Release",
+        "body": "Das Team bringt gemergte Arbeit auf die Live-Plattform."
+      }
+    },
+    "sectionJoin": "Lust mitzumachen?",
+    "join": "Such Dir ein Help-out-Issue auf GitHub aus oder schreib uns an <mail>{{email}}</mail>. Jeder Beitrag zählt, ob groß oder klein.",
+    "sectionContributors": "Danke",
+    "contributorsIntro": "Diese Menschen haben auf GitHub zu need4deed beigetragen:"
   },
   "appreciation": {
     "heading": "Wertschätzung",

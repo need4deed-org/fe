@@ -12,6 +12,7 @@ export const ROUTES = {
   privacy: (lang: string) => `/${lang}/privacy`,
   agreement: (lang: string) => `/${lang}/agreement`,
   racGuidelines: (lang: string) => `/${lang}/rac-guidelines`,
+  openSource: (lang: string) => `/${lang}/open-source`,
   appreciation: (lang: string) => `/${lang}/appreciation`,
 
   login: (lang: string) => `/${lang}/login`,
