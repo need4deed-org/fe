@@ -57,7 +57,9 @@ export function ManageAccountDialog({ account: initialAccount, onClose }: Props)
       <Content>
         <Title>{t(`${prefix}.title`)}</Title>
         <Paragraph margin={0}>
-          {account.fullName} · {account.email} · {t(`dashboard.admin.accounts.${status}`)}
+          {[account.fullName?.trim(), account.email, t(`dashboard.admin.accounts.${status}`)]
+            .filter(Boolean)
+            .join(" · ")}
         </Paragraph>
 
         <Section>

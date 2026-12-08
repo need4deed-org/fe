@@ -43,6 +43,7 @@ test("adminActionErrorKey tells the same-person guard apart from the own account
 test("adminActionErrorKey leaves unknown errors to the generic handler", () => {
   assert.equal(adminActionErrorKey({ message: "Something else" }), undefined);
   assert.equal(adminActionErrorKey({ code: "unknown_code", message: "x" }), undefined);
+  assert.equal(adminActionErrorKey({ code: "constructor", message: "x" }), undefined);
   assert.equal(adminActionErrorKey(undefined), undefined);
   assert.equal(adminActionErrorKey("text"), undefined);
 });

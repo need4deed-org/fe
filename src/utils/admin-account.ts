@@ -42,7 +42,7 @@ const isActionError = (body: unknown): body is ApiAdminUserActionError =>
   typeof body === "object" &&
   body !== null &&
   typeof (body as ApiAdminUserActionError).code === "string" &&
-  (body as ApiAdminUserActionError).code in CODE_KEYS;
+  Object.hasOwn(CODE_KEYS, (body as ApiAdminUserActionError).code);
 
 export function adminActionErrorKey(body: unknown): AdminActionErrorKey | undefined {
   if (!isActionError(body)) return undefined;
