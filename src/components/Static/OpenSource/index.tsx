@@ -1,7 +1,7 @@
 "use client";
 import { PageLayout } from "@/components/Layout";
 import { EMAILS } from "@/constants/emails";
-import { Contributor, GITHUB_ORG_URL, OPEN_SOURCE_REPOS } from "@/utils/github-contributors";
+import { Contributors, GITHUB_ORG_URL, OPEN_SOURCE_REPOS } from "@/utils/github-contributors";
 import { Trans, useTranslation } from "react-i18next";
 import styled from "styled-components";
 import {
@@ -29,10 +29,17 @@ const STEPS = ["issue", "helpOut", "contract", "pullRequest", "release"];
 const ContributorList = styled.ul`
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 8px 12px;
   list-style: none;
   margin: 0;
   padding: 0;
+`;
+
+const CenteredText = styled.p`
+  letter-spacing: 0.1px;
+  margin: 0;
+  text-align: center;
 `;
 
 const ContributorChip = styled.li`
@@ -41,7 +48,7 @@ const ContributorChip = styled.li`
   padding: 6px 14px;
 `;
 
-function OpenSource({ contributors }: { contributors: Contributor[] }) {
+function OpenSource({ contributors: { team, volunteers } }: { contributors: Contributors }) {
   const { t } = useTranslation();
 
   return (
@@ -61,11 +68,11 @@ function OpenSource({ contributors }: { contributors: Contributor[] }) {
           <SectionBlock>
             <SubHeading>{t("openSource.who.title")}</SubHeading>
             <ItemBody>{t("openSource.who.body")}</ItemBody>
-            {contributors.length > 0 && (
+            {volunteers.length > 0 && (
               <>
-                <ItemBody>{t("openSource.who.contributors")}</ItemBody>
+                <CenteredText>{t("openSource.who.contributors")}</CenteredText>
                 <ContributorList data-testid="contributors">
-                  {contributors.map(({ login, profileUrl }) => (
+                  {volunteers.map(({ login, profileUrl }) => (
                     <ContributorChip key={login}>
                       <TextLink href={profileUrl} target="_blank" rel="noopener noreferrer">
                         @{login}
@@ -75,6 +82,17 @@ function OpenSource({ contributors }: { contributors: Contributor[] }) {
                 </ContributorList>
               </>
             )}
+            <CenteredText data-testid="team">
+              {team.map(({ login, role, profileUrl }, index) => (
+                <span key={login}>
+                  {index > 0 && " · "}
+                  <TextLink href={profileUrl} target="_blank" rel="noopener noreferrer">
+                    @{login}
+                  </TextLink>{" "}
+                  {t(`openSource.who.roles.${role}`)}
+                </span>
+              ))}
+            </CenteredText>
           </SectionBlock>
 
           <SectionBlock>

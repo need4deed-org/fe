@@ -5,6 +5,15 @@ const ORG_ACCOUNT = "need4deed";
 const ONE_DAY_SECONDS = 86400;
 
 export type Contributor = { login: string; profileUrl: string };
+export type TeamRole = "devLead" | "coordinator";
+export type TeamMember = Contributor & { role: TeamRole };
+export type Contributors = { team: TeamMember[]; volunteers: Contributor[] };
+
+const TEAM: { login: string; role: TeamRole; otherAccounts?: string[] }[] = [
+  { login: "arturasmckwcz", role: "devLead", otherAccounts: ["arturas-n4d"] },
+  { login: "nadavosa", role: "coordinator" },
+];
+const TEAM_ACCOUNTS = new Set(TEAM.flatMap(({ login, otherAccounts = [] }) => [login, ...otherAccounts]));
 
 type GithubContributor = { login: string; html_url: string; type: string };
 
@@ -17,16 +26,20 @@ async function repoContributors(repo: string): Promise<GithubContributor[]> {
   return response.json();
 }
 
-export async function getContributors(): Promise<Contributor[]> {
+export async function getContributors(): Promise<Contributors> {
+  const team = TEAM.map(({ login, role }) => ({ login, role, profileUrl: `https://github.com/${login}` }));
   try {
     const lists = await Promise.all(OPEN_SOURCE_REPOS.map(repoContributors));
     const byLogin = new Map<string, Contributor>();
     lists.flat().forEach(({ login, html_url, type }) => {
-      if (type !== "User" || login === ORG_ACCOUNT) return;
+      if (type !== "User" || login === ORG_ACCOUNT || TEAM_ACCOUNTS.has(login)) return;
       byLogin.set(login.toLowerCase(), { login, profileUrl: html_url });
     });
-    return [...byLogin.values()].sort((a, b) => a.login.localeCompare(b.login, undefined, { sensitivity: "base" }));
+    const volunteers = [...byLogin.values()].sort((a, b) =>
+      a.login.localeCompare(b.login, undefined, { sensitivity: "base" }),
+    );
+    return { team, volunteers };
   } catch {
-    return [];
+    return { team, volunteers: [] };
   }
 }

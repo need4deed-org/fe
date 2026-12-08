@@ -4592,7 +4592,11 @@
     "who": {
       "title": "Wer?",
       "body": "Wir alle. Das N4D-Team und die Open-Source-Community helfen mit UX- und UI-Design, Frontend- und Backend-Entwicklung! Wir arbeiten von Deutschland, Großbritannien und vielen anderen Teilen der Welt aus.",
-      "contributors": "Danke an alle, die auf GitHub beigetragen haben:"
+      "contributors": "Danke an alle Freiwilligen, die auf GitHub beigetragen haben:",
+      "roles": {
+        "devLead": "(Dev Lead)",
+        "coordinator": "(Koordination)"
+      }
     },
     "how": {
       "title": "Wie?",
