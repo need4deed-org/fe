@@ -50,11 +50,11 @@ function OpenSource({ contributors: { team, volunteers } }: { contributors: Cont
               <>
                 <CenteredText>{t("openSource.who.contributors")}</CenteredText>
                 <CenteredText data-testid="contributors">
-                  {volunteers.map(({ login, profileUrl }, index) => (
+                  {volunteers.map(({ login, name, profileUrl }, index) => (
                     <span key={login}>
                       {index > 0 && ", "}
                       <TextLink href={profileUrl} target="_blank" rel="noopener noreferrer">
-                        @{login}
+                        {name ?? `@${login}`}
                       </TextLink>
                     </span>
                   ))}

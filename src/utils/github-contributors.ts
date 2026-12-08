@@ -4,7 +4,7 @@ export const OPEN_SOURCE_REPOS = ["fe", "be", "sdk"] as const;
 const ORG_ACCOUNT = "need4deed";
 const ONE_DAY_SECONDS = 86400;
 
-export type Contributor = { login: string; profileUrl: string };
+export type Contributor = { login: string; profileUrl: string; name?: string };
 export type TeamRole = "devLead" | "coordinator";
 export type TeamMember = Contributor & { role: TeamRole };
 export type Contributors = { team: TeamMember[]; volunteers: Contributor[] };
@@ -13,7 +13,15 @@ const TEAM: { login: string; role: TeamRole; otherAccounts?: string[] }[] = [
   { login: "arturasmckwcz", role: "devLead", otherAccounts: ["arturas-n4d"] },
   { login: "nadavosa", role: "coordinator" },
 ];
-const LEADING_VOLUNTEERS = ["DarrellRoberts", "aricionur", "Justber79"];
+const SZYMON = "szymon-skorupinski";
+const LEADING_VOLUNTEERS = [SZYMON, "DarrellRoberts", "aricionur", "Justber79"];
+const VOLUNTEERS_WITHOUT_GITHUB: Contributor[] = [
+  {
+    login: SZYMON,
+    name: "Szymon Skorupiński",
+    profileUrl: "https://www.linkedin.com/in/szymon-skorupi%C5%84ski/",
+  },
+];
 const TEAM_ACCOUNTS = new Set(TEAM.flatMap(({ login, otherAccounts = [] }) => [login, ...otherAccounts]));
 
 type GithubContributor = { login: string; html_url: string; type: string; contributions: number };
@@ -41,11 +49,12 @@ export async function getContributors(): Promise<Contributors> {
       const leading = LEADING_VOLUNTEERS.indexOf(login);
       return leading === -1 ? LEADING_VOLUNTEERS.length : leading;
     };
+    VOLUNTEERS_WITHOUT_GITHUB.forEach((volunteer) => byLogin.set(volunteer.login, { ...volunteer, contributions: 0 }));
     const volunteers = [...byLogin.values()]
       .sort((a, b) => rank(a.login) - rank(b.login) || b.contributions - a.contributions)
-      .map(({ login, profileUrl }) => ({ login, profileUrl }));
+      .map(({ login, name, profileUrl }) => ({ login, name, profileUrl }));
     return { team, volunteers };
   } catch {
-    return { team, volunteers: [] };
+    return { team, volunteers: VOLUNTEERS_WITHOUT_GITHUB };
   }
 }
