@@ -1,5 +1,5 @@
 "use client";
-import { VolunteerStateTypeType } from "need4deed-sdk";
+import { OpportunityType, VolunteerType } from "need4deed-sdk";
 import { useTranslation } from "react-i18next";
 import { ChangeStatusDialog, createVolunteerTypeLabelMap } from "../common";
 import { UseVolunteerTypeDialogReturn } from "./useVolunteerTypeDialog";
@@ -9,24 +9,25 @@ type Props = {
 };
 
 export const ChangeVolunteerTypeDialog = ({
-  dialog: { isOpen, closeDialog, selected, setSelected, saveDialog, isSaveDisabled },
+  dialog: { isOpen, closeDialog, isSelected, toggle, saveDialog, isSaveDisabled },
 }: Props) => {
   const { t } = useTranslation();
   const volunteerTypeLabelMap = createVolunteerTypeLabelMap(t);
 
-  const options = Object.values(VolunteerStateTypeType).map((type) => ({
+  const options = Object.values(OpportunityType).map((type) => ({
     value: type,
     label: volunteerTypeLabelMap[type],
   }));
 
   return (
-    <ChangeStatusDialog<VolunteerStateTypeType | "">
+    <ChangeStatusDialog<VolunteerType>
       testId="change-volunteer-type-dialog"
       isOpen={isOpen}
       title={t("dashboard.volunteerProfile.volunteerHeader.volunteerTypeModal_title")}
       options={options}
-      selected={selected}
-      onSelect={setSelected}
+      isSelected={isSelected}
+      inputType="checkbox"
+      onSelect={toggle}
       onSave={saveDialog}
       onCancel={closeDialog}
       isSaveDisabled={isSaveDisabled}

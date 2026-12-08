@@ -48,7 +48,9 @@ const getLinks = (lang: string): [FooterLink[], FooterLink[]] => [
     ["homepage.footer.about", ROUTES.about(lang)],
     ["homepage.footer.forOrganisations", ROUTES.forOrganizations(lang)],
     ["homepage.footer.appreciation", ROUTES.appreciation(lang)],
+    ["homepage.footer.donate", ROUTES.donate(lang)],
     ["homepage.footer.faq", ROUTES.faq(lang)],
+    ["homepage.footer.openSource", ROUTES.openSource(lang)],
   ],
   [
     ["homepage.footer.legalNotice", ROUTES.legal(lang)],

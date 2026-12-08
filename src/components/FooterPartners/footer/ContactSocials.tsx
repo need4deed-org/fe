@@ -1,10 +1,11 @@
-import { FacebookLogoIcon, InstagramLogoIcon, LinkedinLogoIcon } from "@phosphor-icons/react";
+import { FacebookLogoIcon, GithubLogoIcon, InstagramLogoIcon, LinkedinLogoIcon } from "@phosphor-icons/react";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 
 import { Paragraph } from "../../styled/text";
 import { ATag } from "@/components/styled/tags";
 import { EMAILS } from "@/constants/emails";
+import { GITHUB_ORG_URL } from "@/utils/github-contributors";
 
 const ContactSocialsContainer = styled.div`
   display: flex;
@@ -72,6 +73,9 @@ function Socials() {
       </ATag>
       <ATag href="https://www.instagram.com/need4deed/">
         <InstagramLogoIcon weight="bold" size={40} color="var(--color-orchid-light)" />
+      </ATag>
+      <ATag href={GITHUB_ORG_URL} aria-label="GitHub">
+        <GithubLogoIcon weight="fill" size={40} color="var(--color-orchid-light)" />
       </ATag>
     </SocialsContainer>
   );

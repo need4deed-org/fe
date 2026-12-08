@@ -11,10 +11,12 @@ const publicPages: ((lang: string) => string)[] = [
   ROUTES.events,
   ROUTES.racGuidelines,
   ROUTES.appreciation,
+  ROUTES.donate,
   ROUTES.forOrganizations,
   ROUTES.agreement,
   ROUTES.legal,
   ROUTES.privacy,
+  ROUTES.openSource,
 ];
 
 const pageURL = (lang: string, page: (lang: string) => string) => `${siteURL}${page(lang)}`;
