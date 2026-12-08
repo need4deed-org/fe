@@ -10,3 +10,31 @@ test("accountStatus tells deactivated accounts from never-verified ones", () => 
   assert.equal(accountStatus({ isActive: false, deactivatedAt: null }), "unverified");
   assert.equal(accountStatus({ isActive: false }), "unverified");
 });
+
+const { adminActionErrorKey } = loadModule("src/utils/admin-account.ts");
+
+test("adminActionErrorKey maps the backend guard codes", () => {
+  assert.equal(adminActionErrorKey({ code: "self", message: "x" }), "self");
+  assert.equal(adminActionErrorKey({ code: "last_admin" }), "lastAdmin");
+  assert.equal(adminActionErrorKey({ code: "erased" }), "erased");
+  assert.equal(adminActionErrorKey({ code: "role_not_assignable" }), "roleNotAssignable");
+});
+
+test("adminActionErrorKey tells the volunteer-profile delete guard apart", () => {
+  assert.equal(
+    adminActionErrorKey({ code: "not_manageable", message: "This person also has a volunteer profile. Delete …" }),
+    "volunteerProfile",
+  );
+  assert.equal(adminActionErrorKey({ code: "not_manageable", message: "Admins manage …" }), "notManageable");
+});
+
+test("adminActionErrorKey maps the uncoded 400s by message", () => {
+  assert.equal(adminActionErrorKey({ message: "This account hasn't been verified yet." }), "notVerified");
+  assert.equal(adminActionErrorKey({ message: "Reactivate the account first." }), "deactivated");
+});
+
+test("adminActionErrorKey leaves unknown errors to the generic handler", () => {
+  assert.equal(adminActionErrorKey({ message: "Something else" }), undefined);
+  assert.equal(adminActionErrorKey(undefined), undefined);
+  assert.equal(adminActionErrorKey("text"), undefined);
+});

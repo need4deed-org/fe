@@ -2,7 +2,16 @@ import { apiPathPerson, apiPathUser, MAX_PAGE_LIMIT, USER_QUERY_KEY } from "@/co
 import { useGetQuery } from "@/hooks/useGetQuery";
 import { useMutationQuery } from "@/hooks/useMutationQuery";
 import axios from "axios";
-import { ApiPersonGet, ApiPersonPatch, ApiUserGet, SortOrder, UserRole } from "need4deed-sdk";
+import {
+  AdminAssignableRole,
+  ApiAdminUserRolePatch,
+  ApiPersonGet,
+  ApiPersonPatch,
+  ApiUserGet,
+  SortOrder,
+  UserRole,
+} from "need4deed-sdk";
+import { AdminAccountAction } from "@/utils/admin-account";
 
 const accountsQueryKey = ["admin-accounts"];
 
@@ -53,4 +62,33 @@ export const useRenameAccount = () => {
   });
 
   return { renameAccount, isRenaming };
+};
+
+export type AdminAccountActionInput = { userId: number; action: AdminAccountAction; role?: AdminAssignableRole };
+
+const runAdminAccountAction = ({ userId, action, role }: AdminAccountActionInput) => {
+  const path = `${apiPathUser}/${userId}`;
+  switch (action) {
+    case "role":
+      return axios.patch(`${path}/role`, { role } satisfies Partial<ApiAdminUserRolePatch>);
+    case "passwordReset":
+      return axios.post(`${path}/password-reset`);
+    case "deactivate":
+      return axios.post(`${path}/deactivate`);
+    case "reactivate":
+      return axios.post(`${path}/reactivate`);
+    case "delete":
+      return axios.delete(path);
+  }
+};
+
+export const useAdminAccountAction = () => {
+  const { mutate: runAction, isPending } = useMutationQuery<AdminAccountActionInput, unknown>({
+    mutationFn: (input) => runAdminAccountAction(input).then((res) => res.data),
+    noToast: true,
+    onErrorCallback: () => true,
+    queryKeyToInvalidate: [accountsQueryKey, ["users"], USER_QUERY_KEY],
+  });
+
+  return { runAction, isPending };
 };
