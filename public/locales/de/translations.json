@@ -2391,7 +2391,7 @@
         }
       },
       "accounts": {
-        "helper": "Konten von Koordinator*innen, NGOs und Admins. Hier lässt sich der Name einer Person ändern.",
+        "helper": "Konten von Koordinator*innen, NGOs und Admins. Hier lassen sich Namen ändern, Rollen wechseln, Passwort-Resets senden und Konten deaktivieren oder löschen.",
         "role": "Rolle",
         "search": "Nach Name suchen",
         "loadError": "Konten konnten nicht geladen werden.",
@@ -2442,6 +2442,14 @@
           "notDeactivated": "Dieses Konto ist nicht deaktiviert.",
           "notVerified": "Dieses Konto ist noch nicht bestätigt.",
           "deactivated": "Aktiviere das Konto zuerst wieder."
+        },
+        "delete": {
+          "open": "Konto löschen",
+          "openAria": "Konto von {{email}} löschen",
+          "title": "Konto löschen",
+          "message": "Das Konto von {{name}} ({{email}}) löschen? Die persönlichen Daten werden gelöscht und die Person kann sich nicht mehr anmelden. Das lässt sich nicht rückgängig machen.",
+          "confirm": "Löschen",
+          "deleted": "Konto {{email}} gelöscht."
         }
       },
       "groups": {
