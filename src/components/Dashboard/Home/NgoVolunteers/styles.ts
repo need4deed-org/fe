@@ -23,3 +23,19 @@ export const InputWrapper = styled.div`
   --form-input-container-border-focus: 2px solid var(--color-green-200);
   --form-input-fontSize: var(--text-p-font-size);
 `;
+
+export const FileField = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+`;
+
+export const FileLabel = styled.label`
+  font-weight: var(--font-weight-bold);
+  color: var(--color-midnight);
+`;
+
+export const CompactAction = styled.div`
+  --button-text-line-height: var(--line-height-20);
+  display: flex;
+`;

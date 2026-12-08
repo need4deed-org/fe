@@ -20,9 +20,9 @@ import {
   VOLUNTEER_IMPORT_MAX_ROWS,
 } from "need4deed-sdk";
 import { TFunction } from "i18next";
-import { ChangeEvent, useRef, useState } from "react";
+import { ChangeEvent, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Section } from "./styles";
+import { CompactAction, FileField, FileLabel, Section } from "./styles";
 import { OPEN_OPPORTUNITY_STATUSES } from "@/constants/opportunity-statuses";
 
 const i18nPrefix = "dashboard.admin.ngoVolunteers.import";
@@ -88,6 +88,7 @@ export function VolunteerImport({ agentId, agentTitle }: { agentId: number; agen
   const openOpportunityTitles = (allLinkedOpportunities as ApiOpportunityGetList[])
     .filter(({ statusOpportunity }) => OPEN_OPPORTUNITY_STATUSES.includes(statusOpportunity))
     .map(({ title }) => title);
+  const fileInputId = useId();
   const version = useRef(0);
   const reportVersion = useRef(0);
 
@@ -156,8 +157,19 @@ export function VolunteerImport({ agentId, agentTitle }: { agentId: number; agen
       <Heading4 margin={0}>{t(`${i18nPrefix}.title`)}</Heading4>
       {agentTitle && <Paragraph>{t(`${i18nPrefix}.target`, { title: agentTitle })}</Paragraph>}
       <Paragraph>{t(`${i18nPrefix}.helper`)}</Paragraph>
-      <Button text={t(`${i18nPrefix}.template`)} width="auto" onClick={downloadTemplate} />
-      <input type="file" accept=".csv,text/csv" aria-label={t(`${i18nPrefix}.file`)} onChange={handleFile} />
+      <CompactAction>
+        <Button
+          text={t(`${i18nPrefix}.template`)}
+          width="auto"
+          padding="var(--spacing-8) var(--spacing-16)"
+          textFontSize="var(--font-size-sm)"
+          onClick={downloadTemplate}
+        />
+      </CompactAction>
+      <FileField>
+        <FileLabel htmlFor={fileInputId}>{t(`${i18nPrefix}.file`)}</FileLabel>
+        <input id={fileInputId} type="file" accept=".csv,text/csv" onChange={handleFile} />
+      </FileField>
       {fileError && <Paragraph color="var(--color-red-600)">{fileError}</Paragraph>}
       {file && <Paragraph>{t(`${i18nPrefix}.rowsLoaded`, { count: file.rows.length })}</Paragraph>}
       {skippedExample && <Paragraph>{t(`${i18nPrefix}.exampleSkipped`)}</Paragraph>}
