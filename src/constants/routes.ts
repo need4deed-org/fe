@@ -14,6 +14,7 @@ export const ROUTES = {
   racGuidelines: (lang: string) => `/${lang}/rac-guidelines`,
   openSource: (lang: string) => `/${lang}/open-source`,
   appreciation: (lang: string) => `/${lang}/appreciation`,
+  donate: (lang: string) => `/${lang}/donate`,
 
   login: (lang: string) => `/${lang}/login`,
   forgotPassword: (lang: string) => `/${lang}/forgot-password`,

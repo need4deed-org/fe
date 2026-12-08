@@ -208,7 +208,17 @@
     "loading": "Veranstaltung wird geladen…",
     "loadError": "Die Veranstaltung konnte nicht geladen werden. Bitte versuche es erneut.",
     "empty": "Keine kommende Veranstaltung",
-    "emptyDescription": "Schau bald wieder vorbei, um unsere nächste Veranstaltung zu sehen."
+    "emptyDescription": "Schau bald wieder vorbei, um unsere nächste Veranstaltung zu sehen.",
+    "archive": {
+      "heading": "Vergangene Veranstaltungen und Workshops",
+      "intro": "Hier findest Du einen Rückblick auf unsere bisherigen Veranstaltungen und Workshops.",
+      "filterLabel": "Vergangene Veranstaltungen nach Typ filtern",
+      "filterAll": "Alle",
+      "filterEvents": "Veranstaltungen",
+      "filterWorkshops": "Workshops",
+      "hostedBy": "Veranstaltet von {{name}}",
+      "emptyFilter": "In dieser Kategorie gibt es noch keine vergangenen Veranstaltungen oder Workshops."
+    }
   },
   "form": {
     "error": {
@@ -4567,7 +4577,8 @@
       "legalNotice": "Rechtlicher Hinweis",
       "privacy": "Datenschutz",
       "vpa": "Ehrenamtliche Vereinbarung",
-      "appreciation": "WERTSCHÄTZUNG"
+      "appreciation": "WERTSCHÄTZUNG",
+      "donate": "SPENDEN"
     },
     "heroSection": {
       "menuItems": {
@@ -4678,5 +4689,17 @@
         "body": "Mit dieser Karte bekommst Du Rabatte in vielen Kultur- und Freizeitbereichen. Wir prüfen, ob Du sie bekommen kannst, und beantragen sie für Dich!"
       }
     }
+  },
+  "donate": {
+    "heading": "Spenden",
+    "tagline": "Halte need4deed am Laufen.",
+    "intro": "Deine Spende hält need4deed am Laufen. Damit unterstützen wir unsere Freiwilligen mit Merch, Anträgen für Zertifikate und dem ganzen Papierkram, damit sie sich weiter ohne Aufwand engagieren können.",
+    "holder": "Kontoinhaber",
+    "bank": "Bank",
+    "reference": "Verwendungszweck",
+    "referenceNote": "Bitte gib „need4deed“ als Verwendungszweck an, damit Deine Spende bei uns ankommt.",
+    "copyIban": "IBAN kopieren",
+    "copied": "IBAN kopiert",
+    "copyFailed": "IBAN konnte nicht kopiert werden"
   }
 }

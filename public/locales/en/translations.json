@@ -208,7 +208,17 @@
     "loading": "Loading event…",
     "loadError": "The event could not be loaded. Please try again.",
     "empty": "No upcoming event",
-    "emptyDescription": "Please check back soon for our next event."
+    "emptyDescription": "Please check back soon for our next event.",
+    "archive": {
+      "heading": "Past events and workshops",
+      "intro": "A look back at what the Need4Deed community has done together.",
+      "filterLabel": "Filter past events by type",
+      "filterAll": "All",
+      "filterEvents": "Events",
+      "filterWorkshops": "Workshops",
+      "hostedBy": "Hosted by {{name}}",
+      "emptyFilter": "No past events or workshops in this category yet."
+    }
   },
   "form": {
     "error": {
@@ -4210,7 +4220,8 @@
       "legalNotice": "Legal notice",
       "privacy": "Privacy",
       "vpa": "Volunteer Participation Agreement",
-      "appreciation": "APPRECIATION"
+      "appreciation": "APPRECIATION",
+      "donate": "DONATE"
     },
     "heroSection": {
       "menuItems": {
@@ -4321,5 +4332,17 @@
         "body": "This card gives you discounts in many cultural and leisure places. We check your eligibility and apply for you!"
       }
     }
+  },
+  "donate": {
+    "heading": "Donate",
+    "tagline": "Keep need4deed running.",
+    "intro": "Your donation keeps need4deed running. It helps us support our volunteers with merch, applications for certificates and all the paperwork, so they can keep volunteering without the hassle.",
+    "holder": "Account holder",
+    "bank": "Bank",
+    "reference": "Payment reference",
+    "referenceNote": "Please write \"need4deed\" in the payment reference so your donation reaches us.",
+    "copyIban": "Copy IBAN",
+    "copied": "IBAN copied",
+    "copyFailed": "Could not copy the IBAN"
   }
 }
