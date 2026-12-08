@@ -2395,7 +2395,8 @@
         "save": "Save",
         "renamed": "Name updated",
         "personLoadError": "This person could not be loaded, so the name can't be edited right now.",
-        "truncated": "Only the newest accounts are shown. Search to find others."
+        "truncated": "Only the newest accounts are shown. Search to find others.",
+        "unverified": "Not verified"
       },
       "groups": {
         "helper": "Create and manage groups for NGOs that bring their own volunteers, scoped to a provider (Träger) or a single facility.",

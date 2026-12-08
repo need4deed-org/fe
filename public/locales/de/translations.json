@@ -2409,7 +2409,8 @@
         "save": "Speichern",
         "renamed": "Name aktualisiert",
         "personLoadError": "Diese Person konnte nicht geladen werden, der Name lässt sich gerade nicht bearbeiten.",
-        "truncated": "Es werden nur die neuesten Konten angezeigt. Suche, um weitere zu finden."
+        "truncated": "Es werden nur die neuesten Konten angezeigt. Suche, um weitere zu finden.",
+        "unverified": "Nicht bestätigt"
       },
       "groups": {
         "helper": "Gruppen für Organisationen mit eigenen Ehrenamtlichen erstellen und verwalten – für einen Träger oder eine einzelne Einrichtung.",

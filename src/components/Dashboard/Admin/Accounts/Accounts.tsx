@@ -23,6 +23,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import { EditNameDialog } from "./EditNameDialog";
+import { accountStatus } from "@/utils/admin-account";
 
 const ROLE_OPTIONS = [
   { role: UserRole.COORDINATOR, labelKey: "dashboard.discussions.roles.coordinator" },
@@ -77,9 +78,7 @@ export function Accounts() {
                 <TableRow key={account.id} $isLast={index === accounts.length - 1}>
                   <TableCell>{account.fullName}</TableCell>
                   <TableCell>{account.email}</TableCell>
-                  <TableCell>
-                    {t(account.isActive ? "dashboard.admin.accounts.active" : "dashboard.admin.accounts.inactive")}
-                  </TableCell>
+                  <TableCell>{t(`dashboard.admin.accounts.${accountStatus(account)}`)}</TableCell>
                   <ActionCell $width="64px">
                     {isAdmin && !isStale && account.personId != null && (
                       <ActionButtonWithTooltip
