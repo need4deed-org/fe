@@ -25,24 +25,22 @@ test("volunteerExportScope exports one file per NGO without a shared Träger", (
   assert.deepEqual(scopeOf(undefined, [1, 2, 3], undefined), { kind: "perAgent", count: 3 });
 });
 
-test("volunteerExportCriteria lists the opportunity, search, default engagements and grouped filters", () => {
+test("volunteerExportCriteria lists the opportunity, search and grouped filters", () => {
   assert.deepEqual(
     volunteerExportCriteria({
       filters: [{ label: "English" }, { label: "Mon", group: "Days" }, { label: "" }],
       search: "  anna ",
       opportunity: "Homework help",
-      defaultEngagements: ["Active", "New"],
     }),
     [
       { key: "opportunity", value: "Homework help" },
       { key: "search", value: "anna" },
-      { key: "engagement", value: "Active, New" },
       { key: "filter", value: "English" },
       { key: "filter", value: "Days: Mon" },
     ],
   );
 });
 
-test("volunteerExportCriteria is empty without filters, search or default engagements", () => {
-  assert.deepEqual(volunteerExportCriteria({ filters: [], search: "  ", defaultEngagements: [] }), []);
+test("volunteerExportCriteria is empty without filters or search", () => {
+  assert.deepEqual(volunteerExportCriteria({ filters: [], search: "  " }), []);
 });

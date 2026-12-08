@@ -1,9 +1,6 @@
 import { TFunction } from "i18next";
 import { Availability, VolunteerCardsFilter } from "./types";
-import {
-  createSelectionFilterSections,
-  getSelectedSelectionFilterItems,
-} from "../../common/CardsFilter/selectionFilters";
+import { createSelectionFilterSections } from "../../common/CardsFilter/selectionFilters";
 import { SelectionMap, SetFilter } from "../../common/CardsFilter/types";
 import { QueryParamsKeys } from "need4deed-sdk";
 import { volunteerFilterConfigs } from "./config";
@@ -57,7 +54,9 @@ export const createSelectedFilterItemsAsFlatArray = (
     .flatMap(({ label: group, items }) => items.map((item) => ({ ...item, group })))
     .filter((item) => item.checked);
   const commuteItem = createCommutePrefillItem(filter, setFilter, t, QueryParamsKeys.COMMUTE_OPPORTUNITY_ID);
-  const selectedItems = getSelectedSelectionFilterItems(sections);
+  const selectedItems = sections.flatMap(({ config, items }) =>
+    items.filter((item) => item.checked).map((item) => ({ ...item, group: t(config.header) })),
+  );
   const languages = selectedItems.filter((item) => item.parentKey === QueryParamsKeys.LANGUAGE);
   if (languages.length > 1) {
     const conjunction = t(`dashboard.volunteers.languageMatch.${filter.matchAllLanguages ? "and" : "or"}`);
@@ -65,6 +64,7 @@ export const createSelectedFilterItemsAsFlatArray = (
     selectedItems.splice(selectedItems.indexOf(languages[0]), languages.length, {
       keyValue: QueryParamsKeys.LANGUAGE,
       label: names,
+      group: languages[0].group,
       checked: true,
       onChange: () => setFilter((previous) => ({ ...previous, language: getClearFilter(previous.language) })),
     });

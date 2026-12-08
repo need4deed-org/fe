@@ -318,16 +318,27 @@ export function Volunteers() {
       String(agentId),
   );
   const hasEngagementFilter = Object.values(cardsFilter[QueryParamsKeys.ENGAGEMENT] ?? {}).some(Boolean);
+  const defaultEngagementFilter =
+    hasEngagementFilter || defaultEngagements.length === 0
+      ? []
+      : [
+          {
+            label: defaultEngagements
+              .map((engagement) => t(`dashboard.volunteers.filters.engagement.${engagement}`))
+              .join(", "),
+            group: t("dashboard.volunteers.filters.engagement.header"),
+          },
+        ];
   const exportCriteria = volunteerExportCriteria({
-    filters: activeFilters.map((item) => ({
-      label: String(item.label ?? ""),
-      group: "group" in item ? String(item.group) : undefined,
-    })),
+    filters: [
+      ...defaultEngagementFilter,
+      ...activeFilters.map((item) => ({
+        label: String(item.label ?? ""),
+        group: "group" in item && item.group ? String(item.group) : undefined,
+      })),
+    ],
     search: cardsFilter.search,
     opportunity: opportunityId ? (opportunityFilter?.name ?? `#${opportunityId}`) : undefined,
-    defaultEngagements: hasEngagementFilter
-      ? []
-      : defaultEngagements.map((engagement) => t(`dashboard.volunteers.filters.engagement.${engagement}`)),
   });
   const confirmExport = () => {
     setIsExportConfirmOpen(false);
@@ -465,6 +476,7 @@ export function Volunteers() {
           {importAgentOptions.length > 1 && (
             <Select
               aria-label={t("dashboard.volunteers.importTarget")}
+              disabled={isImporting}
               value={importAgent}
               onChange={(event) => setImportTarget(Number(event.target.value))}
             >
