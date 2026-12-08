@@ -45,7 +45,7 @@ export function VolunteerTableRow({
   const { i18n } = useTranslation();
   const VOLUNTEER_COL_WIDTHS = getVolunteerColWidths(canSeeContactColumns);
 
-  const { id, name, avatarUrl, statusEngagement, statusType, languages, locations } = volunteer;
+  const { id, name, avatarUrl, statusEngagement, statusTypes, languages, locations } = volunteer;
   const ext = volunteer as ApiVolunteerGetList & {
     statusMatch?: import("need4deed-sdk").VolunteerStateMatchType;
     email?: string;
@@ -70,7 +70,7 @@ export function VolunteerTableRow({
     return title;
   });
   const districtText = truncateList(abbreviatedDistricts, 1) || "—";
-  const showBriefedCheck = isBriefedAccompanying(statusType, statusCommunication ?? undefined);
+  const showBriefedCheck = isBriefedAccompanying(statusTypes, statusCommunication);
 
   const params = opportunityId ? `?opportunity=${opportunityId}` : "";
   const profileUrl = id ? `${ROUTES.volunteerDetail(i18n.language, id)}${params}` : "";
@@ -82,7 +82,9 @@ export function VolunteerTableRow({
         <TruncatedText>{getFirstName(name)}</TruncatedText>
       </TableCell>
       <TableCell $width={VOLUNTEER_COL_WIDTHS.type} $noWrap $align="space-between" data-testid={`volunteer-type-${id}`}>
-        <TruncatedText>{statusType ? typeLabels[statusType] : "—"}</TruncatedText>
+        <TruncatedText>
+          {statusTypes?.length ? statusTypes.map((type) => typeLabels[type]).join(", ") : "—"}
+        </TruncatedText>
         {showBriefedCheck && (
           <CheckCircleIcon size={18} color="var(--color-green-700)" weight="fill" style={{ flexShrink: 0 }} />
         )}

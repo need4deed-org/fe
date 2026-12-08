@@ -13,6 +13,7 @@ export const ROUTES = {
   agreement: (lang: string) => `/${lang}/agreement`,
   racGuidelines: (lang: string) => `/${lang}/rac-guidelines`,
   appreciation: (lang: string) => `/${lang}/appreciation`,
+  donate: (lang: string) => `/${lang}/donate`,
 
   login: (lang: string) => `/${lang}/login`,
   forgotPassword: (lang: string) => `/${lang}/forgot-password`,
