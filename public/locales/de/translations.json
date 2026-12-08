@@ -660,7 +660,24 @@
       },
       "importVolunteers": "Ehrenamtliche importieren",
       "importTarget": "Einrichtung für den Import",
-      "closeImport": "Schließen"
+      "closeImport": "Schließen",
+      "exportConfirm": {
+        "title": "Ehrenamtliche exportieren",
+        "scope": {
+          "agent": "Exportiert die Ehrenamtlichen von {{title}}.",
+          "traeger": "Exportiert die Ehrenamtlichen aller Einrichtungen Deines Trägers.",
+          "perAgent": "Exportiert die Ehrenamtlichen Deiner {{count}} Einrichtungen, eine Datei pro Einrichtung."
+        },
+        "criteria": "Nur Ehrenamtliche, die hierzu passen:",
+        "noCriteria": "Es sind keine Filter und keine Suche gesetzt, daher werden alle exportiert.",
+        "criterion": {
+          "opportunity": "Einsatz: {{value}}",
+          "search": "Suche: „{{value}}“",
+          "filter": "{{value}}"
+        },
+        "confirm": "Exportieren",
+        "cancel": "Abbrechen"
+      }
     },
     "home": {
       "ngoVolunteers": "NGO-Freiwillige",

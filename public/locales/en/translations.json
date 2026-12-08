@@ -652,7 +652,24 @@
       },
       "importVolunteers": "Import volunteers",
       "importTarget": "Organisation to import into",
-      "closeImport": "Close"
+      "closeImport": "Close",
+      "exportConfirm": {
+        "title": "Export volunteers",
+        "scope": {
+          "agent": "Exports the volunteers of {{title}}.",
+          "traeger": "Exports the volunteers of all organisations in your Träger.",
+          "perAgent": "Exports the volunteers of your {{count}} organisations, one file per organisation."
+        },
+        "criteria": "Only volunteers matching:",
+        "noCriteria": "No filters or search are set, so all of them are exported.",
+        "criterion": {
+          "opportunity": "Opportunity: {{value}}",
+          "search": "Search: “{{value}}”",
+          "filter": "{{value}}"
+        },
+        "confirm": "Export",
+        "cancel": "Cancel"
+      }
     },
     "home": {
       "ngoVolunteers": "NGO Volunteers",

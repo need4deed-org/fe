@@ -71,6 +71,8 @@ import { VolunteerImport } from "../Home/NgoVolunteers/VolunteerImport";
 import { Select } from "@/components/core/common/select";
 import { ExportSlot, ToolbarRow } from "../common/styles";
 import { buildVolunteerListFilter } from "./buildVolunteerListFilter";
+import { ConfirmationDialog } from "@/components/core/common/ConfirmationDialog/ConfirmationDialog";
+import { volunteerExportCriteria, volunteerExportScope } from "@/utils/volunteer-export-scope";
 
 const SCOPE_PARAM = "scope";
 const NO_OWNER_AGENT = "none";
@@ -92,6 +94,7 @@ export function Volunteers() {
   const [isImportOpen, setIsImportOpen] = useState(false);
   const [importTarget, setImportTarget] = useState<number>();
   const closeImport = useCallback(() => setIsImportOpen(false), []);
+  const [isExportConfirmOpen, setIsExportConfirmOpen] = useState(false);
   const [sortOrder, setSortOrder] = useState(SortOrder.NewToOld);
   const { data: apiFilterOptions } = useGetQuery<ApiOptionLists>({ queryKey: ["options"], apiPath: apiPathOption });
   const searchParams = useSearchParams();
@@ -296,6 +299,21 @@ export function Volunteers() {
   }, [isAgent, isMyVolunteers, pathname, router, searchParams]);
 
   const activeFilters = createSelectedFilterItemsAsFlatArray(cardsFilter, handleFilterUpdate, t);
+  const exportScope = volunteerExportScope(
+    projectId,
+    (user?.agentMemberships ?? []).map(({ agentId }) => agentId),
+    traegerId,
+    (agentId) => importAgentOptions.find(({ id }) => id === agentId)?.title ?? String(agentId),
+  );
+  const exportCriteria = volunteerExportCriteria({
+    filterLabels: activeFilters.map(({ label }) => String(label ?? "")),
+    search: cardsFilter.search,
+    opportunityTitle: opportunityFilter?.name,
+  });
+  const confirmExport = () => {
+    setIsExportConfirmOpen(false);
+    handleExport();
+  };
 
   if (isUserLoading) {
     return (
@@ -371,7 +389,10 @@ export function Volunteers() {
                     {t("dashboard.volunteers.importVolunteers")}
                   </TextButton>
                 )}
-                <CsvExportButton onClick={handleExport} disabled={isExporting || exportAgents.length === 0} />
+                <CsvExportButton
+                  onClick={() => setIsExportConfirmOpen(true)}
+                  disabled={isExporting || exportAgents.length === 0}
+                />
               </ToolbarActions>
             </ExportSlot>
           </ToolbarRow>
@@ -391,6 +412,29 @@ export function Volunteers() {
           />
         </ContentRow>
       </VolunteersContainer>
+      {isExportConfirmOpen && (
+        <ConfirmationDialog
+          title={t("dashboard.volunteers.exportConfirm.title")}
+          message={t(`dashboard.volunteers.exportConfirm.scope.${exportScope.kind}`, exportScope)}
+          confirmText={t("dashboard.volunteers.exportConfirm.confirm")}
+          cancelText={t("dashboard.volunteers.exportConfirm.cancel")}
+          onCancel={() => setIsExportConfirmOpen(false)}
+          onConfirm={confirmExport}
+        >
+          {exportCriteria.length === 0 ? (
+            <ExportCriteriaNote>{t("dashboard.volunteers.exportConfirm.noCriteria")}</ExportCriteriaNote>
+          ) : (
+            <div>
+              <ExportCriteriaNote>{t("dashboard.volunteers.exportConfirm.criteria")}</ExportCriteriaNote>
+              <ExportCriteriaList>
+                {exportCriteria.map(({ key, value }) => (
+                  <li key={`${key}-${value}`}>{t(`dashboard.volunteers.exportConfirm.criterion.${key}`, { value })}</li>
+                ))}
+              </ExportCriteriaList>
+            </div>
+          )}
+        </ConfirmationDialog>
+      )}
       {isImportOpen && importAgent && (
         <Modal isOpen onClose={closeImport} closeOnOutsideClick={false}>
           <ModalHeader>
@@ -468,4 +512,13 @@ const CloseButton = styled.button`
   padding: var(--spacing-8);
   color: inherit;
   cursor: pointer;
+`;
+
+const ExportCriteriaNote = styled.p`
+  margin: 0;
+`;
+
+const ExportCriteriaList = styled.ul`
+  margin: var(--spacing-8) 0 0;
+  padding-left: var(--spacing-24);
 `;
