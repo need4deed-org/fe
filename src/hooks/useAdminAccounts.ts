@@ -2,7 +2,17 @@ import { apiPathPerson, apiPathUser, MAX_PAGE_LIMIT, USER_QUERY_KEY } from "@/co
 import { useGetQuery } from "@/hooks/useGetQuery";
 import { useMutationQuery } from "@/hooks/useMutationQuery";
 import axios from "axios";
-import { ApiPersonGet, ApiPersonPatch, ApiUserGet, SortOrder, UserRole } from "need4deed-sdk";
+import {
+  AdminAssignableRole,
+  ApiAdminUserActionResponse,
+  ApiAdminUserRolePatch,
+  ApiPersonGet,
+  ApiPersonPatch,
+  ApiUserGet,
+  SortOrder,
+  UserRole,
+} from "need4deed-sdk";
+import { AdminAccountAction } from "@/utils/admin-account";
 
 const accountsQueryKey = ["admin-accounts"];
 
@@ -53,4 +63,39 @@ export const useRenameAccount = () => {
   });
 
   return { renameAccount, isRenaming };
+};
+
+type AdminAccountActionReply = { message: string; data?: ApiAdminUserActionResponse };
+
+export type AdminAccountActionInput =
+  | { userId: number; action: "role"; role: AdminAssignableRole }
+  | { userId: number; action: Exclude<AdminAccountAction, "role"> };
+
+const runAdminAccountAction = (input: AdminAccountActionInput) => {
+  const path = `${apiPathUser}/${input.userId}`;
+  switch (input.action) {
+    case "role":
+      return axios.patch<AdminAccountActionReply>(`${path}/role`, {
+        role: input.role,
+      } satisfies ApiAdminUserRolePatch);
+    case "passwordReset":
+      return axios.post<AdminAccountActionReply>(`${path}/password-reset`);
+    case "deactivate":
+      return axios.post<AdminAccountActionReply>(`${path}/deactivate`);
+    case "reactivate":
+      return axios.post<AdminAccountActionReply>(`${path}/reactivate`);
+    case "delete":
+      return axios.delete<AdminAccountActionReply>(path);
+  }
+};
+
+export const useAdminAccountAction = () => {
+  const { mutate: runAction, isPending } = useMutationQuery<AdminAccountActionInput, AdminAccountActionReply>({
+    mutationFn: (input) => runAdminAccountAction(input).then((res) => res.data),
+    noToast: true,
+    onErrorCallback: () => true,
+    queryKeyToInvalidate: [accountsQueryKey, ["users"], USER_QUERY_KEY],
+  });
+
+  return { runAction, isPending };
 };

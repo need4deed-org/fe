@@ -2391,7 +2391,7 @@
         }
       },
       "accounts": {
-        "helper": "Konten von Koordinator*innen, NGOs und Admins. Hier lässt sich der Name einer Person ändern.",
+        "helper": "Konten von Koordinator*innen, NGOs und Admins. Hier lassen sich Namen ändern, Rollen wechseln, Passwort-Resets senden und Konten deaktivieren oder löschen.",
         "role": "Rolle",
         "search": "Nach Name suchen",
         "loadError": "Konten konnten nicht geladen werden.",
@@ -2409,7 +2409,50 @@
         "save": "Speichern",
         "renamed": "Name aktualisiert",
         "personLoadError": "Diese Person konnte nicht geladen werden, der Name lässt sich gerade nicht bearbeiten.",
-        "truncated": "Es werden nur die neuesten Konten angezeigt. Suche, um weitere zu finden."
+        "truncated": "Es werden nur die neuesten Konten angezeigt. Suche, um weitere zu finden.",
+        "unverified": "Nicht bestätigt",
+        "manage": {
+          "open": "Konto verwalten",
+          "openAria": "Konto von {{email}} verwalten",
+          "title": "Konto verwalten",
+          "role": "Rolle",
+          "ngoRole": "NGO-Konto: Die Rolle lässt sich hier nicht ändern.",
+          "saveRole": "Rolle speichern",
+          "roleSaved": "Rolle gespeichert. Die Person muss sich neu anmelden.",
+          "password": "Passwort",
+          "passwordHelper": "Admins sehen und setzen keine Passwörter. Die Person bekommt eine E-Mail mit einem Link, um ein neues festzulegen.",
+          "sendReset": "Passwort-Reset senden",
+          "resetSent": "E-Mail zum Zurücksetzen des Passworts gesendet.",
+          "access": "Zugang",
+          "deactivateHelper": "Ein deaktiviertes Konto kann sich nicht anmelden. Die Daten bleiben erhalten und das Konto lässt sich wieder aktivieren.",
+          "reactivateHelper": "Dieses Konto ist deaktiviert und kann sich nicht anmelden.",
+          "deactivate": "Deaktivieren",
+          "reactivate": "Wieder aktivieren",
+          "deactivated": "Konto deaktiviert.",
+          "reactivated": "Konto wieder aktiviert.",
+          "close": "Schließen"
+        },
+        "errors": {
+          "self": "Das geht nicht mit Deinem eigenen Konto.",
+          "lastAdmin": "Das letzte aktive Admin-Konto muss ein aktives Admin-Konto bleiben.",
+          "notManageable": "Admins verwalten nur Konten von Koordinator*innen, NGOs und Admins.",
+          "volunteerProfile": "Diese Person hat auch ein Ehrenamtsprofil. Lösche zuerst das Ehrenamtsprofil, dann dieses Konto.",
+          "roleNotAssignable": "NGO-Konten können nicht zu einer Mitarbeiterrolle wechseln.",
+          "erased": "Dieses Konto wurde gelöscht.",
+          "notDeactivated": "Dieses Konto ist nicht deaktiviert.",
+          "notVerified": "Dieses Konto ist noch nicht bestätigt.",
+          "deactivated": "Aktiviere das Konto zuerst wieder.",
+          "samePerson": "Dieses Konto gehört derselben Person wie Dein eigenes Konto."
+        },
+        "delete": {
+          "open": "Konto löschen",
+          "openAria": "Konto von {{email}} löschen",
+          "title": "Konto löschen",
+          "message": "Das Konto von {{name}} ({{email}}) löschen? Die persönlichen Daten werden gelöscht und die Person kann sich nicht mehr anmelden. Das lässt sich nicht rückgängig machen.",
+          "confirm": "Löschen",
+          "deleted": "Konto {{email}} gelöscht.",
+          "messageNoName": "Das Konto {{email}} löschen? Die persönlichen Daten werden gelöscht und es kann sich nicht mehr anmelden. Das lässt sich nicht rückgängig machen."
+        }
       },
       "groups": {
         "helper": "Gruppen für Organisationen mit eigenen Ehrenamtlichen erstellen und verwalten – für einen Träger oder eine einzelne Einrichtung.",

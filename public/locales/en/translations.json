@@ -2377,7 +2377,7 @@
         }
       },
       "accounts": {
-        "helper": "Coordinator, NGO and admin accounts. Edit a name here to rename the person.",
+        "helper": "Coordinator, NGO and admin accounts. Edit a name, change the role, send a password reset, deactivate or delete an account.",
         "role": "Role",
         "search": "Search by name",
         "loadError": "Accounts could not be loaded.",
@@ -2395,7 +2395,50 @@
         "save": "Save",
         "renamed": "Name updated",
         "personLoadError": "This person could not be loaded, so the name can't be edited right now.",
-        "truncated": "Only the newest accounts are shown. Search to find others."
+        "truncated": "Only the newest accounts are shown. Search to find others.",
+        "unverified": "Not verified",
+        "manage": {
+          "open": "Manage account",
+          "openAria": "Manage account of {{email}}",
+          "title": "Manage account",
+          "role": "Role",
+          "ngoRole": "NGO account: the role can't be changed here.",
+          "saveRole": "Save role",
+          "roleSaved": "Role saved. The person has to log in again.",
+          "password": "Password",
+          "passwordHelper": "Admins never see or set passwords. The person gets an email with a link to set a new one.",
+          "sendReset": "Send password reset",
+          "resetSent": "Password reset email sent.",
+          "access": "Access",
+          "deactivateHelper": "A deactivated account can't log in. Its data stays and it can be reactivated.",
+          "reactivateHelper": "This account is deactivated and can't log in.",
+          "deactivate": "Deactivate",
+          "reactivate": "Reactivate",
+          "deactivated": "Account deactivated.",
+          "reactivated": "Account reactivated.",
+          "close": "Close"
+        },
+        "errors": {
+          "self": "You can't do this to your own account.",
+          "lastAdmin": "The last active admin must stay an active admin.",
+          "notManageable": "Admins manage coordinator, NGO and admin accounts only.",
+          "volunteerProfile": "This person also has a volunteer profile. Delete the volunteer profile first, then this account.",
+          "roleNotAssignable": "NGO accounts can't switch to a staff role.",
+          "erased": "This account was deleted.",
+          "notDeactivated": "This account isn't deactivated.",
+          "notVerified": "This account hasn't been verified yet.",
+          "deactivated": "Reactivate the account first.",
+          "samePerson": "This account belongs to the same person as your own account."
+        },
+        "delete": {
+          "open": "Delete account",
+          "openAria": "Delete account of {{email}}",
+          "title": "Delete account",
+          "message": "Delete the account of {{name}} ({{email}})? Their personal data is erased and they can't log in any more. This can't be undone.",
+          "confirm": "Delete",
+          "deleted": "Account {{email}} deleted.",
+          "messageNoName": "Delete the account {{email}}? Its personal data is erased and it can't log in any more. This can't be undone."
+        }
       },
       "groups": {
         "helper": "Create and manage groups for NGOs that bring their own volunteers, scoped to a provider (Träger) or a single facility.",

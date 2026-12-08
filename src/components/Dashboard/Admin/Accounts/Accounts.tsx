@@ -17,12 +17,16 @@ import { DashboardListLoading } from "@/components/Dashboard/common/DashboardLis
 import { Paragraph } from "@/components/styled/text";
 import { useAdminAccounts } from "@/hooks/useAdminAccounts";
 import { useAuth } from "@/hooks/useAuth";
-import { PencilSimpleIcon } from "@phosphor-icons/react";
-import { UserRole } from "need4deed-sdk";
-import { useState } from "react";
+import { GearSixIcon, PencilSimpleIcon, TrashIcon } from "@phosphor-icons/react";
+import { ApiUserGet, UserRole } from "need4deed-sdk";
+import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import { EditNameDialog } from "./EditNameDialog";
+import { ManageAccountDialog } from "./ManageAccountDialog";
+import { DeleteAccountDialog } from "./DeleteAccountDialog";
+import { useCurrentUserQuery } from "@/hooks/useCurrentUser";
+import { accountStatus } from "@/utils/admin-account";
 
 const ROLE_OPTIONS = [
   { role: UserRole.COORDINATOR, labelKey: "dashboard.discussions.roles.coordinator" },
@@ -36,6 +40,11 @@ export function Accounts() {
   const [role, setRole] = useState(UserRole.COORDINATOR);
   const [search, setSearch] = useState("");
   const [accountToEdit, setAccountToEdit] = useState<{ personId: number; email: string } | null>(null);
+  const [accountToManage, setAccountToManage] = useState<ApiUserGet | null>(null);
+  const { data: currentUser } = useCurrentUserQuery(true);
+  const closeManage = useCallback(() => setAccountToManage(null), []);
+  const [accountToDelete, setAccountToDelete] = useState<ApiUserGet | null>(null);
+  const closeDelete = useCallback(() => setAccountToDelete(null), []);
   const { accounts, isLoading, isError, isStale, isTruncated } = useAdminAccounts(role, search.trim());
 
   return (
@@ -70,17 +79,24 @@ export function Accounts() {
               <TableHeaderCell>{t("dashboard.admin.accounts.name")}</TableHeaderCell>
               <TableHeaderCell>{t("dashboard.admin.accounts.email")}</TableHeaderCell>
               <TableHeaderCell>{t("dashboard.admin.accounts.status")}</TableHeaderCell>
-              <TableHeaderCell $width="64px" />
+              <TableHeaderCell $width="160px" />
             </TableHeader>
             <TableBody>
               {accounts.map((account, index) => (
                 <TableRow key={account.id} $isLast={index === accounts.length - 1}>
                   <TableCell>{account.fullName}</TableCell>
                   <TableCell>{account.email}</TableCell>
-                  <TableCell>
-                    {t(account.isActive ? "dashboard.admin.accounts.active" : "dashboard.admin.accounts.inactive")}
-                  </TableCell>
-                  <ActionCell $width="64px">
+                  <TableCell>{t(`dashboard.admin.accounts.${accountStatus(account)}`)}</TableCell>
+                  <ActionCell $width="160px">
+                    {isAdmin && !isStale && currentUser && account.id !== currentUser.id && (
+                      <ActionButtonWithTooltip
+                        tooltipText={t("dashboard.admin.accounts.manage.open")}
+                        ariaLabel={t("dashboard.admin.accounts.manage.openAria", { email: account.email })}
+                        onClick={() => setAccountToManage(account)}
+                      >
+                        <GearSixIcon size={20} />
+                      </ActionButtonWithTooltip>
+                    )}
                     {isAdmin && !isStale && account.personId != null && (
                       <ActionButtonWithTooltip
                         tooltipText={t("dashboard.admin.accounts.edit")}
@@ -88,6 +104,15 @@ export function Accounts() {
                         onClick={() => setAccountToEdit({ personId: account.personId!, email: account.email })}
                       >
                         <PencilSimpleIcon size={20} />
+                      </ActionButtonWithTooltip>
+                    )}
+                    {isAdmin && !isStale && currentUser && account.id !== currentUser.id && (
+                      <ActionButtonWithTooltip
+                        tooltipText={t("dashboard.admin.accounts.delete.open")}
+                        ariaLabel={t("dashboard.admin.accounts.delete.openAria", { email: account.email })}
+                        onClick={() => setAccountToDelete(account)}
+                      >
+                        <TrashIcon size={20} />
                       </ActionButtonWithTooltip>
                     )}
                   </ActionCell>
@@ -99,6 +124,10 @@ export function Accounts() {
       )}
 
       {isTruncated && <Paragraph color="var(--color-grey-500)">{t("dashboard.admin.accounts.truncated")}</Paragraph>}
+
+      {accountToManage && <ManageAccountDialog account={accountToManage} onClose={closeManage} />}
+
+      {accountToDelete && <DeleteAccountDialog account={accountToDelete} onClose={closeDelete} />}
 
       {accountToEdit && (
         <EditNameDialog
