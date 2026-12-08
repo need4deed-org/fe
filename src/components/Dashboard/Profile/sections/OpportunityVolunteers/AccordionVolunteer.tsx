@@ -71,14 +71,14 @@ export const AccordionVolunteer = ({
   const { t, i18n } = useTranslation();
   const router = useRouter();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const { volunteerId, name, avatarUrl, engagement, volunteeringType, communication } = volunteer;
+  const { volunteerId, name, avatarUrl, engagement, volunteeringTypes, communication } = volunteer;
 
   const viewer = useCurrentUser();
   const isStaffViewer = viewer?.role === UserRole.COORDINATOR || viewer?.role === UserRole.ADMIN;
   const isHidden = isStaffViewer && isMaskedName(name);
   const displayName = isHidden ? t("dashboard.opportunities.otherNgoVolunteer") : name;
   const canAddEntry = !isHidden && hasEditingRights && currentStatus === OpportunityVolunteerStatusType.ACTIVE;
-  const showBriefedCheck = isBriefedAccompanying(volunteeringType, communication);
+  const showBriefedCheck = isBriefedAccompanying(volunteeringTypes, communication);
 
   const handleGoToProfile = () => {
     router.push(ROUTES.volunteerDetail(i18n.language, volunteerId));
@@ -93,10 +93,9 @@ export const AccordionVolunteer = ({
         {displayName}
       </Heading4>
       <StatusBadge status={engagement} label={engagement && createEngagementLabelMap(t)[engagement]} />
-      <StatusBadge
-        status={volunteeringType}
-        label={volunteeringType && createVolunteerTypeLabelMap(t)[volunteeringType]}
-      />
+      {volunteeringTypes?.map((type) => (
+        <StatusBadge key={type} status={type} label={createVolunteerTypeLabelMap(t)[type]} />
+      ))}
       {showBriefedCheck && <CheckCircleIcon size={20} color="var(--color-green-700)" weight="fill" />}
     </>
   );

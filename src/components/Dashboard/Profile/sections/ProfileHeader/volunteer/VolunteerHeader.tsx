@@ -27,6 +27,7 @@ import {
   EditButton,
   HeaderCard,
   isBriefedAccompanying,
+  ProfileStatusBadge,
   ReturnDateText,
   StatusRowField,
 } from "../common";
@@ -88,7 +89,7 @@ export const VolunteerHeader = ({ volunteer }: Props) => {
   const engagementLabelMap = createEngagementLabelMap(t);
   const matchLabelMap = createMatchLabelMap(t);
   const volunteerTypeLabelMap = createVolunteerTypeLabelMap(t);
-  const showBriefedCheck = isBriefedAccompanying(volunteer.statusType, volunteer.statusCommunication);
+  const showBriefedCheck = isBriefedAccompanying(volunteer.statusTypes, volunteer.statusCommunication);
 
   const fullName = hasEditingRights
     ? [volunteer.person.firstName, volunteer.person.lastName].filter(Boolean).join(" ")
@@ -144,10 +145,15 @@ export const VolunteerHeader = ({ volunteer }: Props) => {
 
       <StatusRowField
         title={t("dashboard.volunteerProfile.volunteerHeader.volunteerType_title")}
-        status={volunteer.statusType}
-        label={volunteer.statusType ? volunteerTypeLabelMap[volunteer.statusType] : undefined}
         extra={
-          showBriefedCheck ? <CheckCircleIcon size={20} color="var(--color-green-700)" weight="fill" /> : undefined
+          volunteer.statusTypes?.length ? (
+            <>
+              {volunteer.statusTypes.map((type) => (
+                <ProfileStatusBadge key={type} status={type} label={volunteerTypeLabelMap[type]} />
+              ))}
+              {showBriefedCheck && <CheckCircleIcon size={20} color="var(--color-green-700)" weight="fill" />}
+            </>
+          ) : undefined
         }
         action={
           isAuthorized && (
