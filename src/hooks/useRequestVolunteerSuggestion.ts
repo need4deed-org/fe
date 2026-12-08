@@ -1,17 +1,8 @@
-import {
-  apiPathComment,
-  apiPathUser,
-  cacheTTL,
-  MAX_PAGE_LIMIT,
-  REQUEST_SUGGEST_COMMENT_MARKER,
-  REQUEST_SUGGEST_CONTACT_EMAIL,
-} from "@/config/constants";
+import { apiPathComment, apiPathUserContact, cacheTTL, REQUEST_SUGGEST_COMMENT_MARKER } from "@/config/constants";
 import { useGetQuery, useMutationQuery } from "@/hooks";
-import { ApiUserGet, SortOrder, UserRole } from "need4deed-sdk";
+import { ApiUserPublic } from "need4deed-sdk";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
-
-type ApiUserGetWithPersonId = ApiUserGet & { personId?: number };
 
 type CreateCommentData = {
   text: string;
@@ -20,23 +11,16 @@ type CreateCommentData = {
   taggedPersonIds: number[];
 };
 
-const useStaffUsers = (role: UserRole, enabled: boolean) =>
-  useGetQuery<ApiUserGetWithPersonId[]>({
-    queryKey: ["users", role],
-    apiPath: apiPathUser,
-    params: { sortOrder: SortOrder.NewToOld, role, limit: MAX_PAGE_LIMIT },
-    staleTime: cacheTTL,
-    enabled,
-  });
-
 export const useRequestVolunteerSuggestion = (volunteerId: number, enabled: boolean) => {
   const { t } = useTranslation();
-  const { data: coordinators, isLoading: isCoordinatorsLoading } = useStaffUsers(UserRole.COORDINATOR, enabled);
-  const { data: admins, isLoading: isAdminsLoading } = useStaffUsers(UserRole.ADMIN, enabled);
-
-  const contact = [...(coordinators ?? []), ...(admins ?? [])].find(
-    (user) => user.email?.toLowerCase() === REQUEST_SUGGEST_CONTACT_EMAIL,
-  );
+  const { data: contact, isLoading: isContactLoading } = useGetQuery<ApiUserPublic>({
+    queryKey: ["users", "contact"],
+    apiPath: apiPathUserContact,
+    staleTime: cacheTTL,
+    enabled,
+    toastOnError: false,
+    localeIndependent: true,
+  });
   const contactPersonId = contact?.personId;
 
   const { mutate, isPending } = useMutationQuery<CreateCommentData, unknown>({
@@ -65,6 +49,6 @@ export const useRequestVolunteerSuggestion = (volunteerId: number, enabled: bool
   return {
     requestSuggestion,
     isPending,
-    isContactLoading: isCoordinatorsLoading || isAdminsLoading,
+    isContactLoading,
   };
 };

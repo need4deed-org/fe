@@ -29,6 +29,7 @@ export const apiPathAgentMembership = `/${apiPrefix}/agent/membership`;
 export const apiPathOption = `/${apiPrefix}/option`;
 export const apiPathOpportunityVolunteer = `/${apiPrefix}/opportunity-volunteer`;
 export const apiPathUser = `/${apiPrefix}/user`;
+export const apiPathUserContact = `${apiPathUser}/contact`;
 export const apiPathMe = `/${apiPrefix}/user/me`;
 export const apiPathPerson = `/${apiPrefix}/person/`;
 export const apiPathOrganization = `/${apiPrefix}/organization/`;
@@ -114,7 +115,6 @@ export const MAP_LIMIT = 50;
 
 export const MAX_PAGE_LIMIT = 120;
 
-export const REQUEST_SUGGEST_CONTACT_EMAIL = "contact@need4deed.org";
 export const REQUEST_SUGGEST_COMMENT_MARKER = "📩";
 
 export const DEFAULT_MAX_COMMUTE_MINUTES = 30;
