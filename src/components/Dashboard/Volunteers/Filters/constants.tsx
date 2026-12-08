@@ -16,7 +16,6 @@ export const defaultVolunteerCardsFilter: VolunteerCardsFilter = {
     [VolunteerStateTypeType.ACCOMPANYING]: false,
     [VolunteerStateTypeType.REGULAR]: false,
     [VolunteerStateTypeType.EVENTS]: false,
-    [VolunteerStateTypeType.REGULAR_ACCOMPANYING]: false,
   },
   [QueryParamsKeys.DISTRICT]: {},
   [QueryParamsKeys.LANGUAGE]: {},

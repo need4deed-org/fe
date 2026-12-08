@@ -1,15 +1,11 @@
 import { TFunction } from "i18next";
-import { VolunteerStateCommunicationType, VolunteerStateTypeType } from "need4deed-sdk";
-
-const ACCOMPANYING_TYPES = [VolunteerStateTypeType.ACCOMPANYING, VolunteerStateTypeType.REGULAR_ACCOMPANYING];
+import { OpportunityType, VolunteerStateCommunicationType, VolunteerStateTypeType, VolunteerType } from "need4deed-sdk";
 
 export const isBriefedAccompanying = (
-  statusType: VolunteerStateTypeType | undefined,
-  statusCommunication: VolunteerStateCommunicationType | undefined,
+  types: readonly VolunteerType[] | null | undefined,
+  statusCommunication: VolunteerStateCommunicationType | null | undefined,
 ): boolean =>
-  !!statusType &&
-  ACCOMPANYING_TYPES.includes(statusType) &&
-  statusCommunication === VolunteerStateCommunicationType.BRIEFED;
+  !!types?.includes(OpportunityType.ACCOMPANYING) && statusCommunication === VolunteerStateCommunicationType.BRIEFED;
 
 export const createVolunteerTypeLabelMap = (t: TFunction): Record<VolunteerStateTypeType, string> => ({
   [VolunteerStateTypeType.ACCOMPANYING]: t(

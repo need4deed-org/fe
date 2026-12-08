@@ -54,7 +54,9 @@ export const AccordionVolunteer = ({
         {isHidden ? t("dashboard.opportunities.otherNgoVolunteer") : volunteer?.name}
       </Heading4>
       <ProfileStatusBadge status={volunteer?.engagement} label={engagementStatusLabels[volunteer?.engagement]} />
-      <ProfileStatusBadge status={volunteer?.volunteeringType} label={statusLabels[volunteer?.volunteeringType]} />
+      {volunteer?.volunteeringTypes?.map((type) => (
+        <ProfileStatusBadge key={type} status={type} label={statusLabels[type]} />
+      ))}
     </>
   );
 

@@ -1,27 +1,46 @@
 import { useUpdateVolunteerProfile } from "@/hooks/useUpdateVolunteerProfile";
-import { ApiVolunteerGet, VolunteerStateTypeType } from "need4deed-sdk";
-import { useStatusDialog, UseStatusDialogReturn } from "../common/useStatusDialog";
+import { ApiVolunteerGet, OpportunityType, VolunteerType } from "need4deed-sdk";
+import { useState } from "react";
 
-export type UseVolunteerTypeDialogReturn = UseStatusDialogReturn<VolunteerStateTypeType | "">;
+export type UseVolunteerTypeDialogReturn = {
+  isOpen: boolean;
+  isSelected: (type: VolunteerType) => boolean;
+  toggle: (type: VolunteerType) => void;
+  isSaveDisabled: boolean;
+  openDialog: () => void;
+  closeDialog: () => void;
+  saveDialog: () => void;
+};
+
+const sameTypes = (a: readonly VolunteerType[], b: readonly VolunteerType[]) =>
+  a.length === b.length && a.every((type) => b.includes(type));
 
 export const useVolunteerTypeDialog = (volunteer: ApiVolunteerGet): UseVolunteerTypeDialogReturn => {
   const { mutate: updateProfile } = useUpdateVolunteerProfile(volunteer.id);
+  const original = volunteer.statusTypes ?? [];
+  const [isOpen, setIsOpen] = useState(false);
+  const [selected, setSelected] = useState<VolunteerType[]>(original);
 
-  const onSave = (statusType: VolunteerStateTypeType | "", { onSuccess }: { onSuccess: () => void }) => {
-    if (!statusType) return;
-    updateProfile({ statusType }, { onSuccess });
-  };
-
-  const dialog = useStatusDialog<VolunteerStateTypeType | "">({
-    initial: volunteer.statusType ?? "",
-    onSave,
-    isSaveDisabled: (selected, original) => !selected || selected === original,
-  });
+  const toggle = (type: VolunteerType) =>
+    setSelected((current) => (current.includes(type) ? current.filter((t) => t !== type) : [...current, type]));
 
   const openDialog = () => {
-    dialog.setSelected(volunteer.statusType ?? "");
-    dialog.openDialog();
+    setSelected(original);
+    setIsOpen(true);
   };
 
-  return { ...dialog, openDialog };
+  const saveDialog = () => {
+    const statusTypes = Object.values(OpportunityType).filter((type) => selected.includes(type));
+    updateProfile({ statusTypes }, { onSuccess: () => setIsOpen(false) });
+  };
+
+  return {
+    isOpen,
+    isSelected: (type) => selected.includes(type),
+    toggle,
+    isSaveDisabled: sameTypes(selected, original),
+    openDialog,
+    closeDialog: () => setIsOpen(false),
+    saveDialog,
+  };
 };

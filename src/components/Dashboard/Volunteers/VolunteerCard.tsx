@@ -2,10 +2,10 @@ import { ROUTES } from "@/constants/routes";
 import { CheckCircleIcon, CheckIcon, FlagIcon, HourglassIcon, SealCheckIcon, SparkleIcon } from "@phosphor-icons/react";
 import {
   ApiVolunteerGetList,
+  OpportunityType,
   VolunteerStateCommunicationType,
   VolunteerStateEngagementType,
   VolunteerStateMatchType,
-  VolunteerStateTypeType,
 } from "need4deed-sdk";
 import { useRouter } from "next/navigation";
 import { JSX } from "react";
@@ -34,7 +34,7 @@ export function VolunteerCard({ volunteer, opportunityId, selectedDistrictIds = 
   const { t, i18n } = useTranslation();
   const router = useRouter();
 
-  const { id, name, languages, activities, skills, locations, availability, avatarUrl, statusEngagement, statusType } =
+  const { id, name, languages, activities, skills, locations, availability, avatarUrl, statusEngagement, statusTypes } =
     getNormalizedVolunteer({
       ...volunteer,
       locations: putSelectedFirst(volunteer.locations, (loc) => selectedDistrictIds.includes(loc.id)),
@@ -45,7 +45,7 @@ export function VolunteerCard({ volunteer, opportunityId, selectedDistrictIds = 
     statusMatch?: VolunteerStateMatchType;
   };
 
-  const showBriefedCheck = isBriefedAccompanying(statusType as VolunteerStateTypeType, statusCommunication);
+  const showBriefedCheck = isBriefedAccompanying(statusTypes, statusCommunication);
 
   const MAX_CARD_ITEMS = 2;
 
@@ -84,21 +84,21 @@ export function VolunteerCard({ volunteer, opportunityId, selectedDistrictIds = 
             </StatusDiv>
           )}
 
-          {statusType && (
-            <>
-              <TagDiv>
-                <Paragraph
-                  fontWeight="var(--dashboard-volunteers-card-tag-fontWeight)"
-                  fontSize="var(--dashboard-volunteers-card-status-fontSize)"
-                  lineheight="var(--dashboard-volunteers-card-tag-lineHeight)"
-                >
-                  {statusType.toUpperCase()}
-                </Paragraph>
-                <SparkleIcon size={18} color="var(--color-midnight)" />
-                {showBriefedCheck && <CheckCircleIcon size={18} color="var(--color-green-700)" weight="fill" />}
-              </TagDiv>
-            </>
-          )}
+          {statusTypes?.map((type) => (
+            <TagDiv key={type} data-testid={`volunteer-card-type-${type}`}>
+              <Paragraph
+                fontWeight="var(--dashboard-volunteers-card-tag-fontWeight)"
+                fontSize="var(--dashboard-volunteers-card-status-fontSize)"
+                lineheight="var(--dashboard-volunteers-card-tag-lineHeight)"
+              >
+                {type.toUpperCase()}
+              </Paragraph>
+              <SparkleIcon size={18} color="var(--color-midnight)" />
+              {showBriefedCheck && type === OpportunityType.ACCOMPANYING && (
+                <CheckCircleIcon size={18} color="var(--color-green-700)" weight="fill" />
+              )}
+            </TagDiv>
+          ))}
 
           {statusMatch && (
             <StatusDiv>
