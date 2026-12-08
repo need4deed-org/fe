@@ -2427,7 +2427,8 @@
           "erased": "This account was deleted.",
           "notDeactivated": "This account isn't deactivated.",
           "notVerified": "This account hasn't been verified yet.",
-          "deactivated": "Reactivate the account first."
+          "deactivated": "Reactivate the account first.",
+          "samePerson": "This account belongs to the same person as your own account."
         },
         "delete": {
           "open": "Delete account",
@@ -2435,7 +2436,8 @@
           "title": "Delete account",
           "message": "Delete the account of {{name}} ({{email}})? Their personal data is erased and they can't log in any more. This can't be undone.",
           "confirm": "Delete",
-          "deleted": "Account {{email}} deleted."
+          "deleted": "Account {{email}} deleted.",
+          "messageNoName": "Delete the account {{email}}? Its personal data is erased and it can't log in any more. This can't be undone."
         }
       },
       "groups": {

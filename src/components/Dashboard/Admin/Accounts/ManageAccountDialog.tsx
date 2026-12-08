@@ -39,20 +39,17 @@ export function ManageAccountDialog({ account: initialAccount, onClose }: Props)
     if (!isPending) onClose();
   }, [isPending, onClose]);
 
-  const run = (input: Omit<AdminAccountActionInput, "userId">, successKey: string) => {
+  const run = (input: AdminAccountActionInput, successKey: string) => {
     clearError();
     setNotice(undefined);
-    runAction(
-      { ...input, userId: account.id },
-      {
-        onSuccess: (response) => {
-          const updated = (response as { data?: ApiUserGet } | undefined)?.data;
-          if (updated) setAccount((previous) => ({ ...previous, ...updated }));
-          setNotice(t(`${prefix}.${successKey}`));
-        },
-        onError: showError,
+    runAction(input, {
+      onSuccess: (response) => {
+        const updated = response?.data;
+        if (updated) setAccount((previous) => ({ ...previous, ...updated }));
+        setNotice(t(`${prefix}.${successKey}`));
       },
-    );
+      onError: showError,
+    });
   };
 
   return (
@@ -87,7 +84,7 @@ export function ManageAccountDialog({ account: initialAccount, onClose }: Props)
                 text={t(`${prefix}.saveRole`)}
                 width="auto"
                 disabled={isPending || role === account.role}
-                onClick={() => run({ action: "role", role }, "roleSaved")}
+                onClick={() => run({ userId: account.id, action: "role", role }, "roleSaved")}
               />
             </Row>
           )}
@@ -101,7 +98,7 @@ export function ManageAccountDialog({ account: initialAccount, onClose }: Props)
               text={t(`${prefix}.sendReset`)}
               width="auto"
               disabled={isPending || status !== "active"}
-              onClick={() => run({ action: "passwordReset" }, "resetSent")}
+              onClick={() => run({ userId: account.id, action: "passwordReset" }, "resetSent")}
             />
           </Row>
         </Section>
@@ -118,14 +115,14 @@ export function ManageAccountDialog({ account: initialAccount, onClose }: Props)
                   text={t(`${prefix}.deactivate`)}
                   width="auto"
                   disabled={isPending}
-                  onClick={() => run({ action: "deactivate" }, "deactivated")}
+                  onClick={() => run({ userId: account.id, action: "deactivate" }, "deactivated")}
                 />
               ) : (
                 <Button
                   text={t(`${prefix}.reactivate`)}
                   width="auto"
                   disabled={isPending}
-                  onClick={() => run({ action: "reactivate" }, "reactivated")}
+                  onClick={() => run({ userId: account.id, action: "reactivate" }, "reactivated")}
                 />
               )}
             </Row>

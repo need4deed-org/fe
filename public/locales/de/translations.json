@@ -2441,7 +2441,8 @@
           "erased": "Dieses Konto wurde gelöscht.",
           "notDeactivated": "Dieses Konto ist nicht deaktiviert.",
           "notVerified": "Dieses Konto ist noch nicht bestätigt.",
-          "deactivated": "Aktiviere das Konto zuerst wieder."
+          "deactivated": "Aktiviere das Konto zuerst wieder.",
+          "samePerson": "Dieses Konto gehört derselben Person wie Dein eigenes Konto."
         },
         "delete": {
           "open": "Konto löschen",
@@ -2449,7 +2450,8 @@
           "title": "Konto löschen",
           "message": "Das Konto von {{name}} ({{email}}) löschen? Die persönlichen Daten werden gelöscht und die Person kann sich nicht mehr anmelden. Das lässt sich nicht rückgängig machen.",
           "confirm": "Löschen",
-          "deleted": "Konto {{email}} gelöscht."
+          "deleted": "Konto {{email}} gelöscht.",
+          "messageNoName": "Das Konto {{email}} löschen? Die persönlichen Daten werden gelöscht und es kann sich nicht mehr anmelden. Das lässt sich nicht rückgängig machen."
         }
       },
       "groups": {

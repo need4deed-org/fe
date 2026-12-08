@@ -1,4 +1,4 @@
-import type { ApiUserGet } from "need4deed-sdk";
+import type { AdminUserActionErrorCode, ApiAdminUserActionError, ApiUserGet } from "need4deed-sdk";
 
 export type AccountStatus = "active" | "inactive" | "unverified";
 
@@ -14,6 +14,7 @@ export type AdminAccountAction = "role" | "passwordReset" | "deactivate" | "reac
 
 export const ADMIN_ACTION_ERROR_KEYS = [
   "self",
+  "samePerson",
   "lastAdmin",
   "notManageable",
   "volunteerProfile",
@@ -26,7 +27,7 @@ export const ADMIN_ACTION_ERROR_KEYS = [
 
 export type AdminActionErrorKey = (typeof ADMIN_ACTION_ERROR_KEYS)[number];
 
-const CODE_KEYS: Record<string, AdminActionErrorKey> = {
+const CODE_KEYS: Record<AdminUserActionErrorCode, AdminActionErrorKey> = {
   self: "self",
   last_admin: "lastAdmin",
   not_manageable: "notManageable",
@@ -37,16 +38,16 @@ const CODE_KEYS: Record<string, AdminActionErrorKey> = {
   deactivated: "deactivated",
 };
 
-const MESSAGE_KEYS: [RegExp, AdminActionErrorKey][] = [
-  [/hasn't been verified/, "notVerified"],
-  [/^Reactivate the account first/, "deactivated"],
-];
+const isActionError = (body: unknown): body is ApiAdminUserActionError =>
+  typeof body === "object" &&
+  body !== null &&
+  typeof (body as ApiAdminUserActionError).code === "string" &&
+  (body as ApiAdminUserActionError).code in CODE_KEYS;
 
 export function adminActionErrorKey(body: unknown): AdminActionErrorKey | undefined {
-  if (typeof body !== "object" || body === null) return undefined;
-  const { code, message } = body as { code?: unknown; message?: unknown };
-  const text = typeof message === "string" ? message : "";
-  if (code === "not_manageable" && /volunteer profile/.test(text)) return "volunteerProfile";
-  if (typeof code === "string" && CODE_KEYS[code]) return CODE_KEYS[code];
-  return MESSAGE_KEYS.find(([pattern]) => pattern.test(text))?.[1];
+  if (!isActionError(body)) return undefined;
+  const message = typeof body.message === "string" ? body.message : "";
+  if (body.code === "not_manageable" && /volunteer profile/.test(message)) return "volunteerProfile";
+  if (body.code === "self" && /same person/.test(message)) return "samePerson";
+  return CODE_KEYS[body.code];
 }

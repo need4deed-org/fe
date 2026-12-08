@@ -37,7 +37,11 @@ export function DeleteAccountDialog({ account, onClose }: Props) {
   return (
     <ConfirmationDialog
       title={t(`${prefix}.title`)}
-      message={t(`${prefix}.message`, { name: account.fullName, email: account.email })}
+      message={
+        account.fullName?.trim()
+          ? t(`${prefix}.message`, { name: account.fullName, email: account.email })
+          : t(`${prefix}.messageNoName`, { email: account.email })
+      }
       confirmText={t(`${prefix}.confirm`)}
       onCancel={onClose}
       onConfirm={handleDelete}

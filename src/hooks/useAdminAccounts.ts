@@ -4,6 +4,7 @@ import { useMutationQuery } from "@/hooks/useMutationQuery";
 import axios from "axios";
 import {
   AdminAssignableRole,
+  ApiAdminUserActionResponse,
   ApiAdminUserRolePatch,
   ApiPersonGet,
   ApiPersonPatch,
@@ -64,26 +65,32 @@ export const useRenameAccount = () => {
   return { renameAccount, isRenaming };
 };
 
-export type AdminAccountActionInput = { userId: number; action: AdminAccountAction; role?: AdminAssignableRole };
+type AdminAccountActionReply = { message: string; data?: ApiAdminUserActionResponse };
 
-const runAdminAccountAction = ({ userId, action, role }: AdminAccountActionInput) => {
-  const path = `${apiPathUser}/${userId}`;
-  switch (action) {
+export type AdminAccountActionInput =
+  | { userId: number; action: "role"; role: AdminAssignableRole }
+  | { userId: number; action: Exclude<AdminAccountAction, "role"> };
+
+const runAdminAccountAction = (input: AdminAccountActionInput) => {
+  const path = `${apiPathUser}/${input.userId}`;
+  switch (input.action) {
     case "role":
-      return axios.patch(`${path}/role`, { role } satisfies Partial<ApiAdminUserRolePatch>);
+      return axios.patch<AdminAccountActionReply>(`${path}/role`, {
+        role: input.role,
+      } satisfies ApiAdminUserRolePatch);
     case "passwordReset":
-      return axios.post(`${path}/password-reset`);
+      return axios.post<AdminAccountActionReply>(`${path}/password-reset`);
     case "deactivate":
-      return axios.post(`${path}/deactivate`);
+      return axios.post<AdminAccountActionReply>(`${path}/deactivate`);
     case "reactivate":
-      return axios.post(`${path}/reactivate`);
+      return axios.post<AdminAccountActionReply>(`${path}/reactivate`);
     case "delete":
-      return axios.delete(path);
+      return axios.delete<AdminAccountActionReply>(path);
   }
 };
 
 export const useAdminAccountAction = () => {
-  const { mutate: runAction, isPending } = useMutationQuery<AdminAccountActionInput, unknown>({
+  const { mutate: runAction, isPending } = useMutationQuery<AdminAccountActionInput, AdminAccountActionReply>({
     mutationFn: (input) => runAdminAccountAction(input).then((res) => res.data),
     noToast: true,
     onErrorCallback: () => true,

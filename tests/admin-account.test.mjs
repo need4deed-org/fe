@@ -28,13 +28,21 @@ test("adminActionErrorKey tells the volunteer-profile delete guard apart", () =>
   assert.equal(adminActionErrorKey({ code: "not_manageable", message: "Admins manage …" }), "notManageable");
 });
 
-test("adminActionErrorKey maps the uncoded 400s by message", () => {
-  assert.equal(adminActionErrorKey({ message: "This account hasn't been verified yet." }), "notVerified");
-  assert.equal(adminActionErrorKey({ message: "Reactivate the account first." }), "deactivated");
+test("adminActionErrorKey maps the verification and deactivation guards", () => {
+  assert.equal(adminActionErrorKey({ code: "not_verified", message: "x" }), "notVerified");
+  assert.equal(adminActionErrorKey({ code: "deactivated", message: "x" }), "deactivated");
+});
+
+test("adminActionErrorKey tells the same-person guard apart from the own account", () => {
+  assert.equal(
+    adminActionErrorKey({ code: "self", message: "This account belongs to the same person as your own account." }),
+    "samePerson",
+  );
 });
 
 test("adminActionErrorKey leaves unknown errors to the generic handler", () => {
   assert.equal(adminActionErrorKey({ message: "Something else" }), undefined);
+  assert.equal(adminActionErrorKey({ code: "unknown_code", message: "x" }), undefined);
   assert.equal(adminActionErrorKey(undefined), undefined);
   assert.equal(adminActionErrorKey("text"), undefined);
 });

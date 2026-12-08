@@ -88,7 +88,7 @@ export function Accounts() {
                   <TableCell>{account.email}</TableCell>
                   <TableCell>{t(`dashboard.admin.accounts.${accountStatus(account)}`)}</TableCell>
                   <ActionCell $width="160px">
-                    {isAdmin && !isStale && account.id !== currentUser?.id && (
+                    {isAdmin && !isStale && currentUser && account.id !== currentUser.id && (
                       <ActionButtonWithTooltip
                         tooltipText={t("dashboard.admin.accounts.manage.open")}
                         ariaLabel={t("dashboard.admin.accounts.manage.openAria", { email: account.email })}
@@ -106,7 +106,7 @@ export function Accounts() {
                         <PencilSimpleIcon size={20} />
                       </ActionButtonWithTooltip>
                     )}
-                    {isAdmin && !isStale && account.id !== currentUser?.id && (
+                    {isAdmin && !isStale && currentUser && account.id !== currentUser.id && (
                       <ActionButtonWithTooltip
                         tooltipText={t("dashboard.admin.accounts.delete.open")}
                         ariaLabel={t("dashboard.admin.accounts.delete.openAria", { email: account.email })}
