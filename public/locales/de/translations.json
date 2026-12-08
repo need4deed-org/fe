@@ -4580,8 +4580,8 @@
   },
   "openSource": {
     "heading": "Open Source",
-    "tagline": "Offen entwickelt, vor allem von Freiwilligen.",
-    "intro": "need4deed ist Open Source. Die ganze Plattform, von der Website über das Dashboard bis zur API dahinter, ist öffentlich auf GitHub, und das meiste davon haben freiwillige Entwickler*innen in ihrer Freizeit geschrieben.",
+    "tagline": "Wir verbinden Freiwillige, NGOs und echte Bedarfe von Geflüchteten durch Open-Source-Zusammenarbeit.",
+    "intro": "need4deed ist ein Projekt aus der Community: Designer*innen und Entwickler*innen aus verschiedenen Ländern arbeiten zusammen, um die Koordination von Freiwilligen in der Unterstützung von Geflüchteten zu verbessern. Die ganze Plattform, von der Website über das Dashboard bis zur API dahinter, ist Open Source und öffentlich auf GitHub.",
     "sectionRepos": "Unsere Repositories",
     "repos": {
       "fe": "Die Website und das Dashboard",
