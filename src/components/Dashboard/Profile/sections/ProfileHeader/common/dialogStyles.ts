@@ -36,7 +36,8 @@ export const RadioOption = styled.label`
   gap: var(--spacing-8);
   cursor: pointer;
 
-  input[type="radio"] {
+  input[type="radio"],
+  input[type="checkbox"] {
     appearance: none;
     width: var(--icon-size-24);
     height: var(--icon-size-24);
@@ -64,6 +65,10 @@ export const RadioOption = styled.label`
         transform: var(--dialog-checkmark-transform);
       }
     }
+  }
+
+  input[type="checkbox"] {
+    border-radius: var(--border-radius-xs);
   }
 `;
 
