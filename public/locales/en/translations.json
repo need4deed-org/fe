@@ -2396,7 +2396,39 @@
         "renamed": "Name updated",
         "personLoadError": "This person could not be loaded, so the name can't be edited right now.",
         "truncated": "Only the newest accounts are shown. Search to find others.",
-        "unverified": "Not verified"
+        "unverified": "Not verified",
+        "manage": {
+          "open": "Manage account",
+          "openAria": "Manage account of {{email}}",
+          "title": "Manage account",
+          "role": "Role",
+          "ngoRole": "NGO account: the role can't be changed here.",
+          "saveRole": "Save role",
+          "roleSaved": "Role saved. The person has to log in again.",
+          "password": "Password",
+          "passwordHelper": "Admins never see or set passwords. The person gets an email with a link to set a new one.",
+          "sendReset": "Send password reset",
+          "resetSent": "Password reset email sent.",
+          "access": "Access",
+          "deactivateHelper": "A deactivated account can't log in. Its data stays and it can be reactivated.",
+          "reactivateHelper": "This account is deactivated and can't log in.",
+          "deactivate": "Deactivate",
+          "reactivate": "Reactivate",
+          "deactivated": "Account deactivated.",
+          "reactivated": "Account reactivated.",
+          "close": "Close"
+        },
+        "errors": {
+          "self": "You can't do this to your own account.",
+          "lastAdmin": "The last active admin must stay an active admin.",
+          "notManageable": "Admins manage coordinator, NGO and admin accounts only.",
+          "volunteerProfile": "This person also has a volunteer profile. Delete the volunteer profile first, then this account.",
+          "roleNotAssignable": "NGO accounts can't switch to a staff role.",
+          "erased": "This account was deleted.",
+          "notDeactivated": "This account isn't deactivated.",
+          "notVerified": "This account hasn't been verified yet.",
+          "deactivated": "Reactivate the account first."
+        }
       },
       "groups": {
         "helper": "Create and manage groups for NGOs that bring their own volunteers, scoped to a provider (Träger) or a single facility.",
