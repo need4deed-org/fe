@@ -4572,6 +4572,7 @@
       "about": "ÜBER",
       "contact": "Kontakt",
       "faq": "FAQ",
+      "openSource": "OPEN SOURCE",
       "forOrganisations": "FÜR ORGANISATIONEN",
       "legalNotice": "Rechtlicher Hinweis",
       "privacy": "Datenschutz",
@@ -4587,6 +4588,61 @@
         "volunteeringOpportunities": "Ehrenamtsbedarfe"
       }
     }
+  },
+  "openSource": {
+    "heading": "Open-Source-Dashboard für die Unterstützung von Geflüchteten",
+    "tagline": "Wir verbinden Freiwillige, NGOs und echte Bedarfe von Geflüchteten durch Open-Source-Zusammenarbeit.",
+    "why": {
+      "title": "Warum?",
+      "body": "Freiwillige mit der Unterstützung von Geflüchteten zu verbinden und ihr Engagement zu organisieren, bringt ganz eigene Herausforderungen und Bedarfe mit sich, für NGOs, die Geflüchtete unterstützen, und für Freiwillige."
+    },
+    "what": {
+      "title": "Was?",
+      "body": "Die Need4Deed-Community entwickelt ein kostenloses Dashboard, das Freiwillige, NGOs und die Bedarfe von Geflüchteten besser zusammenbringt."
+    },
+    "who": {
+      "title": "Wer?",
+      "body": "Wir alle. Das N4D-Team und die Open-Source-Community helfen mit UX- und UI-Design, Frontend- und Backend-Entwicklung! Wir arbeiten von Deutschland, Großbritannien und vielen anderen Teilen der Welt aus.",
+      "contributors": "Danke an alle Freiwilligen, die auf GitHub beigetragen haben:",
+      "roles": {
+        "devLead": "(Dev Lead)",
+        "coordinator": "(Koordination)"
+      }
+    },
+    "how": {
+      "title": "Wie?",
+      "body": "Wir arbeiten mit GitHub-Repositories, tauschen uns regelmäßig auf Slack aus und haben ein wöchentliches Stand-up.",
+      "repos": "Unsere Repositories",
+      "steps": "So kommt eine Änderung rein"
+    },
+    "repos": {
+      "fe": "Die Website und das Dashboard",
+      "be": "Die API und die Datenbank",
+      "sdk": "Der gemeinsame Vertrag zwischen beiden"
+    },
+    "steps": {
+      "issue": {
+        "title": "Jede Änderung beginnt als Issue",
+        "body": "Bugs und Features werden zuerst als GitHub-Issue beschrieben, damit alle sehen, was geplant ist und warum."
+      },
+      "helpOut": {
+        "title": "„Help out“-Issues sind für Dich offen",
+        "body": "Issues mit dem Label Help out sind bereit für Freiwillige. Such Dir eins aus, trag Dich ein und sag Hallo in den Kommentaren."
+      },
+      "contract": {
+        "title": "Vertrag zuerst",
+        "body": "Änderungen an der API werden zuerst im SDK festgelegt und veröffentlicht, dann folgen Backend und Frontend."
+      },
+      "pullRequest": {
+        "title": "Pull Request und Review",
+        "body": "Du erstellst einen Branch von develop und öffnest einen Pull Request. Jemand aus dem Team prüft ihn, und wenn er freigegeben ist, wird er gemergt."
+      },
+      "release": {
+        "title": "Release",
+        "body": "Das Team bringt gemergte Arbeit auf die Live-Plattform."
+      }
+    },
+    "join": "Wenn Du Lust hast, bei dieser großartigen Gruppe mitzumachen, schreib uns an <mail>{{email}}</mail> oder such Dir ein Help-out-Issue auf GitHub aus."
   },
   "appreciation": {
     "heading": "Wertschätzung",

@@ -1,0 +1,60 @@
+export const GITHUB_ORG_URL = "https://github.com/need4deed-org";
+export const OPEN_SOURCE_REPOS = ["fe", "be", "sdk"] as const;
+
+const ORG_ACCOUNT = "need4deed";
+const ONE_DAY_SECONDS = 86400;
+
+export type Contributor = { login: string; profileUrl: string; name?: string };
+export type TeamRole = "devLead" | "coordinator";
+export type TeamMember = Contributor & { role: TeamRole };
+export type Contributors = { team: TeamMember[]; volunteers: Contributor[] };
+
+const TEAM: { login: string; role: TeamRole; otherAccounts?: string[] }[] = [
+  { login: "arturasmckwcz", role: "devLead", otherAccounts: ["arturas-n4d"] },
+  { login: "nadavosa", role: "coordinator" },
+];
+const SZYMON = "szymon-skorupinski";
+const LEADING_VOLUNTEERS = [SZYMON, "DarrellRoberts", "aricionur", "Justber79"];
+const VOLUNTEERS_WITHOUT_GITHUB: Contributor[] = [
+  {
+    login: SZYMON,
+    name: "Szymon Skorupiński",
+    profileUrl: "https://www.linkedin.com/in/szymon-skorupi%C5%84ski/",
+  },
+];
+const TEAM_ACCOUNTS = new Set(TEAM.flatMap(({ login, otherAccounts = [] }) => [login, ...otherAccounts]));
+
+type GithubContributor = { login: string; html_url: string; type: string; contributions: number };
+
+async function repoContributors(repo: string): Promise<GithubContributor[]> {
+  const response = await fetch(`https://api.github.com/repos/need4deed-org/${repo}/contributors?per_page=100`, {
+    headers: { Accept: "application/vnd.github+json" },
+    next: { revalidate: ONE_DAY_SECONDS },
+  });
+  if (!response.ok) return [];
+  return response.json();
+}
+
+export async function getContributors(): Promise<Contributors> {
+  const team = TEAM.map(({ login, role }) => ({ login, role, profileUrl: `https://github.com/${login}` }));
+  try {
+    const lists = await Promise.all(OPEN_SOURCE_REPOS.map(repoContributors));
+    const byLogin = new Map<string, Contributor & { contributions: number }>();
+    lists.flat().forEach(({ login, html_url, type, contributions }) => {
+      if (type !== "User" || login === ORG_ACCOUNT || TEAM_ACCOUNTS.has(login)) return;
+      const total = (byLogin.get(login)?.contributions ?? 0) + contributions;
+      byLogin.set(login, { login, profileUrl: html_url, contributions: total });
+    });
+    const rank = (login: string) => {
+      const leading = LEADING_VOLUNTEERS.indexOf(login);
+      return leading === -1 ? LEADING_VOLUNTEERS.length : leading;
+    };
+    VOLUNTEERS_WITHOUT_GITHUB.forEach((volunteer) => byLogin.set(volunteer.login, { ...volunteer, contributions: 0 }));
+    const volunteers = [...byLogin.values()]
+      .sort((a, b) => rank(a.login) - rank(b.login) || b.contributions - a.contributions)
+      .map(({ login, name, profileUrl }) => ({ login, name, profileUrl }));
+    return { team, volunteers };
+  } catch {
+    return { team, volunteers: VOLUNTEERS_WITHOUT_GITHUB };
+  }
+}

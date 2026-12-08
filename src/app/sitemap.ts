@@ -16,6 +16,7 @@ const publicPages: ((lang: string) => string)[] = [
   ROUTES.agreement,
   ROUTES.legal,
   ROUTES.privacy,
+  ROUTES.openSource,
 ];
 
 const pageURL = (lang: string, page: (lang: string) => string) => `${siteURL}${page(lang)}`;

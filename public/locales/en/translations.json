@@ -4215,6 +4215,7 @@
       "about": "ABOUT",
       "contact": "Contact",
       "faq": "FAQ",
+      "openSource": "OPEN SOURCE",
       "forOrganisations": "FOR ORGANISATIONS",
       "legalNotice": "Legal notice",
       "privacy": "Privacy",
@@ -4230,6 +4231,61 @@
         "volunteeringOpportunities": "VOLUNTEERING OPPORTUNITIES"
       }
     }
+  },
+  "openSource": {
+    "heading": "Open source refugee support dashboard",
+    "tagline": "Connecting volunteers, NGOs and real refugee needs through open source collaboration.",
+    "why": {
+      "title": "Why?",
+      "body": "Connecting volunteers to refugee support and managing their engagement comes with unique challenges and needs, faced by NGOs who support refugees and by volunteers."
+    },
+    "what": {
+      "title": "What?",
+      "body": "The Need4Deed community is developing a free-to-use dashboard to better connect volunteers, NGOs and refugees' needs."
+    },
+    "who": {
+      "title": "Who?",
+      "body": "All of us. The N4D team and the open source community are supporting with UX and UI design, frontend and backend development! We do it from Germany, the UK and many other parts of the world.",
+      "contributors": "Thank you to all the volunteers who have contributed on GitHub:",
+      "roles": {
+        "devLead": "(dev lead)",
+        "coordinator": "(coordinator)"
+      }
+    },
+    "how": {
+      "title": "How?",
+      "body": "We use GitHub repositories, communicate regularly on Slack and have a weekly stand-up.",
+      "repos": "Our repositories",
+      "steps": "How a change gets in"
+    },
+    "repos": {
+      "fe": "The website and the dashboard",
+      "be": "The API and the database",
+      "sdk": "The shared contract between the two"
+    },
+    "steps": {
+      "issue": {
+        "title": "Every change starts as an issue",
+        "body": "Bugs and features are written up as GitHub issues first, so everyone can see what is planned and why."
+      },
+      "helpOut": {
+        "title": "\"Help out\" issues are open for you",
+        "body": "Issues with the Help out label are ready for volunteers. Pick one, assign yourself and say hi in the comments."
+      },
+      "contract": {
+        "title": "Contract first",
+        "body": "Changes to the API are defined in the SDK first and published, then the backend and the frontend follow."
+      },
+      "pullRequest": {
+        "title": "Pull request and review",
+        "body": "You branch from develop and open a pull request. Someone from the team reviews it, and once it is approved it gets merged."
+      },
+      "release": {
+        "title": "Release",
+        "body": "The team takes merged work to the live platform."
+      }
+    },
+    "join": "If you are interested in joining this fantastic group, email us at <mail>{{email}}</mail> or pick a Help out issue on GitHub."
   },
   "appreciation": {
     "heading": "Appreciation",

@@ -159,6 +159,12 @@ export const BulletList = styled.ul`
   }
 `;
 
+export const CenteredText = styled.p`
+  letter-spacing: 0.1px;
+  margin: 0;
+  text-align: center;
+`;
+
 export const NoteText = styled.p`
   letter-spacing: 0.1px;
   margin: 0;
