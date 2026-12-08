@@ -4566,7 +4566,8 @@
       "legalNotice": "Rechtlicher Hinweis",
       "privacy": "Datenschutz",
       "vpa": "Ehrenamtliche Vereinbarung",
-      "appreciation": "WERTSCHÄTZUNG"
+      "appreciation": "WERTSCHÄTZUNG",
+      "donate": "SPENDEN"
     },
     "heroSection": {
       "menuItems": {
@@ -4622,5 +4623,17 @@
         "body": "Mit dieser Karte bekommst Du Rabatte in vielen Kultur- und Freizeitbereichen. Wir prüfen, ob Du sie bekommen kannst, und beantragen sie für Dich!"
       }
     }
+  },
+  "donate": {
+    "heading": "Spenden",
+    "tagline": "Halte need4deed am Laufen.",
+    "intro": "Deine Spende hält need4deed am Laufen. Damit unterstützen wir unsere Freiwilligen mit Merch, Anträgen für Zertifikate und dem ganzen Papierkram, damit sie sich weiter ohne Aufwand engagieren können.",
+    "holder": "Kontoinhaber",
+    "bank": "Bank",
+    "reference": "Verwendungszweck",
+    "referenceNote": "Bitte gib „need4deed“ als Verwendungszweck an, damit Deine Spende bei uns ankommt.",
+    "copyIban": "IBAN kopieren",
+    "copied": "IBAN kopiert",
+    "copyFailed": "IBAN konnte nicht kopiert werden"
   }
 }
