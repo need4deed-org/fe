@@ -93,8 +93,17 @@ export function Volunteers() {
   const [numOfVols, setNumOfVols] = useState(0);
   const [isImportOpen, setIsImportOpen] = useState(false);
   const [importTarget, setImportTarget] = useState<number>();
-  const closeImport = useCallback(() => setIsImportOpen(false), []);
+  const [isImporting, setIsImporting] = useState(false);
+  const isImportingRef = useRef(false);
+  const handleImportPending = useCallback((pending: boolean) => {
+    isImportingRef.current = pending;
+    setIsImporting(pending);
+  }, []);
+  const closeImport = useCallback(() => {
+    if (!isImportingRef.current) setIsImportOpen(false);
+  }, []);
   const [isExportConfirmOpen, setIsExportConfirmOpen] = useState(false);
+  const cancelExport = useCallback(() => setIsExportConfirmOpen(false), []);
   const [sortOrder, setSortOrder] = useState(SortOrder.NewToOld);
   const { data: apiFilterOptions } = useGetQuery<ApiOptionLists>({ queryKey: ["options"], apiPath: apiPathOption });
   const searchParams = useSearchParams();
@@ -300,15 +309,25 @@ export function Volunteers() {
 
   const activeFilters = createSelectedFilterItemsAsFlatArray(cardsFilter, handleFilterUpdate, t);
   const exportScope = volunteerExportScope(
+    exportAgents,
     projectId,
-    (user?.agentMemberships ?? []).map(({ agentId }) => agentId),
     traegerId,
-    (agentId) => importAgentOptions.find(({ id }) => id === agentId)?.title ?? String(agentId),
+    (agentId) =>
+      user?.agentMemberships?.find((membership) => membership.agentId === agentId)?.agentTitle ||
+      importAgentOptions.find(({ id }) => id === agentId)?.title ||
+      String(agentId),
   );
+  const hasEngagementFilter = Object.values(cardsFilter[QueryParamsKeys.ENGAGEMENT] ?? {}).some(Boolean);
   const exportCriteria = volunteerExportCriteria({
-    filterLabels: activeFilters.map(({ label }) => String(label ?? "")),
+    filters: activeFilters.map((item) => ({
+      label: String(item.label ?? ""),
+      group: "group" in item ? String(item.group) : undefined,
+    })),
     search: cardsFilter.search,
-    opportunityTitle: opportunityFilter?.name,
+    opportunity: opportunityId ? (opportunityFilter?.name ?? `#${opportunityId}`) : undefined,
+    defaultEngagements: hasEngagementFilter
+      ? []
+      : defaultEngagements.map((engagement) => t(`dashboard.volunteers.filters.engagement.${engagement}`)),
   });
   const confirmExport = () => {
     setIsExportConfirmOpen(false);
@@ -418,7 +437,7 @@ export function Volunteers() {
           message={t(`dashboard.volunteers.exportConfirm.scope.${exportScope.kind}`, exportScope)}
           confirmText={t("dashboard.volunteers.exportConfirm.confirm")}
           cancelText={t("dashboard.volunteers.exportConfirm.cancel")}
-          onCancel={() => setIsExportConfirmOpen(false)}
+          onCancel={cancelExport}
           onConfirm={confirmExport}
         >
           {exportCriteria.length === 0 ? (
@@ -438,7 +457,7 @@ export function Volunteers() {
       {isImportOpen && importAgent && (
         <Modal isOpen onClose={closeImport} closeOnOutsideClick={false}>
           <ModalHeader>
-            <CloseButton type="button" onClick={closeImport}>
+            <CloseButton type="button" onClick={closeImport} disabled={isImporting}>
               <XIcon size={20} aria-hidden="true" />
               {t("dashboard.volunteers.closeImport")}
             </CloseButton>
@@ -456,7 +475,12 @@ export function Volunteers() {
               ))}
             </Select>
           )}
-          <VolunteerImport key={importAgent} agentId={importAgent} agentTitle={importAgentTitle} />
+          <VolunteerImport
+            key={importAgent}
+            agentId={importAgent}
+            agentTitle={importAgentTitle}
+            onPendingChange={handleImportPending}
+          />
         </Modal>
       )}
     </DashboardLayout>
@@ -512,6 +536,11 @@ const CloseButton = styled.button`
   padding: var(--spacing-8);
   color: inherit;
   cursor: pointer;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
 `;
 
 const ExportCriteriaNote = styled.p`

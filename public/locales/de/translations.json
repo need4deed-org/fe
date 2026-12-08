@@ -673,7 +673,8 @@
         "criterion": {
           "opportunity": "Einsatz: {{value}}",
           "search": "Suche: „{{value}}“",
-          "filter": "{{value}}"
+          "filter": "{{value}}",
+          "engagement": "Engagement: {{value}}"
         },
         "confirm": "Exportieren",
         "cancel": "Abbrechen"

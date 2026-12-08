@@ -54,7 +54,7 @@ export const createSelectedFilterItemsAsFlatArray = (
 ) => {
   const sections = createVolunteerFilterSections(filter, setFilter, t);
   const availabilityItems = createAvailabilityFilterItems(filter[QueryParamsKeys.AVAILABILITY], setFilter, t)
-    .flatMap(({ items }) => items)
+    .flatMap(({ label: group, items }) => items.map((item) => ({ ...item, group })))
     .filter((item) => item.checked);
   const commuteItem = createCommutePrefillItem(filter, setFilter, t, QueryParamsKeys.COMMUTE_OPPORTUNITY_ID);
   const selectedItems = getSelectedSelectionFilterItems(sections);

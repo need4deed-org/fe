@@ -20,7 +20,7 @@ import {
   VOLUNTEER_IMPORT_MAX_ROWS,
 } from "need4deed-sdk";
 import { TFunction } from "i18next";
-import { ChangeEvent, useId, useRef, useState } from "react";
+import { ChangeEvent, useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CompactAction, FileField, FileLabel, Section } from "./styles";
 import { OPEN_OPPORTUNITY_STATUSES } from "@/constants/opportunity-statuses";
@@ -68,7 +68,15 @@ const translateBackendWarning = (warning: string, t: TFunction) => {
 const optionTitles = (items: { title?: string }[] | undefined | null) =>
   (items ?? []).map(({ title }) => title).filter((title): title is string => Boolean(title));
 
-export function VolunteerImport({ agentId, agentTitle }: { agentId: number; agentTitle?: string }) {
+export function VolunteerImport({
+  agentId,
+  agentTitle,
+  onPendingChange,
+}: {
+  agentId: number;
+  agentTitle?: string;
+  onPendingChange?: (isPending: boolean) => void;
+}) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language === Lang.EN ? Lang.EN : Lang.DE;
   const { data: options } = useGetQuery<ApiOptionLists>({ queryKey: ["options"], apiPath: apiPathOption });
@@ -97,6 +105,10 @@ export function VolunteerImport({ agentId, agentTitle }: { agentId: number; agen
     setReport(result);
     if (!result.dryRun && result.invalid === 0) setFile(undefined);
   });
+
+  useEffect(() => {
+    onPendingChange?.(isPending);
+  }, [isPending, onPendingChange]);
 
   const handleFile = async (event: ChangeEvent<HTMLInputElement>) => {
     const current = ++version.current;

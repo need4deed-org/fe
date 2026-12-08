@@ -665,7 +665,8 @@
         "criterion": {
           "opportunity": "Opportunity: {{value}}",
           "search": "Search: “{{value}}”",
-          "filter": "{{value}}"
+          "filter": "{{value}}",
+          "engagement": "Engagement: {{value}}"
         },
         "confirm": "Export",
         "cancel": "Cancel"

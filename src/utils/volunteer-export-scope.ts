@@ -4,30 +4,39 @@ export type VolunteerExportScope =
   | { kind: "perAgent"; count: number };
 
 export function volunteerExportScope(
+  exportAgentIds: number[],
   projectId: number | undefined,
-  agentIds: number[],
   traegerId: number | undefined,
   titleOf: (agentId: number) => string,
 ): VolunteerExportScope {
-  if (projectId) return { kind: "agent", title: titleOf(projectId) };
-  if (traegerId) return { kind: "traeger" };
-  if (agentIds.length === 1) return { kind: "agent", title: titleOf(agentIds[0]) };
-  return { kind: "perAgent", count: agentIds.length };
+  if (!projectId && traegerId) return { kind: "traeger" };
+  if (exportAgentIds.length === 1) return { kind: "agent", title: titleOf(exportAgentIds[0]) };
+  return { kind: "perAgent", count: exportAgentIds.length };
 }
 
+export type VolunteerExportCriterion = {
+  key: "opportunity" | "search" | "engagement" | "filter";
+  value: string;
+};
+
 export function volunteerExportCriteria({
-  filterLabels,
+  filters,
   search,
-  opportunityTitle,
+  opportunity,
+  defaultEngagements,
 }: {
-  filterLabels: string[];
+  filters: { label: string; group?: string }[];
   search?: string;
-  opportunityTitle?: string;
-}): { key: "search" | "opportunity" | "filter"; value: string }[] {
+  opportunity?: string;
+  defaultEngagements: string[];
+}): VolunteerExportCriterion[] {
   const trimmed = search?.trim();
   return [
-    ...(opportunityTitle ? [{ key: "opportunity" as const, value: opportunityTitle }] : []),
+    ...(opportunity ? [{ key: "opportunity" as const, value: opportunity }] : []),
     ...(trimmed ? [{ key: "search" as const, value: trimmed }] : []),
-    ...filterLabels.filter(Boolean).map((value) => ({ key: "filter" as const, value })),
+    ...(defaultEngagements.length > 0 ? [{ key: "engagement" as const, value: defaultEngagements.join(", ") }] : []),
+    ...filters
+      .filter(({ label }) => Boolean(label))
+      .map(({ label, group }) => ({ key: "filter" as const, value: group ? `${group}: ${label}` : label })),
   ];
 }
