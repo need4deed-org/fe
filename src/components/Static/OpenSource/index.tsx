@@ -20,6 +20,7 @@ import {
   QuestionRow,
   SectionBlock,
   SectionHeader,
+  SubHeading,
   TextLink,
 } from "../styled";
 
@@ -48,11 +49,38 @@ function OpenSource({ contributors }: { contributors: Contributor[] }) {
       <Container>
         <Heading>{t("openSource.heading")}</Heading>
         <SectionHeader>{t("openSource.tagline")}</SectionHeader>
-        <ItemBody>{t("openSource.intro")}</ItemBody>
 
         <ContentSection>
+          {["why", "what"].map((key) => (
+            <SectionBlock key={key}>
+              <SubHeading>{t(`openSource.${key}.title`)}</SubHeading>
+              <ItemBody>{t(`openSource.${key}.body`)}</ItemBody>
+            </SectionBlock>
+          ))}
+
           <SectionBlock>
-            <SectionHeader>{t("openSource.sectionRepos")}</SectionHeader>
+            <SubHeading>{t("openSource.who.title")}</SubHeading>
+            <ItemBody>{t("openSource.who.body")}</ItemBody>
+            {contributors.length > 0 && (
+              <>
+                <ItemBody>{t("openSource.who.contributors")}</ItemBody>
+                <ContributorList data-testid="contributors">
+                  {contributors.map(({ login, profileUrl }) => (
+                    <ContributorChip key={login}>
+                      <TextLink href={profileUrl} target="_blank" rel="noopener noreferrer">
+                        @{login}
+                      </TextLink>
+                    </ContributorChip>
+                  ))}
+                </ContributorList>
+              </>
+            )}
+          </SectionBlock>
+
+          <SectionBlock>
+            <SubHeading>{t("openSource.how.title")}</SubHeading>
+            <ItemBody>{t("openSource.how.body")}</ItemBody>
+            <SectionHeader>{t("openSource.how.repos")}</SectionHeader>
             <BulletList>
               {OPEN_SOURCE_REPOS.map((repo) => (
                 <li key={repo}>
@@ -63,10 +91,7 @@ function OpenSource({ contributors }: { contributors: Contributor[] }) {
                 </li>
               ))}
             </BulletList>
-          </SectionBlock>
-
-          <SectionBlock>
-            <SectionHeader>{t("openSource.sectionProcess")}</SectionHeader>
+            <SectionHeader>{t("openSource.how.steps")}</SectionHeader>
             <ItemsList>
               {STEPS.map((key, index) => (
                 <Item key={key}>
@@ -86,7 +111,6 @@ function OpenSource({ contributors }: { contributors: Contributor[] }) {
           </SectionBlock>
 
           <SectionBlock>
-            <SectionHeader>{t("openSource.sectionJoin")}</SectionHeader>
             <ItemBody>
               <Trans
                 i18nKey="openSource.join"
@@ -95,22 +119,6 @@ function OpenSource({ contributors }: { contributors: Contributor[] }) {
               />
             </ItemBody>
           </SectionBlock>
-
-          {contributors.length > 0 && (
-            <SectionBlock>
-              <SectionHeader>{t("openSource.sectionContributors")}</SectionHeader>
-              <ItemBody>{t("openSource.contributorsIntro")}</ItemBody>
-              <ContributorList data-testid="contributors">
-                {contributors.map(({ login, profileUrl }) => (
-                  <ContributorChip key={login}>
-                    <TextLink href={profileUrl} target="_blank" rel="noopener noreferrer">
-                      @{login}
-                    </TextLink>
-                  </ContributorChip>
-                ))}
-              </ContributorList>
-            </SectionBlock>
-          )}
         </ContentSection>
       </Container>
     </PageLayout>

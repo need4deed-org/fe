@@ -4222,16 +4222,32 @@
     }
   },
   "openSource": {
-    "heading": "Open source",
+    "heading": "Open source refugee support dashboard",
     "tagline": "Connecting volunteers, NGOs and real refugee needs through open source collaboration.",
-    "intro": "need4deed is a community-built project: designers and developers from different countries work together to improve how volunteers are coordinated for refugee support. The whole platform, from the website to the dashboard and the API behind it, is open source and public on GitHub.",
-    "sectionRepos": "Our repositories",
+    "why": {
+      "title": "Why?",
+      "body": "Connecting volunteers to refugee support and managing their engagement comes with unique challenges and needs, faced by NGOs who support refugees and by volunteers."
+    },
+    "what": {
+      "title": "What?",
+      "body": "The Need4Deed community is developing a free-to-use dashboard to better connect volunteers, NGOs and refugees' needs."
+    },
+    "who": {
+      "title": "Who?",
+      "body": "All of us. The N4D team and the open source community are supporting with UX and UI design, frontend and backend development! We do it from Germany, the UK and many other parts of the world.",
+      "contributors": "Thank you to everyone who has contributed on GitHub:"
+    },
+    "how": {
+      "title": "How?",
+      "body": "We use GitHub repositories, communicate regularly on Slack and have a weekly stand-up.",
+      "repos": "Our repositories",
+      "steps": "How a change gets in"
+    },
     "repos": {
       "fe": "The website and the dashboard",
       "be": "The API and the database",
       "sdk": "The shared contract between the two"
     },
-    "sectionProcess": "How we work",
     "steps": {
       "issue": {
         "title": "Every change starts as an issue",
@@ -4254,10 +4270,7 @@
         "body": "The team takes merged work to the live platform."
       }
     },
-    "sectionJoin": "Want to join?",
-    "join": "Pick a Help out issue on GitHub or write to us at <mail>{{email}}</mail>. Every contribution counts, big or small.",
-    "sectionContributors": "Thank you",
-    "contributorsIntro": "These people have contributed to need4deed on GitHub:"
+    "join": "If you are interested in joining this fantastic group, email us at <mail>{{email}}</mail> or pick a Help out issue on GitHub."
   },
   "appreciation": {
     "heading": "Appreciation",
