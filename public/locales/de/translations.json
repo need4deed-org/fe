@@ -659,7 +659,8 @@
         "vol-past": "Vergangen"
       },
       "importVolunteers": "Ehrenamtliche importieren",
-      "importTarget": "Einrichtung für den Import"
+      "importTarget": "Einrichtung für den Import",
+      "closeImport": "Schließen"
     },
     "home": {
       "ngoVolunteers": "NGO-Freiwillige",

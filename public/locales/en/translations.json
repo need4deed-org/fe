@@ -651,7 +651,8 @@
         "vol-past": "Past"
       },
       "importVolunteers": "Import volunteers",
-      "importTarget": "Organisation to import into"
+      "importTarget": "Organisation to import into",
+      "closeImport": "Close"
     },
     "home": {
       "ngoVolunteers": "NGO Volunteers",

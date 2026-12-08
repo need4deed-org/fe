@@ -1,7 +1,8 @@
 "use client";
 
 import { DashboardLayout } from "@/components/Layout";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { XIcon } from "@phosphor-icons/react";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import {
@@ -90,6 +91,7 @@ export function Volunteers() {
   const [numOfVols, setNumOfVols] = useState(0);
   const [isImportOpen, setIsImportOpen] = useState(false);
   const [importTarget, setImportTarget] = useState<number>();
+  const closeImport = useCallback(() => setIsImportOpen(false), []);
   const [sortOrder, setSortOrder] = useState(SortOrder.NewToOld);
   const { data: apiFilterOptions } = useGetQuery<ApiOptionLists>({ queryKey: ["options"], apiPath: apiPathOption });
   const searchParams = useSearchParams();
@@ -390,7 +392,13 @@ export function Volunteers() {
         </ContentRow>
       </VolunteersContainer>
       {isImportOpen && importAgent && (
-        <Modal isOpen onClose={() => setIsImportOpen(false)} closeOnOutsideClick={false}>
+        <Modal isOpen onClose={closeImport} closeOnOutsideClick={false}>
+          <ModalHeader>
+            <CloseButton type="button" onClick={closeImport}>
+              <XIcon size={20} aria-hidden="true" />
+              {t("dashboard.volunteers.closeImport")}
+            </CloseButton>
+          </ModalHeader>
           {importAgentOptions.length > 1 && (
             <Select
               aria-label={t("dashboard.volunteers.importTarget")}
@@ -443,4 +451,21 @@ const ContentRow = styled.div`
   @media (max-width: 1023px) {
     flex-wrap: wrap;
   }
+`;
+
+const ModalHeader = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--spacing-8);
+`;
+
+const CloseButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  background: none;
+  border: none;
+  padding: var(--spacing-8);
+  color: inherit;
+  cursor: pointer;
 `;
