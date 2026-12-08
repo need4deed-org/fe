@@ -102,12 +102,12 @@ export function Modal({ children, isOpen, onClose, closeOnOutsideClick = true }:
     if (!isOpen || !modalRef.current) return;
 
     const modalElement = modalRef.current;
-    const focusableElements = getFocusableElements();
+    const initialFocusable = getFocusableElements();
 
     previousActiveElementRef.current = document.activeElement as HTMLElement;
 
-    if (focusableElements.length > 0) {
-      focusableElements[0].focus();
+    if (initialFocusable.length > 0) {
+      initialFocusable[0].focus();
     } else {
       modalElement.focus();
     }
@@ -119,6 +119,8 @@ export function Modal({ children, isOpen, onClose, closeOnOutsideClick = true }:
       }
 
       if (e.key !== "Tab") return;
+
+      const focusableElements = getFocusableElements();
 
       if (focusableElements.length === 0) {
         e.preventDefault();

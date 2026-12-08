@@ -1,7 +1,8 @@
 "use client";
 
 import { DashboardLayout } from "@/components/Layout";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { XIcon } from "@phosphor-icons/react";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import {
@@ -70,6 +71,8 @@ import { VolunteerImport } from "../Home/NgoVolunteers/VolunteerImport";
 import { Select } from "@/components/core/common/select";
 import { ExportSlot, ToolbarRow } from "../common/styles";
 import { buildVolunteerListFilter } from "./buildVolunteerListFilter";
+import { ConfirmationDialog } from "@/components/core/common/ConfirmationDialog/ConfirmationDialog";
+import { volunteerExportCriteria, volunteerExportScope } from "@/utils/volunteer-export-scope";
 
 const SCOPE_PARAM = "scope";
 const NO_OWNER_AGENT = "none";
@@ -90,6 +93,17 @@ export function Volunteers() {
   const [numOfVols, setNumOfVols] = useState(0);
   const [isImportOpen, setIsImportOpen] = useState(false);
   const [importTarget, setImportTarget] = useState<number>();
+  const [isImporting, setIsImporting] = useState(false);
+  const isImportingRef = useRef(false);
+  const handleImportPending = useCallback((pending: boolean) => {
+    isImportingRef.current = pending;
+    setIsImporting(pending);
+  }, []);
+  const closeImport = useCallback(() => {
+    if (!isImportingRef.current) setIsImportOpen(false);
+  }, []);
+  const [isExportConfirmOpen, setIsExportConfirmOpen] = useState(false);
+  const cancelExport = useCallback(() => setIsExportConfirmOpen(false), []);
   const [sortOrder, setSortOrder] = useState(SortOrder.NewToOld);
   const { data: apiFilterOptions } = useGetQuery<ApiOptionLists>({ queryKey: ["options"], apiPath: apiPathOption });
   const searchParams = useSearchParams();
@@ -294,6 +308,42 @@ export function Volunteers() {
   }, [isAgent, isMyVolunteers, pathname, router, searchParams]);
 
   const activeFilters = createSelectedFilterItemsAsFlatArray(cardsFilter, handleFilterUpdate, t);
+  const exportScope = volunteerExportScope(
+    exportAgents,
+    projectId,
+    traegerId,
+    (agentId) =>
+      user?.agentMemberships?.find((membership) => membership.agentId === agentId)?.agentTitle ||
+      importAgentOptions.find(({ id }) => id === agentId)?.title ||
+      String(agentId),
+  );
+  const hasEngagementFilter = Object.values(cardsFilter[QueryParamsKeys.ENGAGEMENT] ?? {}).some(Boolean);
+  const defaultEngagementFilter =
+    hasEngagementFilter || defaultEngagements.length === 0
+      ? []
+      : [
+          {
+            label: defaultEngagements
+              .map((engagement) => t(`dashboard.volunteers.filters.engagement.${engagement}`))
+              .join(", "),
+            group: t("dashboard.volunteers.filters.engagement.header"),
+          },
+        ];
+  const exportCriteria = volunteerExportCriteria({
+    filters: [
+      ...defaultEngagementFilter,
+      ...activeFilters.map((item) => ({
+        label: String(item.label ?? ""),
+        group: "group" in item && item.group ? String(item.group) : undefined,
+      })),
+    ],
+    search: cardsFilter.search,
+    opportunity: opportunityId ? (opportunityFilter?.name ?? `#${opportunityId}`) : undefined,
+  });
+  const confirmExport = () => {
+    setIsExportConfirmOpen(false);
+    handleExport();
+  };
 
   if (isUserLoading) {
     return (
@@ -369,7 +419,10 @@ export function Volunteers() {
                     {t("dashboard.volunteers.importVolunteers")}
                   </TextButton>
                 )}
-                <CsvExportButton onClick={handleExport} disabled={isExporting || exportAgents.length === 0} />
+                <CsvExportButton
+                  onClick={() => setIsExportConfirmOpen(true)}
+                  disabled={isExporting || exportAgents.length === 0}
+                />
               </ToolbarActions>
             </ExportSlot>
           </ToolbarRow>
@@ -389,11 +442,41 @@ export function Volunteers() {
           />
         </ContentRow>
       </VolunteersContainer>
+      {isExportConfirmOpen && (
+        <ConfirmationDialog
+          title={t("dashboard.volunteers.exportConfirm.title")}
+          message={t(`dashboard.volunteers.exportConfirm.scope.${exportScope.kind}`, exportScope)}
+          confirmText={t("dashboard.volunteers.exportConfirm.confirm")}
+          cancelText={t("dashboard.volunteers.exportConfirm.cancel")}
+          onCancel={cancelExport}
+          onConfirm={confirmExport}
+        >
+          {exportCriteria.length === 0 ? (
+            <ExportCriteriaNote>{t("dashboard.volunteers.exportConfirm.noCriteria")}</ExportCriteriaNote>
+          ) : (
+            <div>
+              <ExportCriteriaNote>{t("dashboard.volunteers.exportConfirm.criteria")}</ExportCriteriaNote>
+              <ExportCriteriaList>
+                {exportCriteria.map(({ key, value }) => (
+                  <li key={`${key}-${value}`}>{t(`dashboard.volunteers.exportConfirm.criterion.${key}`, { value })}</li>
+                ))}
+              </ExportCriteriaList>
+            </div>
+          )}
+        </ConfirmationDialog>
+      )}
       {isImportOpen && importAgent && (
-        <Modal isOpen onClose={() => setIsImportOpen(false)} closeOnOutsideClick={false}>
+        <Modal isOpen onClose={closeImport} closeOnOutsideClick={false}>
+          <ModalHeader>
+            <CloseButton type="button" onClick={closeImport} disabled={isImporting}>
+              <XIcon size={20} aria-hidden="true" />
+              {t("dashboard.volunteers.closeImport")}
+            </CloseButton>
+          </ModalHeader>
           {importAgentOptions.length > 1 && (
             <Select
               aria-label={t("dashboard.volunteers.importTarget")}
+              disabled={isImporting}
               value={importAgent}
               onChange={(event) => setImportTarget(Number(event.target.value))}
             >
@@ -404,7 +487,12 @@ export function Volunteers() {
               ))}
             </Select>
           )}
-          <VolunteerImport key={importAgent} agentId={importAgent} agentTitle={importAgentTitle} />
+          <VolunteerImport
+            key={importAgent}
+            agentId={importAgent}
+            agentTitle={importAgentTitle}
+            onPendingChange={handleImportPending}
+          />
         </Modal>
       )}
     </DashboardLayout>
@@ -443,4 +531,35 @@ const ContentRow = styled.div`
   @media (max-width: 1023px) {
     flex-wrap: wrap;
   }
+`;
+
+const ModalHeader = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--spacing-8);
+`;
+
+const CloseButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  background: none;
+  border: none;
+  padding: var(--spacing-8);
+  color: inherit;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+`;
+
+const ExportCriteriaNote = styled.p`
+  margin: 0;
+`;
+
+const ExportCriteriaList = styled.ul`
+  margin: var(--spacing-8) 0 0;
+  padding-left: var(--spacing-24);
 `;
