@@ -208,7 +208,17 @@
     "loading": "Loading event…",
     "loadError": "The event could not be loaded. Please try again.",
     "empty": "No upcoming event",
-    "emptyDescription": "Please check back soon for our next event."
+    "emptyDescription": "Please check back soon for our next event.",
+    "archive": {
+      "heading": "Past events and workshops",
+      "intro": "A look back at what the Need4Deed community has done together.",
+      "filterLabel": "Filter past events by type",
+      "filterAll": "All",
+      "filterEvents": "Events",
+      "filterWorkshops": "Workshops",
+      "hostedBy": "Hosted by {{name}}",
+      "emptyFilter": "No past events or workshops in this category yet."
+    }
   },
   "form": {
     "error": {

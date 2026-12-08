@@ -208,7 +208,17 @@
     "loading": "Veranstaltung wird geladen…",
     "loadError": "Die Veranstaltung konnte nicht geladen werden. Bitte versuche es erneut.",
     "empty": "Keine kommende Veranstaltung",
-    "emptyDescription": "Schau bald wieder vorbei, um unsere nächste Veranstaltung zu sehen."
+    "emptyDescription": "Schau bald wieder vorbei, um unsere nächste Veranstaltung zu sehen.",
+    "archive": {
+      "heading": "Vergangene Veranstaltungen und Workshops",
+      "intro": "Hier findest Du einen Rückblick auf unsere bisherigen Veranstaltungen und Workshops.",
+      "filterLabel": "Vergangene Veranstaltungen nach Typ filtern",
+      "filterAll": "Alle",
+      "filterEvents": "Veranstaltungen",
+      "filterWorkshops": "Workshops",
+      "hostedBy": "Veranstaltet von {{name}}",
+      "emptyFilter": "In dieser Kategorie gibt es noch keine vergangenen Veranstaltungen oder Workshops."
+    }
   },
   "form": {
     "error": {
