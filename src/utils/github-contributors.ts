@@ -13,9 +13,10 @@ const TEAM: { login: string; role: TeamRole; otherAccounts?: string[] }[] = [
   { login: "arturasmckwcz", role: "devLead", otherAccounts: ["arturas-n4d"] },
   { login: "nadavosa", role: "coordinator" },
 ];
+const LEADING_VOLUNTEERS = ["DarrellRoberts", "aricionur", "Justber79"];
 const TEAM_ACCOUNTS = new Set(TEAM.flatMap(({ login, otherAccounts = [] }) => [login, ...otherAccounts]));
 
-type GithubContributor = { login: string; html_url: string; type: string };
+type GithubContributor = { login: string; html_url: string; type: string; contributions: number };
 
 async function repoContributors(repo: string): Promise<GithubContributor[]> {
   const response = await fetch(`https://api.github.com/repos/need4deed-org/${repo}/contributors?per_page=100`, {
@@ -30,14 +31,19 @@ export async function getContributors(): Promise<Contributors> {
   const team = TEAM.map(({ login, role }) => ({ login, role, profileUrl: `https://github.com/${login}` }));
   try {
     const lists = await Promise.all(OPEN_SOURCE_REPOS.map(repoContributors));
-    const byLogin = new Map<string, Contributor>();
-    lists.flat().forEach(({ login, html_url, type }) => {
+    const byLogin = new Map<string, Contributor & { contributions: number }>();
+    lists.flat().forEach(({ login, html_url, type, contributions }) => {
       if (type !== "User" || login === ORG_ACCOUNT || TEAM_ACCOUNTS.has(login)) return;
-      byLogin.set(login.toLowerCase(), { login, profileUrl: html_url });
+      const total = (byLogin.get(login)?.contributions ?? 0) + contributions;
+      byLogin.set(login, { login, profileUrl: html_url, contributions: total });
     });
-    const volunteers = [...byLogin.values()].sort((a, b) =>
-      a.login.localeCompare(b.login, undefined, { sensitivity: "base" }),
-    );
+    const rank = (login: string) => {
+      const leading = LEADING_VOLUNTEERS.indexOf(login);
+      return leading === -1 ? LEADING_VOLUNTEERS.length : leading;
+    };
+    const volunteers = [...byLogin.values()]
+      .sort((a, b) => rank(a.login) - rank(b.login) || b.contributions - a.contributions)
+      .map(({ login, profileUrl }) => ({ login, profileUrl }));
     return { team, volunteers };
   } catch {
     return { team, volunteers: [] };

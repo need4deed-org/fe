@@ -3,11 +3,11 @@ import { PageLayout } from "@/components/Layout";
 import { EMAILS } from "@/constants/emails";
 import { Contributors, GITHUB_ORG_URL, OPEN_SOURCE_REPOS } from "@/utils/github-contributors";
 import { Trans, useTranslation } from "react-i18next";
-import styled from "styled-components";
 import {
   AnswerRow,
   Badge,
   BulletList,
+  CenteredText,
   Container,
   ContentSection,
   Dash,
@@ -25,28 +25,6 @@ import {
 } from "../styled";
 
 const STEPS = ["issue", "helpOut", "contract", "pullRequest", "release"];
-
-const ContributorList = styled.ul`
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px 12px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-`;
-
-const CenteredText = styled.p`
-  letter-spacing: 0.1px;
-  margin: 0;
-  text-align: center;
-`;
-
-const ContributorChip = styled.li`
-  background-color: var(--color-white);
-  border-radius: 999px;
-  padding: 6px 14px;
-`;
 
 function OpenSource({ contributors: { team, volunteers } }: { contributors: Contributors }) {
   const { t } = useTranslation();
@@ -71,15 +49,16 @@ function OpenSource({ contributors: { team, volunteers } }: { contributors: Cont
             {volunteers.length > 0 && (
               <>
                 <CenteredText>{t("openSource.who.contributors")}</CenteredText>
-                <ContributorList data-testid="contributors">
-                  {volunteers.map(({ login, profileUrl }) => (
-                    <ContributorChip key={login}>
+                <CenteredText data-testid="contributors">
+                  {volunteers.map(({ login, profileUrl }, index) => (
+                    <span key={login}>
+                      {index > 0 && ", "}
                       <TextLink href={profileUrl} target="_blank" rel="noopener noreferrer">
                         @{login}
                       </TextLink>
-                    </ContributorChip>
+                    </span>
                   ))}
-                </ContributorList>
+                </CenteredText>
               </>
             )}
             <CenteredText data-testid="team">
