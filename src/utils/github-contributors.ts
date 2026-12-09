@@ -22,6 +22,11 @@ const VOLUNTEERS_WITHOUT_GITHUB: Contributor[] = [
     profileUrl: "https://www.linkedin.com/in/szymon-skorupi%C5%84ski/",
   },
 ];
+const VOLUNTEER_NAMES: Record<string, string> = {
+  DarrellRoberts: "Darrell Roberts",
+  aricionur: "Onur Arici",
+  Justber79: "Justyna Bereza",
+};
 const CONTRIBUTORS_SNAPSHOT = [
   "HansKre",
   "ivannissimrch",
@@ -96,6 +101,6 @@ export async function getContributors(): Promise<Contributors> {
   };
   const volunteers = Array.from(byLogin.values())
     .sort((a, b) => rank(a.login) - rank(b.login) || b.contributions - a.contributions)
-    .map(({ login, name, profileUrl }) => ({ login, name, profileUrl }));
+    .map(({ login, name, profileUrl }) => ({ login, name: name ?? VOLUNTEER_NAMES[login], profileUrl }));
   return { team, volunteers };
 }

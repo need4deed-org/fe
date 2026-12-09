@@ -872,6 +872,7 @@ html {
     --homepage-testimonial-card-text-p-line-height: 22px;
 
     --homepage-hero-section-container-height: 760px;
+    --homepage-hero-section-container-padding: 24px 20px 0;
     --homepage-hero-section-container-gap: 80px;
     --homepage-hero-section-logo-height: 152px;
     --homepage-hero-section-logo-width: 280px;
@@ -1087,6 +1088,7 @@ html {
     --homepage-testimonial-card-text-p-line-height: 24px;
 
     --homepage-hero-section-container-height: 844px;
+    --homepage-hero-section-container-padding: 40px 40px 0;
     --homepage-hero-section-container-gap: 80px;
     --homepage-hero-section-logo-height: 200px;
     --homepage-hero-section-logo-width: 370px;
@@ -1340,6 +1342,7 @@ html {
     --homepage-testimonial-card-text-p-line-height: 24px;
 
     --homepage-hero-section-container-height: 790px;
+    --homepage-hero-section-container-padding: 0;
     --homepage-hero-section-container-gap: 48px;
     --homepage-hero-section-logo-height: 244;
     --homepage-hero-section-logo-width: 450;

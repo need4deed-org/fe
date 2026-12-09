@@ -26,6 +26,11 @@ test("GitHub unreachable: volunteers come from the snapshot, leading volunteers 
         ["szymon-skorupinski", "DarrellRoberts", "aricionur", "Justber79"],
       );
       assert.ok(volunteers.some(({ login }) => login === "dawole94"));
+      assert.deepEqual(volunteers[1], {
+        login: "DarrellRoberts",
+        name: "Darrell Roberts",
+        profileUrl: "https://github.com/DarrellRoberts",
+      });
     },
   ));
 
