@@ -9,7 +9,8 @@ import { getImageUrl } from "@/utils/helpers";
 import { FullWidthContainer, OverlayingSectionContainer } from "../../../styled/container";
 
 const HeroSectionContainer = styled(OverlayingSectionContainer)`
-  padding: 0;
+  box-sizing: border-box;
+  padding: var(--homepage-hero-section-container-padding);
 `;
 
 const imageNames: Record<ScreenTypes, string> = {

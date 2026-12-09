@@ -12,12 +12,12 @@ const FooterContainer = styled.div`
   display: flex;
   flex-direction: var(--homepage-footer-partners-section-footer-container-flex-direction);
   justify-content: var(--homepage-footer-partners-section-footer-container-justify-content);
-  height: var(--homepage-footer-partners-section-footer-container-height);
+  min-height: var(--homepage-footer-partners-section-footer-container-height);
   gap: var(--homepage-footer-partners-section-footer-container-gap);
 
   @media (max-width: 359px) {
     flex-direction: column;
-    height: auto;
+    min-height: auto;
     gap: 32px;
   }
 `;
@@ -40,6 +40,7 @@ const FooterLinksContainer = styled.div<FooterLinksContainerProps>`
   display: flex;
   justify-content: space-between;
   flex-direction: ${(props) => props["flex-direction"] || "row"};
+  row-gap: var(--homepage-footer-partners-section-footer-links-container-gap);
   width: var(--homepage-footer-partners-section-footer-links-container-width);
 `;
 

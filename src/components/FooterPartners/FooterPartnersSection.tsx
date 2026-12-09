@@ -5,7 +5,7 @@ import { Footer } from "./footer/Footer";
 import { FullWidthContainer, SectionContainer } from "../styled/container";
 
 const FooterPartnersSectionContainer = styled(SectionContainer)`
-  height: var(--homepage-footer-partners-section-container-height);
+  min-height: var(--homepage-footer-partners-section-container-height);
   padding: var(--homepage-footer-partners-section-container-padding);
   gap: var(--homepage-footer-partners-section-container-gap);
 
