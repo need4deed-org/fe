@@ -29,7 +29,7 @@ test("GitHub unreachable: volunteers come from the snapshot, leading volunteers 
       assert.deepEqual(volunteers[1], {
         login: "DarrellRoberts",
         name: "Darrell Roberts",
-        profileUrl: "https://github.com/DarrellRoberts",
+        profileUrl: "https://www.linkedin.com/in/d-j-roberts/",
       });
     },
   ));
@@ -40,5 +40,23 @@ test("GitHub error response: volunteers come from the snapshot", () =>
     async () => {
       const { volunteers } = await getContributors();
       assert.ok(volunteers.length > 20);
+    },
+  ));
+
+test("GitHub answering: named volunteers link to GitHub", () =>
+  withFetch(
+    async () => ({
+      ok: true,
+      json: async () => [
+        { login: "DarrellRoberts", html_url: "https://github.com/DarrellRoberts", type: "User", contributions: 5 },
+      ],
+    }),
+    async () => {
+      const { volunteers } = await getContributors();
+      assert.deepEqual(volunteers[1], {
+        login: "DarrellRoberts",
+        name: "Darrell Roberts",
+        profileUrl: "https://github.com/DarrellRoberts",
+      });
     },
   ));

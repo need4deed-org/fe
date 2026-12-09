@@ -22,10 +22,10 @@ const VOLUNTEERS_WITHOUT_GITHUB: Contributor[] = [
     profileUrl: "https://www.linkedin.com/in/szymon-skorupi%C5%84ski/",
   },
 ];
-const VOLUNTEER_NAMES: Record<string, string> = {
-  DarrellRoberts: "Darrell Roberts",
-  aricionur: "Onur Arici",
-  Justber79: "Justyna Bereza",
+const NAMED_VOLUNTEERS: Record<string, { name: string; linkedinUrl: string }> = {
+  DarrellRoberts: { name: "Darrell Roberts", linkedinUrl: "https://www.linkedin.com/in/d-j-roberts/" },
+  aricionur: { name: "Onur Arici", linkedinUrl: "https://www.linkedin.com/in/onur-arici-01451449/" },
+  Justber79: { name: "Justyna Bereza", linkedinUrl: "https://www.linkedin.com/in/justynabereza/" },
 };
 const CONTRIBUTORS_SNAPSHOT = [
   "HansKre",
@@ -70,7 +70,7 @@ const profileUrl = (login: string) => `https://github.com/${login}`;
 const snapshotContributors = (): GithubContributor[] =>
   [...LEADING_VOLUNTEERS.slice(1), ...CONTRIBUTORS_SNAPSHOT].map((login) => ({
     login,
-    html_url: profileUrl(login),
+    html_url: NAMED_VOLUNTEERS[login]?.linkedinUrl ?? profileUrl(login),
     type: "User",
     contributions: 0,
   }));
@@ -101,6 +101,6 @@ export async function getContributors(): Promise<Contributors> {
   };
   const volunteers = Array.from(byLogin.values())
     .sort((a, b) => rank(a.login) - rank(b.login) || b.contributions - a.contributions)
-    .map(({ login, name, profileUrl }) => ({ login, name: name ?? VOLUNTEER_NAMES[login], profileUrl }));
+    .map(({ login, name, profileUrl }) => ({ login, name: name ?? NAMED_VOLUNTEERS[login]?.name, profileUrl }));
   return { team, volunteers };
 }
