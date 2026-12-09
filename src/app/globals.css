@@ -784,6 +784,7 @@ html {
   --homepage-footer-partners-section-logo-n4d-width: 68px;
   --homepage-footer-partners-section-logo-n4d-height: 90px;
   --homepage-footer-partners-section-footer-container-height: 364px;
+  --homepage-footer-partners-section-footer-container-gap: 32px;
   --homepage-footer-partners-section-footer-container-flex-direction: column;
   --homepage-footer-partners-section-footer-container-justify-content: space-between;
   --homepage-footer-partners-section-contact-socials-container-flex-direction: column;
