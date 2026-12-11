@@ -39,6 +39,7 @@ import { useEngagementStatusDialog } from "./useEngagementStatusDialog";
 import { useVolunteerOwnerDialog } from "./useVolunteerOwnerDialog";
 import { useVolunteerTypeDialog } from "./useVolunteerTypeDialog";
 import { useAuth } from "@/hooks/useAuth";
+import { formatVolunteerDisplayName } from "@/utils/ngo-volunteer-access";
 
 function deriveMatchStatus(statuses: OpportunityVolunteerStatusType[]): VolunteerStateMatchType {
   if (
@@ -53,14 +54,17 @@ function deriveMatchStatus(statuses: OpportunityVolunteerStatusType[]): Voluntee
 
 type Props = {
   volunteer: ApiVolunteerGet;
+  canSeeFullName?: boolean;
+  canEditStatus?: boolean;
 };
 
-export const VolunteerHeader = ({ volunteer }: Props) => {
+export const VolunteerHeader = ({ volunteer, canSeeFullName, canEditStatus }: Props) => {
   const { t, i18n } = useTranslation();
   const dialog = useEngagementStatusDialog(volunteer);
   const volunteerTypeDialog = useVolunteerTypeDialog(volunteer);
   const { isAdmin, isAuthorized, isOwnProfile, isVolunteer, isUserLoaded } = useAuth({ personId: volunteer.person.id });
   const hasEditingRights = isAuthorized || isOwnProfile;
+  const canEditVolunteerStatus = canEditStatus ?? isAuthorized;
   const canSeeOwner = isUserLoaded && !isVolunteer;
   const ownerDialog = useVolunteerOwnerDialog(volunteer);
 
@@ -91,9 +95,7 @@ export const VolunteerHeader = ({ volunteer }: Props) => {
   const volunteerTypeLabelMap = createVolunteerTypeLabelMap(t);
   const showBriefedCheck = isBriefedAccompanying(volunteer.statusTypes, volunteer.statusCommunication);
 
-  const fullName = hasEditingRights
-    ? [volunteer.person.firstName, volunteer.person.lastName].filter(Boolean).join(" ")
-    : volunteer.person.firstName;
+  const fullName = formatVolunteerDisplayName(volunteer.person, canSeeFullName ?? hasEditingRights);
   const avatarUrl = getImageUrl(volunteer.person.avatarUrl || defaultAvatarVolunteerProfile);
   const subtitle = `${t("dashboard.volunteerProfile.volunteerHeader.volunteer_since")} ${formatDateTime(volunteer.createdAt)}`;
 
@@ -128,7 +130,7 @@ export const VolunteerHeader = ({ volunteer }: Props) => {
           )
         }
         action={
-          isAuthorized &&
+          canEditVolunteerStatus &&
           !hasActiveOpportunity && (
             <EditButton onClick={dialog.openDialog}>
               {t("dashboard.volunteerProfile.volunteerHeader.change_status")}
@@ -156,7 +158,7 @@ export const VolunteerHeader = ({ volunteer }: Props) => {
           ) : undefined
         }
         action={
-          isAuthorized && (
+          canEditVolunteerStatus && (
             <EditButton onClick={volunteerTypeDialog.openDialog}>
               {t("dashboard.volunteerProfile.volunteerHeader.change_volunteerType")}
             </EditButton>

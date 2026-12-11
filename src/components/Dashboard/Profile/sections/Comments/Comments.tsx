@@ -4,9 +4,13 @@ import { AgentComments } from "./agent";
 import { OpportunityComments } from "./opportunity";
 import { VolunteerComments } from "./volunteer";
 
-export const Comments = (props: ProfileEntityProps) => {
+type Props = ProfileEntityProps & {
+  enableTagging?: boolean;
+};
+
+export const Comments = (props: Props) => {
   if ("volunteer" in props && props.volunteer) {
-    return <VolunteerComments volunteer={props.volunteer} />;
+    return <VolunteerComments volunteer={props.volunteer} enableTagging={props.enableTagging} />;
   }
 
   if ("opportunity" in props && props.opportunity) {

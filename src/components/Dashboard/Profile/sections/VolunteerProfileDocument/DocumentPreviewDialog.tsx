@@ -9,7 +9,7 @@ type Props = {
   documentUrl: string | null;
   onClose: () => void;
   onDownload: () => void;
-  onDelete: () => void;
+  onDelete?: () => void;
 };
 
 const ContentArea = styled.div`
@@ -206,9 +206,11 @@ export function DocumentPreviewDialog({ isOpen, documentName, documentUrl, onClo
             <IconButton onClick={onDownload} aria-label="Download document">
               <DownloadSimple size={24} weight="regular" />
             </IconButton>
-            <IconButton onClick={onDelete} aria-label="Delete document">
-              <Trash size={24} weight="regular" />
-            </IconButton>
+            {onDelete && (
+              <IconButton onClick={onDelete} aria-label="Delete document">
+                <Trash size={24} weight="regular" />
+              </IconButton>
+            )}
           </ActionButtons>
         </PreviewBar>
 

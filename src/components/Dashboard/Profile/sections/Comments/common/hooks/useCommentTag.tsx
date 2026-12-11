@@ -10,6 +10,7 @@ export function useCommentTag(
   setNewCommentText?: (text: string) => void,
   textAreaRef?: React.RefObject<HTMLTextAreaElement | null> | null,
   userRole?: UserRole | null,
+  enableTagging = true,
 ) {
   const [tags, setTags] = useState<{ id: number; name: string; personId: number }[]>([]);
   const [showAutocomplete, setShowAutocomplete] = useState(false);
@@ -17,7 +18,7 @@ export function useCommentTag(
   const [filteredListLength, setFilteredListLength] = useState(0);
   const [onSelectTrigger, setOnSelectTrigger] = useState<(() => void) | null>(null);
 
-  const enabled = !!setNewCommentText || /<@\d+>/.test(value);
+  const enabled = (enableTagging && !!setNewCommentText) || /<@\d+>/.test(value);
   const isStaffMode = userRole === undefined;
   const primaryRole = isStaffMode ? UserRole.COORDINATOR : userRole;
   const needsTagData = showAutocomplete || value.includes("@");
@@ -181,7 +182,10 @@ export function useCommentTag(
   };
 
   useEffect(() => {
-    if (!textAreaRef?.current) return;
+    if (!enableTagging || !textAreaRef?.current) {
+      setShowAutocomplete(false);
+      return;
+    }
 
     const el = textAreaRef.current;
     const cursorPosition = el.selectionStart;
@@ -208,7 +212,7 @@ export function useCommentTag(
     } else {
       setShowAutocomplete(false);
     }
-  }, [value, textAreaRef]);
+  }, [value, textAreaRef, enableTagging]);
 
   return {
     renderHighlightedText,
