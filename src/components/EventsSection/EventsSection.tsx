@@ -2,7 +2,7 @@
 import { ROUTES } from "@/constants/routes";
 import { Button } from "@/components/core/button";
 import { ImageWithGradient } from "@/components/core/image";
-import { FullWidthContainer, OverlayingSectionContainer } from "@/components/styled/container";
+import { FullWidthContainer, SectionContainer } from "@/components/styled/container";
 import { CustomHeading, Heading1, Heading4 } from "@/components/styled/text";
 import { ScreenTypes } from "@/config/constants";
 import { useScreenType } from "@/context/DeviceContext";
@@ -13,44 +13,47 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import { formatEventDate, getUpcomingEvents } from "@/utils/events";
+import { EventsBackground } from "./styles";
 
-const EventsSectionContainer = styled(OverlayingSectionContainer)`
-  height: var(--homepage-events-section-container-height);
+const EventsSectionContainer = styled(SectionContainer)`
+  position: relative;
+  min-height: var(--homepage-events-section-container-height);
+  padding: var(--homepage-section-container-padding, var(--spacing-48) var(--spacing-20));
   justify-content: center;
-  align-items: center;
-  gap: var(--homepage-events-section-content-container-gap);
+  overflow-wrap: anywhere;
 `;
 
 const ContentContainer = styled.div`
   display: flex;
   flex-direction: column;
   width: 100%;
-  gap: var(--homepage-events-section-content-container-gap);
+  gap: var(--homepage-events-section-content-container-gap, var(--spacing-32));
 `;
 
 const EventContainer = styled.div`
   display: flex;
-  flex-direction: var(--homepage-events-section-event-container-flex-direction);
-  gap: var(--homepage-events-section-event-container-gap);
+  flex-direction: var(--homepage-events-section-event-container-flex-direction, column);
+  gap: var(--homepage-events-section-event-container-gap, var(--spacing-32));
 `;
 
 const EventCard = styled.div`
   display: flex;
   flex-direction: column;
   width: var(--homepage-events-section-event-card-width, 100%);
-  gap: var(--homepage-events-section-event-card-gap);
+  min-width: 0;
+  gap: var(--homepage-events-section-event-card-gap, var(--spacing-20));
 `;
 
 const EventHeadline = styled.div`
   display: flex;
   flex-flow: row wrap;
   align-items: center;
-  gap: var(--homepage-events-section-event-card-headline-gap);
+  gap: var(--homepage-events-section-event-card-headline-gap, var(--spacing-16));
 `;
 
 const EventTitleTag = styled.div`
-  padding: var(--homepage-events-section-event-card-event-title-tag-padding);
-  border-radius: var(--homepage-events-section-event-card-event-title-tag-border-radius);
+  padding: var(--homepage-events-section-event-card-event-title-tag-padding, var(--spacing-8) var(--spacing-12));
+  border-radius: var(--homepage-events-section-event-card-event-title-tag-border-radius, var(--spacing-8));
   background-color: var(--color-orchid);
 `;
 
@@ -61,7 +64,7 @@ const EventDescription = styled(Heading4)`
 const ButtonContainer = styled.div`
   display: flex;
   align-items: flex-end;
-  justify-content: var(--homepage-events-section-button-container-justify-content);
+  justify-content: var(--homepage-events-section-button-container-justify-content, center);
 `;
 
 const imageNamesMap: Record<EventN4DType, Record<ScreenTypes, string>> = {
@@ -88,11 +91,9 @@ export function EventsSection() {
 
   return (
     <FullWidthContainer id="Events-Section-FWContainer">
-      <ImageWithGradient
-        imageUrl={imageUrl}
-        gradientClass="image-filter-gradient-blue"
-        height="var(--homepage-events-section-container-height)"
-      />
+      <EventsBackground aria-hidden="true">
+        <ImageWithGradient imageUrl={imageUrl} gradientClass="image-filter-gradient-blue" />
+      </EventsBackground>
 
       <EventsSectionContainer id="events-section-container">
         <ContentContainer>
