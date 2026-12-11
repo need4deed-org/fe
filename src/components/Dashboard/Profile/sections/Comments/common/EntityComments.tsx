@@ -24,9 +24,10 @@ type Props = {
   entityType: EntityType;
   comments: TimedText[];
   testId: string;
+  enableTagging?: boolean;
 };
 
-export function EntityComments({ entityId, entityType, comments, testId }: Props) {
+export function EntityComments({ entityId, entityType, comments, testId, enableTagging = true }: Props) {
   const { t } = useTranslation();
   const { mutate: createComment, isPending: isCreating } = useCreateComment(entityId, entityType);
   const [newCommentText, setNewCommentText] = useState("");
@@ -72,7 +73,7 @@ export function EntityComments({ entityId, entityType, comments, testId }: Props
     handleKeyDown,
     initTags,
     users,
-  } = useCommentTag(newCommentText, setNewCommentText, textAreaRef);
+  } = useCommentTag(newCommentText, setNewCommentText, textAreaRef, undefined, enableTagging);
 
   const { mutate: updateComment, isPending: isUpdating } = useUpdateComment(
     entityId,
@@ -175,6 +176,7 @@ export function EntityComments({ entityId, entityType, comments, testId }: Props
         <Comment
           key={comment.id}
           comment={comment}
+          enableTagging={enableTagging}
           edit={{
             isActive: edit.editingCommentId === comment.id,
             text: edit.editText,

@@ -1,7 +1,8 @@
 import { useCommunicationTracker } from "@/hooks/useCommunicationTracker";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { PencilSimple, Trash } from "@phosphor-icons/react";
-import { ApiCommunicationGet, canModifyCommunication } from "need4deed-sdk";
+import { ApiCommunicationGet } from "need4deed-sdk";
+import { canModifyVolunteerCommunication } from "@/utils/ngo-volunteer-access";
 import { EntityType } from "@/components/Dashboard/Profile/types";
 import { forwardRef, useImperativeHandle, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -113,7 +114,7 @@ export const CommunicationTracker = forwardRef<CommunicationTrackerRef, Props>(f
             </TableHeader>
             <TableBody>
               {communications.map((entry, index) => {
-                const isModifiable = canModifyCommunication(entry, currentUser);
+                const isModifiable = canModifyVolunteerCommunication(entry, currentUser);
                 return (
                   <TableRow
                     key={entry.id}

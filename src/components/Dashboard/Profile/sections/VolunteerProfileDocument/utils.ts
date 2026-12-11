@@ -112,7 +112,28 @@ export type DocumentColumn = {
   noWrap?: boolean;
 };
 
-export const getColumns = (isAuthorized: boolean, t: TFunction): DocumentColumn[] => [
+export type DocumentCapabilities = {
+  canViewFiles: boolean;
+  canManageDocuments: boolean;
+};
+
+export const getDocumentTableLayout = ({
+  canViewFiles,
+  canManageDocuments,
+}: DocumentCapabilities): { columns: string; minWidth: string } => {
+  if (!canViewFiles) {
+    return { columns: "minmax(150px, 1fr) 100px", minWidth: "250px" };
+  }
+  if (!canManageDocuments) {
+    return { columns: "minmax(150px, 1fr) 100px 140px 120px repeat(2, 48px)", minWidth: "606px" };
+  }
+  return { columns: "minmax(150px, 1fr) 100px 140px 120px repeat(4, 48px)", minWidth: "702px" };
+};
+
+export const getColumns = (
+  { canViewFiles, canManageDocuments }: DocumentCapabilities,
+  t: TFunction,
+): DocumentColumn[] => [
   {
     id: "type",
     header: t("dashboard.documentSection.typeOfDocument"),
@@ -123,7 +144,7 @@ export const getColumns = (isAuthorized: boolean, t: TFunction): DocumentColumn[
     width: "100px",
     noWrap: true,
   },
-  ...(isAuthorized
+  ...(canViewFiles
     ? [
         {
           id: "status",
@@ -136,10 +157,10 @@ export const getColumns = (isAuthorized: boolean, t: TFunction): DocumentColumn[
           width: "120px",
           noWrap: true,
         },
-        { id: "upload", header: null, width: ACTION_COLUMN_WIDTH },
+        ...(canManageDocuments ? [{ id: "upload", header: null, width: ACTION_COLUMN_WIDTH }] : []),
         { id: "preview", header: null, width: ACTION_COLUMN_WIDTH },
         { id: "download", header: null, width: ACTION_COLUMN_WIDTH },
-        { id: "delete", header: null, width: ACTION_COLUMN_WIDTH },
+        ...(canManageDocuments ? [{ id: "delete", header: null, width: ACTION_COLUMN_WIDTH }] : []),
       ]
     : []),
 ];
