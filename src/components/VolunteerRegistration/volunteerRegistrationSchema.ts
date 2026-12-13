@@ -17,8 +17,15 @@ export const createVolunteerRegistrationSchema = (t: TFunction) => {
     locations: z.array(z.number()).min(1, required),
     languages: z
       .custom<LanguageObject[]>()
-      .refine((languages) => languages.length > 0 && languages.every(({ language }) => !!language), required)
-      .refine((languages) => languages.every(({ level }) => !!level), t("form.error.languageLevel")),
+      .refine(
+        (languages) => languages.length > 0 && languages.every(({ language }) => !!language),
+        t("form.error.language"),
+      )
+      .refine((languages) => languages.every(({ level }) => !!level), t("form.error.languageLevel"))
+      .refine(
+        (languages) => new Set(languages.map(({ language }) => language)).size === languages.length,
+        t("form.becomeVolunteer.fields.languages.singleLevelError"),
+      ),
     availability: z.custom<Availability>().refine(isTimeSlotSelected, required),
     activities: z.array(z.number()).min(1, required),
     skills: z.array(z.number()),
