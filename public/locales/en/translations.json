@@ -234,7 +234,8 @@
       "labelErrors": "Errors",
       "number": "Please enter a number",
       "activity": "Please pick at least one activity",
-      "language": "Please pick at least one language"
+      "language": "Please pick at least one language",
+      "languageLevel": "Please pick a level for each language"
     },
     "postcodeChecking": "Checking postcode…",
     "button": {

@@ -17,7 +17,8 @@ export const createVolunteerRegistrationSchema = (t: TFunction) => {
     locations: z.array(z.number()).min(1, required),
     languages: z
       .custom<LanguageObject[]>()
-      .refine((languages) => !!languages[0]?.language && !!languages[0]?.level, required),
+      .refine((languages) => languages.length > 0 && languages.every(({ language }) => !!language), required)
+      .refine((languages) => languages.every(({ level }) => !!level), t("form.error.languageLevel")),
     availability: z.custom<Availability>().refine(isTimeSlotSelected, required),
     activities: z.array(z.number()).min(1, required),
     skills: z.array(z.number()),

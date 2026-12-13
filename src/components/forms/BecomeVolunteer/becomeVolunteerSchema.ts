@@ -28,6 +28,7 @@ export const createBecomeVolunteerSchema = (t: TFunction) => {
     languages: z
       .custom<LanguageObject[]>()
       .refine((languages) => languages.every(({ language }) => !!language), t("form.error.language"))
+      .refine((languages) => languages.every(({ level }) => !!level), t("form.error.languageLevel"))
       .refine(
         (languages) => new Set(languages.map(({ language }) => language)).size === languages.length,
         t("form.becomeVolunteer.fields.languages.singleLevelError"),

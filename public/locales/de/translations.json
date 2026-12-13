@@ -234,6 +234,7 @@
       "labelErrors": "Fehler",
       "activity": "Bitte wähle mindestens eine Aktivität aus",
       "language": "Bitte wähle mindestens eine Sprache aus",
+      "languageLevel": "Bitte wähle für jede Sprache ein Niveau aus",
       "number": "Bitte gib eine Nummer ein"
     },
     "postcodeChecking": "PLZ wird geprüft…",
