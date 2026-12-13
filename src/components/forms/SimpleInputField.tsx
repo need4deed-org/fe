@@ -32,6 +32,7 @@ export default function SimpleInputField<T extends FieldValues>({
           <label htmlFor={name} className={style["form-form-field"]} onFocus={onFocus}>
             <span>{label}</span>
             <input
+              ref={field.ref}
               id={name}
               name={name}
               type={inputType}

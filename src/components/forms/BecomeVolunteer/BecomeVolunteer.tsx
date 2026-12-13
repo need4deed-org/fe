@@ -82,7 +82,7 @@ export default function BecomeVolunteer() {
   });
 
   const onSubmit = async (value: VolunteerData) => {
-    const { success } = await postRequest(parseFormStateDTOVolunteer(value));
+    const { success } = await postRequest(parseFormStateDTOVolunteer({ ...value, language: i18n.language as Lang }));
     if (success) {
       navigate.push(`${ROUTES.announcement(i18n.language)}?pointer=${thankYou}`);
     } else {
@@ -308,6 +308,7 @@ export default function BecomeVolunteer() {
             <div>
               <div className={`${style["form-chip-list"]} ${style["form-pick"]}`}>
                 <input
+                  ref={field.ref}
                   id="consent"
                   type="checkbox"
                   name="consent"
