@@ -33,10 +33,10 @@ import { createBecomeVolunteerSchema } from "./becomeVolunteerSchema";
 import { VolunteerData } from "./dataStructure";
 
 const thankYou = "form.becomeVolunteer.thankYou";
+const somethingWrong = "form.becomeVolunteer.somethingWrong";
 
 const focusFirstControl = (ref: RefCallBack) => (element: HTMLElement | null) =>
   ref(element ? { focus: () => element.querySelector<HTMLElement>("input, select, textarea")?.focus() } : null);
-const somethingWrong = "form.becomeVolunteer.somethingWrong";
 
 export default function BecomeVolunteer() {
   const [showErrorAnnouncement, setShowErrorAnnouncement] = useState(false);
@@ -57,7 +57,7 @@ export default function BecomeVolunteer() {
   const {
     control,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { errors, isSubmitting, isSubmitSuccessful },
   } = useForm<VolunteerData>({
     resolver: zodResolver(createBecomeVolunteerSchema(t)),
     mode: "onChange",
@@ -334,7 +334,7 @@ export default function BecomeVolunteer() {
           <button
             className="n4d-cta"
             type="submit"
-            disabled={hasErrors || isSubmitting || (plz.blocksSubmit && plz.status !== "unknown")}
+            disabled={hasErrors || isSubmitting || isSubmitSuccessful || (plz.blocksSubmit && plz.status !== "unknown")}
           >
             {isSubmitting ? (
               "..."
