@@ -210,6 +210,7 @@ export function ProfileCompletion() {
 
               {isLastStep ? (
                 <Button
+                  key="submit"
                   type="submit"
                   text={t("volunteerRegistration.submit")}
                   backgroundcolor="var(--color-aubergine)"
@@ -218,6 +219,7 @@ export function ProfileCompletion() {
                 />
               ) : (
                 <Button
+                  key="next"
                   type="button"
                   text={t("volunteerRegistration.next")}
                   backgroundcolor="var(--color-aubergine)"
