@@ -54,3 +54,20 @@ test("an accompanying opportunity sends only the refugee's languages", () => {
   assert.deepEqual(payload.mainLanguageIds, []);
   assert.deepEqual(payload.languageIds, [3]);
 });
+
+test("an events opportunity with an empty main communication row sends no main language", () => {
+  const payload = buildCreatePayload(
+    { title: "Title", volunteerType: "events", agentId: 1 },
+    { ...details, mainCommunication: [{ id: 1, language: "", level: "" }], residentsSpeak: [{ language: "Arabic" }] },
+    null,
+    apiLanguages,
+    [],
+    [],
+    "en",
+    (key) => key,
+    1,
+  );
+
+  assert.deepEqual(payload.mainLanguageIds, []);
+  assert.deepEqual(payload.languageIds, [2]);
+});
