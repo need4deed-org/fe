@@ -8,7 +8,7 @@ import { Selected } from "./types";
 
 interface Props {
   name: string;
-  value: Selected[];
+  value?: Selected[];
   onChange: (value: Selected[]) => void;
   showFirst?: number;
   refParent?: RefObject<HTMLElement>;
@@ -18,7 +18,7 @@ interface Props {
 
 export default function MultipleCheckBoxInputsWithMore({
   name,
-  value,
+  value = [],
   onChange,
   showFirst = 8,
   refParent,

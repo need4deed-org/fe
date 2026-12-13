@@ -20,6 +20,7 @@ export const createBecomeVolunteerSchema = (t: TFunction) => {
     phone: z.string().min(1, required),
     postcode: z
       .string()
+      .trim()
       .min(1, required)
       .refine((value) => isValidPLZ(value, TypePLZ.GERMANY), t("form.error.postcodeGermany")),
     locations: z.custom<Selected[]>().refine(hasSelection, t("form.error.location")),

@@ -5,7 +5,7 @@ import { Lang } from "need4deed-sdk";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { Controller, useForm, useWatch } from "react-hook-form";
+import { Controller, RefCallBack, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
 import { apiPathVolunteer } from "../../../config/constants";
@@ -33,6 +33,9 @@ import { createBecomeVolunteerSchema } from "./becomeVolunteerSchema";
 import { VolunteerData } from "./dataStructure";
 
 const thankYou = "form.becomeVolunteer.thankYou";
+
+const focusFirstControl = (ref: RefCallBack) => (element: HTMLElement | null) =>
+  ref(element ? { focus: () => element.querySelector<HTMLElement>("input, select, textarea")?.focus() } : null);
 const somethingWrong = "form.becomeVolunteer.somethingWrong";
 
 export default function BecomeVolunteer() {
@@ -139,7 +142,7 @@ export default function BecomeVolunteer() {
           control={control}
           name="locations"
           render={({ field, fieldState }) => (
-            <fieldset>
+            <fieldset ref={focusFirstControl(field.ref)}>
               <HeaderWithHelp
                 textHelp={t("form.becomeVolunteer.fields.locations.helpText")}
                 titleHelp={t("form.becomeVolunteer.fields.locations.helpTitle")}
@@ -160,7 +163,7 @@ export default function BecomeVolunteer() {
           control={control}
           name="languages"
           render={({ field, fieldState }) => (
-            <fieldset>
+            <fieldset ref={focusFirstControl(field.ref)}>
               <div className={style["form-table-wrapper"]}>
                 <h3>{t("form.becomeVolunteer.fields.languages.headerWithoutAsterick")}</h3>
                 <LanguageFields languages={field.value} onChange={field.onChange} t={t} />
@@ -173,7 +176,7 @@ export default function BecomeVolunteer() {
           control={control}
           name="availability"
           render={({ field, fieldState }) => (
-            <fieldset>
+            <fieldset ref={focusFirstControl(field.ref)}>
               <AvailabilityGrid
                 availability={field.value}
                 onChange={field.onChange}
@@ -190,7 +193,7 @@ export default function BecomeVolunteer() {
           control={control}
           name="activities"
           render={({ field, fieldState }) => (
-            <fieldset>
+            <fieldset ref={focusFirstControl(field.ref)}>
               <HeaderWithHelp
                 textHelp={t("form.becomeVolunteer.fields.activities.helpText")}
                 titleHelp={t("form.becomeVolunteer.fields.activities.helpTitle")}
@@ -209,7 +212,7 @@ export default function BecomeVolunteer() {
           control={control}
           name="skills"
           render={({ field, fieldState }) => (
-            <fieldset>
+            <fieldset ref={focusFirstControl(field.ref)}>
               <HeaderWithHelp
                 textHelp={t("form.becomeVolunteer.fields.skills.helpText")}
                 titleHelp={t("form.becomeVolunteer.fields.skills.helpTitle")}
@@ -228,7 +231,7 @@ export default function BecomeVolunteer() {
           control={control}
           name="certOfGoodConduct"
           render={({ field, fieldState }) => (
-            <fieldset>
+            <fieldset ref={focusFirstControl(field.ref)}>
               <div className={style["form-pick"]}>
                 <HeaderWithHelp
                   textHelp={t("form.becomeVolunteer.fields.certOfGoodConduct.helpText")}
@@ -260,7 +263,7 @@ export default function BecomeVolunteer() {
           control={control}
           name="certMeaslesVaccination"
           render={({ field, fieldState }) => (
-            <fieldset className={style["form-pick"]}>
+            <fieldset ref={focusFirstControl(field.ref)} className={style["form-pick"]}>
               <HeaderWithHelp
                 textHelp={t("form.becomeVolunteer.fields.certMeaslesVaccination.helpText")}
                 titleHelp={t("form.becomeVolunteer.fields.certMeaslesVaccination.helpTitle")}
@@ -285,7 +288,7 @@ export default function BecomeVolunteer() {
           control={control}
           name="leadFrom"
           render={({ field, fieldState }) => (
-            <fieldset>
+            <fieldset ref={focusFirstControl(field.ref)}>
               <HeaderWithHelp
                 textHelp={t("form.becomeVolunteer.fields.leadFrom.helpText")}
                 titleHelp={t("form.becomeVolunteer.fields.leadFrom.helpTitle")}
