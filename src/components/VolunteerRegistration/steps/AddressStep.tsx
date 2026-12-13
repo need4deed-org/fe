@@ -79,12 +79,8 @@ export function AddressStep({ optionLists, plzStatus }: Props) {
               languages={field.value}
               t={t}
               onChange={(languages) => {
-                const next = languages.map((language) => ({
-                  ...language,
-                  id: language.language ? Number(language.language) : language.id,
-                }));
-                if (fieldState.error) field.onChange(next);
-                else setValue("languages", next, { shouldDirty: true });
+                if (fieldState.error) field.onChange(languages);
+                else setValue("languages", languages, { shouldDirty: true });
               }}
               availableLanguages={languagesForForm}
             />
