@@ -26,3 +26,7 @@ export interface OpportunityInfo {
   id: string;
   title: string;
 }
+
+export interface IncludeClassName {
+  className?: string;
+}

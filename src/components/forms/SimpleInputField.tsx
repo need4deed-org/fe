@@ -1,87 +1,48 @@
 "use client";
-import {
-  DeepKeys,
-  DeepValue,
-  FieldComponent,
-  FieldValidateAsyncFn,
-  FieldValidateFn,
-  FieldValidators,
-} from "@tanstack/react-form";
+import { Control, Controller, FieldValues, Path } from "react-hook-form";
 
 import FieldInfo from "./FieldInfo";
 import style from "./index.module.css";
 import { InputType } from "./types";
 
-interface Props<T> {
-  FieldTag: FieldComponent<T, undefined>;
-  name: DeepKeys<T>;
+interface Props<T extends FieldValues> {
+  control: Control<T>;
+  name: Path<T>;
   label: string;
   infoMsg?: string;
   inputType?: InputType;
-  onChangeValidator?: FieldValidateFn<T, DeepKeys<T>>;
-  onBlurValidator?: FieldValidateFn<T, DeepKeys<T>>;
-  onChangeAsyncValidator?: FieldValidateAsyncFn<T, DeepKeys<T>>;
-  onAsyncDebounceMs?: number;
-  validators?: FieldValidators<T, DeepKeys<T>>;
   onFocus?: (e: React.FocusEvent<HTMLElement>) => void;
 }
 
-export default function SimpleInputField<T>({
-  FieldTag,
+export default function SimpleInputField<T extends FieldValues>({
+  control,
   name,
   label,
   infoMsg,
   inputType = "text",
-  onChangeValidator,
-  onBlurValidator,
-  onChangeAsyncValidator,
-  onAsyncDebounceMs = 500,
-  validators,
   onFocus,
 }: Props<T>) {
   return (
-    <FieldTag
+    <Controller
+      control={control}
       name={name}
-      validators={
-        validators || {
-          ...(onChangeValidator
-            ? {
-                onChange: onChangeValidator,
-              }
-            : {}),
-          ...(onBlurValidator
-            ? {
-                onBlur: onBlurValidator,
-              }
-            : {}),
-          ...(onChangeAsyncValidator
-            ? {
-                onChangeAsync: onChangeAsyncValidator,
-                onChangeAsyncDebounceMs: onAsyncDebounceMs,
-              }
-            : {}),
-        }
-      }
-    >
-      {(field) => {
-        return (
-          <>
-            {infoMsg && <i className={style["simple-input-form-info"]}>{infoMsg}</i>}
-            <label htmlFor={`${field.name}`} className={style["form-form-field"]} onFocus={onFocus}>
-              <span>{label}</span>
-              <input
-                id={`${field.name}`}
-                name={`${field.name}`}
-                type={inputType}
-                onBlur={field.handleBlur}
-                onChange={(e) => field.handleChange(e.target.value as DeepValue<T, DeepKeys<T>>)}
-                value={field.state.value as string | number | undefined}
-              />
-              <FieldInfo className={style["simple-input-form-error"]} field={field} />
-            </label>
-          </>
-        );
-      }}
-    </FieldTag>
+      render={({ field, fieldState }) => (
+        <>
+          {infoMsg && <i className={style["simple-input-form-info"]}>{infoMsg}</i>}
+          <label htmlFor={name} className={style["form-form-field"]} onFocus={onFocus}>
+            <span>{label}</span>
+            <input
+              id={name}
+              name={name}
+              type={inputType}
+              onBlur={field.onBlur}
+              onChange={(e) => field.onChange(e.target.value)}
+              value={field.value ?? ""}
+            />
+            <FieldInfo className={style["simple-input-form-error"]} error={fieldState.error?.message} />
+          </label>
+        </>
+      )}
+    />
   );
 }

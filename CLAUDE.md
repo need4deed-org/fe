@@ -33,7 +33,7 @@ To pick up a new SDK release: `yarn upgrade need4deed-sdk --latest` (see API con
 
 ## Architecture
 
-**Stack:** Next.js 15 App Router, React 19, TypeScript strict, Styled Components, TanStack Query v5, React Hook Form + TanStack Form, Zod, Axios, i18next (en/de).
+**Stack:** Next.js 15 App Router, React 19, TypeScript strict, Styled Components, TanStack Query v5, React Hook Form, Zod, Axios, i18next (en/de).
 
 **Routing:** All routes are under `src/app/[lang]/` — the middleware injects the language prefix automatically, using the `preferred-lang` cookie, then the browser's `Accept-Language` header, then `en`. A language already in the URL always wins and is saved to the cookie. The middleware forwards the URL language to the root layout in the `x-lang` request header for `<html lang>`. Device type (mobile/tablet/desktop) is read from the user-agent in the root layout and available via `DeviceContext`.
 
@@ -57,7 +57,7 @@ Both live in `src/hooks/`. Many resource-specific hooks wrap these (e.g. `useGet
 
 **State:** Server state via TanStack Query (5 min `cacheTTL`). Client state via React Context (`DeviceContext`). No global store.
 
-**Forms:** React Hook Form for simple forms; TanStack Form for complex ones. Validate with Zod.
+**Forms:** React Hook Form + Zod (`zodResolver`) for all forms; multi-step forms use `FormProvider` + `trigger(fields)` per step.
 
 **Styling:** Styled Components. Follow Figma designs in each issue before styling. Do not introduce new UI libraries.
 

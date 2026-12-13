@@ -1,5 +1,5 @@
 import { Children, cloneElement, PropsWithChildren, ReactElement, useRef } from "react";
-import { IncludeClassName } from "../forms/FieldInfo";
+import { IncludeClassName } from "../forms/types";
 
 type Props = { onFocus?: () => void } & IncludeClassName & PropsWithChildren;
 
