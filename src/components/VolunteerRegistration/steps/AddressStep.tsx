@@ -19,7 +19,7 @@ type Props = {
 };
 
 export function AddressStep({ optionLists, plzStatus }: Props) {
-  const { control } = useFormContext<DefaultVolunteerRegistrationData>();
+  const { control, setValue } = useFormContext<DefaultVolunteerRegistrationData>();
   const { t, i18n } = useTranslation();
 
   const locations = optionLists?.district;
@@ -78,14 +78,14 @@ export function AddressStep({ optionLists, plzStatus }: Props) {
             <LanguageFields
               languages={field.value}
               t={t}
-              onChange={(languages) =>
-                field.onChange(
-                  languages.map((language) => ({
-                    ...language,
-                    id: language.language ? Number(language.language) : language.id,
-                  })),
-                )
-              }
+              onChange={(languages) => {
+                const next = languages.map((language) => ({
+                  ...language,
+                  id: language.language ? Number(language.language) : language.id,
+                }));
+                if (fieldState.error) field.onChange(next);
+                else setValue("languages", next, { shouldDirty: true });
+              }}
               availableLanguages={languagesForForm}
             />
             {fieldState.error?.message && (

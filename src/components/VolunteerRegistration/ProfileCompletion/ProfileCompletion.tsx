@@ -88,9 +88,8 @@ export function ProfileCompletion() {
     },
   });
 
-  const schema = useMemo(() => createVolunteerRegistrationSchema(t), [t]);
   const formVolunteer = useForm<DefaultVolunteerRegistrationData>({
-    resolver: zodResolver(schema),
+    resolver: zodResolver(createVolunteerRegistrationSchema(t)),
     mode: "onChange",
     defaultValues: defaultVolunteerRegistrationData,
   });
@@ -158,6 +157,11 @@ export function ProfileCompletion() {
           <form
             onSubmit={(e) => {
               e.stopPropagation();
+              if (!isLastStep) {
+                e.preventDefault();
+                if (!(step === 1 && plz.blocksSubmit)) handleNext();
+                return;
+              }
               if (plz.blocksSubmit) {
                 e.preventDefault();
                 setStep(1);
