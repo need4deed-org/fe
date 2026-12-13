@@ -101,7 +101,7 @@ export function buildCreatePayload(
     ? (accompData?.refugeeLanguage ?? []).map(Number).filter((id) => !isNaN(id))
     : [];
 
-  const languageIds = [...new Set([...mainLangIds, ...residentsLangIds, ...refugeeLangIds])];
+  const languageIds = [...new Set([...residentsLangIds, ...refugeeLangIds])];
 
   const activityIds = toOptionItems(detailsData.activities, apiActivities).map((i) => i.id);
   const skillIds = toOptionItems(detailsData.skills, apiSkills).map((i) => i.id);
@@ -123,6 +123,7 @@ export function buildCreatePayload(
     vo_information: detailsData.description.trim() || undefined,
     volunteers_number: Number(detailsData.numberOfVolunteers) || 1,
     languageIds,
+    mainLanguageIds: [...new Set(mainLangIds)],
     activityIds,
     skillIds,
     timeslots,

@@ -18,7 +18,7 @@ export function loadModule(file, dependencies = {}) {
     if (cache.has(absolutePath)) return cache.get(absolutePath).exports;
     const source = readFileSync(absolutePath, "utf8");
     const { outputText } = ts.transpileModule(source, {
-      compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
+      compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2017 },
       fileName: absolutePath,
     });
     const loaded = { exports: {} };
