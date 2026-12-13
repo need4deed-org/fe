@@ -131,7 +131,7 @@ export function ProfileCompletion() {
 
   const handleNext = async () => {
     if (await trigger(STEP_FIELDS[step])) {
-      setStep((s) => s + 1);
+      setStep(step + 1);
     }
   };
 
@@ -157,9 +157,9 @@ export function ProfileCompletion() {
           <form
             onSubmit={(e) => {
               e.stopPropagation();
-              if (!isLastStep) {
+              if (!isLastStep || isSubmitting || registerMutation.isSuccess) {
                 e.preventDefault();
-                if (!(step === 1 && plz.blocksSubmit)) handleNext();
+                if (!isLastStep && !tokenMissing && !(step === 1 && plz.blocksSubmit)) handleNext();
                 return;
               }
               if (plz.blocksSubmit) {
@@ -214,7 +214,7 @@ export function ProfileCompletion() {
                   text={t("volunteerRegistration.submit")}
                   backgroundcolor="var(--color-aubergine)"
                   textColor="var(--color-white)"
-                  disabled={isSubmitting || tokenMissing}
+                  disabled={isSubmitting || registerMutation.isSuccess || tokenMissing}
                 />
               ) : (
                 <Button
