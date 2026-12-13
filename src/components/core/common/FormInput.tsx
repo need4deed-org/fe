@@ -1,6 +1,5 @@
 import { Paragraph } from "@/components/styled/text";
 import { EyeIcon, EyeSlashIcon, WarningCircleIcon } from "@phosphor-icons/react";
-import { ValidationError } from "@tanstack/react-form";
 import { ChangeEvent, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
@@ -75,7 +74,7 @@ interface Props {
   width?: string;
   backgroundColor?: string;
   value?: string;
-  errors?: ValidationError[];
+  errors?: string[];
 }
 
 export function FormInput({

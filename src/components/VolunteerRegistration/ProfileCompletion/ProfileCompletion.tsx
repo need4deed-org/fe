@@ -6,10 +6,11 @@ import { apiPathOption } from "@/config/constants";
 import { useRegisterVolunteer } from "@/hooks/useRegisterVolunteer";
 import { useRouteLang } from "@/hooks/use-route-lang";
 import { setAuthHint } from "@/utils/helpers";
-import { useForm } from "@tanstack/react-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { ApiOptionLists, ApiVolunteerRegisterNew, DocumentStatusType } from "need4deed-sdk";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { ProgressBar } from "../ProgressBar";
 import { AddressStep } from "../steps/AddressStep";
@@ -17,6 +18,7 @@ import { AvailabilityStep } from "../steps/AvailabilityStep";
 import { CertificateStep } from "../steps/CertificateStep";
 import { Actions, Card, ErrorBanner, PageSubtitle, PageTitle, StepDescription, StepTitle, Wrapper } from "../styled";
 import { DefaultVolunteerRegistrationData, defaultVolunteerRegistrationData, TOTAL_COMPLETION_STEPS } from "../types";
+import { createVolunteerRegistrationSchema, STEP_FIELDS } from "../volunteerRegistrationSchema";
 import { useGetQuery } from "@/hooks";
 import { useCheckPLZ } from "@/hooks/use-check-plz";
 import { formToApiAvailability } from "@/components/Dashboard/Profile/sections/VolunteerProfile/availabilityUtils";
@@ -86,24 +88,35 @@ export function ProfileCompletion() {
     },
   });
 
+  const schema = useMemo(() => createVolunteerRegistrationSchema(t), [t]);
   const formVolunteer = useForm<DefaultVolunteerRegistrationData>({
+    resolver: zodResolver(schema),
+    mode: "onChange",
     defaultValues: defaultVolunteerRegistrationData,
-    onSubmit: async ({ value }) => {
-      if (!token) {
-        showSubmitError(t("volunteerRegistration.errors.missingToken"));
-        return;
-      }
-      setSubmitError(null);
-      try {
-        await registerMutation.mutateAsync(formToApiVolunteer(value));
-      } catch (error) {
-        showSubmitError(t("message.errorGeneric"));
-        console.error(error);
-      }
-    },
   });
+  const {
+    control,
+    clearErrors,
+    handleSubmit,
+    trigger,
+    formState: { isSubmitting },
+  } = formVolunteer;
 
-  const postcode = formVolunteer.useStore((state) => state.values.addressPostcode);
+  const onSubmit = async (value: DefaultVolunteerRegistrationData) => {
+    if (!token) {
+      showSubmitError(t("volunteerRegistration.errors.missingToken"));
+      return;
+    }
+    setSubmitError(null);
+    try {
+      await registerMutation.mutateAsync(formToApiVolunteer(value));
+    } catch (error) {
+      showSubmitError(t("message.errorGeneric"));
+      console.error(error);
+    }
+  };
+
+  const postcode = useWatch({ control, name: "addressPostcode" });
   const plz = useCheckPLZ(postcode ?? "");
 
   const showSubmitError = useCallback((message: string) => {
@@ -118,24 +131,13 @@ export function ProfileCompletion() {
   }, [token, t, showSubmitError]);
 
   const handleNext = async () => {
-    const errors = await formVolunteer.validateAllFields("submit");
-    const hasStepErrors = Object.keys(errors).length > 0;
-
-    if (!hasStepErrors) {
+    if (await trigger(STEP_FIELDS[step])) {
       setStep((s) => s + 1);
     }
   };
 
   const handleBack = () => {
-    Object.keys(formVolunteer.state.values).forEach((fieldName) => {
-      formVolunteer.setFieldMeta(fieldName as keyof DefaultVolunteerRegistrationData, (prev) => ({
-        ...prev,
-        errors: [],
-        errorMap: {},
-        isTouched: false,
-      }));
-    });
-
+    clearErrors();
     setStep((s) => s - 1);
   };
 
@@ -152,83 +154,77 @@ export function ProfileCompletion() {
 
         {submitError && <ErrorBanner ref={errorBannerRef}>{submitError}</ErrorBanner>}
 
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            if (plz.blocksSubmit) {
-              setStep(1);
-              return;
-            }
-            formVolunteer.handleSubmit();
-          }}
-        >
-          {step === 1 && (
-            <div>
-              <StepTitle>{t("volunteerRegistration.steps.address.title")}</StepTitle>
-              <StepDescription>{t("volunteerRegistration.steps.address.description")}</StepDescription>
-              <AddressStep form={formVolunteer} optionLists={optionLists} plzStatus={plz.status} />
-            </div>
-          )}
-
-          {step === 2 && (
-            <div>
-              <StepTitle>{t("volunteerRegistration.steps.availabilityInfo.title")}</StepTitle>
-              <StepDescription>{t("volunteerRegistration.steps.availabilityInfo.description")}</StepDescription>
-              <AvailabilityStep form={formVolunteer} optionLists={optionLists} />
-            </div>
-          )}
-
-          {step === 3 && (
-            <div>
-              <StepTitle>{t("volunteerRegistration.steps.certificates.title")}</StepTitle>
-              <StepDescription>{t("volunteerRegistration.steps.certificates.description")}</StepDescription>
-              <CertificateStep form={formVolunteer} optionLists={optionLists} />
-            </div>
-          )}
-
-          <Actions>
-            {step > 1 ? (
-              <formVolunteer.Subscribe selector={(state) => state.isSubmitting}>
-                {(isSubmitting) => (
-                  <Button
-                    text={t("volunteerRegistration.back")}
-                    backgroundcolor="var(--color-white)"
-                    textColor="var(--color-aubergine)"
-                    border="1px solid var(--color-aubergine)"
-                    onClick={handleBack}
-                    disabled={isSubmitting}
-                  />
-                )}
-              </formVolunteer.Subscribe>
-            ) : (
-              <div />
+        <FormProvider {...formVolunteer}>
+          <form
+            onSubmit={(e) => {
+              e.stopPropagation();
+              if (plz.blocksSubmit) {
+                e.preventDefault();
+                setStep(1);
+                return;
+              }
+              handleSubmit(onSubmit)(e);
+            }}
+          >
+            {step === 1 && (
+              <div>
+                <StepTitle>{t("volunteerRegistration.steps.address.title")}</StepTitle>
+                <StepDescription>{t("volunteerRegistration.steps.address.description")}</StepDescription>
+                <AddressStep optionLists={optionLists} plzStatus={plz.status} />
+              </div>
             )}
 
-            {isLastStep ? (
-              <formVolunteer.Subscribe selector={(state) => state.isSubmitting}>
-                {(isSubmitting) => (
-                  <Button
-                    type="submit"
-                    text={t("volunteerRegistration.submit")}
-                    backgroundcolor="var(--color-aubergine)"
-                    textColor="var(--color-white)"
-                    disabled={isSubmitting || tokenMissing}
-                  />
-                )}
-              </formVolunteer.Subscribe>
-            ) : (
-              <Button
-                type="button"
-                text={t("volunteerRegistration.next")}
-                backgroundcolor="var(--color-aubergine)"
-                textColor="var(--color-white)"
-                onClick={handleNext}
-                disabled={tokenMissing || (step === 1 && plz.blocksSubmit)}
-              />
+            {step === 2 && (
+              <div>
+                <StepTitle>{t("volunteerRegistration.steps.availabilityInfo.title")}</StepTitle>
+                <StepDescription>{t("volunteerRegistration.steps.availabilityInfo.description")}</StepDescription>
+                <AvailabilityStep optionLists={optionLists} />
+              </div>
             )}
-          </Actions>
-        </form>
+
+            {step === 3 && (
+              <div>
+                <StepTitle>{t("volunteerRegistration.steps.certificates.title")}</StepTitle>
+                <StepDescription>{t("volunteerRegistration.steps.certificates.description")}</StepDescription>
+                <CertificateStep optionLists={optionLists} />
+              </div>
+            )}
+
+            <Actions>
+              {step > 1 ? (
+                <Button
+                  text={t("volunteerRegistration.back")}
+                  backgroundcolor="var(--color-white)"
+                  textColor="var(--color-aubergine)"
+                  border="1px solid var(--color-aubergine)"
+                  onClick={handleBack}
+                  disabled={isSubmitting}
+                />
+              ) : (
+                <div />
+              )}
+
+              {isLastStep ? (
+                <Button
+                  type="submit"
+                  text={t("volunteerRegistration.submit")}
+                  backgroundcolor="var(--color-aubergine)"
+                  textColor="var(--color-white)"
+                  disabled={isSubmitting || tokenMissing}
+                />
+              ) : (
+                <Button
+                  type="button"
+                  text={t("volunteerRegistration.next")}
+                  backgroundcolor="var(--color-aubergine)"
+                  textColor="var(--color-white)"
+                  onClick={handleNext}
+                  disabled={tokenMissing || (step === 1 && plz.blocksSubmit)}
+                />
+              )}
+            </Actions>
+          </form>
+        </FormProvider>
       </Card>
     </Wrapper>
   );

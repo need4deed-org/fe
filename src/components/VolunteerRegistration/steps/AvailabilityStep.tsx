@@ -5,18 +5,18 @@ import { ApiLanguageOption } from "@/components/Dashboard/Profile/sections/Volun
 import { EditableField } from "@/components/EditableField/EditableField";
 import { ErrorMessage } from "@/components/core/common";
 import { AvailabilityGrid } from "@/components/forms/AvailabilityGrid";
-import { useForm } from "@tanstack/react-form";
 import { ApiOptionLists, Lang } from "need4deed-sdk";
+import { Controller, useFormContext } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { FieldLabel, FieldWrapper } from "../styled";
 import { DefaultVolunteerRegistrationData } from "../types";
 
 type Props = {
-  form: ReturnType<typeof useForm<DefaultVolunteerRegistrationData>>;
   optionLists?: ApiOptionLists;
 };
 
-export function AvailabilityStep({ form, optionLists }: Props) {
+export function AvailabilityStep({ optionLists }: Props) {
+  const { control } = useFormContext<DefaultVolunteerRegistrationData>();
   const { t, i18n } = useTranslation();
   const activities = optionLists?.activity;
   const skills = optionLists?.skill;
@@ -25,80 +25,72 @@ export function AvailabilityStep({ form, optionLists }: Props) {
 
   return (
     <div>
-      <form.Field
+      <Controller
         name="availability"
-        validators={{
-          onChange: ({ value }) =>
-            Array.isArray(value) &&
-            !value.some((day) => day.timeSlots.some((slot: { selected: boolean }) => slot.selected))
-              ? t("form.error.required")
-              : undefined,
-        }}
-      >
-        {(field) => (
+        control={control}
+        render={({ field, fieldState }) => (
           <FieldWrapper>
             <FieldLabel>{t("volunteerRegistration.fields.availability.header")}</FieldLabel>
             <AvailabilityGrid
-              availability={field.state.value}
-              onChange={(e) => field.handleChange(e)}
+              availability={field.value}
+              onChange={(e) => field.onChange(e)}
               t={t}
               currentLanguage={i18n.language as Lang}
             />
-            {field.state.meta.errors.length > 0 && (
+            {fieldState.error?.message && (
               <ErrorMessage
-                message={field.state.meta.errors.join(", ")}
+                message={fieldState.error.message}
                 paddingLeft="calc(var(--editableField-fieldWrapper-label-width) + var(--editableField-fieldWrapper-gap))"
               />
             )}
           </FieldWrapper>
         )}
-      </form.Field>
+      />
 
-      <form.Field
+      <Controller
         name="activities"
-        validators={{
-          onChange: ({ value }) => (value.length === 0 ? t("form.error.required") : undefined),
-        }}
-      >
-        {(field) => (
+        control={control}
+        render={({ field, fieldState }) => (
           <FieldWrapper>
             <FieldLabel>{t("volunteerRegistration.fields.activities.header")}</FieldLabel>
             <EditableField
               mode="edit"
               type="checkbox-list"
-              value={(field.state.value || []).map((activity) => activityMapping.idToTitle[activity as number])}
+              value={(field.value || []).map((activity) => activityMapping.idToTitle[activity as number])}
               setValue={(value) => {
                 const labels = Array.isArray(value) ? value : [value];
                 const mappedIds = labels.map((val) => activityMapping.titleToId[val]);
-                field.handleChange(mappedIds);
+                field.onChange(mappedIds);
               }}
               options={activities?.map((a) => a.title)}
-              errorMessage={field.state.meta.errors.join(", ")}
+              errorMessage={fieldState.error?.message}
             />
           </FieldWrapper>
         )}
-      </form.Field>
+      />
 
-      <form.Field name="skills">
-        {(field) => (
+      <Controller
+        name="skills"
+        control={control}
+        render={({ field, fieldState }) => (
           <FieldWrapper>
             <FieldLabel>{t("volunteerRegistration.fields.skills.header")}</FieldLabel>
             <EditableField
               mode="edit"
               type="checkbox-list"
               dropdownDirection="up"
-              value={(field.state.value || []).map((skill) => skillMapping.idToTitle[skill as number])}
+              value={(field.value || []).map((skill) => skillMapping.idToTitle[skill as number])}
               setValue={(value) => {
                 const labels = Array.isArray(value) ? value : [value];
                 const mappedIds = labels.map((val) => skillMapping.titleToId[val]);
-                field.handleChange(mappedIds);
+                field.onChange(mappedIds);
               }}
               options={skills?.map((a) => a.title)}
-              errorMessage={field.state.meta.errors.join(", ")}
+              errorMessage={fieldState.error?.message}
             />
           </FieldWrapper>
         )}
-      </form.Field>
+      />
     </div>
   );
 }
