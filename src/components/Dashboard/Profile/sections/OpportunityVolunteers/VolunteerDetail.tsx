@@ -120,6 +120,7 @@ export default function VolunteerDetail({
         <ActivityLog
           opportunityVolunteerId={volunteer.id}
           readOnly={!hasEditingRights || currentStatus === OpportunityVolunteerStatusType.PAST}
+          canManageEntries={hasEditingRights && currentStatus === OpportunityVolunteerStatusType.ACTIVE}
         />
       )}
 

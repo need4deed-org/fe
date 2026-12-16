@@ -12,6 +12,11 @@ import { ProfileHeader } from "@/components/Dashboard/Profile/sections/ProfileHe
 import { ConfirmationDialog } from "@/components/core/common/ConfirmationDialog";
 import { SelectableOption } from "@/components/Dashboard/Profile/sections/shared/SelectableOption";
 import { ngoLinkStatuses } from "@/utils/ngo-link-statuses";
+import {
+  activeAgentIdsOf,
+  formatVolunteerDisplayName,
+  resolveVolunteerProfileAccess,
+} from "@/utils/ngo-volunteer-access";
 import { DangerZoneButtonRow } from "@/components/Dashboard/Profile/sections/shared/DangerZoneButtonRow";
 import { EditableSectionRef } from "@/components/Dashboard/Profile/sections/shared/types";
 import { RequestSuggestMenu } from "@/components/Dashboard/Profile/sections/VolunteerOpportunities/RequestSuggestMenu";
@@ -57,10 +62,10 @@ export const useVolunteerProfileSections = (volunteer: ApiVolunteerGet | undefin
   const router = useRouter();
   const searchParams = useSearchParams();
   const { isAuthorized, isOwnProfile } = useAuth({ personId: volunteer?.person.id });
-  const hasEditingRights = isAuthorized || isOwnProfile;
   const { data: currentUser, isLoading: isCurrentUserLoading } = useCurrentUserQuery();
   const isAgent = currentUser?.role === UserRole.AGENT;
-  const { agentIds, isLoading: isAgentLoading } = useGetCurrentAgent();
+  const { agentIds, currentAgents, isLoading: isAgentLoading } = useGetCurrentAgent();
+  const activeAgentIds = useMemo(() => activeAgentIdsOf(agentIds, currentAgents), [agentIds, currentAgents]);
   const requestMode: "own" | "other" | "platform" | undefined =
     !isAgent || isAgentLoading || !volunteer
       ? undefined
@@ -70,6 +75,8 @@ export const useVolunteerProfileSections = (volunteer: ApiVolunteerGet | undefin
           ? "own"
           : "other";
   const ownsVolunteer = requestMode === "own";
+  const ownsActiveVolunteer =
+    isAgent && !isAgentLoading && Boolean(volunteer?.ownerAgentId && activeAgentIds.includes(volunteer.ownerAgentId));
   const {
     allLinkedOpportunities,
     opportunityAgentIds,
@@ -78,6 +85,14 @@ export const useVolunteerProfileSections = (volunteer: ApiVolunteerGet | undefin
   const ownOpportunityIds = useMemo(
     () => (allLinkedOpportunities as ApiOpportunityGetList[]).map(({ id }) => Number(id)),
     [allLinkedOpportunities],
+  );
+  const activeOwnOpportunityIds = useMemo(
+    () =>
+      ownOpportunityIds.filter((id) => {
+        const oppAgentId = opportunityAgentIds.get(id);
+        return oppAgentId !== undefined && activeAgentIds.includes(oppAgentId);
+      }),
+    [ownOpportunityIds, opportunityAgentIds, activeAgentIds],
   );
   const isListRestricted = !currentUser || isAgent;
   const isListableLoading = isCurrentUserLoading || (isAgent && (isAgentLoading || isOwnOpportunitiesLoading));
@@ -89,10 +104,25 @@ export const useVolunteerProfileSections = (volunteer: ApiVolunteerGet | undefin
   });
   const linkedOpportunityIds = volunteerMatches.map(({ opportunityId }) => Number(opportunityId));
   const appreciationOpportunities = useMemo(
-    () => (isAgent ? appreciableOpportunities(volunteerMatches, ownOpportunityIds) : []),
-    [isAgent, volunteerMatches, ownOpportunityIds],
+    () => (isAgent ? appreciableOpportunities(volunteerMatches, activeOwnOpportunityIds) : []),
+    [isAgent, volunteerMatches, activeOwnOpportunityIds],
   );
-  const canAddAppreciation = isAuthorized || (isAgent && canNgoAppreciate(ownsVolunteer, appreciationOpportunities));
+  const isAgentAccessLoading =
+    isCurrentUserLoading || (isAgent && (isAgentLoading || isOwnOpportunitiesLoading || isMatchesLoading));
+  const { canSeeFullProfile, canEditProfile, canManageVolunteer, canViewDocumentFiles } = resolveVolunteerProfileAccess(
+    {
+      isAuthorized,
+      isOwnProfile,
+      isAgent,
+      isAgentAccessLoading,
+      ownsVolunteer: ownsActiveVolunteer,
+      isMatchedToOwnOpportunity: appreciationOpportunities.length > 0,
+    },
+  );
+  const canAddAppreciation =
+    isAuthorized ||
+    (isAgent && !isAgentAccessLoading && canNgoAppreciate(ownsActiveVolunteer, appreciationOpportunities));
+  const canSeeAppreciation = isAuthorized || isOwnProfile || canAddAppreciation;
   const [pendingSuggestion, setPendingSuggestion] = useState<Pick<ApiOpportunityGetList, "id" | "title">>();
   const [linkStatus, setLinkStatus] = useState(OpportunityVolunteerStatusType.PENDING);
 
@@ -143,7 +173,7 @@ export const useVolunteerProfileSections = (volunteer: ApiVolunteerGet | undefin
 
   if (!volunteer) return null;
 
-  const volunteerFullName = [volunteer.person.firstName, volunteer.person.lastName].filter(Boolean).join(" ");
+  const volunteerFullName = formatVolunteerDisplayName(volunteer.person, canSeeFullProfile);
 
   const handleRequestSelect = (opportunity: Pick<ApiOpportunityGetList, "id" | "title">) => {
     if (ownsVolunteer) {
@@ -182,11 +212,31 @@ export const useVolunteerProfileSections = (volunteer: ApiVolunteerGet | undefin
   };
 
   const sections: SectionCardProps[] = [
+    ...(canSeeFullProfile
+      ? [
+          {
+            iconName: IconName.ChatsCircle,
+            title: t("dashboard.volunteerProfile.contactDetailsTitle"),
+            ...(!isContactEditing &&
+              canEditProfile && {
+                headerButtonName: t("dashboard.volunteerProfile.editButtonName"),
+                onHeaderButtonClick: () => contactDetailsRef.current?.handleEditClick(),
+              }),
+            subComponent: (
+              <ContactDetails
+                ref={contactDetailsRef}
+                volunteer={volunteer}
+                onEditingChange={handleContactEditingChange}
+              />
+            ),
+          },
+        ]
+      : []),
     {
       iconName: IconName.UserCircle,
       title: t("dashboard.volunteerProfile.volunteerProfile"),
       ...(!isProfileEditing &&
-        hasEditingRights && {
+        canEditProfile && {
           headerButtonName: t("dashboard.volunteerProfile.editButtonName"),
           onHeaderButtonClick: () => volunteerProfileRef.current?.handleEditClick(),
         }),
@@ -273,6 +323,7 @@ export const useVolunteerProfileSections = (volunteer: ApiVolunteerGet | undefin
             volunteerId={volunteer.id}
             withdrawableOpportunityIds={ownsVolunteer ? ownOpportunityIds : []}
             listableOpportunityIds={isListRestricted ? ownOpportunityIds : undefined}
+            hoursEditableOpportunityIds={canSeeFullProfile && isAgent ? activeOwnOpportunityIds : undefined}
             isListableLoading={isListableLoading}
           />
           {isAuthorized && <RecommendedOpportunities volunteerId={volunteer.id} volunteerName={volunteerFullName} />}
@@ -290,123 +341,125 @@ export const useVolunteerProfileSections = (volunteer: ApiVolunteerGet | undefin
     },
   ];
 
-  const appreciationSection = {
-    iconName: IconName.Gift,
-    title: t("dashboard.appreciationSection.title"),
-    ...(canAddAppreciation && {
-      headerButtonName: t("dashboard.appreciationSection.addNew"),
-      onHeaderButtonClick: () => appreciationRef.current?.handleAddNew(),
-    }),
-    subComponent: (
-      <Appreciation
-        ref={appreciationRef}
-        volunteer={volunteer}
-        canEdit={canAddAppreciation}
-        canEditEntry={isAuthorized ? undefined : (entry) => entry.userId === currentUser?.id}
-        opportunityOptions={isAgent ? appreciationOpportunities : undefined}
-        isOpportunityRequired={isAgent && !ownsVolunteer}
-      />
-    ),
-  };
-
-  if (isAgent && canAddAppreciation) {
-    sections.push(appreciationSection);
-  }
-
-  if (!isAgent) {
-    sections.push(
-      {
-        iconName: IconName.ChatsTeardrop,
-        title: t("dashboard.communicationSection.title"),
-        ...(isAuthorized && {
-          headerButtonName: t("dashboard.communicationSection.addNew"),
-          onHeaderButtonClick: () => communicationTrackerRef.current?.handleAddNew(),
-        }),
-        subComponent: (
-          <CommunicationTracker
-            ref={communicationTrackerRef}
-            entityId={volunteer.id}
-            entityType="volunteer"
-            canEdit={isAuthorized}
-          />
-        ),
-      },
-      appreciationSection,
-      ...(isAuthorized
-        ? [
-            {
-              iconName: IconName.CalendarStar,
-              title: t("dashboard.volunteerEvents.title"),
-              subComponent: <VolunteerEvents volunteerId={volunteer.id} />,
-            },
-          ]
-        : []),
-      {
-        iconName: IconName.ChartLine,
-        title: t("dashboard.volunteerProfile.activityLog"),
-        subComponent: <VolunteerActivityLog volunteer={volunteer} />,
-      },
-    );
-  }
-
-  if (hasEditingRights) {
-    sections.unshift({
-      iconName: IconName.ChatsCircle,
-      title: t("dashboard.volunteerProfile.contactDetailsTitle"),
-      ...(!isContactEditing && {
-        headerButtonName: t("dashboard.volunteerProfile.editButtonName"),
-        onHeaderButtonClick: () => contactDetailsRef.current?.handleEditClick(),
+  if (canSeeFullProfile) {
+    sections.push({
+      iconName: IconName.ChatsTeardrop,
+      title: t("dashboard.communicationSection.title"),
+      ...(canManageVolunteer && {
+        headerButtonName: t("dashboard.communicationSection.addNew"),
+        onHeaderButtonClick: () => communicationTrackerRef.current?.handleAddNew(),
       }),
       subComponent: (
-        <ContactDetails ref={contactDetailsRef} volunteer={volunteer} onEditingChange={handleContactEditingChange} />
+        <CommunicationTracker
+          ref={communicationTrackerRef}
+          entityId={volunteer.id}
+          entityType="volunteer"
+          canEdit={canManageVolunteer}
+        />
       ),
     });
+  }
+
+  if (canSeeAppreciation) {
     sections.push({
-      iconName: IconName.ClipboardText,
-      title: t("dashboard.volunteerProfile.documents"),
-      subComponent: <VolunteerProfileDocument volunteer={volunteer} isAuthorized={isAuthorized} />,
+      iconName: IconName.Gift,
+      title: t("dashboard.appreciationSection.title"),
+      ...(canAddAppreciation && {
+        headerButtonName: t("dashboard.appreciationSection.addNew"),
+        onHeaderButtonClick: () => appreciationRef.current?.handleAddNew(),
+      }),
+      subComponent: (
+        <Appreciation
+          ref={appreciationRef}
+          volunteer={volunteer}
+          canEdit={canAddAppreciation}
+          canEditEntry={isAuthorized ? undefined : (entry) => entry.userId === currentUser?.id}
+          opportunityOptions={isAgent ? appreciationOpportunities : undefined}
+          isOpportunityRequired={isAgent && !ownsActiveVolunteer}
+        />
+      ),
     });
   }
 
   if (isAuthorized) {
     sections.push({
-      iconName: IconName.ChatCircleDots,
-      title: `${t("dashboard.volunteerProfile.coordinatorComments")} • ${volunteer.comments?.length ?? 0}`,
-      subComponent: <Comments volunteer={volunteer} />,
+      iconName: IconName.CalendarStar,
+      title: t("dashboard.volunteerEvents.title"),
+      subComponent: <VolunteerEvents volunteerId={volunteer.id} />,
     });
-    sections.push({
-      iconName: IconName.Ear,
-      title: t("dashboard.volunteerProfile.leadFrom"),
-      subComponent: <LeadFrom volunteer={volunteer} />,
-    });
-    sections.push({
-      iconName: IconName.Trash,
-      title: t("dashboard.volunteerProfile.dangerZone.title"),
-      subComponent: (
-        <>
-          <DangerZoneButtonRow
-            deleteButtonText={t("dashboard.volunteerProfile.dangerZone.deleteButton")}
-            onDeleteClick={() => setIsDeleteDialogOpen(true)}
-            deleteDisabled={isDeleting}
+  }
+
+  if (canSeeFullProfile) {
+    sections.push(
+      {
+        iconName: IconName.ChartLine,
+        title: t("dashboard.volunteerProfile.activityLog"),
+        subComponent: <VolunteerActivityLog volunteer={volunteer} />,
+      },
+      {
+        iconName: IconName.ClipboardText,
+        title: t("dashboard.volunteerProfile.documents"),
+        subComponent: (
+          <VolunteerProfileDocument
+            volunteer={volunteer}
+            canViewFiles={canViewDocumentFiles}
+            canManageDocuments={canManageVolunteer}
+            canSendApplicationEmail={isAuthorized}
           />
-          {isDeleteDialogOpen && (
-            <ConfirmationDialog
-              title={t("dashboard.volunteerProfile.dangerZone.confirmTitle")}
-              message={t("dashboard.volunteerProfile.dangerZone.confirmMessage", { name: volunteerFullName })}
-              confirmText={t("dashboard.volunteerProfile.dangerZone.deleteButton")}
-              onCancel={() => setIsDeleteDialogOpen(false)}
-              onConfirm={() => deleteMutate(undefined)}
-            />
-          )}
-        </>
-      ),
+        ),
+      },
+    );
+  }
+
+  if (canManageVolunteer) {
+    const commentsTitle = isAuthorized
+      ? t("dashboard.volunteerProfile.coordinatorComments")
+      : t("dashboard.volunteerProfile.comments");
+    sections.push({
+      iconName: IconName.ChatCircleDots,
+      title: `${commentsTitle} • ${volunteer.comments?.length ?? 0}`,
+      subComponent: <Comments volunteer={volunteer} enableTagging={isAuthorized} />,
     });
+  }
+
+  if (isAuthorized) {
+    sections.push(
+      {
+        iconName: IconName.Ear,
+        title: t("dashboard.volunteerProfile.leadFrom"),
+        subComponent: <LeadFrom volunteer={volunteer} />,
+      },
+      {
+        iconName: IconName.Trash,
+        title: t("dashboard.volunteerProfile.dangerZone.title"),
+        subComponent: (
+          <>
+            <DangerZoneButtonRow
+              deleteButtonText={t("dashboard.volunteerProfile.dangerZone.deleteButton")}
+              onDeleteClick={() => setIsDeleteDialogOpen(true)}
+              deleteDisabled={isDeleting}
+            />
+            {isDeleteDialogOpen && (
+              <ConfirmationDialog
+                title={t("dashboard.volunteerProfile.dangerZone.confirmTitle")}
+                message={t("dashboard.volunteerProfile.dangerZone.confirmMessage", { name: volunteerFullName })}
+                confirmText={t("dashboard.volunteerProfile.dangerZone.deleteButton")}
+                onCancel={() => setIsDeleteDialogOpen(false)}
+                onConfirm={() => deleteMutate(undefined)}
+              />
+            )}
+          </>
+        ),
+      },
+    );
   }
 
   return {
     sections,
     heading: t("dashboard.volunteerProfile.volunteersProfile"),
-    header: <ProfileHeader volunteer={volunteer} />,
+    header: (
+      <ProfileHeader volunteer={volunteer} canSeeFullName={canSeeFullProfile} canEditStatus={canManageVolunteer} />
+    ),
   };
 };
 

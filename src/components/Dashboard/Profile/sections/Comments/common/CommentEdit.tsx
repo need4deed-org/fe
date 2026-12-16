@@ -24,9 +24,10 @@ type EditState = {
 type Props = {
   commentId: string | number;
   edit: EditState;
+  enableTagging?: boolean;
 };
 
-export function CommentEdit({ commentId, edit }: Props) {
+export function CommentEdit({ commentId, edit, enableTagging = true }: Props) {
   const { t } = useTranslation();
   const editTextAreaRef = useRef<HTMLTextAreaElement>(null);
   const editOverlayRef = useRef<HTMLDivElement>(null);
@@ -42,7 +43,7 @@ export function CommentEdit({ commentId, edit }: Props) {
     handleKeyDown,
     users,
     isTagDataPending,
-  } = useCommentTag(edit.text, edit.onTextChange, editTextAreaRef);
+  } = useCommentTag(edit.text, edit.onTextChange, editTextAreaRef, undefined, enableTagging);
 
   const handleScroll = () => {
     if (!editTextAreaRef?.current || !editOverlayRef?.current) return;

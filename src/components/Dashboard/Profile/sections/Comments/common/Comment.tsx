@@ -29,9 +29,10 @@ type Props = {
   comment: TimedText;
   edit: EditState;
   menu: MenuState;
+  enableTagging?: boolean;
 };
 
-export function Comment({ comment, edit, menu }: Props) {
+export function Comment({ comment, edit, menu, enableTagging = true }: Props) {
   return (
     <CommentItem>
       <CommentContent>
@@ -40,7 +41,7 @@ export function Comment({ comment, edit, menu }: Props) {
           <Timestamp>{formatDateTime(comment.timestamp)}</Timestamp>
         </TopInfo>
         {edit.isActive ? (
-          <CommentEdit commentId={comment.id} edit={edit} />
+          <CommentEdit commentId={comment.id} edit={edit} enableTagging={enableTagging} />
         ) : (
           <CommentDisplay commentId={comment.id} content={comment.content} menu={menu} />
         )}

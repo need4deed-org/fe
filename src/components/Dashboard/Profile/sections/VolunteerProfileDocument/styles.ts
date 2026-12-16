@@ -110,19 +110,19 @@ export const IconContainer = styled.div`
   color: var(--color-papaya);
 `;
 
-export const Table = styled.div`
+export const Table = styled.div<{ $minWidth?: string }>`
   display: flex;
   flex-direction: column;
   border: var(--document-section-table-border-width) solid var(--color-blue-50);
   border-radius: var(--document-section-table-border-radius);
   width: 100%;
-  min-width: 702px;
+  min-width: ${(props) => props.$minWidth ?? "702px"};
   overflow: hidden;
 `;
 
-export const TableHeader = styled.div`
+export const TableHeader = styled.div<{ $columns?: string }>`
   display: grid;
-  grid-template-columns: ${DOCUMENT_TABLE_COLUMNS};
+  grid-template-columns: ${(props) => props.$columns ?? DOCUMENT_TABLE_COLUMNS};
   background: var(--color-pink-50);
 `;
 
@@ -149,9 +149,9 @@ export const HeaderCell = styled.div<{ $width?: string; $noWrap?: boolean }>`
   }
 `;
 
-export const TableRow = styled.div<{ $isLast?: boolean }>`
+export const TableRow = styled.div<{ $isLast?: boolean; $columns?: string }>`
   display: grid;
-  grid-template-columns: ${DOCUMENT_TABLE_COLUMNS};
+  grid-template-columns: ${(props) => props.$columns ?? DOCUMENT_TABLE_COLUMNS};
   ${(props) =>
     !props.$isLast && `border-bottom: var(--document-section-table-border-width) solid var(--color-blue-50);`}
 
@@ -213,13 +213,13 @@ export const ReceivedCell = styled(Cell)`
 `;
 
 interface CheckboxProps {
-  $isAuthorized: boolean;
+  $isEditable: boolean;
 }
 
 export const ReceivedCheckbox = styled.input.attrs({ type: "checkbox" })<CheckboxProps>`
   width: 18px;
   height: 18px;
   accent-color: var(--color-aubergine);
-  cursor: ${(props) => (props.$isAuthorized ? "pointer" : "not-allowed")};
-  opacity: ${(props) => (props.$isAuthorized ? "1" : "0.5")};
+  cursor: ${(props) => (props.$isEditable ? "pointer" : "not-allowed")};
+  opacity: ${(props) => (props.$isEditable ? "1" : "0.5")};
 `;

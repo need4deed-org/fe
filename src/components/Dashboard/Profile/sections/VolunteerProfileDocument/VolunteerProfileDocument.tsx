@@ -20,14 +20,28 @@ import {
   useUpdateVolunteerDocStatus,
   useUploadDocument,
 } from "./useDocumentOperations";
-import { DocumentRow, enrichDocuments, extractDocumentUrl, formatDocumentDate, getColumns } from "./utils";
+import {
+  DocumentRow,
+  enrichDocuments,
+  extractDocumentUrl,
+  formatDocumentDate,
+  getColumns,
+  getDocumentTableLayout,
+} from "./utils";
 
 type Props = {
   volunteer: ApiVolunteerGet;
-  isAuthorized: boolean;
+  canViewFiles: boolean;
+  canManageDocuments: boolean;
+  canSendApplicationEmail: boolean;
 };
 
-export function VolunteerProfileDocument({ volunteer, isAuthorized }: Props) {
+export function VolunteerProfileDocument({
+  volunteer,
+  canViewFiles,
+  canManageDocuments,
+  canSendApplicationEmail,
+}: Props) {
   const { t } = useTranslation();
   const {
     deleteDocument: deleteDialogDocument,
@@ -49,7 +63,9 @@ export function VolunteerProfileDocument({ volunteer, isAuthorized }: Props) {
 
   const { data: fetchedDocuments, isLoading, isError } = useVolunteerDocuments(volunteer.id);
 
-  const documentColumns = getColumns(isAuthorized, t);
+  const capabilities = { canViewFiles, canManageDocuments };
+  const documentColumns = getColumns(capabilities, t);
+  const { columns: gridColumns, minWidth: tableMinWidth } = getDocumentTableLayout(capabilities);
 
   const documentRows = useMemo(
     () => (fetchedDocuments ? enrichDocuments(fetchedDocuments, volunteer, passportReceived, passportReceivedAt) : []),
@@ -82,10 +98,10 @@ export function VolunteerProfileDocument({ volunteer, isAuthorized }: Props) {
   });
   const docStatusMutation = useUpdateVolunteerDocStatus(volunteer.id);
   const applicationEmailMutation = useSendApplicationEmail(volunteer.id);
-  const applicationEmailSentAt = useApplicationEmailSentAt(volunteer.id, isAuthorized);
+  const applicationEmailSentAt = useApplicationEmailSentAt(volunteer.id, canSendApplicationEmail);
 
   const handleToggleReceived = (type: DocumentType, currentIsReceived: boolean) => {
-    if (!isAuthorized) return;
+    if (!canManageDocuments) return;
     switch (type) {
       case DocumentType.MEASLES_VACCINATION:
         docStatusMutation.mutate({
@@ -186,8 +202,8 @@ export function VolunteerProfileDocument({ volunteer, isAuthorized }: Props) {
             tabIndex={scrollAffordance.hasOverflow ? 0 : undefined}
             aria-label={t("dashboard.documentSection.scrollRegion")}
           >
-            <Table>
-              <TableHeader>
+            <Table $minWidth={tableMinWidth}>
+              <TableHeader $columns={gridColumns}>
                 {documentColumns.map((col) => (
                   <HeaderCell key={col.id} $width={col.width} $noWrap={col.noWrap}>
                     {col.header}
@@ -197,18 +213,20 @@ export function VolunteerProfileDocument({ volunteer, isAuthorized }: Props) {
 
               {documentRows.map((row, index) => {
                 const isLastRow = index === documentRows.length - 1;
-                const hasApplicationEmailRow = isAuthorized && row.type === DocumentType.CGC_APPLICATION;
+                const hasApplicationEmailRow = canSendApplicationEmail && row.type === DocumentType.CGC_APPLICATION;
                 return (
                   <Fragment key={row.type}>
                     <DocumentTableRow
                       documentRow={row}
                       isLast={isLastRow && !hasApplicationEmailRow}
+                      columns={gridColumns}
                       onUpload={() => openDialog("upload", row)}
                       onPreview={() => handlePreview(row)}
                       onDownload={() => handleDownload(row)}
                       onDelete={() => openDialog("delete", row)}
                       onToggleReceived={() => handleToggleReceived(row.type, row.isReceived)}
-                      isAuthorized={isAuthorized}
+                      canViewFiles={canViewFiles}
+                      canManageDocuments={canManageDocuments}
                     />
                     {hasApplicationEmailRow && (
                       <ApplicationEmailTableRow
@@ -283,7 +301,7 @@ export function VolunteerProfileDocument({ volunteer, isAuthorized }: Props) {
         documentUrl={documentUrl}
         onClose={() => closeDialog("preview")}
         onDownload={() => previewDocument && handleDownload(previewDocument)}
-        onDelete={() => previewDocument && openDialog("delete", previewDocument)}
+        onDelete={canManageDocuments && previewDocument ? () => openDialog("delete", previewDocument) : undefined}
       />
     </>
   );
