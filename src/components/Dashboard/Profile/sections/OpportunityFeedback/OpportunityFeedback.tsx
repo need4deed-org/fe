@@ -59,19 +59,22 @@ export function OpportunityFeedback({ opportunityId, canWrite }: Props) {
   return (
     <Container data-testid="opportunity-feedback-container">
       {canWrite && (
-        <NewCommentSection>
-          <TextArea
-            value={newText}
-            maxLength={OPPORTUNITY_FEEDBACK_MAX_LENGTH}
-            placeholder={t("dashboard.opportunityFeedback.placeholder")}
-            aria-label={t("dashboard.opportunityFeedback.placeholder")}
-            onChange={(e) => setNewText(e.target.value)}
-            data-testid="opportunity-feedback-textarea"
-          />
+        <>
+          <NewCommentSection>
+            <TextArea
+              $hasOverlay={false}
+              value={newText}
+              maxLength={OPPORTUNITY_FEEDBACK_MAX_LENGTH}
+              placeholder={t("dashboard.opportunityFeedback.placeholder")}
+              aria-label={t("dashboard.opportunityFeedback.placeholder")}
+              onChange={(e) => setNewText(e.target.value)}
+              data-testid="opportunity-feedback-textarea"
+            />
+          </NewCommentSection>
           <AddCommentButton onClick={handleAdd} disabled={!newText.trim() || isAdding}>
             {t("dashboard.opportunityFeedback.add")}
           </AddCommentButton>
-        </NewCommentSection>
+        </>
       )}
 
       {feedback.length === 0 ? (
@@ -94,12 +97,15 @@ export function OpportunityFeedback({ opportunityId, canWrite }: Props) {
                 </TopInfo>
                 {isEditingEntry ? (
                   <>
-                    <TextArea
-                      value={editText}
-                      maxLength={OPPORTUNITY_FEEDBACK_MAX_LENGTH}
-                      aria-label={t("dashboard.opportunityFeedback.edit")}
-                      onChange={(e) => setEditText(e.target.value)}
-                    />
+                    <NewCommentSection>
+                      <TextArea
+                        $hasOverlay={false}
+                        value={editText}
+                        maxLength={OPPORTUNITY_FEEDBACK_MAX_LENGTH}
+                        aria-label={t("dashboard.opportunityFeedback.edit")}
+                        onChange={(e) => setEditText(e.target.value)}
+                      />
+                    </NewCommentSection>
                     <CommentEditButtons>
                       <EditCancelButton onClick={() => setEditingId(undefined)}>
                         {t("dashboard.opportunityFeedback.cancel")}

@@ -111,7 +111,7 @@ export const NewCommentSection = styled.div`
   }
 `;
 
-export const TextArea = styled.textarea`
+export const TextArea = styled.textarea<{ $hasOverlay?: boolean }>`
   position: absolute;
   padding: var(--spacing-16);
   margin: 0;
@@ -120,7 +120,7 @@ export const TextArea = styled.textarea`
   top: 0;
   left: 0;
   background: transparent;
-  color: transparent;
+  color: ${({ $hasOverlay = true }) => ($hasOverlay ? "transparent" : "var(--color-midnight)")};
   caret-color: var(--color-midnight);
   font-family: inherit;
   font-size: var(--text-p-font-size);
@@ -131,7 +131,7 @@ export const TextArea = styled.textarea`
   box-sizing: border-box;
   z-index: 2;
   resize: none;
-  overflow-y: scroll;
+  overflow-y: ${({ $hasOverlay = true }) => ($hasOverlay ? "scroll" : "auto")};
   border: none;
   scrollbar-gutter: stable;
 
