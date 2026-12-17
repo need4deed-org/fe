@@ -669,6 +669,7 @@
         "vol-needs-rematch": "Erneute Zuordnung erforderlich",
         "vol-past": "Vergangen"
       },
+      "activeFromOnetimer": "Aktiv (Begleitung/Event)",
       "importVolunteers": "Ehrenamtliche importieren",
       "importTarget": "Einrichtung für den Import",
       "closeImport": "Schließen",

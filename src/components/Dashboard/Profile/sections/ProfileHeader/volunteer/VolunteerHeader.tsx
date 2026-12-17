@@ -26,7 +26,9 @@ import {
   createVolunteerTypeLabelMap,
   EditButton,
   HeaderCard,
+  isActiveFromOnetimer,
   isBriefedAccompanying,
+  ONETIMER_ACTIVE_COLORS,
   ProfileStatusBadge,
   ReturnDateText,
   StatusRowField,
@@ -100,6 +102,8 @@ export const VolunteerHeader = ({ volunteer }: Props) => {
   const formatDateReturn = (date: Date | undefined): string =>
     `${t("dashboard.volunteerProfile.volunteerHeader.until")} ${date ? date.toLocaleDateString("de-DE") : EMPTY_PLACEHOLDER_VALUE}`;
 
+  const isOnetimerActive = isActiveFromOnetimer(engagementStatus, volunteer.activeFromOnetimer);
+
   return (
     <HeaderCard
       testId="volunteer-header"
@@ -135,6 +139,9 @@ export const VolunteerHeader = ({ volunteer }: Props) => {
             </EditButton>
           )
         }
+        backgroundColor={isOnetimerActive ? ONETIMER_ACTIVE_COLORS.background : undefined}
+        textColor={isOnetimerActive ? ONETIMER_ACTIVE_COLORS.text : undefined}
+        tooltip={isOnetimerActive ? t("dashboard.volunteers.activeFromOnetimer") : undefined}
       />
 
       <StatusRowField

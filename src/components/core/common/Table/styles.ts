@@ -1,3 +1,5 @@
+import { Tooltip } from "@/components/Dashboard/common/ActionButtonWithTooltip/Tooltip";
+import { ONETIMER_ACTIVE_COLORS } from "@/components/Dashboard/Profile/sections/ProfileHeader/common";
 import styled from "styled-components";
 
 export const TableContainer = styled.div`
@@ -124,4 +126,23 @@ export const TruncatedText = styled.span`
 
 export const WrappedText = styled.span`
   overflow-wrap: anywhere;
+`;
+
+export const EngagementCell = styled(TableCell)<{ $isOnetimerActive?: boolean }>`
+  padding: 0;
+  align-items: stretch;
+  ${(props) =>
+    props.$isOnetimerActive &&
+    `
+    background: ${ONETIMER_ACTIVE_COLORS.background};
+    color: ${ONETIMER_ACTIVE_COLORS.text};
+  `}
+`;
+
+export const FullCellTooltip = styled(Tooltip)`
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  padding: var(--spacing-16);
 `;

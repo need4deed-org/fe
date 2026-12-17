@@ -6,7 +6,13 @@ import type {
   createMatchStatusLabelMap,
   createStatusLabelMap,
 } from "@/components/Dashboard/Profile/sections/VolunteerAgents/types";
-import { ClickableRow, TableCell, TruncatedText } from "@/components/core/common/Table";
+import {
+  ClickableRow,
+  EngagementCell,
+  FullCellTooltip,
+  TableCell,
+  TruncatedText,
+} from "@/components/core/common/Table";
 import { CirclePic } from "@/components/styled/img";
 import { defaultAvatarURL } from "@/config/constants";
 import { getImageUrl } from "@/utils";
@@ -19,7 +25,7 @@ import { languageToIsoCode } from "../NewOpportunity/helper";
 import { GermanProficiencyMarker } from "./german-proficiency";
 import { CopyEmail } from "../common/CopyEmail";
 import { CheckCircleIcon } from "@phosphor-icons/react";
-import { isBriefedAccompanying } from "../Profile/sections/ProfileHeader/common";
+import { isActiveFromOnetimer, isBriefedAccompanying } from "../Profile/sections/ProfileHeader/common";
 
 interface TableRowProps {
   volunteer: ApiVolunteerGetList;
@@ -42,10 +48,10 @@ export function VolunteerTableRow({
   canSeeContactColumns,
   selectedDistrictIds,
 }: TableRowProps) {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const VOLUNTEER_COL_WIDTHS = getVolunteerColWidths(canSeeContactColumns);
 
-  const { id, name, avatarUrl, statusEngagement, statusTypes, languages, locations } = volunteer;
+  const { id, name, avatarUrl, statusEngagement, statusTypes, languages, locations, activeFromOnetimer } = volunteer;
   const ext = volunteer as ApiVolunteerGetList & {
     statusMatch?: import("need4deed-sdk").VolunteerStateMatchType;
     email?: string;
@@ -75,6 +81,8 @@ export function VolunteerTableRow({
   const params = opportunityId ? `?opportunity=${opportunityId}` : "";
   const profileUrl = id ? `${ROUTES.volunteerDetail(i18n.language, id)}${params}` : "";
 
+  const isOnetimerActive = isActiveFromOnetimer(statusEngagement, activeFromOnetimer);
+
   return (
     <ClickableRow as={Link} href={profileUrl} $isLast={isLast} data-testid={`volunteer-row-${id}`}>
       <TableCell $width={VOLUNTEER_COL_WIDTHS.name} data-testid={`volunteer-name-${id}`}>
@@ -89,9 +97,17 @@ export function VolunteerTableRow({
           <CheckCircleIcon size={18} color="var(--color-green-700)" weight="fill" style={{ flexShrink: 0 }} />
         )}
       </TableCell>
-      <TableCell $width={VOLUNTEER_COL_WIDTHS.engagement} $noWrap data-testid={`volunteer-engagement-${id}`}>
-        <TruncatedText>{statusEngagement ? engagementLabels[statusEngagement] : "—"}</TruncatedText>
-      </TableCell>
+      <EngagementCell
+        $isOnetimerActive={isOnetimerActive}
+        $width={VOLUNTEER_COL_WIDTHS.engagement}
+        $noWrap
+        data-testid={`volunteer-engagement-${id}`}
+      >
+        <FullCellTooltip text={isOnetimerActive ? t("dashboard.volunteers.activeFromOnetimer") : undefined}>
+          <TruncatedText>{statusEngagement ? engagementLabels[statusEngagement] : "—"}</TruncatedText>
+        </FullCellTooltip>
+      </EngagementCell>
+
       <TableCell $width={VOLUNTEER_COL_WIDTHS.matching} $noWrap data-testid={`volunteer-match-${id}`}>
         <TruncatedText>{statusMatch ? matchLabels[statusMatch] : "—"}</TruncatedText>
       </TableCell>

@@ -71,17 +71,37 @@ type Props = {
   status?: StatusValue;
   label?: string;
   showIcon?: boolean;
+  backgroundColor?: string;
+  textColor?: string;
+  tooltip?: string;
   extra?: ReactNode;
   action?: ReactNode;
 };
 
-export const StatusRowField = ({ title, status, label, showIcon = true, extra, action }: Props) => (
+export const StatusRowField = ({
+  title,
+  status,
+  label,
+  showIcon = true,
+  backgroundColor,
+  textColor,
+  tooltip,
+  extra,
+  action,
+}: Props) => (
   <StatusRow data-testid="status-row-field">
     <TextAndChip>
       <Heading4>{title}</Heading4>
       <FieldContainer>
         {status && label ? (
-          <ProfileStatusBadge status={status} label={label} showIcon={showIcon} />
+          <ProfileStatusBadge
+            status={status}
+            label={label}
+            showIcon={showIcon}
+            backgroundColor={backgroundColor}
+            textColor={textColor}
+            tooltip={tooltip}
+          />
         ) : !extra ? (
           <EmptyPlaceholder />
         ) : null}

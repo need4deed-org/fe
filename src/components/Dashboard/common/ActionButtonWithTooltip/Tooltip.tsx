@@ -2,8 +2,9 @@ import { ReactNode, useState, useRef, useEffect } from "react";
 import styled from "styled-components";
 
 type Props = {
-  text: string;
+  text?: string | false;
   children: ReactNode;
+  className?: string;
 };
 
 const TooltipContainer = styled.div`
@@ -42,7 +43,7 @@ const TooltipText = styled.div<{ $visible: boolean }>`
   }
 `;
 
-export function Tooltip({ text, children }: Props) {
+export function Tooltip({ text, children, className }: Props) {
   const [visible, setVisible] = useState(false);
   const [position, setPosition] = useState({ left: 0, top: 0 });
   const containerRef = useRef<HTMLDivElement>(null);
@@ -58,11 +59,18 @@ export function Tooltip({ text, children }: Props) {
   }, [visible]);
 
   return (
-    <TooltipContainer ref={containerRef} onMouseEnter={() => setVisible(true)} onMouseLeave={() => setVisible(false)}>
+    <TooltipContainer
+      ref={containerRef}
+      className={className}
+      onMouseEnter={() => setVisible(true)}
+      onMouseLeave={() => setVisible(false)}
+    >
       {children}
-      <TooltipText $visible={visible} style={{ left: `${position.left}px`, top: `${position.top}px` }}>
-        {text}
-      </TooltipText>
+      {text && (
+        <TooltipText $visible={visible} style={{ left: `${position.left}px`, top: `${position.top}px` }}>
+          {text}
+        </TooltipText>
+      )}
     </TooltipContainer>
   );
 }
