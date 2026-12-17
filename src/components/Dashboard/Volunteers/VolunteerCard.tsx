@@ -18,7 +18,11 @@ import { CirclePic } from "@/components/styled/img";
 import { Paragraph } from "@/components/styled/text";
 import { defaultAvatarURL } from "@/config/constants";
 import { getImageUrl } from "@/utils";
-import { isBriefedAccompanying } from "../Profile/sections/ProfileHeader/common";
+import {
+  isActiveFromOnetimer,
+  isBriefedAccompanying,
+  ONETIMER_ACTIVE_COLORS,
+} from "../Profile/sections/ProfileHeader/common";
 import { formatAvailabilityItem } from "../Profile/sections/VolunteerProfile/formatters";
 import CardDetail from "./CardDetail";
 import { getFirstName, getTopLanguages, getNormalizedVolunteer, putSelectedFirst, truncateList } from "./helpers";
@@ -64,10 +68,12 @@ export function VolunteerCard({ volunteer, opportunityId, selectedDistrictIds = 
   const topLanguages = getTopLanguages(languages, MAX_CARD_ITEMS);
   const languageOverflow = languages.length - topLanguages.length;
 
-  const isOnetimerActive = statusEngagement === VolunteerStateEngagementType.ACTIVE && activeFromOnetimer;
-  const statusEngagementColor = isOnetimerActive ? "var(--color-white)" : stateEngagementColorMap[statusEngagement];
+  const isOnetimerActive = isActiveFromOnetimer(statusEngagement, activeFromOnetimer);
+  const statusEngagementColor = isOnetimerActive
+    ? ONETIMER_ACTIVE_COLORS.text
+    : stateEngagementColorMap[statusEngagement];
   const statusEngagementIcon = isOnetimerActive ? (
-    <SealCheckIcon size={18} color={"var(--color-white)"} />
+    <SealCheckIcon size={18} color={statusEngagementColor} />
   ) : (
     stateEngagementIconMap[statusEngagement]
   );
@@ -90,8 +96,8 @@ export function VolunteerCard({ volunteer, opportunityId, selectedDistrictIds = 
       <StatusTagsDiv>
         <>
           {statusEngagement && (
-            <Tooltip text={isOnetimerActive && t("dashboard.volunteers.activeFromOnetimer")}>
-              <StatusDiv isOnetimerActive={isOnetimerActive}>
+            <Tooltip text={isOnetimerActive ? t("dashboard.volunteers.activeFromOnetimer") : undefined}>
+              <StatusDiv $isOnetimerActive={isOnetimerActive}>
                 {statusEngagementIcon}
 
                 <Paragraph
@@ -255,12 +261,12 @@ const StatusTagsDiv = styled.div`
   margin-top: var(--dashboard-volunteers-card-status-tags-div-margin-top);
 `;
 
-const StatusDiv = styled.div<{ isOnetimerActive?: boolean }>`
+const StatusDiv = styled.div<{ $isOnetimerActive?: boolean }>`
   display: flex;
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  background: ${(props) => (props.isOnetimerActive ? "var(--color-midnight)" : "var(--color-white)")};
+  background: ${(props) => (props.$isOnetimerActive ? ONETIMER_ACTIVE_COLORS.background : "var(--color-white)")};
   height: var(--dashboard-volunteers-card-status-div-height);
   border-bottom-left-radius: var(--dashboard-volunteers-card-status-div-bordor-bottom);
   border-bottom-right-radius: var(--dashboard-volunteers-card-status-div-bordor-bottom);

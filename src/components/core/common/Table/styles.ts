@@ -1,3 +1,5 @@
+import { Tooltip } from "@/components/Dashboard/common/ActionButtonWithTooltip/Tooltip";
+import { ONETIMER_ACTIVE_COLORS } from "@/components/Dashboard/Profile/sections/ProfileHeader/common";
 import styled from "styled-components";
 
 export const TableContainer = styled.div`
@@ -62,13 +64,7 @@ export const TableRow = styled.div<{ $isLast?: boolean }>`
   }
 `;
 
-export const TableCell = styled.div<{
-  $width?: string;
-  $maxWidth?: string;
-  $align?: string;
-  $noWrap?: boolean;
-  $OneTimerActive?: boolean;
-}>`
+export const TableCell = styled.div<{ $width?: string; $maxWidth?: string; $align?: string; $noWrap?: boolean }>`
   display: flex;
   align-items: center;
   padding: var(--spacing-16);
@@ -78,7 +74,6 @@ export const TableCell = styled.div<{
   letter-spacing: var(--letter-spacing-tight);
   color: var(--color-midnight);
   border-right: var(--border-width-thin) solid var(--color-blue-50);
-  background: ${(props) => (props.$OneTimerActive ? "var(--color-midnight)" : "transparent")};
   ${(props) => props.$width && `width: ${props.$width};`}
   ${(props) => props.$maxWidth && `max-width: ${props.$maxWidth};`}
   ${(props) => props.$align && `justify-content: ${props.$align};`}
@@ -123,13 +118,31 @@ export const ClickableRow = styled(TableRow)<{ $cursor?: string }>`
   color: inherit;
 `;
 
-export const TruncatedText = styled.span<{ $OneTimerActive?: boolean }>`
+export const TruncatedText = styled.span`
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  color: ${(props) => (props.$OneTimerActive ? "var(--color-white)" : "inherit")};
 `;
 
 export const WrappedText = styled.span`
   overflow-wrap: anywhere;
+`;
+
+export const EngagementCell = styled(TableCell)<{ $isOnetimerActive?: boolean }>`
+  padding: 0;
+  align-items: stretch;
+  ${(props) =>
+    props.$isOnetimerActive &&
+    `
+    background: ${ONETIMER_ACTIVE_COLORS.background};
+    color: ${ONETIMER_ACTIVE_COLORS.text};
+  `}
+`;
+
+export const FullCellTooltip = styled(Tooltip)`
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  padding: var(--spacing-16);
 `;
