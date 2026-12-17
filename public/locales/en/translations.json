@@ -661,6 +661,7 @@
         "vol-needs-rematch": "Needs rematch",
         "vol-past": "Past"
       },
+      "activeFromOnetimer": "Active (Accompanying/Event)",
       "importVolunteers": "Import volunteers",
       "importTarget": "Organisation to import into",
       "closeImport": "Close",

@@ -73,15 +73,16 @@ type Props = {
   showIcon?: boolean;
   extra?: ReactNode;
   action?: ReactNode;
+  isOnetimerActive?: boolean;
 };
 
-export const StatusRowField = ({ title, status, label, showIcon = true, extra, action }: Props) => (
+export const StatusRowField = ({ title, status, label, showIcon = true, extra, action, isOnetimerActive }: Props) => (
   <StatusRow data-testid="status-row-field">
     <TextAndChip>
       <Heading4>{title}</Heading4>
       <FieldContainer>
         {status && label ? (
-          <ProfileStatusBadge status={status} label={label} showIcon={showIcon} />
+          <ProfileStatusBadge status={status} label={label} showIcon={showIcon} isOnetimerActive={isOnetimerActive} />
         ) : !extra ? (
           <EmptyPlaceholder />
         ) : null}

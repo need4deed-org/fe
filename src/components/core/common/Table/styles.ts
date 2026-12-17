@@ -62,7 +62,13 @@ export const TableRow = styled.div<{ $isLast?: boolean }>`
   }
 `;
 
-export const TableCell = styled.div<{ $width?: string; $maxWidth?: string; $align?: string; $noWrap?: boolean }>`
+export const TableCell = styled.div<{
+  $width?: string;
+  $maxWidth?: string;
+  $align?: string;
+  $noWrap?: boolean;
+  $OneTimerActive?: boolean;
+}>`
   display: flex;
   align-items: center;
   padding: var(--spacing-16);
@@ -72,6 +78,7 @@ export const TableCell = styled.div<{ $width?: string; $maxWidth?: string; $alig
   letter-spacing: var(--letter-spacing-tight);
   color: var(--color-midnight);
   border-right: var(--border-width-thin) solid var(--color-blue-50);
+  background: ${(props) => (props.$OneTimerActive ? "var(--color-midnight)" : "transparent")};
   ${(props) => props.$width && `width: ${props.$width};`}
   ${(props) => props.$maxWidth && `max-width: ${props.$maxWidth};`}
   ${(props) => props.$align && `justify-content: ${props.$align};`}
@@ -116,10 +123,11 @@ export const ClickableRow = styled(TableRow)<{ $cursor?: string }>`
   color: inherit;
 `;
 
-export const TruncatedText = styled.span`
+export const TruncatedText = styled.span<{ $OneTimerActive?: boolean }>`
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+  color: ${(props) => (props.$OneTimerActive ? "var(--color-white)" : "inherit")};
 `;
 
 export const WrappedText = styled.span`

@@ -100,6 +100,8 @@ export const VolunteerHeader = ({ volunteer }: Props) => {
   const formatDateReturn = (date: Date | undefined): string =>
     `${t("dashboard.volunteerProfile.volunteerHeader.until")} ${date ? date.toLocaleDateString("de-DE") : EMPTY_PLACEHOLDER_VALUE}`;
 
+  const isOnetimerActive = engagementStatus === VolunteerStateEngagementType.ACTIVE && volunteer?.activeFromOnetimer;
+
   return (
     <HeaderCard
       testId="volunteer-header"
@@ -135,6 +137,7 @@ export const VolunteerHeader = ({ volunteer }: Props) => {
             </EditButton>
           )
         }
+        isOnetimerActive={isOnetimerActive}
       />
 
       <StatusRowField

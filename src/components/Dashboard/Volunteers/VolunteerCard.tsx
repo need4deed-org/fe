@@ -23,6 +23,7 @@ import { formatAvailabilityItem } from "../Profile/sections/VolunteerProfile/for
 import CardDetail from "./CardDetail";
 import { getFirstName, getTopLanguages, getNormalizedVolunteer, putSelectedFirst, truncateList } from "./helpers";
 import { IconName } from "./icon";
+import { Tooltip } from "../common/ActionButtonWithTooltip/Tooltip";
 
 interface Props {
   volunteer: ApiVolunteerGetList;
@@ -34,11 +35,22 @@ export function VolunteerCard({ volunteer, opportunityId, selectedDistrictIds = 
   const { t, i18n } = useTranslation();
   const router = useRouter();
 
-  const { id, name, languages, activities, skills, locations, availability, avatarUrl, statusEngagement, statusTypes } =
-    getNormalizedVolunteer({
-      ...volunteer,
-      locations: putSelectedFirst(volunteer.locations, (loc) => selectedDistrictIds.includes(loc.id)),
-    });
+  const {
+    id,
+    name,
+    languages,
+    activities,
+    skills,
+    locations,
+    availability,
+    avatarUrl,
+    statusEngagement,
+    statusTypes,
+    activeFromOnetimer,
+  } = getNormalizedVolunteer({
+    ...volunteer,
+    locations: putSelectedFirst(volunteer.locations, (loc) => selectedDistrictIds.includes(loc.id)),
+  });
 
   const { statusCommunication, statusMatch } = volunteer as ApiVolunteerGetList & {
     statusCommunication?: VolunteerStateCommunicationType;
@@ -51,6 +63,14 @@ export function VolunteerCard({ volunteer, opportunityId, selectedDistrictIds = 
 
   const topLanguages = getTopLanguages(languages, MAX_CARD_ITEMS);
   const languageOverflow = languages.length - topLanguages.length;
+
+  const isOnetimerActive = statusEngagement === VolunteerStateEngagementType.ACTIVE && activeFromOnetimer;
+  const statusEngagementColor = isOnetimerActive ? "var(--color-white)" : stateEngagementColorMap[statusEngagement];
+  const statusEngagementIcon = isOnetimerActive ? (
+    <SealCheckIcon size={18} color={"var(--color-white)"} />
+  ) : (
+    stateEngagementIconMap[statusEngagement]
+  );
 
   const allAvailabilities = availability
     .filter((a): a is typeof a & { day: string; daytime: string } => Boolean(a.day && a.daytime))
@@ -70,18 +90,20 @@ export function VolunteerCard({ volunteer, opportunityId, selectedDistrictIds = 
       <StatusTagsDiv>
         <>
           {statusEngagement && (
-            <StatusDiv>
-              {stateEngagementIconMap[statusEngagement]}
+            <Tooltip text={isOnetimerActive && t("dashboard.volunteers.activeFromOnetimer")}>
+              <StatusDiv isOnetimerActive={isOnetimerActive}>
+                {statusEngagementIcon}
 
-              <Paragraph
-                fontWeight="var(--dashboard-volunteers-card-status-fontWeight)"
-                fontSize="var(--dashboard-volunteers-card-status-fontSize)"
-                lineheight="var(--dashboard-volunteers-card-status-lineHeight)"
-                color={stateEngagementColorMap[statusEngagement]}
-              >
-                {statusEngagement.toUpperCase()}
-              </Paragraph>
-            </StatusDiv>
+                <Paragraph
+                  fontWeight="var(--dashboard-volunteers-card-status-fontWeight)"
+                  fontSize="var(--dashboard-volunteers-card-status-fontSize)"
+                  lineheight="var(--dashboard-volunteers-card-status-lineHeight)"
+                  color={statusEngagementColor}
+                >
+                  {statusEngagement.toUpperCase()}
+                </Paragraph>
+              </StatusDiv>
+            </Tooltip>
           )}
 
           {statusTypes?.map((type) => (
@@ -233,12 +255,12 @@ const StatusTagsDiv = styled.div`
   margin-top: var(--dashboard-volunteers-card-status-tags-div-margin-top);
 `;
 
-const StatusDiv = styled.div`
+const StatusDiv = styled.div<{ isOnetimerActive?: boolean }>`
   display: flex;
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  background: var(--color-white);
+  background: ${(props) => (props.isOnetimerActive ? "var(--color-midnight)" : "var(--color-white)")};
   height: var(--dashboard-volunteers-card-status-div-height);
   border-bottom-left-radius: var(--dashboard-volunteers-card-status-div-bordor-bottom);
   border-bottom-right-radius: var(--dashboard-volunteers-card-status-div-bordor-bottom);
