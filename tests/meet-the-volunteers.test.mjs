@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import i18next from "i18next";
+import { renderToStaticMarkup } from "react-dom/server";
 import { loadModule } from "./helpers/load-module.mjs";
 
 const sectionPath = "src/components/MeetTheVolunteers/";
@@ -146,6 +147,9 @@ for (const [lang, strings] of Object.entries(expected)) {
 
     render(0).props.onClick();
     const iframe = render(0);
+    const iframeHtml = renderToStaticMarkup(iframe);
+    assert.match(iframeHtml, / allow="autoplay; encrypted-media; picture-in-picture; clipboard-write"/);
+    assert.match(iframeHtml, / allowfullscreen=""/i);
     assert.equal(iframe.type, "iframe");
     assert.equal(iframe.props.src, "https://www.instagram.com/reel/DdoY8XGNiR-/embed/");
     assert.equal(iframe.props.title, strings.frameTitle.replace("{{firstName}}", "Alex"));

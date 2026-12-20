@@ -27,6 +27,8 @@ export function ReelCard({ id, firstName, cover }: Props) {
           ref={focusFrame}
           src={`https://www.instagram.com/reel/${id}/embed/`}
           title={t("website.meetTheVolunteers.frameTitle", { firstName })}
+          allow="autoplay; encrypted-media; picture-in-picture; clipboard-write"
+          allowFullScreen
         />
       ) : (
         <ReelPlaceholder
