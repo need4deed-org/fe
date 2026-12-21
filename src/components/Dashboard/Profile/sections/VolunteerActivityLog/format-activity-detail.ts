@@ -10,7 +10,7 @@ export function formatActivityDetail(
   },
   t: TFunction,
 ): string {
-  const title = match?.opportunityTitle ?? (match?.opportunityId ? `#${match.opportunityId}` : undefined);
+  const title = match?.opportunityTitle || (match?.opportunityId === undefined ? undefined : `#${match.opportunityId}`);
   if (!match || title === undefined) {
     return detail;
   }
@@ -32,4 +32,5 @@ export function formatActivityDetail(
         ? t("dashboard.volunteerActivityLog.statusChangedFrom", { title, from: label(match.from), to: label(match.to) })
         : t("dashboard.volunteerActivityLog.statusChanged", { title, to: label(match.to) });
   }
+  return detail;
 }

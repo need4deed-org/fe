@@ -62,13 +62,19 @@ test("keeps quotes and line breaks inside titles", () => {
   assert.equal(formatActivityDetail(linked("Foo\nBar"), t), 'Linked to "Foo\nBar"');
 });
 
-test("falls back to #<id> without a title", () => {
+test("falls back to #<id> without a title or with an empty one", () => {
+  const t = i18n.getFixedT("en");
   const match = { kind: "removed", opportunityId: 13, from: Status.PAST };
-  assert.equal(formatActivityDetail({ detail: DETAIL, match }, i18n.getFixedT("en")), 'Removed from "#13" (was Past)');
+  assert.equal(formatActivityDetail({ detail: DETAIL, match }, t), 'Removed from "#13" (was Past)');
+  assert.equal(
+    formatActivityDetail({ detail: DETAIL, match: { ...match, opportunityTitle: "" } }, t),
+    'Removed from "#13" (was Past)',
+  );
 });
 
-test("shows the raw detail without a match or without any opportunity reference", () => {
+test("shows the raw detail without a match, an opportunity reference or a known kind", () => {
   const t = i18n.getFixedT("en");
+  assert.equal(formatActivityDetail(entry({ kind: "replaced" }), t), DETAIL);
   assert.equal(formatActivityDetail({ detail: DETAIL }, t), DETAIL);
   assert.equal(formatActivityDetail({ detail: DETAIL, match: { kind: "removed", from: Status.PAST } }, t), DETAIL);
 });
