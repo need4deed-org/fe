@@ -1,9 +1,14 @@
 import { EntityType } from "@/components/Dashboard/Profile/types";
-import { apiPathAgent, apiPathCommunication, apiPathVolunteer } from "@/config/constants";
+import { apiPathAgent, apiPathCommunication, apiPathVolunteer, apiPathVolunteerEmail } from "@/config/constants";
 import { useGetQuery } from "@/hooks/useGetQuery";
 import { useMutationQuery } from "@/hooks/useMutationQuery";
 import axios from "axios";
-import { ApiCommunicationGet, ApiVolunteerCommunicationPatch, ApiVolunteerCommunicationPost } from "need4deed-sdk";
+import {
+  ApiCommunicationGet,
+  ApiVolunteerCommunicationPatch,
+  ApiVolunteerCommunicationPost,
+  ApiVolunteerEmailPost,
+} from "need4deed-sdk";
 
 const entityApiPathMap: Record<string, string> = {
   volunteer: `${apiPathVolunteer}/`,
@@ -45,6 +50,13 @@ export const useCommunicationTracker = (entityId: number, entityType: EntityType
     queryKeyToInvalidate: queryKey,
   });
 
+  const { mutate: sendEmail, isPending: isSendingEmail } = useMutationQuery<ApiVolunteerEmailPost, unknown>({
+    apiPath: apiPathVolunteerEmail(entityId),
+    method: "post",
+    successMessage: "dashboard.communicationSection.email.sent",
+    queryKeyToInvalidate: queryKey,
+  });
+
   const sortedCommunications = [...communications].sort((a, b) => {
     return new Date(b.date).getTime() - new Date(a.date).getTime();
   });
@@ -58,5 +70,7 @@ export const useCommunicationTracker = (entityId: number, entityType: EntityType
     isUpdating,
     deleteCommunication,
     isDeleting,
+    sendEmail,
+    isSendingEmail,
   };
 };

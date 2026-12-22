@@ -2056,7 +2056,21 @@
       "followUp": "Follow-up",
       "inquiry": "Inquiry",
       "other": "Other",
-      "email": "Email",
+      "email": {
+        "write": "Write email",
+        "sentFrom": "The email goes from coordinators@need4deed.org to the volunteer. Replies land there and show up here after the next sync.",
+        "subject": "Subject",
+        "text": "Text",
+        "send": "Send",
+        "sent": "Email sent",
+        "received": "Email received",
+        "open": "Open email",
+        "noSubject": "(no subject)",
+        "from": "From",
+        "to": "To",
+        "cc": "Cc",
+        "date": "Date"
+      },
       "phone": "Phone",
       "inPerson": "In person",
       "message": "Message",
@@ -2341,7 +2355,8 @@
           "tagged": "Tagged in a comment",
           "update": "Opportunity update",
           "verification": "Email verification",
-          "agent-access": "Access to an organisation"
+          "agent-access": "Access to an organisation",
+          "communication-reminder": "Reminder of a planned contact"
         }
       },
       "nav": {

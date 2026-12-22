@@ -1,5 +1,12 @@
 import { EntityType } from "@/components/Dashboard/Profile/types";
-import { AgentRoleType, Endpoint, EntityTableName, Lang } from "need4deed-sdk";
+import {
+  AgentRoleType,
+  communicationEmailPath,
+  Endpoint,
+  EntityTableName,
+  Lang,
+  volunteerEmailPath,
+} from "need4deed-sdk";
 export { AgentRoleType as AgentRoles } from "need4deed-sdk";
 export const AGENT_ROLE_KEYS = Object.values(AgentRoleType) as AgentRoleType[];
 export const tokenKey = "token";
@@ -27,6 +34,9 @@ export const apiPathAgentMe = `/${apiPrefix}/agent/me`;
 export const apiPathAgentRegister = `/${apiPrefix}/agent/register`;
 export const apiPathVolunteerRegister = `/${apiPrefix}/volunteer/register`;
 export const apiPathVolunteerRegisterLink = `/${apiPrefix}${Endpoint.VOLUNTEER_REGISTER_LINK}`;
+export const apiPathVolunteerEmail = (volunteerId: number) => `/${apiPrefix}${volunteerEmailPath(volunteerId)}`;
+export const apiPathCommunicationEmail = (communicationId: number) =>
+  `/${apiPrefix}${communicationEmailPath(communicationId)}`;
 export const apiPathAgentMembership = `/${apiPrefix}/agent/membership`;
 export const apiPathOption = `/${apiPrefix}/option`;
 export const apiPathOpportunityVolunteer = `/${apiPrefix}/opportunity-volunteer`;
