@@ -1918,6 +1918,8 @@
           "postcodeRequired": "Terminpostleitzahl ist erforderlich",
           "dateRequired": "Termindatum ist erforderlich",
           "dateTooSoon": "Der Termin muss mindestens {{days}} Werktage in der Zukunft liegen, also am {{date}} oder später.",
+          "timeTooEarly": "Wähle für den Termin eine Uhrzeit ab 09:00 Uhr Berliner Zeit (MEZ/MESZ).",
+          "nonexistentBerlinTime": "Diese Uhrzeit gibt es an diesem Datum in Berlin wegen der Zeitumstellung nicht.",
           "timeRequired": "Terminzeit ist erforderlich",
           "nameRequired": "Name der*des Geflüchteten ist erforderlich",
           "appointmentLanguageRequired": "Terminsprache ist erforderlich"

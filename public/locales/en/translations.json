@@ -1904,6 +1904,8 @@
           "postcodeRequired": "Appointment postcode is required",
           "dateRequired": "Appointment date is required",
           "dateTooSoon": "The appointment must be at least {{days}} working days from today, on {{date}} or later.",
+          "timeTooEarly": "The appointment can't start before 09:00 Berlin time (CET/CEST).",
+          "nonexistentBerlinTime": "This time does not exist in Berlin on this date because the clocks go forward.",
           "timeRequired": "Appointment time is required",
           "nameRequired": "Refugee name is required",
           "appointmentLanguageRequired": "Appointment language is required"

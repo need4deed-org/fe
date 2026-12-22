@@ -140,7 +140,7 @@ export function NewOpportunity() {
   const accompanyingInitValues = getInitialFormValues(accompanyingDetailsDefaultValues);
 
   const accompanyingMethods = useForm<AccompanyingDetailsFormData>({
-    resolver: zodResolver(createAccompanyingDetailsSchema(t, true, minAppointmentDate)),
+    resolver: zodResolver(createAccompanyingDetailsSchema(t, { required: true, isStaff, minAppointmentDate })),
     mode: "onChange",
     defaultValues: {
       appointmentAddress: accompanyingInitValues?.appointmentAddress ?? "",
