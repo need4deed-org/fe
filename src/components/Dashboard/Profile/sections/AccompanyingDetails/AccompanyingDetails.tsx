@@ -1,5 +1,6 @@
 "use client";
 import { useApiLanguages } from "@/components/Dashboard/Profile/sections/VolunteerProfile/hooks";
+import { useAuth } from "@/hooks/useAuth";
 import { useMinAppointmentDate } from "@/hooks/useMinAppointmentDate";
 import { useUpdateOpportunityAccompanyingDetails } from "@/hooks/useUpdateOpportunityAccompanyingDetails";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -13,7 +14,7 @@ import { useEditingChangeNotifier } from "../shared/useEditingChangeNotifier";
 import { AccompanyingDetailsDisplay } from "./AccompanyingDetailsDisplay";
 import { AccompanyingDetailsEdit } from "./AccompanyingDetailsEdit";
 import { useAppointmentPLZ } from "./use-appointment-plz";
-import { getInitialFormValues, buildAccompanyingPayload } from "./helpers";
+import { getInitialFormValues, buildAccompanyingPayload, getStoredAppointment } from "./helpers";
 import { Container } from "./styles";
 import { createAccompanyingDetailsSchema, AccompanyingDetailsFormData } from "./createAccompanyingDetailsSchema";
 
@@ -33,6 +34,7 @@ export const AccompanyingDetails = forwardRef<EditableSectionRef, Props>(functio
   useEditingChangeNotifier(isEditing, onEditingChange);
   const { data: apiLanguages } = useApiLanguages();
   const minAppointmentDate = useMinAppointmentDate();
+  const { isAuthorized: isStaff } = useAuth();
 
   const languageOptions = apiLanguages.map((lang) => lang.title);
 
@@ -57,13 +59,7 @@ export const AccompanyingDetails = forwardRef<EditableSectionRef, Props>(functio
 
   const methods = useForm<AccompanyingDetailsFormData>({
     resolver: zodResolver(
-      createAccompanyingDetailsSchema(
-        t,
-        false,
-        minAppointmentDate,
-        initialFormValues.appointmentDate,
-        initialFormValues.appointmentPostcode,
-      ),
+      createAccompanyingDetailsSchema(t, { required: false, isStaff, minAppointmentDate, current: initialFormValues }),
     ),
     mode: "onChange",
     defaultValues: initialFormValues,
@@ -87,7 +83,7 @@ export const AccompanyingDetails = forwardRef<EditableSectionRef, Props>(functio
   const onSubmit = (values: AccompanyingDetailsFormData) => {
     updateAccompanyingDetails(
       {
-        accompanyingDetails: buildAccompanyingPayload(values),
+        accompanyingDetails: buildAccompanyingPayload(values, initialFormValues),
       },
       {
         onSuccess: () => {
@@ -146,6 +142,7 @@ export const AccompanyingDetails = forwardRef<EditableSectionRef, Props>(functio
         ) : (
           <AccompanyingDetailsDisplay
             values={formValues}
+            appointmentInstant={getStoredAppointment(opportunity.accompanyingDetails)}
             languageLabel={languageLabel}
             postcodeDisplay={postcodeDisplay}
           />

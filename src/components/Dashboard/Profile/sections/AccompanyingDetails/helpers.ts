@@ -1,10 +1,6 @@
-import {
-  dateFromDateTimeUTCStrings,
-  dateFromLocalDateAndTimeString,
-  formatToLocalTime,
-  formatToUtcTime,
-} from "@/utils";
+import { dateFromDateTimeUTCStrings, formatToUtcTime } from "@/utils";
 import { ApiOpportunityAccompanyingDetails, VolunteerStateTypeType } from "need4deed-sdk";
+import { berlinAppointmentFields, berlinAppointmentInstant, isSameAppointment } from "./appointment-time";
 import { AccompanyingDetailsFormData } from "./createAccompanyingDetailsSchema";
 
 type ExtendedAccompanyingDetails = ApiOpportunityAccompanyingDetails & {
@@ -22,21 +18,21 @@ export const isAccompanyingType = (volunteerType: VolunteerStateTypeType | undef
 
 export const formatTimeForDisplay = (time: string | undefined): string => time ?? "";
 
+export const getStoredAppointment = (details?: ApiOpportunityAccompanyingDetails): Date | null =>
+  dateFromDateTimeUTCStrings(details?.appointmentDate ?? undefined, details?.appointmentTime ?? undefined);
+
 export const getInitialFormValues = (
   details: ApiOpportunityAccompanyingDetails | undefined,
 ): AccompanyingDetailsFormData => {
   const ext = details as ExtendedAccompanyingDetails | undefined;
 
-  let appointmentDateTime: Date | null = null;
-  if (details?.appointmentDate && details?.appointmentTime) {
-    appointmentDateTime = dateFromDateTimeUTCStrings(details.appointmentDate, details.appointmentTime);
-  }
+  const instant = getStoredAppointment(details);
+  const appointment = instant ? berlinAppointmentFields(instant) : { appointmentDate: null, appointmentTime: "" };
 
   return {
     appointmentAddress: details?.appointmentAddress || "",
     appointmentPostcode: ext?.appointmentPostcode || "",
-    appointmentDate: appointmentDateTime,
-    appointmentTime: appointmentDateTime ? formatToLocalTime(appointmentDateTime!) : "",
+    ...appointment,
     refugeeNumber: details?.refugeeNumber || "",
     refugeeName: details?.refugeeName || "",
     refugeeLanguage: ext?.refugeeLanguage?.map((lang: { id: number | string }) => String(lang.id)) ?? [],
@@ -45,12 +41,15 @@ export const getInitialFormValues = (
   };
 };
 
-export const buildAccompanyingPayload = (values: AccompanyingDetailsFormData) => {
-  let appointmentDateTime: Date | null = null;
-
-  if (values.appointmentDate && values.appointmentTime) {
-    appointmentDateTime = dateFromLocalDateAndTimeString(values.appointmentDate, values.appointmentTime);
-  }
+export const buildAccompanyingPayload = (
+  values: AccompanyingDetailsFormData,
+  current?: AccompanyingDetailsFormData,
+) => {
+  const { appointmentDate, appointmentTime } = values;
+  const appointmentDateTime =
+    appointmentDate && appointmentTime && !isSameAppointment(values, current)
+      ? berlinAppointmentInstant(appointmentDate, appointmentTime)
+      : undefined;
 
   return {
     appointmentAddress: values.appointmentAddress,

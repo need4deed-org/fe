@@ -1,3 +1,4 @@
+import { opportunityResponsiveFieldStyles } from "@/components/styled/mixins";
 import styled from "styled-components";
 import { HasError, IsEditing } from "@/types";
 
@@ -43,14 +44,24 @@ export const DateFieldRow = styled.div`
 
 export const DatePickerContainer = styled.div`
   flex: 1;
+  width: 100%;
+  min-width: 0;
+`;
+
+export const AppointmentFieldRow = styled(DateFieldRow)`
+  ${opportunityResponsiveFieldStyles}
 `;
 
 export const TimeInputWrapper = styled.div`
   flex: 1;
+  width: 100%;
+  min-width: 0;
 `;
 
 export const TimeInput = styled.input<HasError>`
+  box-sizing: border-box;
   width: 100%;
+  min-width: 0;
   border-radius: var(--editableField-fieldWrapper-input-borderRadius);
   padding: var(--editableField-fieldWrapper-input-padding);
   color: var(--color-midnight);
