@@ -2069,7 +2069,11 @@
         "from": "From",
         "to": "To",
         "cc": "Cc",
-        "date": "Date"
+        "date": "Date",
+        "errors": {
+          "noEmailAddress": "This volunteer has no email address.",
+          "notConfigured": "Emails can't be sent from this environment."
+        }
       },
       "phone": "Phone",
       "inPerson": "In person",

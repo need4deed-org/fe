@@ -2083,7 +2083,11 @@
         "from": "Von",
         "to": "An",
         "cc": "Cc",
-        "date": "Datum"
+        "date": "Datum",
+        "errors": {
+          "noEmailAddress": "Für diese ehrenamtliche Person ist keine E-Mail-Adresse hinterlegt.",
+          "notConfigured": "Von dieser Umgebung aus können keine E-Mails gesendet werden."
+        }
       },
       "phone": "Telefon",
       "inPerson": "Persönlich",

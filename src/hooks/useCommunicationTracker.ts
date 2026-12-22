@@ -3,16 +3,31 @@ import { apiPathAgent, apiPathCommunication, apiPathVolunteer, apiPathVolunteerE
 import { useGetQuery } from "@/hooks/useGetQuery";
 import { useMutationQuery } from "@/hooks/useMutationQuery";
 import axios from "axios";
+import { useTranslation } from "react-i18next";
+import { toast } from "react-toastify";
 import {
   ApiCommunicationGet,
   ApiVolunteerCommunicationPatch,
   ApiVolunteerCommunicationPost,
   ApiVolunteerEmailPost,
+  VolunteerEmailErrorCode,
 } from "need4deed-sdk";
 
 const entityApiPathMap: Record<string, string> = {
   volunteer: `${apiPathVolunteer}/`,
   agent: `${apiPathAgent}/`,
+};
+
+const EMAIL_ERROR_KEYS: Partial<Record<VolunteerEmailErrorCode, string>> = {
+  no_email_address: "dashboard.communicationSection.email.errors.noEmailAddress",
+  not_configured: "dashboard.communicationSection.email.errors.notConfigured",
+};
+
+const emailErrorKey = (error: unknown): string | undefined => {
+  const code = axios.isAxiosError(error)
+    ? (error.response?.data as { code?: VolunteerEmailErrorCode } | undefined)?.code
+    : undefined;
+  return code ? EMAIL_ERROR_KEYS[code] : undefined;
 };
 
 export const communicationsQuery = (entityType: EntityType, entityId: number) => ({
@@ -21,6 +36,7 @@ export const communicationsQuery = (entityType: EntityType, entityId: number) =>
 });
 
 export const useCommunicationTracker = (entityId: number, entityType: EntityType) => {
+  const { t } = useTranslation();
   const { queryKey, apiPath } = communicationsQuery(entityType, entityId);
 
   const { data: communications = [], isLoading } = useGetQuery<ApiCommunicationGet[]>({ queryKey, apiPath });
@@ -55,6 +71,11 @@ export const useCommunicationTracker = (entityId: number, entityType: EntityType
     method: "post",
     successMessage: "dashboard.communicationSection.email.sent",
     queryKeyToInvalidate: queryKey,
+    onErrorCallback: (error) => {
+      const key = emailErrorKey(error);
+      if (key) toast.error(t(key));
+      return Boolean(key);
+    },
   });
 
   const sortedCommunications = [...communications].sort((a, b) => {

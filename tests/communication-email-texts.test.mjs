@@ -30,10 +30,13 @@ test("every tracker email text exists in en and de, incl. both directions", () =
     for (const key of usedKeys) {
       assert.equal(typeof emailTexts(lng)[key], "string", `${lng}: ${key}`);
     }
+    for (const key of ["noEmailAddress", "notConfigured"]) {
+      assert.equal(typeof emailTexts(lng).errors[key], "string", `${lng}: errors.${key}`);
+    }
   }
 });
 
 test("the German texts address no one with Sie", () => {
-  const values = Object.values(emailTexts("de")).join(" ");
+  const values = JSON.stringify(emailTexts("de"));
   assert.doesNotMatch(values, /\bSie\b|\bIhnen\b/);
 });
