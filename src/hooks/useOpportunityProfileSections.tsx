@@ -6,8 +6,10 @@ import { Comments } from "@/components/Dashboard/Profile/sections/Comments";
 import { ContactDetails } from "@/components/Dashboard/Profile/sections/ContactDetails";
 import { OpportunityDetails } from "@/components/Dashboard/Profile/sections/OpportunityDetails";
 import { OpportunityFeedback } from "@/components/Dashboard/Profile/sections/OpportunityFeedback";
-import { ActivityLogTable } from "@/components/Dashboard/Profile/sections/VolunteerActivityLog";
-import { formatOpportunityActivityDetail } from "@/components/Dashboard/Profile/sections/VolunteerActivityLog/format-opportunity-activity-detail";
+import {
+  ActivityLogTable,
+  formatOpportunityActivityDetail,
+} from "@/components/Dashboard/Profile/sections/VolunteerActivityLog";
 import { shouldLoadFeedback } from "@/components/Dashboard/Profile/sections/OpportunityFeedback/helpers";
 import { useGetCurrentAgent } from "@/hooks/useGetCurrentAgent";
 import { useOpportunityFeedback } from "@/hooks/useOpportunityFeedback";
