@@ -7,6 +7,7 @@ import { ContactDetails } from "@/components/Dashboard/Profile/sections/ContactD
 import { OpportunityDetails } from "@/components/Dashboard/Profile/sections/OpportunityDetails";
 import { OpportunityFeedback } from "@/components/Dashboard/Profile/sections/OpportunityFeedback";
 import { ActivityLogTable } from "@/components/Dashboard/Profile/sections/VolunteerActivityLog";
+import { formatOpportunityActivityDetail } from "@/components/Dashboard/Profile/sections/VolunteerActivityLog/format-opportunity-activity-detail";
 import { shouldLoadFeedback } from "@/components/Dashboard/Profile/sections/OpportunityFeedback/helpers";
 import { useGetCurrentAgent } from "@/hooks/useGetCurrentAgent";
 import { useOpportunityFeedback } from "@/hooks/useOpportunityFeedback";
@@ -237,7 +238,7 @@ export const useOpportunityProfileSections = (opportunity: ApiOpportunityGet | u
     sections.push({
       iconName: IconName.ChartLine,
       title: t("dashboard.volunteerProfile.activityLog"),
-      subComponent: <ActivityLogTable activities={activityLog} />,
+      subComponent: <ActivityLogTable activities={activityLog} formatDetail={formatOpportunityActivityDetail} />,
     });
   }
 
