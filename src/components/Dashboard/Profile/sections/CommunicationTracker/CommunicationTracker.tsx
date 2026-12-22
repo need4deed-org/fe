@@ -164,7 +164,7 @@ export const CommunicationTracker = forwardRef<CommunicationTrackerRef, Props>(f
                     {canEdit && (
                       <>
                         <ActionCell>
-                          {isModifiable && (
+                          {isModifiable && !entry.email && (
                             <ActionButton onClick={() => handleEdit(entry)} data-testid={`edit-button-${entry.id}`}>
                               <PencilSimple size={20} weight="regular" />
                             </ActionButton>
