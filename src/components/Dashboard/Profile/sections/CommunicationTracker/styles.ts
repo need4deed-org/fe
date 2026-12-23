@@ -124,3 +124,24 @@ export const Select = styled.select`
     border-color: var(--color-midnight);
   }
 `;
+
+export const EmailText = styled.p`
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: var(--spacing-16) 0 0;
+  color: var(--color-midnight);
+  font-size: var(--font-size-sm);
+`;
+
+export const TrackerActions = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--spacing-16);
+`;
+
+export const EmailSubject = styled.span`
+  display: block;
+  font-size: var(--font-size-xs);
+  color: var(--color-grey-500);
+  overflow-wrap: anywhere;
+`;

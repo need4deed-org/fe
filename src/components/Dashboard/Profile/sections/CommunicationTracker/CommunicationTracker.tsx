@@ -1,12 +1,15 @@
 import { useCommunicationTracker } from "@/hooks/useCommunicationTracker";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
-import { PencilSimple, Trash } from "@phosphor-icons/react";
+import { EnvelopeSimple, PencilSimple, Trash } from "@phosphor-icons/react";
 import { ApiCommunicationGet, canModifyCommunication } from "need4deed-sdk";
 import { EntityType } from "@/components/Dashboard/Profile/types";
 import { forwardRef, useImperativeHandle, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CommunicationDialog, CommunicationSaveData } from "./CommunicationDialog";
 import { ConfirmationDialog } from "@/components/core/common/ConfirmationDialog";
+import { Button } from "@/components/core/button";
+import { EmailDialog } from "./EmailDialog";
+import { EmailView } from "./EmailView";
 import { SectionWrapper, SectionEmptyState } from "../shared/styles";
 import {
   Table,
@@ -18,7 +21,7 @@ import {
   ActionCell,
   ActionButton,
 } from "@/components/core/common/Table";
-import { CommunicationTableContainer } from "./styles";
+import { CommunicationTableContainer, EmailSubject, TrackerActions } from "./styles";
 import { formatDate, getDisplayLabel, getContactMethodLabel, getLoggedByLabel } from "./utils/translations";
 
 type Props = {
@@ -40,11 +43,12 @@ export const CommunicationTracker = forwardRef<CommunicationTrackerRef, Props>(f
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingEntry, setEditingEntry] = useState<ApiCommunicationGet | undefined>(undefined);
   const [deleteConfirmEntry, setDeleteConfirmEntry] = useState<ApiCommunicationGet | null>(null);
+  const [isEmailDialogOpen, setIsEmailDialogOpen] = useState(false);
+  const [openEmailId, setOpenEmailId] = useState<number | null>(null);
+  const canWriteEmail = canEdit && entityType === "volunteer";
 
-  const { communications, createCommunication, updateCommunication, deleteCommunication } = useCommunicationTracker(
-    entityId,
-    entityType,
-  );
+  const { communications, createCommunication, updateCommunication, deleteCommunication, sendEmail, isSendingEmail } =
+    useCommunicationTracker(entityId, entityType);
 
   const handleAddNew = () => {
     setEditingEntry(undefined);
@@ -90,6 +94,17 @@ export const CommunicationTracker = forwardRef<CommunicationTrackerRef, Props>(f
 
   return (
     <SectionWrapper data-testid="communication-tracker-container" id={"communication-tracker-container"}>
+      {canWriteEmail && (
+        <TrackerActions>
+          <Button
+            text={t("dashboard.communicationSection.email.write")}
+            onClick={() => setIsEmailDialogOpen(true)}
+            backgroundcolor="transparent"
+            textColor="var(--color-aubergine)"
+            border="var(--border-width-medium) solid var(--color-aubergine)"
+          />
+        </TrackerActions>
+      )}
       {communications.length === 0 ? (
         <SectionEmptyState data-testid="empty-state">
           {t("dashboard.communicationSection.emptyState", "No communications recorded yet")}
@@ -120,7 +135,25 @@ export const CommunicationTracker = forwardRef<CommunicationTrackerRef, Props>(f
                     $isLast={index === communications.length - 1}
                     data-testid={`communication-row-${entry.id}`}
                   >
-                    <TableCell>{getDisplayLabel(t, entry.contactType, entry.communicationType)}</TableCell>
+                    <TableCell>
+                      {entry.email ? (
+                        <>
+                          {t(`dashboard.communicationSection.email.${entry.email.direction}`)}
+                          <ActionButton
+                            onClick={() => setOpenEmailId(entry.id)}
+                            aria-label={t("dashboard.communicationSection.email.open")}
+                            data-testid={`open-email-${entry.id}`}
+                          >
+                            <EnvelopeSimple size={20} weight="regular" />
+                          </ActionButton>
+                          <EmailSubject>
+                            {entry.email.subject || t("dashboard.communicationSection.email.noSubject")}
+                          </EmailSubject>
+                        </>
+                      ) : (
+                        getDisplayLabel(t, entry.contactType, entry.communicationType)
+                      )}
+                    </TableCell>
                     <TableCell $maxWidth="310px">{getContactMethodLabel(t, entry.contactMethod)}</TableCell>
                     <TableCell $width="152px" $noWrap>
                       {formatDate(entry.date)}
@@ -131,7 +164,7 @@ export const CommunicationTracker = forwardRef<CommunicationTrackerRef, Props>(f
                     {canEdit && (
                       <>
                         <ActionCell>
-                          {isModifiable && (
+                          {isModifiable && !entry.email && (
                             <ActionButton onClick={() => handleEdit(entry)} data-testid={`edit-button-${entry.id}`}>
                               <PencilSimple size={20} weight="regular" />
                             </ActionButton>
@@ -160,6 +193,16 @@ export const CommunicationTracker = forwardRef<CommunicationTrackerRef, Props>(f
         onSave={handleSave}
         initialData={editingEntry}
       />
+
+      {isEmailDialogOpen && (
+        <EmailDialog
+          onClose={() => setIsEmailDialogOpen(false)}
+          onSend={(email) => sendEmail(email, { onSuccess: () => setIsEmailDialogOpen(false) })}
+          isSending={isSendingEmail}
+        />
+      )}
+
+      {openEmailId !== null && <EmailView communicationId={openEmailId} onClose={() => setOpenEmailId(null)} />}
 
       {deleteConfirmEntry && (
         <ConfirmationDialog

@@ -71,3 +71,12 @@ test("an events opportunity with an empty main communication row sends no main l
   assert.deepEqual(payload.mainLanguageIds, []);
   assert.deepEqual(payload.languageIds, [2]);
 });
+
+test("an accompanying opportunity sends the selected Berlin date and time as an instant", () => {
+  const payload = build("accompanying", {
+    appointmentDate: new Date(2027, 6, 14),
+    appointmentTime: "09:00",
+  });
+
+  assert.equal(payload.accomp_datetime, "2027-07-14T07:00:00.000Z");
+});
