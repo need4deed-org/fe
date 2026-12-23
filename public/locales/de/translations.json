@@ -2070,7 +2070,25 @@
       "followUp": "Folgegespräch",
       "inquiry": "Anfrage",
       "other": "Sonstiges",
-      "email": "E-Mail",
+      "email": {
+        "write": "E-Mail schreiben",
+        "sentFrom": "Die E-Mail geht von coordinators@need4deed.org an die ehrenamtliche Person. Antworten landen dort und erscheinen nach dem nächsten Abgleich hier.",
+        "subject": "Betreff",
+        "text": "Text",
+        "send": "Senden",
+        "sent": "E-Mail gesendet",
+        "received": "E-Mail erhalten",
+        "open": "E-Mail öffnen",
+        "noSubject": "(kein Betreff)",
+        "from": "Von",
+        "to": "An",
+        "cc": "Cc",
+        "date": "Datum",
+        "errors": {
+          "noEmailAddress": "Für diese ehrenamtliche Person ist keine E-Mail-Adresse hinterlegt.",
+          "notConfigured": "Von dieser Umgebung aus können keine E-Mails gesendet werden."
+        }
+      },
       "phone": "Telefon",
       "inPerson": "Persönlich",
       "message": "Nachricht",
@@ -2355,7 +2373,8 @@
           "tagged": "In einem Kommentar markiert",
           "update": "Aktualisierung eines Einsatzes",
           "verification": "E-Mail-Bestätigung",
-          "agent-access": "Zugang zu einer Einrichtung"
+          "agent-access": "Zugang zu einer Einrichtung",
+          "communication-reminder": "Erinnerung an einen geplanten Kontakt"
         }
       },
       "nav": {
