@@ -2,7 +2,7 @@
 import { PropsWithChildren, useRef, useState } from "react";
 import Help from "../svg/Help";
 import useOutsideClick from "../../hooks/useOutsideClick";
-import { IncludeClassName } from "./FieldInfo";
+import { IncludeClassName } from "./types";
 import style from "./index.module.css";
 import classNames from "classnames";
 import Tooltip from "../tooltip";

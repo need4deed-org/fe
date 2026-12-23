@@ -19,9 +19,11 @@ import {
   ApiAgentOpportunityExportQuery,
   ApiOpportunityListFilter,
   ApiOptionLists,
+  ApiSearchSuggestion,
   Lang,
   LangProficiency,
   QueryParamsKeys,
+  SearchScope,
   UserRole,
 } from "need4deed-sdk";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -39,7 +41,7 @@ import {
   PREFILLED_PARAM,
   withPrefilledMarker,
 } from "../common/CardsFilter/matchingPrefill";
-import { withOptionFilters } from "../common/CardsFilter/selectionFilters";
+import { applySearchSuggestion, withOptionFilters } from "../common/CardsFilter/selectionFilters";
 import { opportunityFilterConfigs } from "./Filters/config";
 import {
   DEFAULT_NGO_OPPORTUNITY_STATUSES,
@@ -78,7 +80,7 @@ export function Opportunities() {
   const screenType = useScreenType();
   const { t, i18n } = useTranslation();
   const { mutate: exportCsv, isPending: isExporting } = useCsvExport<ApiAgentOpportunityExportQuery>();
-  const { traegerId } = useGetCurrentAgent();
+  const { directTraegerId, agentIds: memberAgentIds } = useGetCurrentAgent();
   const [numOfOpps, setNumOfOpps] = useState(0);
   const { data: apiFilterOptions } = useGetQuery<ApiOptionLists>({ queryKey: ["options"], apiPath: apiPathOption });
   const searchParams = useSearchParams();
@@ -132,11 +134,7 @@ export function Opportunities() {
     isReady: Boolean(user),
   });
 
-  const exportAgents = exportAgentIds(
-    projectId,
-    (user?.agentMemberships ?? []).map(({ agentId }) => agentId),
-    traegerId,
-  );
+  const exportAgents = exportAgentIds(projectId, memberAgentIds, directTraegerId);
   const handleExport = () => {
     const listFilter = buildOpportunityListFilter({
       filter: cardsFilter,
@@ -189,6 +187,14 @@ export function Opportunities() {
 
   const handleSearchInputChange = (searchInput: string) => {
     handleFilterUpdate((prev) => ({ ...prev, search: searchInput }));
+  };
+
+  const handleSuggestionPick = (suggestion: ApiSearchSuggestion) => {
+    if (!suggestion.filterKey && suggestion.id) {
+      router.push(ROUTES.opportunityDetail(i18n.language, suggestion.id));
+      return;
+    }
+    handleFilterUpdate((prev) => applySearchSuggestion(opportunityFilterConfigs, prev, suggestion, apiFilterOptions));
   };
 
   const handleSortChange = (order: string) => {
@@ -279,6 +285,8 @@ export function Opportunities() {
             />
           }
           onSearchInputChange={handleSearchInputChange}
+          searchScope={isOtherTab ? undefined : SearchScope.OPPORTUNITY}
+          onSuggestionPick={handleSuggestionPick}
           searchValue={cardsFilter.search}
           searchPlaceholder={t("dashboard.opportunities.card.search")}
           sortOrder={sortOrder}

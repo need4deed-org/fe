@@ -20,15 +20,18 @@ import { exportAgentIds, sortAgentOptions } from "@/utils/agent-options";
 import {
   ApiAgentVolunteerExportQuery,
   ApiOptionLists,
+  ApiSearchSuggestion,
   ApiVolunteerListFilter,
   Lang,
   LangPurpose,
   ProfileVolunteeringType,
   QueryParamsKeys,
+  SearchScope,
   SortOrder,
   UserRole,
   VolunteerStateEngagementType,
 } from "need4deed-sdk";
+import { ROUTES } from "@/constants/routes";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import CardsHeader from "../common/CardsHeader/CardsHeader";
 import {
@@ -44,7 +47,7 @@ import {
   PREFILLED_PARAM,
   withPrefilledMarker,
 } from "../common/CardsFilter/matchingPrefill";
-import { withOptionFilters } from "../common/CardsFilter/selectionFilters";
+import { applySearchSuggestion, withOptionFilters } from "../common/CardsFilter/selectionFilters";
 import { volunteerFilterConfigs } from "./Filters/config";
 import {
   DEFAULT_NGO_VOLUNTEER_ENGAGEMENTS,
@@ -89,7 +92,13 @@ export function Volunteers() {
   const screenType = useScreenType();
   const { t, i18n } = useTranslation();
   const { mutate: exportCsv, isPending: isExporting } = useCsvExport<ApiAgentVolunteerExportQuery>();
-  const { traegerId, agentIds: memberAgentIds, currentAgents } = useGetCurrentAgent();
+  const {
+    directTraegerId,
+    agentIds: memberAgentIds,
+    readableAgentIds,
+    readableAgentOptions,
+    currentAgents,
+  } = useGetCurrentAgent();
   const [numOfVols, setNumOfVols] = useState(0);
   const [isImportOpen, setIsImportOpen] = useState(false);
   const [importTarget, setImportTarget] = useState<number>();
@@ -126,7 +135,7 @@ export function Volunteers() {
     : isMyVolunteers
       ? projectId
         ? [String(projectId)]
-        : (user?.agentMemberships ?? []).map(({ agentId }) => String(agentId))
+        : readableAgentIds.map(String)
       : [NO_OWNER_AGENT];
 
   const isStaff = user?.role === UserRole.COORDINATOR || user?.role === UserRole.ADMIN;
@@ -151,14 +160,13 @@ export function Volunteers() {
     isReady: Boolean(user),
   });
 
-  const importAgent = importTarget ?? pickedProjectId ?? memberAgentIds[0];
+  const importAgent =
+    importTarget ??
+    (pickedProjectId && memberAgentIds.includes(pickedProjectId) ? pickedProjectId : undefined) ??
+    memberAgentIds[0];
   const importAgentOptions = sortAgentOptions(memberAgentIds, currentAgents);
   const importAgentTitle = importAgentOptions.find(({ id }) => id === importAgent)?.title;
-  const exportAgents = exportAgentIds(
-    projectId,
-    (user?.agentMemberships ?? []).map(({ agentId }) => agentId),
-    traegerId,
-  );
+  const exportAgents = exportAgentIds(projectId, memberAgentIds, directTraegerId);
   const handleExport = () => {
     const { listFilter } = buildVolunteerListFilter({
       filter: cardsFilter,
@@ -202,6 +210,15 @@ export function Volunteers() {
 
   const handleSearchInputChange = (searchInput: string) => {
     handleFilterUpdate((prev) => ({ ...prev, [QueryParamsKeys.SEARCH]: searchInput }));
+  };
+
+  const handleSuggestionPick = (suggestion: ApiSearchSuggestion) => {
+    if (!suggestion.filterKey && suggestion.id) {
+      const params = opportunityId ? `?opportunity=${opportunityId}` : "";
+      router.push(`${ROUTES.volunteerDetail(i18n.language, suggestion.id)}${params}`);
+      return;
+    }
+    handleFilterUpdate((prev) => applySearchSuggestion(volunteerFilterConfigs, prev, suggestion, apiFilterOptions));
   };
 
   const handleSortChange = (sortOrder: string) => {
@@ -311,8 +328,9 @@ export function Volunteers() {
   const exportScope = volunteerExportScope(
     exportAgents,
     projectId,
-    traegerId,
+    directTraegerId,
     (agentId) =>
+      readableAgentOptions.find(({ id }) => id === agentId)?.title ||
       user?.agentMemberships?.find((membership) => membership.agentId === agentId)?.agentTitle ||
       importAgentOptions.find(({ id }) => id === agentId)?.title ||
       String(agentId),
@@ -399,6 +417,8 @@ export function Volunteers() {
           }
           onSearchInputChange={handleSearchInputChange}
           searchValue={cardsFilter.search}
+          searchScope={SearchScope.VOLUNTEER}
+          onSuggestionPick={handleSuggestionPick}
           showSearch={!isAgent || isMyVolunteers}
           sortOrder={sortOrder}
           onSortOrderChange={handleSortChange}

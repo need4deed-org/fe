@@ -13,6 +13,7 @@ import {
   ProfileVolunteeringType,
 } from "need4deed-sdk";
 import { HeaderFormData } from "./headerSchema";
+import { berlinAppointmentInstant } from "../Profile/sections/AccompanyingDetails/appointment-time";
 import { AccompanyingDetailsFormData } from "../Profile/sections/AccompanyingDetails/createAccompanyingDetailsSchema";
 import { NewOpportunityDetailsFormData } from "@/components/Dashboard/Profile/sections/OpportunityDetails/opportunityDetailsSchema";
 import { languagesToFormValues, resolveFormLanguageToOption } from "../Profile/sections/OpportunityDetails/formatters";
@@ -101,7 +102,7 @@ export function buildCreatePayload(
     ? (accompData?.refugeeLanguage ?? []).map(Number).filter((id) => !isNaN(id))
     : [];
 
-  const languageIds = [...new Set([...mainLangIds, ...residentsLangIds, ...refugeeLangIds])];
+  const languageIds = [...new Set([...residentsLangIds, ...refugeeLangIds])];
 
   const activityIds = toOptionItems(detailsData.activities, apiActivities).map((i) => i.id);
   const skillIds = toOptionItems(detailsData.skills, apiSkills).map((i) => i.id);
@@ -113,8 +114,8 @@ export function buildCreatePayload(
       : undefined;
 
   const accomp_datetime =
-    isAccompanying && accompData?.appointmentDate
-      ? `${format(accompData.appointmentDate, "yyyy-MM-dd")}T${accompData.appointmentTime || "00:00"}:00`
+    isAccompanying && accompData?.appointmentDate && accompData.appointmentTime
+      ? berlinAppointmentInstant(accompData.appointmentDate, accompData.appointmentTime)?.toISOString()
       : undefined;
 
   return {
@@ -123,6 +124,7 @@ export function buildCreatePayload(
     vo_information: detailsData.description.trim() || undefined,
     volunteers_number: Number(detailsData.numberOfVolunteers) || 1,
     languageIds,
+    mainLanguageIds: [...new Set(mainLangIds)],
     activityIds,
     skillIds,
     timeslots,

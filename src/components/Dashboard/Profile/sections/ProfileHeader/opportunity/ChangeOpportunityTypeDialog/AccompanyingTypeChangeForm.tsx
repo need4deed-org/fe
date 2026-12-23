@@ -14,6 +14,7 @@ import {
 import { buildAccompanyingPayload, getInitialFormValues } from "../../../AccompanyingDetails/helpers";
 import { useAppointmentPLZ } from "../../../AccompanyingDetails/use-appointment-plz";
 import { useApiLanguages } from "../../../VolunteerProfile/hooks";
+import { useAuth } from "@/hooks/useAuth";
 import { useMinAppointmentDate } from "@/hooks/useMinAppointmentDate";
 import { useUpdateOpportunityType } from "@/hooks/useUpdateOpportunityType";
 import { TypeChangeButtons } from "./TypeChangeButtons";
@@ -30,6 +31,7 @@ export const AccompanyingTypeChangeForm = ({ opportunityId, locale, onCancel }: 
   const { mutateAsync: updateType, isPending } = useUpdateOpportunityType(opportunityId);
 
   const minAppointmentDate = useMinAppointmentDate();
+  const { isAuthorized: isStaff } = useAuth();
 
   const languageOptions = apiLanguages.map((lang) => lang.title);
   const keyToLabel: Record<string, string> = {};
@@ -50,7 +52,7 @@ export const AccompanyingTypeChangeForm = ({ opportunityId, locale, onCancel }: 
   const appointmentLanguageOptions = appointmentLanguageKeys.map((key) => appointmentLanguageKeyToLabel[key]);
 
   const methods = useForm<AccompanyingDetailsFormData>({
-    resolver: zodResolver(createAccompanyingDetailsSchema(t, true, minAppointmentDate)),
+    resolver: zodResolver(createAccompanyingDetailsSchema(t, { required: true, isStaff, minAppointmentDate })),
     mode: "onChange",
     defaultValues: getInitialFormValues(undefined),
   });

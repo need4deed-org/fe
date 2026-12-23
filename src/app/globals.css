@@ -23,8 +23,13 @@ html {
   pointer-events: none;
 }
 
-.image-filter-gradient-blue {
-  background: linear-gradient(180deg, var(--color-midnight-misty) 11.02%, var(--color-barely-blue) 89.66%);
+.image-filter-gradient-blue,
+.image-filter-gradient-blue-deep {
+  background-image: linear-gradient(180deg, var(--color-midnight-misty) 11.02%, var(--color-barely-blue) 89.66%);
+}
+
+.image-filter-gradient-blue-deep {
+  background-color: color-mix(in srgb, var(--color-midnight) 70%, transparent);
 }
 
 .n4d-information-tooltip-parent {
@@ -245,10 +250,6 @@ html {
 
   /* activities */
   --activity-tag-padding: 6px 8px;
-
-  /* testimonials */
-  --homepage-testimonials-profile-width: 60px;
-  --homepage-testimonials-profile-height: 60px;
 
   /* layout-static-page */
   --layout-static-page-background-default: linear-gradient(
@@ -666,7 +667,6 @@ html {
   --dashboard-volunteers-filters-accompanying-header-container-gap: 8px;
   --dashboard-login-content-container-width: min(638px, calc(100vw - 32px));
   --dashboard-login-content-container-gap: 32px;
-  --dashboard-login-checkbox-label-fontSize: 20px;
   --dashboard-login-forgot-password-label-fontWeight: 600;
   --dashboard-login-forgot-password-email-message-gap: 16px;
   --dashboard-notification-badge-container-bottom: 10px;
@@ -764,6 +764,19 @@ html {
   --agent-form-existing-user-gap: 10px;
   --agent-form-existing-user-font-size: 0.9375rem;
 
+  --homepage-section-container-padding: 48px 20px;
+
+  --homepage-events-section-container-height: 455px;
+  --homepage-events-section-content-container-gap: 32px;
+  --homepage-events-section-event-container-flex-direction: column;
+  --homepage-events-section-event-container-gap: 32px;
+  --homepage-events-section-event-card-width: 100%;
+  --homepage-events-section-event-card-gap: 20px;
+  --homepage-events-section-event-card-headline-gap: 16px;
+  --homepage-events-section-event-card-event-title-tag-padding: 8px 12px;
+  --homepage-events-section-event-card-event-title-tag-border-radius: 8px;
+  --homepage-events-section-button-container-justify-content: center;
+
   --homepage-footer-partners-section-container-height: auto;
   --homepage-footer-partners-section-container-padding: 32px 20px;
   --homepage-footer-partners-section-container-gap: 64px;
@@ -824,7 +837,6 @@ html {
 
     --text-button-font-size: 18px;
 
-    --homepage-section-container-padding: 48px 20px;
     --homepage-section-container-gap: 16px;
     --homepage-section-container-footer-justify-content: center;
 
@@ -860,16 +872,6 @@ html {
     --page-opportunity-popup-card-x-margins: 36px;
     --page-opportunity-popup-ctas-gap: 24px;
     --page-opportunity-popup-ctas-margin-top: 24px;
-
-    --homepage-testimonials-header-gap: 16px;
-    --homepage-testimonial-card-width: 320px;
-    --homepage-testimonial-card-padding-top: 24px;
-    --homepage-testimonial-card-padding-right: 24px;
-    --homepage-testimonial-card-padding-bottom: 32px;
-    --homepage-testimonial-card-padding-left: 24px;
-    --homepage-testimonial-card-gap: 14px;
-    --homepage-testimonial-card-text-p-font-size: 16px;
-    --homepage-testimonial-card-text-p-line-height: 22px;
 
     --homepage-hero-section-container-height: 760px;
     --homepage-hero-section-container-padding: 24px 20px 0;
@@ -941,16 +943,6 @@ html {
     --homepage-process-section-card-info-text-letterSpacing: 0px;
     --homepage-process-section-card-icon-size: 40px;
     --homepage-process-section-card-last-step-width: 320px;
-
-    --homepage-events-section-container-height: 455px;
-    --homepage-events-section-content-container-gap: 32px;
-    --homepage-events-section-event-container-flex-direction: column;
-    --homepage-events-section-event-container-gap: 32px;
-    --homepage-events-section-event-card-gap: 20px;
-    --homepage-events-section-event-card-headline-gap: 16px;
-    --homepage-events-section-event-card-event-title-tag-padding: 8px 12px;
-    --homepage-events-section-event-card-event-title-tag-border-radius: 8px;
-    --homepage-events-section-button-container-justify-content: center;
 
     --numbering-div-width: 32px;
     --numbering-div-height: 32px;
@@ -1076,16 +1068,6 @@ html {
     --page-opportunity-popup-card-x-margins: 36px;
     --page-opportunity-popup-ctas-gap: 24px;
     --page-opportunity-popup-ctas-margin-top: 24px;
-
-    --homepage-testimonials-header-gap: 24px;
-    --homepage-testimonial-card-width: 328px;
-    --homepage-testimonial-card-padding-top: 28px;
-    --homepage-testimonial-card-padding-right: 28px;
-    --homepage-testimonial-card-padding-bottom: 40px;
-    --homepage-testimonial-card-padding-left: 28px;
-    --homepage-testimonial-card-gap: 14px;
-    --homepage-testimonial-card-text-p-font-size: 18px;
-    --homepage-testimonial-card-text-p-line-height: 24px;
 
     --homepage-hero-section-container-height: 844px;
     --homepage-hero-section-container-padding: 40px 40px 0;
@@ -1330,16 +1312,6 @@ html {
     --homepage-volunteering-opportunity-card-padding-left: 32px;
     --homepage-volunteering-opportunity-card-gap: 24px;
     --homepage-volunteering-opportunity-details-gap: 16px;
-
-    --homepage-testimonials-header-gap: 24px;
-    --homepage-testimonial-card-width: 384px;
-    --homepage-testimonial-card-padding-top: 32px;
-    --homepage-testimonial-card-padding-right: 32px;
-    --homepage-testimonial-card-padding-bottom: 48px;
-    --homepage-testimonial-card-padding-left: 32px;
-    --homepage-testimonial-card-gap: 16px;
-    --homepage-testimonial-card-text-p-font-size: 18px;
-    --homepage-testimonial-card-text-p-line-height: 24px;
 
     --homepage-hero-section-container-height: 790px;
     --homepage-hero-section-container-padding: 0;

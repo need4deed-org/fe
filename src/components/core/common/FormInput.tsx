@@ -1,6 +1,5 @@
 import { Paragraph } from "@/components/styled/text";
 import { EyeIcon, EyeSlashIcon, WarningCircleIcon } from "@phosphor-icons/react";
-import { ValidationError } from "@tanstack/react-form";
 import { ChangeEvent, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
@@ -36,6 +35,11 @@ const StyledInput = styled.input<StyledInputProps>`
   padding: var(--form-input-container-padding);
   ${(props) => props.$hasToggle && "padding-right: 48px;"}
   border: ${(props) => `var(--form-input-container-border${props.$errorsExist ? "-error" : ""})`};
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
 
   &:focus {
     outline: none;
@@ -75,7 +79,8 @@ interface Props {
   width?: string;
   backgroundColor?: string;
   value?: string;
-  errors?: ValidationError[];
+  disabled?: boolean;
+  errors?: string[];
 }
 
 export function FormInput({
@@ -89,6 +94,7 @@ export function FormInput({
   onBlur,
   width,
   backgroundColor,
+  disabled,
   errors,
 }: Props) {
   const { t } = useTranslation();
@@ -118,6 +124,7 @@ export function FormInput({
           onChange={handleInputChange}
           onBlur={onBlur}
           type={inputType}
+          disabled={disabled}
           width={width}
           $backgroundColor={backgroundColor}
           $errorsExist={errorsExist}
@@ -126,6 +133,7 @@ export function FormInput({
         {isPassword && (
           <ToggleButton
             type="button"
+            disabled={disabled}
             onClick={() => setShowPassword((prev) => !prev)}
             aria-label={t(showPassword ? "formInput.hidePassword" : "formInput.showPassword")}
           >

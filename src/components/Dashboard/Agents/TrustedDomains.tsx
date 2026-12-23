@@ -62,7 +62,11 @@ export function TrustedDomains() {
                 placeHolder={t("dashboard.admin.domains.placeholder")}
                 value={field.value}
                 onInputChange={(value) => !isAdding && field.onChange(value.trim().toLowerCase())}
-                errors={fieldState.error?.type === "duplicate" ? [fieldState.error.message] : undefined}
+                errors={
+                  fieldState.error?.type === "duplicate" && fieldState.error.message
+                    ? [fieldState.error.message]
+                    : undefined
+                }
               />
             )}
           />

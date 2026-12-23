@@ -1,25 +1,28 @@
 "use client";
-import { DeepKeys, DeepValue, FieldApi } from "@tanstack/react-form";
 import { MouseEvent, RefObject, useState } from "react";
 import { useTranslation } from "react-i18next";
 import useOutsideClick from "../../hooks/useOutsideClick";
 import styles from "./index.module.css";
 
-interface Props<T, K extends DeepKeys<T>> {
-  items: DeepValue<T, K>[];
+interface Props<T> {
+  name: string;
+  items: T[];
+  value: T | undefined;
+  onChange: (value: T) => void;
   copyPath?: string;
   showFirst?: number;
   refParent?: RefObject<HTMLElement>;
-  field: FieldApi<T, K>;
 }
 
-export default function MultipleRadioInputsWithMore<T, K extends DeepKeys<T>>({
+export default function MultipleRadioInputsWithMore<T>({
+  name,
   items,
+  value,
+  onChange,
   copyPath = "",
   showFirst = 5,
   refParent,
-  field,
-}: Props<T, K>) {
+}: Props<T>) {
   const { t } = useTranslation();
   const [numItems, setNumItems] = useState(showFirst);
   useOutsideClick({
@@ -41,18 +44,10 @@ export default function MultipleRadioInputsWithMore<T, K extends DeepKeys<T>>({
   return (
     <>
       {items.map((item) => {
-        const id = `${field.name}${item}`;
+        const id = `${name}${item}`;
         return (
           <div key={id} className={styles["form-radio-chips"]}>
-            <input
-              id={id}
-              name={`${field.name}`}
-              type="radio"
-              onChange={() => {
-                field.handleChange(item);
-                field.handleBlur();
-              }}
-            />
+            <input id={id} name={name} type="radio" checked={value === item} onChange={() => onChange(item)} />
             <label htmlFor={id}>{t(`${copyPath}${item}`)}</label>
           </div>
         );

@@ -48,7 +48,7 @@ export function LanguageFields({ languages, onChange, onFocus, t, availableLangu
     <div className={style["form-languages-wrapper"]} data-testid="language-fields-container" onFocus={onFocus}>
       {languages.map((lang, index) => (
         <LanguageFieldRow
-          key={`${lang.id}-${lang.language}-${lang.level}`}
+          key={lang.id}
           language={lang}
           disabledLanguages={disabledLanguages}
           showRemove={index !== 0}

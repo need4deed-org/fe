@@ -1,3 +1,4 @@
+import { TFunction } from "i18next";
 import { ApiVolunteerGet } from "need4deed-sdk";
 import { useGetVolunteerActivityLog } from "@/hooks/useGetVolunteerActivityLog";
 import { SectionEmptyState, SectionWrapper } from "../shared/styles";
@@ -7,12 +8,15 @@ import { Table, TableBody, TableCell, TableHeader, TableHeaderCell, TableRow } f
 import { formatDateTime } from "../shared/utils/formatDateTime";
 import { formatActivityDetail } from "./format-activity-detail";
 
-type VolunteerActivityLogProps = {
-  volunteer: ApiVolunteerGet;
+type ActivityLogTableProps<T extends { id: number; occurredAt: Date }> = {
+  activities: T[];
+  formatDetail: (activity: T, t: TFunction) => string;
 };
 
-export const VolunteerActivityLog = ({ volunteer }: VolunteerActivityLogProps) => {
-  const { activities } = useGetVolunteerActivityLog(volunteer.id);
+export const ActivityLogTable = <T extends { id: number; occurredAt: Date }>({
+  activities,
+  formatDetail,
+}: ActivityLogTableProps<T>) => {
   const { t } = useTranslation();
 
   return (
@@ -29,7 +33,7 @@ export const VolunteerActivityLog = ({ volunteer }: VolunteerActivityLogProps) =
             <TableBody>
               {activities.map((activity, index) => (
                 <TableRow key={activity.id} $isLast={index === activities.length - 1}>
-                  <TableCell>{formatActivityDetail(activity, t)}</TableCell>
+                  <TableCell>{formatDetail(activity, t)}</TableCell>
                   <TableCell $width="185px" $noWrap>
                     {formatDateTime(activity.occurredAt)}
                   </TableCell>
@@ -41,4 +45,14 @@ export const VolunteerActivityLog = ({ volunteer }: VolunteerActivityLogProps) =
       )}
     </SectionWrapper>
   );
+};
+
+type VolunteerActivityLogProps = {
+  volunteer: ApiVolunteerGet;
+};
+
+export const VolunteerActivityLog = ({ volunteer }: VolunteerActivityLogProps) => {
+  const { activities } = useGetVolunteerActivityLog(volunteer.id);
+
+  return <ActivityLogTable activities={activities} formatDetail={formatActivityDetail} />;
 };
