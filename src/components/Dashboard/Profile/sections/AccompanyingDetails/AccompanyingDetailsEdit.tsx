@@ -1,12 +1,13 @@
 import Button from "@/components/core/button/Button/Button";
 import { DatePickerWithLabel } from "@/components/core/common/DatePicker";
 import { EditableField } from "@/components/EditableField/EditableField";
+import { useId } from "react";
 import { Locale } from "date-fns";
 import { Controller, ControllerFieldState, ControllerRenderProps, useFormContext } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { ErrorMessage, PLZChip } from "@/components/core/common";
 
-import { ButtonRow, DateFieldRow, DatePickerContainer, Details, TimeInput, TimeInputWrapper } from "./styles";
+import { ButtonRow, AppointmentFieldRow, DatePickerContainer, Details, TimeInput, TimeInputWrapper } from "./styles";
 import { AccompanyingDetailsFormData } from "./createAccompanyingDetailsSchema";
 import { PLZCheckStatus } from "@/utils/plz-check";
 
@@ -44,6 +45,8 @@ export const AccompanyingDetailsEdit = ({
   hideButtons = false,
 }: Props) => {
   const { t } = useTranslation();
+  const timeId = useId();
+  const timeErrorId = `${timeId}-error`;
   const {
     control,
     formState: { errors, isValid, isDirty, defaultValues },
@@ -86,6 +89,7 @@ export const AccompanyingDetailsEdit = ({
         <Controller
           name="appointmentDate"
           control={control}
+          rules={{ deps: "appointmentTime" }}
           render={({
             field,
             fieldState,
@@ -93,7 +97,7 @@ export const AccompanyingDetailsEdit = ({
             field: ControllerRenderProps<AccompanyingDetailsFormData, "appointmentDate">;
             fieldState: ControllerFieldState;
           }) => (
-            <DateFieldRow data-testid="appointment-date-field">
+            <AppointmentFieldRow data-testid="appointment-date-field">
               <label>{t("dashboard.opportunityProfile.accompanyingDetails.appointmentDate")}</label>
               <DatePickerContainer>
                 <DatePickerWithLabel
@@ -107,7 +111,7 @@ export const AccompanyingDetailsEdit = ({
                 />
                 {fieldState.error?.message && <ErrorMessage message={fieldState.error.message} />}
               </DatePickerContainer>
-            </DateFieldRow>
+            </AppointmentFieldRow>
           )}
         />
 
@@ -115,22 +119,28 @@ export const AccompanyingDetailsEdit = ({
           name="appointmentTime"
           control={control}
           render={({ field }: { field: ControllerRenderProps<AccompanyingDetailsFormData, "appointmentTime"> }) => (
-            <DateFieldRow data-testid="appointment-time-field">
-              <label htmlFor="appointmentTime">
-                {t("dashboard.opportunityProfile.accompanyingDetails.appointmentTime")}
-              </label>
+            <AppointmentFieldRow data-testid="appointment-time-field">
+              <label htmlFor={timeId}>{t("dashboard.opportunityProfile.accompanyingDetails.appointmentTime")}</label>
               <TimeInputWrapper>
                 <TimeInput
-                  id="appointmentTime"
-                  name="appointmentTime"
+                  id={timeId}
+                  name={field.name}
+                  ref={field.ref}
+                  onBlur={field.onBlur}
+                  aria-invalid={!!errors.appointmentTime}
+                  aria-describedby={errors.appointmentTime ? timeErrorId : undefined}
                   type="time"
                   value={field.value || ""}
                   onChange={field.onChange}
                   $hasError={!!errors.appointmentTime}
                 />
-                {errors.appointmentTime?.message && <ErrorMessage message={errors.appointmentTime.message} />}
+                {errors.appointmentTime?.message && (
+                  <div id={timeErrorId}>
+                    <ErrorMessage message={errors.appointmentTime.message} />
+                  </div>
+                )}
               </TimeInputWrapper>
-            </DateFieldRow>
+            </AppointmentFieldRow>
           )}
         />
 

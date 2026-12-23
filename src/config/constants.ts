@@ -1,5 +1,12 @@
 import { EntityType } from "@/components/Dashboard/Profile/types";
-import { AgentRoleType, Endpoint, EntityTableName, Lang } from "need4deed-sdk";
+import {
+  AgentRoleType,
+  communicationEmailPath,
+  Endpoint,
+  EntityTableName,
+  Lang,
+  volunteerEmailPath,
+} from "need4deed-sdk";
 export { AgentRoleType as AgentRoles } from "need4deed-sdk";
 export const AGENT_ROLE_KEYS = Object.values(AgentRoleType) as AgentRoleType[];
 export const tokenKey = "token";
@@ -26,6 +33,10 @@ export const apiPathAgent = `/${apiPrefix}/agent`;
 export const apiPathAgentMe = `/${apiPrefix}/agent/me`;
 export const apiPathAgentRegister = `/${apiPrefix}/agent/register`;
 export const apiPathVolunteerRegister = `/${apiPrefix}/volunteer/register`;
+export const apiPathVolunteerRegisterLink = `/${apiPrefix}${Endpoint.VOLUNTEER_REGISTER_LINK}`;
+export const apiPathVolunteerEmail = (volunteerId: number) => `/${apiPrefix}${volunteerEmailPath(volunteerId)}`;
+export const apiPathCommunicationEmail = (communicationId: number) =>
+  `/${apiPrefix}${communicationEmailPath(communicationId)}`;
 export const apiPathAgentMembership = `/${apiPrefix}/agent/membership`;
 export const apiPathOption = `/${apiPrefix}/option`;
 export const apiPathOpportunityVolunteer = `/${apiPrefix}/opportunity-volunteer`;
@@ -40,13 +51,13 @@ export const apiPathRequestPasswordReset = `/${apiPrefix}/auth/request-reset`;
 export const apiPathPasswordReset = `/${apiPrefix}/auth/password-reset`;
 export const apiPathTrustedDomain = `/${apiPrefix}/trusted-domain`;
 export const apiPathStatistics = `/${apiPrefix}${Endpoint.STATISTICS}`;
+export const apiPathSearchSuggest = `/${apiPrefix}${Endpoint.SEARCH_SUGGEST}`;
 export const apiPathEmailTemplates = `/${apiPrefix}${Endpoint.ADMIN_EMAIL_TEMPLATE}`;
 export const apiPathGroup = `/${apiPrefix}${Endpoint.GROUP}`;
 export const apiPathDistrictGeometry = `/${apiPrefix}/district-geometry`;
 export const apiPathCommute = (entityId: number, entity: EntityType) => `/${apiPrefix}/${entity}/${entityId}/commute`;
 export const apiPathAggregateDistrict = (entity: DistrictMapEntity) => `/${apiPrefix}/${entity}/districts`;
 export const apiPathDistrictMarker = (entity: DistrictMapEntity) => `/${apiPrefix}/${entity}/map`;
-export const cloudfrontDataURL = process.env.NEXT_PUBLIC_CLOUDFRONT_DATA_URL ?? "https://cdn.need4deed.org/data";
 export const cacheTTL = 1000 * 60 * 5;
 
 export const gdiBerlinRacApi =
@@ -69,7 +80,6 @@ export const loginLayoutStackingThreshold = 1024;
 export const videoGuideURL = "https://www.youtube.com/embed/tk5akHPd9oo?si=k01Klx7SxIWwKHO_&rel=0&autoplay=0";
 
 export const eightDays = 1000 * 60 * 60 * 24 * 8;
-export const twoDays = 1000 * 60 * 60 * 24 * 2;
 
 export const phoneRegEx = /^([+]?[\s0-9]+)?(\d{3}|[(]?[0-9]+[)])?([-]?[\s]?[0-9])+$/;
 

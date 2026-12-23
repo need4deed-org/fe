@@ -6,6 +6,10 @@ import { Comments } from "@/components/Dashboard/Profile/sections/Comments";
 import { ContactDetails } from "@/components/Dashboard/Profile/sections/ContactDetails";
 import { OpportunityDetails } from "@/components/Dashboard/Profile/sections/OpportunityDetails";
 import { OpportunityFeedback } from "@/components/Dashboard/Profile/sections/OpportunityFeedback";
+import {
+  ActivityLogTable,
+  formatOpportunityActivityDetail,
+} from "@/components/Dashboard/Profile/sections/VolunteerActivityLog";
 import { shouldLoadFeedback } from "@/components/Dashboard/Profile/sections/OpportunityFeedback/helpers";
 import { useGetCurrentAgent } from "@/hooks/useGetCurrentAgent";
 import { useOpportunityFeedback } from "@/hooks/useOpportunityFeedback";
@@ -29,6 +33,13 @@ import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "./useAuth";
 import { useGetVolunteerOpportunityLinked } from "./useGetVolunteerOpportunityLinked";
+import { useGetOpportunityActivityLog } from "./useGetVolunteerActivityLog";
+
+const CLOSING_STATUSES: OpportunityVolunteerStatusType[] = [
+  OpportunityVolunteerStatusType.MATCHED,
+  OpportunityVolunteerStatusType.ACTIVE,
+  OpportunityVolunteerStatusType.PAST,
+];
 
 export const useOpportunityProfileSections = (opportunity: ApiOpportunityGet | undefined) => {
   const { t, i18n } = useTranslation();
@@ -70,10 +81,11 @@ export const useOpportunityProfileSections = (opportunity: ApiOpportunityGet | u
 
   const volunteerId = searchParams.get("volunteer") ?? undefined;
   const volunteer = useGetVolunteer(volunteerId);
-  const { isAlreadyMatched } = useGetVolunteerOpportunityLinked(opportunity?.id ?? 0, {
+  const { data: linkedVolunteers, isAlreadyMatched } = useGetVolunteerOpportunityLinked(opportunity?.id ?? 0, {
     volunteerId,
     enabled: hasEditingRights,
   });
+  const activityLog = useGetOpportunityActivityLog(Number(opportunity?.id ?? 0), hasEditingRights && !!opportunity?.id);
 
   const { mutate: suggestMutate, isPending: isSuggesting } = useSuggestVolunteerOpportunity(() => {
     setIsSuggestDialogOpen(false);
@@ -82,7 +94,7 @@ export const useOpportunityProfileSections = (opportunity: ApiOpportunityGet | u
 
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const { mutate: deleteMutate, isPending: isDeleting } = useDeleteOpportunity(opportunity?.id ?? 0, () => {
-    router.replace(ROUTES.opportunities(i18n.language));
+    router.replace(isAuthorized ? ROUTES.opportunities(i18n.language) : ROUTES.dashboard(i18n.language));
   });
 
   if (!opportunity) return null;
@@ -110,11 +122,18 @@ export const useOpportunityProfileSections = (opportunity: ApiOpportunityGet | u
           onHeaderButtonClick: () => opportunityDetailsRef.current?.handleEditClick(),
         }),
       subComponent: (
-        <OpportunityDetails
-          ref={opportunityDetailsRef}
-          opportunity={opportunity}
-          onEditingChange={handleOppDetailsEditingChange}
-        />
+        <>
+          <OpportunityDetails
+            ref={opportunityDetailsRef}
+            opportunity={opportunity}
+            onEditingChange={handleOppDetailsEditingChange}
+          />
+          {isAuthorized && (
+            <div hidden={isOppDetailsEditing}>
+              <OpportunityTranslations opportunityId={opportunity.id} />
+            </div>
+          )}
+        </>
       ),
     },
     {
@@ -223,6 +242,14 @@ export const useOpportunityProfileSections = (opportunity: ApiOpportunityGet | u
     });
   }
 
+  if (hasEditingRights) {
+    sections.push({
+      iconName: IconName.ChartLine,
+      title: t("dashboard.volunteerProfile.activityLog"),
+      subComponent: <ActivityLogTable activities={activityLog} formatDetail={formatOpportunityActivityDetail} />,
+    });
+  }
+
   if (isAgent && isOwnProfile) {
     sections.push({
       iconName: IconName.ShootingStar,
@@ -234,16 +261,16 @@ export const useOpportunityProfileSections = (opportunity: ApiOpportunityGet | u
   }
 
   if (isAuthorized) {
-    sections.splice(1, 0, {
-      iconName: IconName.ClipboardText,
-      title: t("opportunityTranslations.title"),
-      subComponent: <OpportunityTranslations opportunityId={opportunity.id} />,
-    });
     sections.push({
       iconName: IconName.ChatCircleDots,
       title: `${t("dashboard.volunteerProfile.coordinatorComments")} • ${commentsCount}`,
       subComponent: <Comments opportunity={opportunity} />,
     });
+  }
+
+  if (isAuthorized || (isAgent && isOwnProfile && !isOwnNgoInactive)) {
+    const willClose =
+      !isAuthorized && Boolean(linkedVolunteers?.some(({ status }) => CLOSING_STATUSES.includes(status)));
     sections.push({
       iconName: IconName.Trash,
       title: t("dashboard.opportunityProfile.dangerZone.title"),
@@ -253,15 +280,21 @@ export const useOpportunityProfileSections = (opportunity: ApiOpportunityGet | u
             deleteButtonText={t("dashboard.opportunityProfile.dangerZone.deleteButton")}
             onDeleteClick={() => setIsDeleteDialogOpen(true)}
             deleteDisabled={isDeleting}
-            transferButtonText={t("dashboard.opportunityProfile.dangerZone.transferButton")}
-            onTransferClick={() =>
-              router.push(`${ROUTES.organizations(i18n.language)}?transferOpportunity=${opportunity.id}`)
-            }
+            {...(isAuthorized && {
+              transferButtonText: t("dashboard.opportunityProfile.dangerZone.transferButton"),
+              onTransferClick: () =>
+                router.push(`${ROUTES.organizations(i18n.language)}?transferOpportunity=${opportunity.id}`),
+            })}
           />
           {isDeleteDialogOpen && (
             <ConfirmationDialog
               title={t("dashboard.opportunityProfile.dangerZone.confirmTitle")}
-              message={t("dashboard.opportunityProfile.dangerZone.confirmMessage", { name: opportunity.title })}
+              message={t(
+                willClose
+                  ? "dashboard.opportunityProfile.dangerZone.confirmCloseMessage"
+                  : "dashboard.opportunityProfile.dangerZone.confirmMessage",
+                { name: opportunity.title },
+              )}
               confirmText={t("dashboard.opportunityProfile.dangerZone.deleteButton")}
               onCancel={() => setIsDeleteDialogOpen(false)}
               onConfirm={() => deleteMutate(undefined)}

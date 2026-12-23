@@ -1,5 +1,6 @@
 "use client";
 
+import { TextArea } from "@/components/core/common";
 import { ActionButton } from "@/components/core/common/Table";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useOpportunityFeedback } from "@/hooks/useOpportunityFeedback";
@@ -17,8 +18,6 @@ import {
   Container,
   EditCancelButton,
   EditSaveButton,
-  NewCommentSection,
-  TextArea,
   Timestamp,
   TopInfo,
 } from "../Comments/common/styles";
@@ -59,19 +58,19 @@ export function OpportunityFeedback({ opportunityId, canWrite }: Props) {
   return (
     <Container data-testid="opportunity-feedback-container">
       {canWrite && (
-        <NewCommentSection>
+        <>
           <TextArea
             value={newText}
             maxLength={OPPORTUNITY_FEEDBACK_MAX_LENGTH}
             placeholder={t("dashboard.opportunityFeedback.placeholder")}
             aria-label={t("dashboard.opportunityFeedback.placeholder")}
-            onChange={(e) => setNewText(e.target.value)}
+            onChange={setNewText}
             data-testid="opportunity-feedback-textarea"
           />
           <AddCommentButton onClick={handleAdd} disabled={!newText.trim() || isAdding}>
             {t("dashboard.opportunityFeedback.add")}
           </AddCommentButton>
-        </NewCommentSection>
+        </>
       )}
 
       {feedback.length === 0 ? (
@@ -98,7 +97,7 @@ export function OpportunityFeedback({ opportunityId, canWrite }: Props) {
                       value={editText}
                       maxLength={OPPORTUNITY_FEEDBACK_MAX_LENGTH}
                       aria-label={t("dashboard.opportunityFeedback.edit")}
-                      onChange={(e) => setEditText(e.target.value)}
+                      onChange={setEditText}
                     />
                     <CommentEditButtons>
                       <EditCancelButton onClick={() => setEditingId(undefined)}>

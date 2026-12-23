@@ -9,13 +9,14 @@ import { AccompanyingDetailsFormData } from "./createAccompanyingDetailsSchema";
 
 type Props = {
   values: AccompanyingDetailsFormData;
+  appointmentInstant: Date | null;
   languageLabel: string;
   postcodeDisplay: string;
 };
 
-export const AccompanyingDetailsDisplay = ({ values, languageLabel, postcodeDisplay }: Props) => {
+export const AccompanyingDetailsDisplay = ({ values, appointmentInstant, languageLabel, postcodeDisplay }: Props) => {
   const { t } = useTranslation();
-  const contactErased = isContactErased(values);
+  const contactErased = isContactErased({ ...values, appointmentDate: appointmentInstant });
   const erasedLabel = t("dashboard.opportunityProfile.accompanyingDetails.contactErased");
 
   return (

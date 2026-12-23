@@ -1,4 +1,11 @@
 {
+  "common": {
+    "pagination": {
+      "previousPage": "Previous page",
+      "nextPage": "Next page",
+      "goToPage": "Go to page {{page}}"
+    }
+  },
   "notFound": {
     "message": "Page Not Found",
     "goHome": "Go Home"
@@ -32,7 +39,6 @@
       "pending": "Translation in progress",
       "failed": "Translation needs attention"
     },
-    "title": "Translations",
     "loading": "Loading translations…",
     "error": "Translations could not be loaded. Select Try again to retry.",
     "empty": "No translatable text is available for this opportunity.",
@@ -110,9 +116,12 @@
       "loading": "Loading upcoming events…",
       "empty": "No upcoming event is currently available."
     },
-    "testimonials": {
-      "header": "TESTIMONIALS",
-      "headerParagraph": "What Volunteers & Coordinators Say"
+    "meetTheVolunteers": {
+      "title": "Meet the volunteers",
+      "notice": "Content is loaded from Instagram when you click.",
+      "more": "More on Instagram",
+      "load": "Load Instagram reel featuring {{firstName}}",
+      "frameTitle": "Instagram reel featuring {{firstName}}"
     },
     "volunteeringCategories": {
       "header": "Ways you can volunteer",
@@ -513,7 +522,8 @@
     },
     "emailNote": {
       "label": "Add a note to the email (optional)",
-      "placeholder": "This text is added to the email."
+      "placeholderSuggest": "The volunteer gets this text in their email.",
+      "placeholderMatch": "The organisation and the volunteer both get this text in their email."
     },
     "common": {
       "csvExport": "Export CSV",
@@ -887,7 +897,6 @@
       "newToNeed4Deed": "New to Need4Deed?",
       "email": "Email",
       "password": "Password",
-      "rememberMe": "Remember Me",
       "forgotPassword": "Forgot Password",
       "errors": {
         "missingFields": "Please enter your email and password.",
@@ -1541,7 +1550,7 @@
     },
     "profile": {
       "loading": "Loading profile...",
-      "notVolProfSetUp": "Your volunteer profile is not set up yet — please complete registration.",
+      "notVolProfSetUp": "Your volunteer profile is not set up yet: please complete registration.",
       "notSetUp": "Your organisation profile isn't set up yet.",
       "finishSetup": "Finish setup",
       "setupLinkSent": "We've sent you a link to finish setting up. Check your email.",
@@ -1896,6 +1905,8 @@
           "postcodeRequired": "Appointment postcode is required",
           "dateRequired": "Appointment date is required",
           "dateTooSoon": "The appointment must be at least {{days}} working days from today, on {{date}} or later.",
+          "timeTooEarly": "The appointment can't start before 09:00 Berlin time (CET/CEST).",
+          "nonexistentBerlinTime": "This time does not exist in Berlin on this date because the clocks go forward.",
           "timeRequired": "Appointment time is required",
           "nameRequired": "Refugee name is required",
           "appointmentLanguageRequired": "Appointment language is required"
@@ -1961,7 +1972,9 @@
         "transferButton": "Transfer to another NGO",
         "confirmTitle": "Delete this opportunity?",
         "confirmMessage": "This will permanently delete \"{{name}}\" and cannot be undone.",
-        "deleteSuccess": "Opportunity deleted successfully"
+        "deleteSuccess": "Opportunity deleted successfully",
+        "confirmCloseMessage": "Volunteers were matched to \"{{name}}\", so it will be closed instead of deleted. It stays as a past opportunity in their history.",
+        "closeSuccess": "Opportunity closed"
       },
       "opportunityAddress": {
         "notMyLocation": "Not my location",
@@ -2044,7 +2057,25 @@
       "followUp": "Follow-up",
       "inquiry": "Inquiry",
       "other": "Other",
-      "email": "Email",
+      "email": {
+        "write": "Write email",
+        "sentFrom": "The email goes from coordinators@need4deed.org to the volunteer. Replies land there and show up here after the next sync.",
+        "subject": "Subject",
+        "text": "Text",
+        "send": "Send",
+        "sent": "Email sent",
+        "received": "Email received",
+        "open": "Open email",
+        "noSubject": "(no subject)",
+        "from": "From",
+        "to": "To",
+        "cc": "Cc",
+        "date": "Date",
+        "errors": {
+          "noEmailAddress": "This volunteer has no email address.",
+          "notConfigured": "Emails can't be sent from this environment."
+        }
+      },
       "phone": "Phone",
       "inPerson": "In person",
       "message": "Message",
@@ -2329,7 +2360,8 @@
           "tagged": "Tagged in a comment",
           "update": "Opportunity update",
           "verification": "Email verification",
-          "agent-access": "Access to an organisation"
+          "agent-access": "Access to an organisation",
+          "communication-reminder": "Reminder of a planned contact"
         }
       },
       "nav": {
@@ -2539,6 +2571,14 @@
       "statusChanged": "\"{{title}}\": status changed to {{to}}",
       "statusChangedFrom": "\"{{title}}\": {{from}} → {{to}}",
       "imported": "{{entry}} (imported, date approximate)"
+    },
+    "opportunityActivityLog": {
+      "volunteer": "Volunteer #{{id}}",
+      "linked": "{{volunteer}} linked",
+      "linkedAs": "{{volunteer}} linked as {{status}}",
+      "removed": "{{volunteer}} removed (was {{from}})",
+      "statusChanged": "{{volunteer}}: status changed to {{to}}",
+      "statusChangedFrom": "{{volunteer}}: {{from}} → {{to}}"
     },
     "recommended": {
       "volunteersTitle": "Recommended volunteers",

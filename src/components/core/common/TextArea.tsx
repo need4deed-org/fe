@@ -11,6 +11,7 @@ const Wrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: var(--spacing-8);
+  width: 100%;
 `;
 
 const Label = styled.label`
