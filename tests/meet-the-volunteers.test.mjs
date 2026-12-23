@@ -13,18 +13,18 @@ test("reel records match the supplied order and spelling", () => {
     REELS.map(({ id, firstName }) => [id, firstName]),
     [
       ["DdoY8XGNiR-", "Alex"],
+      ["DOFwBhfDRQv", "Manar"],
       ["DaiuqkiNZbT", "Margrét"],
       ["DZJ6R1XNrck", "Dana"],
+      ["DQoBnrRCBTj", "Hesham"],
       ["DX9Jrd-tCFW", "Alena"],
       ["DUSrEe6De2f", "Ricardo"],
       ["DSCcxPFDfJ3", "Anna"],
-      ["DQoBnrRCBTj", "Hesham"],
-      ["DOFwBhfDRQv", "Manar"],
     ],
   );
 });
 
-const expectedCoverFiles = ["alex", "margret", "dana", "alena", "ricardo", "anna", "hesham", "manar"];
+const expectedCoverFiles = ["alex", "manar", "margret", "dana", "hesham", "alena", "ricardo", "anna"];
 const expectedCoverPaths = expectedCoverFiles.map((name) => "/images/meet-the-volunteers/" + name + ".webp");
 
 test("all eight reels have the expected local WebP covers", () => {
@@ -46,6 +46,8 @@ const expected = {
     more: "More on Instagram",
     load: "Load Instagram reel featuring {{firstName}}",
     frameTitle: "Instagram reel featuring {{firstName}}",
+    play: "Play video featuring {{firstName}}",
+    videoTitle: "Video featuring {{firstName}}",
   },
   de: {
     title: "Meet the volunteers",
@@ -53,6 +55,8 @@ const expected = {
     more: "Mehr auf Instagram",
     load: "Instagram-Reel mit {{firstName}} laden",
     frameTitle: "Instagram-Reel mit {{firstName}}",
+    play: "Video mit {{firstName}} abspielen",
+    videoTitle: "Video mit {{firstName}}",
   },
 };
 
@@ -90,7 +94,8 @@ for (const [lang, strings] of Object.entries(expected)) {
     );
     assert.deepEqual(carousel.props.cardsPerPageMap, { mobile: 1, tablet: 2, desktop: 3 });
     const fallbackReel = { id: "fallback-test", firstName: "Fallback" };
-    const cards = [...REELS, fallbackReel];
+    const videoReel = { id: "video-test", firstName: "Video", cover: "/cover.webp", video: "reels/video.mp4" };
+    const cards = [...REELS, fallbackReel, videoReel];
     const active = cards.map(() => false);
     let cardIndex;
     const { ReelCard } = loadModule(sectionPath + "ReelCard.tsx", {
@@ -103,6 +108,7 @@ for (const [lang, strings] of Object.entries(expected)) {
         },
       },
       "react-i18next": translation,
+      "@/utils": { getImageUrl: (name) => `https://cdn.test/${name}` },
       "./styles": {
         ReelViewport: "div",
         ReelFrame: "iframe",
@@ -117,7 +123,7 @@ for (const [lang, strings] of Object.entries(expected)) {
       return ReelCard(cards[index]).props.children;
     };
 
-    cards.forEach(({ firstName }, index) => {
+    [...REELS, fallbackReel].forEach(({ firstName }, index) => {
       const placeholder = render(index);
       assert.equal(placeholder.type, "button");
       assert.equal(placeholder.props.type, "button");
@@ -157,10 +163,27 @@ for (const [lang, strings] of Object.entries(expected)) {
     const secondPlaceholder = render(1);
     secondPlaceholder.props.onClick();
     const secondFrame = render(1);
-    assert.equal(secondFrame.props.src, "https://www.instagram.com/reel/DaiuqkiNZbT/embed/");
-    assert.equal(secondFrame.props.title, strings.frameTitle.replace("{{firstName}}", "Margrét"));
+    assert.equal(secondFrame.props.src, "https://www.instagram.com/reel/DOFwBhfDRQv/embed/");
+    assert.equal(secondFrame.props.title, strings.frameTitle.replace("{{firstName}}", "Manar"));
     let focusCalls = 0;
     secondFrame.props.ref({ focus: () => focusCalls++ });
     assert.equal(focusCalls, 1);
+
+    const videoIndex = cards.indexOf(videoReel);
+    const videoPlaceholder = render(videoIndex);
+    assert.equal(videoPlaceholder.props["aria-describedby"], undefined);
+    assert.equal(videoPlaceholder.props["aria-label"], strings.play.replace("{{firstName}}", "Video"));
+    const [, , videoCaption] = videoPlaceholder.props.children.props.children;
+    assert.equal(videoCaption.props.children[1], false);
+    videoPlaceholder.props.onClick();
+    const player = render(videoIndex);
+    assert.equal(player.props.as, "video");
+    assert.equal(player.props.src, "https://cdn.test/reels/video.mp4");
+    assert.equal(player.props.poster, "/cover.webp");
+    assert.equal(player.props.autoPlay, true);
+    assert.equal(player.props.controls, true);
+    assert.equal(player.props.title, strings.videoTitle.replace("{{firstName}}", "Video"));
+    player.props.ref({ focus: () => focusCalls++ });
+    assert.equal(focusCalls, 2);
   });
 }

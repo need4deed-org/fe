@@ -121,7 +121,9 @@
       "notice": "Content is loaded from Instagram when you click.",
       "more": "More on Instagram",
       "load": "Load Instagram reel featuring {{firstName}}",
-      "frameTitle": "Instagram reel featuring {{firstName}}"
+      "frameTitle": "Instagram reel featuring {{firstName}}",
+      "play": "Play video featuring {{firstName}}",
+      "videoTitle": "Video featuring {{firstName}}"
     },
     "volunteeringCategories": {
       "header": "Ways you can volunteer",

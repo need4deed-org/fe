@@ -121,7 +121,9 @@
       "notice": "Beim Anklicken werden Inhalte von Instagram geladen.",
       "more": "Mehr auf Instagram",
       "load": "Instagram-Reel mit {{firstName}} laden",
-      "frameTitle": "Instagram-Reel mit {{firstName}}"
+      "frameTitle": "Instagram-Reel mit {{firstName}}",
+      "play": "Video mit {{firstName}} abspielen",
+      "videoTitle": "Video mit {{firstName}}"
     },
     "volunteeringCategories": {
       "header": "So kannst Du Dich ehrenamtlich engagieren",
