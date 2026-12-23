@@ -51,6 +51,7 @@ test("api, health, static files and Next internals skip the middleware", () => {
     "/manifest.webmanifest",
     "/fonts/a.woff2",
     "/docs/terms.pdf",
+    "/videos/meet-the-volunteers/chris.mp4",
   ]) {
     assert.equal(matches(url), false, url);
   }

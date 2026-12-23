@@ -3,7 +3,6 @@
 import { PlayCircleIcon } from "@phosphor-icons/react";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { getImageUrl } from "@/utils";
 import { ReelCover, ReelCoverCaption, ReelCoverPlayIcon, ReelFrame, ReelPlaceholder, ReelViewport } from "./styles";
 
 type Props = { id: string; firstName: string; cover?: string; video?: string };
@@ -22,16 +21,7 @@ export function ReelCard({ id, firstName, cover, video }: Props) {
   const notice = !video && <span id={noticeId}>{t("website.meetTheVolunteers.notice")}</span>;
   const title = t(`website.meetTheVolunteers.${video ? "videoTitle" : "frameTitle"}`, { firstName });
   const player = video ? (
-    <ReelFrame
-      as="video"
-      ref={focusPlayer}
-      src={getImageUrl(video)}
-      poster={cover}
-      title={title}
-      controls
-      autoPlay
-      playsInline
-    />
+    <ReelFrame as="video" ref={focusPlayer} src={video} poster={cover} title={title} controls autoPlay playsInline />
   ) : (
     <ReelFrame
       ref={focusPlayer}

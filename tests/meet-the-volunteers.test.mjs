@@ -8,26 +8,51 @@ import { loadModule } from "./helpers/load-module.mjs";
 const sectionPath = "src/components/MeetTheVolunteers/";
 const { REELS } = loadModule(sectionPath + "reels.ts");
 
-test("reel records match the supplied order and spelling", () => {
+test("reels with our own videos come first, then the Instagram ones", () => {
   assert.deepEqual(
     REELS.map(({ id, firstName }) => [id, firstName]),
     [
+      ["mohsen", "Mohsen"],
+      ["chris", "Chris"],
+      ["manar", "Manar"],
+      ["anna", "Anna"],
       ["DdoY8XGNiR-", "Alex"],
-      ["DOFwBhfDRQv", "Manar"],
       ["DaiuqkiNZbT", "Margrét"],
       ["DZJ6R1XNrck", "Dana"],
       ["DQoBnrRCBTj", "Hesham"],
       ["DX9Jrd-tCFW", "Alena"],
       ["DUSrEe6De2f", "Ricardo"],
-      ["DSCcxPFDfJ3", "Anna"],
     ],
   );
 });
 
-const expectedCoverFiles = ["alex", "manar", "margret", "dana", "hesham", "alena", "ricardo", "anna"];
+const expectedCoverFiles = [
+  "mohsen",
+  "chris",
+  "manar",
+  "anna",
+  "alex",
+  "margret",
+  "dana",
+  "hesham",
+  "alena",
+  "ricardo",
+];
 const expectedCoverPaths = expectedCoverFiles.map((name) => "/images/meet-the-volunteers/" + name + ".webp");
 
-test("all eight reels have the expected local WebP covers", () => {
+test("own videos are local H.264 mp4 files", () => {
+  const videos = REELS.flatMap(({ video }) => (video ? [video] : []));
+  assert.deepEqual(
+    videos,
+    ["mohsen", "chris", "manar", "anna"].map((name) => `/videos/meet-the-volunteers/${name}.mp4`),
+  );
+  for (const video of videos) {
+    const file = readFileSync(new URL(`../public${video}`, import.meta.url));
+    assert.equal(file.toString("ascii", 4, 8), "ftyp");
+  }
+});
+
+test("all reels have the expected local WebP covers", () => {
   assert.deepEqual(
     REELS.map(({ cover }) => cover),
     expectedCoverPaths,
@@ -94,7 +119,7 @@ for (const [lang, strings] of Object.entries(expected)) {
     );
     assert.deepEqual(carousel.props.cardsPerPageMap, { mobile: 1, tablet: 2, desktop: 3 });
     const fallbackReel = { id: "fallback-test", firstName: "Fallback" };
-    const videoReel = { id: "video-test", firstName: "Video", cover: "/cover.webp", video: "reels/video.mp4" };
+    const videoReel = { id: "video-test", firstName: "Video", cover: "/cover.webp", video: "/videos/test.mp4" };
     const cards = [...REELS, fallbackReel, videoReel];
     const active = cards.map(() => false);
     let cardIndex;
@@ -108,7 +133,6 @@ for (const [lang, strings] of Object.entries(expected)) {
         },
       },
       "react-i18next": translation,
-      "@/utils": { getImageUrl: (name) => `https://cdn.test/${name}` },
       "./styles": {
         ReelViewport: "div",
         ReelFrame: "iframe",
@@ -123,7 +147,8 @@ for (const [lang, strings] of Object.entries(expected)) {
       return ReelCard(cards[index]).props.children;
     };
 
-    [...REELS, fallbackReel].forEach(({ firstName }, index) => {
+    cards.forEach(({ firstName, video }, index) => {
+      if (video) return;
       const placeholder = render(index);
       assert.equal(placeholder.type, "button");
       assert.equal(placeholder.props.type, "button");
@@ -151,20 +176,20 @@ for (const [lang, strings] of Object.entries(expected)) {
       assert.equal(notice.props.children, strings.notice);
     });
 
-    render(0).props.onClick();
-    const iframe = render(0);
+    render(4).props.onClick();
+    const iframe = render(4);
     const iframeHtml = renderToStaticMarkup(iframe);
     assert.match(iframeHtml, / allow="autoplay; encrypted-media; picture-in-picture; clipboard-write"/);
     assert.match(iframeHtml, / allowfullscreen=""/i);
     assert.equal(iframe.type, "iframe");
     assert.equal(iframe.props.src, "https://www.instagram.com/reel/DdoY8XGNiR-/embed/");
     assert.equal(iframe.props.title, strings.frameTitle.replace("{{firstName}}", "Alex"));
-    assert.equal(render(1).type, "button");
-    const secondPlaceholder = render(1);
+    assert.equal(render(5).type, "button");
+    const secondPlaceholder = render(5);
     secondPlaceholder.props.onClick();
-    const secondFrame = render(1);
-    assert.equal(secondFrame.props.src, "https://www.instagram.com/reel/DOFwBhfDRQv/embed/");
-    assert.equal(secondFrame.props.title, strings.frameTitle.replace("{{firstName}}", "Manar"));
+    const secondFrame = render(5);
+    assert.equal(secondFrame.props.src, "https://www.instagram.com/reel/DaiuqkiNZbT/embed/");
+    assert.equal(secondFrame.props.title, strings.frameTitle.replace("{{firstName}}", "Margrét"));
     let focusCalls = 0;
     secondFrame.props.ref({ focus: () => focusCalls++ });
     assert.equal(focusCalls, 1);
@@ -178,7 +203,7 @@ for (const [lang, strings] of Object.entries(expected)) {
     videoPlaceholder.props.onClick();
     const player = render(videoIndex);
     assert.equal(player.props.as, "video");
-    assert.equal(player.props.src, "https://cdn.test/reels/video.mp4");
+    assert.equal(player.props.src, "/videos/test.mp4");
     assert.equal(player.props.poster, "/cover.webp");
     assert.equal(player.props.autoPlay, true);
     assert.equal(player.props.controls, true);
