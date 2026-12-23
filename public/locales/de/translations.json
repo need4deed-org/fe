@@ -1566,7 +1566,7 @@
         "action": "Konto löschen",
         "title": "Konto löschen?",
         "cancel": "Abbrechen",
-        "message": "Wir entfernen persönliche Angaben wie Deinen Namen, Deine E-Mail-Adresse und Deine Telefonnummer. Sind Dein NGO-Zugang und Dein Freiwilligenzugang mit demselben Personeneintrag verknüpft, schließen wir beide. Wir entfernen Deine Mitgliedschaften. Die Organisation selbst bleibt bestehen. Der Verlauf Deiner Matches, anonymisierte Verweise, gespeicherte Adressen, Dokumente, Profilbilder und Veranstaltungsanmeldungen können erhalten bleiben. Du wirst abgemeldet. Die Löschung ist endgültig.",
+        "message": "Wir löschen Dein Konto und entfernen persönliche Angaben wie Deinen Namen, Deine E-Mail-Adresse und Deine Telefonnummer. Sind Dein NGO-Zugang und Dein Freiwilligenzugang mit demselben Personeneintrag verknüpft, schließen wir beide. Die Löschung ist endgültig.",
         "pending": "Dein Konto wird gelöscht…",
         "error": "Wir konnten die Löschung nicht bestätigen. Prüfe Deine Verbindung, bevor Du es erneut versuchst.",
         "deletedTitle": "Konto gelöscht",
