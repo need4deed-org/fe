@@ -17,11 +17,13 @@ import { useGetVolunteerOpportunityLinked } from "@/hooks/useGetVolunteerOpportu
 export const OpportunityVolunteers = ({
   opportunityId,
   hasEditingRights,
+  canEditHours = hasEditingRights,
   isStaff,
   isUserLoaded,
 }: {
   opportunityId: Id;
   hasEditingRights: boolean;
+  canEditHours?: boolean;
   isStaff: boolean;
   isUserLoaded: boolean;
 }) => {
@@ -93,6 +95,7 @@ export const OpportunityVolunteers = ({
               volunteer={volunteer}
               currentStatus={currentTabStatus}
               hasEditingRights={hasEditingRights}
+              canEditHours={canEditHours}
               onMatch={() => match(volunteer.id)}
               emailNote={emailNoteFor(volunteer.id)}
               onNotAMatch={() => handleNotAMatch(volunteer.id)}

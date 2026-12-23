@@ -3,13 +3,18 @@ import test from "node:test";
 import { AgentEngagementStatusType, UserRole } from "need4deed-sdk";
 import { loadModule } from "./helpers/load-module.mjs";
 
-const { activeAgentIdsOf, resolveVolunteerProfileAccess, formatVolunteerDisplayName, canModifyVolunteerCommunication } =
-  loadModule("src/utils/ngo-volunteer-access.ts");
+const {
+  activeAgentIdsOf,
+  resolveVolunteerProfileAccess,
+  formatVolunteerDisplayName,
+  canModifyVolunteerCommunication,
+  canModifyComment,
+} = loadModule("src/utils/ngo-volunteer-access.ts");
 const { getColumns, getDocumentTableLayout } = loadModule(
   "src/components/Dashboard/Profile/sections/VolunteerProfileDocument/utils.ts",
 );
 
-test("activeAgentIdsOf excludes inactive NGOs and keeps active ones", () => {
+test("activeAgentIdsOf keeps only loaded non-inactive NGOs", () => {
   assert.deepEqual(
     activeAgentIdsOf(
       [1, 2, 3],
@@ -22,8 +27,12 @@ test("activeAgentIdsOf excludes inactive NGOs and keeps active ones", () => {
     [1, 3],
   );
   assert.deepEqual(
-    activeAgentIdsOf([1, 2], [undefined, { id: 2, statusEngagement: AgentEngagementStatusType.INACTIVE }]),
-    [1],
+    activeAgentIdsOf([1, 2, 3], [undefined, { id: 2, statusEngagement: AgentEngagementStatusType.INACTIVE }]),
+    [],
+  );
+  assert.deepEqual(
+    activeAgentIdsOf([1, 2], [undefined, { id: 2, statusEngagement: AgentEngagementStatusType.ACTIVE }]),
+    [2],
   );
 });
 
@@ -151,6 +160,21 @@ test("canModifyVolunteerCommunication restricts NGOs strictly to their own autho
   assert.equal(canModifyVolunteerCommunication({ userId: 99 }, coordinator), false);
   assert.equal(canModifyVolunteerCommunication({ userId: 99 }, admin), true);
   assert.equal(canModifyVolunteerCommunication({ userId: 10 }, null), false);
+});
+
+test("canModifyComment restricts non-staff users to their own authored comments", () => {
+  const agent = { role: UserRole.AGENT, fullName: "Ada Lovelace" };
+  const namelessAgent = { role: UserRole.AGENT, fullName: "   " };
+  const coordinator = { role: UserRole.COORDINATOR, fullName: "Grace Hopper" };
+  const admin = { role: UserRole.ADMIN, fullName: "Alan Turing" };
+
+  assert.equal(canModifyComment({ authorName: "Ada Lovelace" }, agent), true);
+  assert.equal(canModifyComment({ authorName: "Teammate Name" }, agent), false);
+  assert.equal(canModifyComment({ authorName: "Unknown Author" }, namelessAgent), false);
+  assert.equal(canModifyComment({ authorName: "" }, namelessAgent), false);
+  assert.equal(canModifyComment({ authorName: "Teammate Name" }, coordinator), true);
+  assert.equal(canModifyComment({ authorName: "Teammate Name" }, admin), true);
+  assert.equal(canModifyComment({ authorName: "Ada Lovelace" }, null), false);
 });
 
 test("document table columns and layout match volunteer-self, matched NGO, and manager capabilities", () => {

@@ -71,12 +71,10 @@ export const useVolunteerProfileSections = (volunteer: ApiVolunteerGet | undefin
       ? undefined
       : !volunteer.ownerAgentId
         ? "platform"
-        : agentIds.includes(volunteer.ownerAgentId)
+        : activeAgentIds.includes(volunteer.ownerAgentId)
           ? "own"
           : "other";
   const ownsVolunteer = requestMode === "own";
-  const ownsActiveVolunteer =
-    isAgent && !isAgentLoading && Boolean(volunteer?.ownerAgentId && activeAgentIds.includes(volunteer.ownerAgentId));
   const {
     allLinkedOpportunities,
     opportunityAgentIds,
@@ -115,13 +113,12 @@ export const useVolunteerProfileSections = (volunteer: ApiVolunteerGet | undefin
       isOwnProfile,
       isAgent,
       isAgentAccessLoading,
-      ownsVolunteer: ownsActiveVolunteer,
+      ownsVolunteer,
       isMatchedToOwnOpportunity: appreciationOpportunities.length > 0,
     },
   );
   const canAddAppreciation =
-    isAuthorized ||
-    (isAgent && !isAgentAccessLoading && canNgoAppreciate(ownsActiveVolunteer, appreciationOpportunities));
+    isAuthorized || (isAgent && !isAgentAccessLoading && canNgoAppreciate(ownsVolunteer, appreciationOpportunities));
   const canSeeAppreciation = isAuthorized || isOwnProfile || canAddAppreciation;
   const [pendingSuggestion, setPendingSuggestion] = useState<Pick<ApiOpportunityGetList, "id" | "title">>();
   const [linkStatus, setLinkStatus] = useState(OpportunityVolunteerStatusType.PENDING);
@@ -321,7 +318,7 @@ export const useVolunteerProfileSections = (volunteer: ApiVolunteerGet | undefin
           )}
           <VolunteerOpportunities
             volunteerId={volunteer.id}
-            withdrawableOpportunityIds={ownsVolunteer ? ownOpportunityIds : []}
+            withdrawableOpportunityIds={ownsVolunteer ? activeOwnOpportunityIds : []}
             listableOpportunityIds={isListRestricted ? ownOpportunityIds : undefined}
             hoursEditableOpportunityIds={canSeeFullProfile && isAgent ? activeOwnOpportunityIds : undefined}
             isListableLoading={isListableLoading}
@@ -355,6 +352,7 @@ export const useVolunteerProfileSections = (volunteer: ApiVolunteerGet | undefin
           entityId={volunteer.id}
           entityType="volunteer"
           canEdit={canManageVolunteer}
+          canWriteEmail={isAuthorized}
         />
       ),
     });
@@ -375,7 +373,7 @@ export const useVolunteerProfileSections = (volunteer: ApiVolunteerGet | undefin
           canEdit={canAddAppreciation}
           canEditEntry={isAuthorized ? undefined : (entry) => entry.userId === currentUser?.id}
           opportunityOptions={isAgent ? appreciationOpportunities : undefined}
-          isOpportunityRequired={isAgent && !ownsActiveVolunteer}
+          isOpportunityRequired={isAgent && !ownsVolunteer}
         />
       ),
     });

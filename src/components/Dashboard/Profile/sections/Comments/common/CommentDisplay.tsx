@@ -17,7 +17,7 @@ type MenuState = {
 type Props = {
   commentId: string | number;
   content: string;
-  menu: MenuState;
+  menu?: MenuState;
 };
 
 export function CommentDisplay({ commentId, content, menu }: Props) {
@@ -26,21 +26,25 @@ export function CommentDisplay({ commentId, content, menu }: Props) {
   return (
     <>
       <CommentText>{renderHighlightedText()}</CommentText>
-      <MenuAction
-        ref={menu.buttonRef}
-        onClick={menu.onToggle}
-        aria-label={t("dashboard.commentsSection.menuAction")}
-        data-testid={`comment-menu-${commentId}`}
-      >
-        <DotsThreeOutline size={24} weight="fill" />
-      </MenuAction>
-      <CommentActionMenu
-        isOpen={menu.isOpen}
-        onClose={menu.onClose}
-        onEdit={menu.onEdit}
-        onDelete={menu.onDelete}
-        anchorElement={menu.anchorElement}
-      />
+      {menu && (
+        <>
+          <MenuAction
+            ref={menu.buttonRef}
+            onClick={menu.onToggle}
+            aria-label={t("dashboard.commentsSection.menuAction")}
+            data-testid={`comment-menu-${commentId}`}
+          >
+            <DotsThreeOutline size={24} weight="fill" />
+          </MenuAction>
+          <CommentActionMenu
+            isOpen={menu.isOpen}
+            onClose={menu.onClose}
+            onEdit={menu.onEdit}
+            onDelete={menu.onDelete}
+            anchorElement={menu.anchorElement}
+          />
+        </>
+      )}
     </>
   );
 }

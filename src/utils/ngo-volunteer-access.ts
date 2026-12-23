@@ -1,20 +1,24 @@
-import { AgentEngagementStatusType, canModifyCommunication, UserRole } from "need4deed-sdk";
+import {
+  AgentEngagementStatusType,
+  ApiAgentGet,
+  ApiUserGet,
+  canModifyCommunication,
+  TimedText,
+  UserRole,
+} from "need4deed-sdk";
 import { isMaskedName } from "./masked-name";
 
-type AgentSummary = {
-  id?: number;
-  statusEngagement?: AgentEngagementStatusType;
-};
+type AgentEngagementRecord = Pick<ApiAgentGet, "id" | "statusEngagement">;
 
-export function activeAgentIdsOf(agentIds: number[], currentAgents: (AgentSummary | undefined)[]): number[] {
-  const inactiveIds = new Set(
+export function activeAgentIdsOf(agentIds: number[], currentAgents: (AgentEngagementRecord | undefined)[]): number[] {
+  const activeIds = new Set(
     currentAgents
-      .filter((agent): agent is AgentSummary & { id: number } =>
-        Boolean(agent?.id && agent.statusEngagement === AgentEngagementStatusType.INACTIVE),
+      .filter((agent): agent is AgentEngagementRecord =>
+        Boolean(agent && agent.statusEngagement !== AgentEngagementStatusType.INACTIVE),
       )
       .map(({ id }) => id),
   );
-  return agentIds.filter((id) => !inactiveIds.has(id));
+  return agentIds.filter((id) => activeIds.has(id));
 }
 
 export type VolunteerProfileAccessInput = {
@@ -72,4 +76,16 @@ export function canModifyVolunteerCommunication(
     return communication.userId === user.id;
   }
   return canModifyCommunication(communication, user);
+}
+
+export function canModifyComment(
+  comment: Pick<TimedText, "authorName">,
+  user?: Pick<ApiUserGet, "role" | "fullName"> | null,
+): boolean {
+  if (!user) return false;
+  if (user.role === UserRole.ADMIN || user.role === UserRole.COORDINATOR) {
+    return true;
+  }
+  const viewerName = user.fullName.trim();
+  return Boolean(viewerName) && comment.authorName.trim() === viewerName;
 }

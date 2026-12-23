@@ -28,7 +28,7 @@ type MenuState = {
 type Props = {
   comment: TimedText;
   edit: EditState;
-  menu: MenuState;
+  menu?: MenuState;
   enableTagging?: boolean;
 };
 

@@ -1,8 +1,10 @@
 "use client";
 import { EntityType } from "@/components/Dashboard/Profile/types/types";
 import { useCreateComment } from "@/hooks/useCreateComment";
+import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useDeleteComment } from "@/hooks/useDeleteComment";
 import { useUpdateComment } from "@/hooks/useUpdateComment";
+import { canModifyComment } from "@/utils/ngo-volunteer-access";
 import { Id, TimedText } from "need4deed-sdk";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -29,6 +31,7 @@ type Props = {
 
 export function EntityComments({ entityId, entityType, comments, testId, enableTagging = true }: Props) {
   const { t } = useTranslation();
+  const currentUser = useCurrentUser();
   const { mutate: createComment, isPending: isCreating } = useCreateComment(entityId, entityType);
   const [newCommentText, setNewCommentText] = useState("");
   const textAreaRef = useRef<HTMLTextAreaElement>(null);
@@ -172,37 +175,44 @@ export function EntityComments({ entityId, entityType, comments, testId, enableT
   };
   return (
     <Container data-testid={testId} id={COMMENTS_ANCHOR_ID} ref={containerRef}>
-      {sortedComments.map((comment) => (
-        <Comment
-          key={comment.id}
-          comment={comment}
-          enableTagging={enableTagging}
-          edit={{
-            isActive: edit.editingCommentId === comment.id,
-            text: edit.editText,
-            canSave: edit.canSave,
-            isUpdating,
-            onTextChange: edit.updateEditText,
-            onKeyPress: (e) => edit.handleKeyPress(e, handleSaveEdit),
-            onSave: handleSaveEdit,
-            onCancel: edit.cancelEdit,
-          }}
-          menu={{
-            isOpen: menu.openMenuCommentId === comment.id,
-            anchorElement: menu.menuButtonRefs.current[comment.id] ?? null,
-            buttonRef: (el) => {
-              menu.menuButtonRefs.current[comment.id] = el;
-            },
-            onToggle: (e) => {
-              e.stopPropagation();
-              menu.toggleMenu(comment.id);
-            },
-            onClose: menu.closeMenu,
-            onEdit: () => handleEditClick(comment.id, comment.content),
-            onDelete: () => handleDeleteClick(comment.id, comment.authorName),
-          }}
-        />
-      ))}
+      {sortedComments.map((comment) => {
+        const canModify = canModifyComment(comment, currentUser);
+        return (
+          <Comment
+            key={comment.id}
+            comment={comment}
+            enableTagging={enableTagging}
+            edit={{
+              isActive: edit.editingCommentId === comment.id,
+              text: edit.editText,
+              canSave: edit.canSave,
+              isUpdating,
+              onTextChange: edit.updateEditText,
+              onKeyPress: (e) => edit.handleKeyPress(e, handleSaveEdit),
+              onSave: handleSaveEdit,
+              onCancel: edit.cancelEdit,
+            }}
+            menu={
+              canModify
+                ? {
+                    isOpen: menu.openMenuCommentId === comment.id,
+                    anchorElement: menu.menuButtonRefs.current[comment.id] ?? null,
+                    buttonRef: (el) => {
+                      menu.menuButtonRefs.current[comment.id] = el;
+                    },
+                    onToggle: (e) => {
+                      e.stopPropagation();
+                      menu.toggleMenu(comment.id);
+                    },
+                    onClose: menu.closeMenu,
+                    onEdit: () => handleEditClick(comment.id, comment.content),
+                    onDelete: () => handleDeleteClick(comment.id, comment.authorName),
+                  }
+                : undefined
+            }
+          />
+        );
+      })}
       <NewCommentSection>
         {showAutocomplete && (
           <Autocomplete
