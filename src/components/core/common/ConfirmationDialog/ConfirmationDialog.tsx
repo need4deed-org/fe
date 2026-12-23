@@ -1,6 +1,6 @@
 import { Button } from "@/components/core/button";
 import { Modal } from "@/components/core/modal";
-import { ReactNode } from "react";
+import { ReactNode, useId } from "react";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 
@@ -69,15 +69,23 @@ export function ConfirmationDialog({
   children,
 }: Props) {
   const { t } = useTranslation();
+  const titleId = useId();
+  const messageId = useId();
 
   return (
-    <Modal isOpen onClose={cancelDisabled ? () => undefined : onCancel} closeOnOutsideClick={!children}>
+    <Modal
+      isOpen
+      onClose={cancelDisabled ? () => undefined : onCancel}
+      closeOnOutsideClick={!children}
+      labelledBy={titleId}
+      describedBy={messageId}
+    >
       <div
         data-testid="confirmation-dialog"
         style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-24)" }}
       >
-        <Title>{title}</Title>
-        <Message>{message}</Message>
+        <Title id={titleId}>{title}</Title>
+        <Message id={messageId}>{message}</Message>
         {children}
         <ButtonGroup $compact={compact}>
           <Button

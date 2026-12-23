@@ -3,6 +3,7 @@ import CenteredWrapper from "@/components/core/common/CenteredWrapper";
 import { Button } from "@/components/core/button";
 import { MultipleProfilesController } from "@/components/Dashboard/Profile/MultipleProfilesController";
 import ProfileLayout from "@/components/Dashboard/Profile/ProfileLayout";
+import { DeleteOwnAccount } from "@/components/Dashboard/Profile/DeleteOwnAccount";
 import { DashboardLayout } from "@/components/Layout";
 import { Paragraph } from "@/components/styled/text";
 import { useGetCurrentAgent } from "@/hooks/useGetCurrentAgent";
@@ -28,9 +29,16 @@ const ProfileStateContainer = styled(CenteredWrapper)`
   }
 `;
 
-const ProfileState = ({ children }: { children: React.ReactNode }) => (
+const ProfileState = ({
+  children,
+  accountActions,
+}: {
+  children: React.ReactNode;
+  accountActions?: React.ReactNode;
+}) => (
   <DashboardLayout background="var(--layout-static-page-background-default)">
     <ProfileStateContainer>{children}</ProfileStateContainer>
+    {accountActions}
   </DashboardLayout>
 );
 
@@ -41,7 +49,15 @@ const SetupPrompt = styled.div`
   gap: var(--spacing-16);
 `;
 
-const FinishSetup = ({ linkPath, messageKey }: { linkPath: string; messageKey: string }) => {
+const FinishSetup = ({
+  linkPath,
+  messageKey,
+  accountActions,
+}: {
+  linkPath: string;
+  messageKey: string;
+  accountActions: React.ReactNode;
+}) => {
   const { t } = useTranslation();
   const [sent, setSent] = useState(false);
   const { mutate: sendLink, isPending } = useMutationQuery<undefined, unknown>({
@@ -50,7 +66,7 @@ const FinishSetup = ({ linkPath, messageKey }: { linkPath: string; messageKey: s
     onSuccessCallback: () => setSent(true),
   });
   return (
-    <ProfileState>
+    <ProfileState accountActions={accountActions}>
       <SetupPrompt>
         <Paragraph>{t(sent ? "dashboard.profile.setupLinkSent" : messageKey)}</Paragraph>
         {!sent && (
@@ -63,7 +79,7 @@ const FinishSetup = ({ linkPath, messageKey }: { linkPath: string; messageKey: s
 
 export default function DashboardProfilePage() {
   const { t } = useTranslation();
-  const { agentId, agentIds, traegerId, volunteerId, userRole, isLoading } = useGetCurrentAgent();
+  const { agentId, agentIds, currentAgents, traegerId, volunteerId, userRole, isLoading } = useGetCurrentAgent();
 
   if (isLoading) {
     return (
@@ -73,13 +89,25 @@ export default function DashboardProfilePage() {
     );
   }
 
+  const accountActions = <DeleteOwnAccount />;
+
   if (userRole === UserRole.VOLUNTEER && !volunteerId) {
-    return <FinishSetup linkPath={apiPathVolunteerRegisterLink} messageKey="dashboard.profile.notVolProfSetUp" />;
+    return (
+      <FinishSetup
+        linkPath={apiPathVolunteerRegisterLink}
+        messageKey="dashboard.profile.notVolProfSetUp"
+        accountActions={accountActions}
+      />
+    );
   }
 
   if (!agentId && agentIds.length === 0 && !volunteerId) {
     return userRole === UserRole.AGENT ? (
-      <FinishSetup linkPath={`${apiPathAgentRegister}/link`} messageKey="dashboard.profile.notSetUp" />
+      <FinishSetup
+        linkPath={`${apiPathAgentRegister}/link`}
+        messageKey="dashboard.profile.notSetUp"
+        accountActions={accountActions}
+      />
     ) : (
       <ProfileState>
         <Paragraph>{t("dashboard.profile.notSetUp")}</Paragraph>
@@ -88,15 +116,22 @@ export default function DashboardProfilePage() {
   }
 
   if (volunteerId) {
-    return <ProfileLayout entityId={String(volunteerId)} entityType={"volunteer"} />;
+    return <ProfileLayout entityId={String(volunteerId)} entityType="volunteer" accountActions={accountActions} />;
   }
 
   if (agentIds.length > 1) {
-    return <MultipleProfilesController agentIds={agentIds} showList={Boolean(traegerId)} />;
+    return (
+      <MultipleProfilesController
+        agentIds={agentIds}
+        currentAgents={currentAgents}
+        showList={Boolean(traegerId)}
+        accountActions={accountActions}
+      />
+    );
   }
 
   if (agentId) {
-    return <ProfileLayout entityId={String(agentId)} entityType={"agent"} />;
+    return <ProfileLayout entityId={String(agentId)} entityType="agent" accountActions={accountActions} />;
   }
 
   return (
