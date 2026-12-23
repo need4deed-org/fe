@@ -55,16 +55,16 @@ export const ProfileStatusBadge = ({
   const textColor = customTextColor ?? (isVolunteerType(status) ? VOLUNTEER_TYPE_TEXT_COLOR : DEFAULT_TEXT_COLOR);
   const IconComp = statusIconMap[status];
 
-  return (
-    <Tooltip text={tooltip}>
-      <StyledBadge $bg={bg} $textColor={textColor} data-testid="profile-status-badge">
-        {showIcon && IconComp && (
-          <IconWrapper>
-            <IconComp size={20} color={textColor} />
-          </IconWrapper>
-        )}
-        <span>{label}</span>
-      </StyledBadge>
-    </Tooltip>
+  const badge = (
+    <StyledBadge $bg={bg} $textColor={textColor} data-testid="profile-status-badge">
+      {showIcon && IconComp && (
+        <IconWrapper>
+          <IconComp size={20} color={textColor} />
+        </IconWrapper>
+      )}
+      <span>{label}</span>
+    </StyledBadge>
   );
+
+  return tooltip ? <Tooltip text={tooltip}>{badge}</Tooltip> : badge;
 };

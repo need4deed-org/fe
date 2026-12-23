@@ -18,11 +18,8 @@ import { CirclePic } from "@/components/styled/img";
 import { Paragraph } from "@/components/styled/text";
 import { defaultAvatarURL } from "@/config/constants";
 import { getImageUrl } from "@/utils";
-import {
-  isActiveFromOnetimer,
-  isBriefedAccompanying,
-  ONETIMER_ACTIVE_COLORS,
-} from "../Profile/sections/ProfileHeader/common";
+import { ONETIMER_ACTIVE_COLORS } from "../Profile/common/statusMaps";
+import { isActiveFromOnetimer, isBriefedAccompanying } from "../Profile/sections/ProfileHeader/common";
 import { formatAvailabilityItem } from "../Profile/sections/VolunteerProfile/formatters";
 import CardDetail from "./CardDetail";
 import { getFirstName, getTopLanguages, getNormalizedVolunteer, putSelectedFirst, truncateList } from "./helpers";
@@ -91,25 +88,29 @@ export function VolunteerCard({ volunteer, opportunityId, selectedDistrictIds = 
     router.push(`${ROUTES.volunteerDetail(i18n.language, id)}${params}`);
   };
 
+  const statusEngagementBadge = statusEngagement ? (
+    <StatusDiv $isOnetimerActive={isOnetimerActive}>
+      {statusEngagementIcon}
+
+      <Paragraph
+        fontWeight="var(--dashboard-volunteers-card-status-fontWeight)"
+        fontSize="var(--dashboard-volunteers-card-status-fontSize)"
+        lineheight="var(--dashboard-volunteers-card-status-lineHeight)"
+        color={statusEngagementColor}
+      >
+        {statusEngagement.toUpperCase()}
+      </Paragraph>
+    </StatusDiv>
+  ) : null;
+
   return (
     <Card onClick={handleCardClick}>
       <StatusTagsDiv>
         <>
-          {statusEngagement && (
-            <Tooltip text={isOnetimerActive ? t("dashboard.volunteers.activeFromOnetimer") : undefined}>
-              <StatusDiv $isOnetimerActive={isOnetimerActive}>
-                {statusEngagementIcon}
-
-                <Paragraph
-                  fontWeight="var(--dashboard-volunteers-card-status-fontWeight)"
-                  fontSize="var(--dashboard-volunteers-card-status-fontSize)"
-                  lineheight="var(--dashboard-volunteers-card-status-lineHeight)"
-                  color={statusEngagementColor}
-                >
-                  {statusEngagement.toUpperCase()}
-                </Paragraph>
-              </StatusDiv>
-            </Tooltip>
+          {isOnetimerActive && statusEngagementBadge ? (
+            <Tooltip text={t("dashboard.volunteers.activeFromOnetimer")}>{statusEngagementBadge}</Tooltip>
+          ) : (
+            statusEngagementBadge
           )}
 
           {statusTypes?.map((type) => (

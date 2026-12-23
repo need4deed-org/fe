@@ -20,6 +20,7 @@ import {
 } from "need4deed-sdk";
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
+import { ONETIMER_ACTIVE_COLORS } from "../../../common/statusMaps";
 import {
   AgentLink,
   AvatarContainer,
@@ -28,7 +29,6 @@ import {
   HeaderCard,
   isActiveFromOnetimer,
   isBriefedAccompanying,
-  ONETIMER_ACTIVE_COLORS,
   ProfileStatusBadge,
   ReturnDateText,
   StatusRowField,

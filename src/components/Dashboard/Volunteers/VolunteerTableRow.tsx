@@ -6,13 +6,7 @@ import type {
   createMatchStatusLabelMap,
   createStatusLabelMap,
 } from "@/components/Dashboard/Profile/sections/VolunteerAgents/types";
-import {
-  ClickableRow,
-  EngagementCell,
-  FullCellTooltip,
-  TableCell,
-  TruncatedText,
-} from "@/components/core/common/Table";
+import { ClickableRow, TableCell, TruncatedText } from "@/components/core/common/Table";
 import { CirclePic } from "@/components/styled/img";
 import { defaultAvatarURL } from "@/config/constants";
 import { getImageUrl } from "@/utils";
@@ -26,6 +20,7 @@ import { GermanProficiencyMarker } from "./german-proficiency";
 import { CopyEmail } from "../common/CopyEmail";
 import { CheckCircleIcon } from "@phosphor-icons/react";
 import { isActiveFromOnetimer, isBriefedAccompanying } from "../Profile/sections/ProfileHeader/common";
+import { EngagementCell, FullCellTooltip } from "./styles";
 
 interface TableRowProps {
   volunteer: ApiVolunteerGetList;
@@ -103,9 +98,13 @@ export function VolunteerTableRow({
         $noWrap
         data-testid={`volunteer-engagement-${id}`}
       >
-        <FullCellTooltip text={isOnetimerActive ? t("dashboard.volunteers.activeFromOnetimer") : undefined}>
+        {isOnetimerActive ? (
+          <FullCellTooltip text={t("dashboard.volunteers.activeFromOnetimer")}>
+            <TruncatedText>{statusEngagement ? engagementLabels[statusEngagement] : "—"}</TruncatedText>
+          </FullCellTooltip>
+        ) : (
           <TruncatedText>{statusEngagement ? engagementLabels[statusEngagement] : "—"}</TruncatedText>
-        </FullCellTooltip>
+        )}
       </EngagementCell>
 
       <TableCell $width={VOLUNTEER_COL_WIDTHS.matching} $noWrap data-testid={`volunteer-match-${id}`}>

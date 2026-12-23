@@ -55,6 +55,11 @@ const manualStatusColorMap: Record<OpportunityManualStatusType, string> = {
   [OpportunityManualStatusType.INACTIVE]: "var(--color-grey-50)",
 };
 
+export const ONETIMER_ACTIVE_COLORS = {
+  background: "var(--color-midnight)",
+  text: "var(--color-white)",
+} as const;
+
 export const statusColorMap: Record<StatusValue, string> = {
   ...fromPairs<SdkStatusValue, string>([
     [VolunteerStateEngagementType.ACTIVE, "var(--color-green-100)"],

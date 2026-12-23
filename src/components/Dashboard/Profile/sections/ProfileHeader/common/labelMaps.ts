@@ -7,11 +7,6 @@ import {
   VolunteerType,
 } from "need4deed-sdk";
 
-export const ONETIMER_ACTIVE_COLORS = {
-  background: "var(--color-midnight)",
-  text: "var(--color-white)",
-};
-
 export const isActiveFromOnetimer = (
   statusEngagement: VolunteerStateEngagementType | undefined,
   activeFromOnetimer: boolean | undefined,

@@ -52,5 +52,3 @@ dev.*
 
 # prettier
 .prettierignore
-
-AGENTS.md

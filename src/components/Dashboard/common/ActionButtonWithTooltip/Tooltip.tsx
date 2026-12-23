@@ -2,7 +2,7 @@ import { ReactNode, useState, useRef, useEffect } from "react";
 import styled from "styled-components";
 
 type Props = {
-  text?: string | false;
+  text: string;
   children: ReactNode;
   className?: string;
 };
@@ -66,11 +66,9 @@ export function Tooltip({ text, children, className }: Props) {
       onMouseLeave={() => setVisible(false)}
     >
       {children}
-      {text && (
-        <TooltipText $visible={visible} style={{ left: `${position.left}px`, top: `${position.top}px` }}>
-          {text}
-        </TooltipText>
-      )}
+      <TooltipText $visible={visible} style={{ left: `${position.left}px`, top: `${position.top}px` }}>
+        {text}
+      </TooltipText>
     </TooltipContainer>
   );
 }
