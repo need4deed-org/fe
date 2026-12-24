@@ -3,6 +3,7 @@ import styled from "styled-components";
 import { isEnumValue } from "ts-type-safe";
 import { statusColorMap, statusIconMap, StatusValue } from "../../../common/statusMaps";
 import { IconWrapper } from "./profileHeaderStyles";
+import { Tooltip } from "@/components/Dashboard/common/ActionButtonWithTooltip/Tooltip";
 
 const StyledBadge = styled.div<{
   $bg: string;
@@ -31,6 +32,9 @@ type Props = {
   status: StatusValue;
   label: string;
   showIcon?: boolean;
+  backgroundColor?: string;
+  textColor?: string;
+  tooltip?: string;
 };
 
 const DEFAULT_BG = "var(--color-grey-50)";
@@ -39,12 +43,19 @@ const VOLUNTEER_TYPE_TEXT_COLOR = "var(--color-white)";
 
 const isVolunteerType = (status: StatusValue) => isEnumValue(VolunteerStateTypeType, status);
 
-export const ProfileStatusBadge = ({ status, label, showIcon = true }: Props) => {
-  const bg = statusColorMap[status] ?? DEFAULT_BG;
-  const textColor = isVolunteerType(status) ? VOLUNTEER_TYPE_TEXT_COLOR : DEFAULT_TEXT_COLOR;
+export const ProfileStatusBadge = ({
+  status,
+  label,
+  showIcon = true,
+  backgroundColor,
+  textColor: customTextColor,
+  tooltip,
+}: Props) => {
+  const bg = backgroundColor ?? statusColorMap[status] ?? DEFAULT_BG;
+  const textColor = customTextColor ?? (isVolunteerType(status) ? VOLUNTEER_TYPE_TEXT_COLOR : DEFAULT_TEXT_COLOR);
   const IconComp = statusIconMap[status];
 
-  return (
+  const badge = (
     <StyledBadge $bg={bg} $textColor={textColor} data-testid="profile-status-badge">
       {showIcon && IconComp && (
         <IconWrapper>
@@ -54,4 +65,6 @@ export const ProfileStatusBadge = ({ status, label, showIcon = true }: Props) =>
       <span>{label}</span>
     </StyledBadge>
   );
+
+  return tooltip ? <Tooltip text={tooltip}>{badge}</Tooltip> : badge;
 };

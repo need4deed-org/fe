@@ -1,5 +1,16 @@
 import { TFunction } from "i18next";
-import { OpportunityType, VolunteerStateCommunicationType, VolunteerStateTypeType, VolunteerType } from "need4deed-sdk";
+import {
+  OpportunityType,
+  VolunteerStateCommunicationType,
+  VolunteerStateEngagementType,
+  VolunteerStateTypeType,
+  VolunteerType,
+} from "need4deed-sdk";
+
+export const isActiveFromOnetimer = (
+  statusEngagement: VolunteerStateEngagementType | undefined,
+  activeFromOnetimer: boolean | undefined,
+): boolean => statusEngagement === VolunteerStateEngagementType.ACTIVE && Boolean(activeFromOnetimer);
 
 export const isBriefedAccompanying = (
   types: readonly VolunteerType[] | null | undefined,
