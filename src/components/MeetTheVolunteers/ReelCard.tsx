@@ -5,36 +5,42 @@ import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ReelCover, ReelCoverCaption, ReelCoverPlayIcon, ReelFrame, ReelPlaceholder, ReelViewport } from "./styles";
 
-type Props = { id: string; firstName: string; cover?: string };
+type Props = { id: string; firstName: string; cover?: string; video?: string };
 
-function focusFrame(frame: HTMLIFrameElement | null) {
-  frame?.focus();
+function focusPlayer(player: HTMLElement | null) {
+  player?.focus();
 }
 
-export function ReelCard({ id, firstName, cover }: Props) {
+export function ReelCard({ id, firstName, cover, video }: Props) {
   const { t } = useTranslation();
   const noticeId = useId();
   const [isActive, setIsActive] = useState(false);
 
   const name = <strong>{firstName}</strong>;
   const playIcon = <PlayCircleIcon size={48} aria-hidden="true" />;
-  const notice = <span id={noticeId}>{t("website.meetTheVolunteers.notice")}</span>;
+  const notice = !video && <span id={noticeId}>{t("website.meetTheVolunteers.notice")}</span>;
+  const title = t(`website.meetTheVolunteers.${video ? "videoTitle" : "frameTitle"}`, { firstName });
+  const player = video ? (
+    <ReelFrame as="video" ref={focusPlayer} src={video} poster={cover} title={title} controls autoPlay playsInline />
+  ) : (
+    <ReelFrame
+      ref={focusPlayer}
+      src={`https://www.instagram.com/reel/${id}/embed/`}
+      title={title}
+      allow="autoplay; encrypted-media; picture-in-picture; clipboard-write"
+      allowFullScreen
+    />
+  );
 
   return (
     <ReelViewport>
       {isActive ? (
-        <ReelFrame
-          ref={focusFrame}
-          src={`https://www.instagram.com/reel/${id}/embed/`}
-          title={t("website.meetTheVolunteers.frameTitle", { firstName })}
-          allow="autoplay; encrypted-media; picture-in-picture; clipboard-write"
-          allowFullScreen
-        />
+        player
       ) : (
         <ReelPlaceholder
           type="button"
-          aria-label={t("website.meetTheVolunteers.load", { firstName })}
-          aria-describedby={noticeId}
+          aria-label={t(`website.meetTheVolunteers.${video ? "play" : "load"}`, { firstName })}
+          aria-describedby={video ? undefined : noticeId}
           onClick={() => setIsActive(true)}
         >
           {cover ? (
