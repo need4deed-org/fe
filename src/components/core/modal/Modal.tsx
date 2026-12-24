@@ -66,9 +66,11 @@ interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
   closeOnOutsideClick?: boolean;
+  labelledBy?: string;
+  describedBy?: string;
 }
 
-export function Modal({ children, isOpen, onClose, closeOnOutsideClick = true }: ModalProps) {
+export function Modal({ children, isOpen, onClose, closeOnOutsideClick = true, labelledBy, describedBy }: ModalProps) {
   const modalRef = useRef<HTMLDivElement>(null);
   const previousActiveElementRef = useRef<HTMLElement | null>(null);
 
@@ -106,11 +108,21 @@ export function Modal({ children, isOpen, onClose, closeOnOutsideClick = true }:
 
     previousActiveElementRef.current = document.activeElement as HTMLElement;
 
-    if (initialFocusable.length > 0) {
-      initialFocusable[0].focus();
-    } else {
+    const hasScrollableDescription = labelledBy && modalElement.scrollHeight > modalElement.clientHeight;
+    if (hasScrollableDescription || initialFocusable.length === 0) {
       modalElement.focus();
+    } else {
+      initialFocusable[0].focus();
     }
+
+    return () => {
+      previousActiveElementRef.current?.focus();
+    };
+  }, [isOpen, getFocusableElements, labelledBy]);
+
+  useEffect(() => {
+    const modalElement = modalRef.current;
+    if (!isOpen || !modalElement) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -131,7 +143,10 @@ export function Modal({ children, isOpen, onClose, closeOnOutsideClick = true }:
       const firstElement = focusableElements[0];
       const lastElement = focusableElements[focusableElements.length - 1];
 
-      if (e.shiftKey) {
+      if (!modalElement.contains(document.activeElement)) {
+        e.preventDefault();
+        (e.shiftKey ? lastElement : firstElement).focus();
+      } else if (e.shiftKey) {
         if (document.activeElement === firstElement || document.activeElement === modalElement) {
           e.preventDefault();
           lastElement.focus();
@@ -148,9 +163,6 @@ export function Modal({ children, isOpen, onClose, closeOnOutsideClick = true }:
 
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
-      if (previousActiveElementRef.current) {
-        previousActiveElementRef.current.focus();
-      }
     };
   }, [isOpen, onClose, getFocusableElements]);
 
@@ -177,7 +189,14 @@ export function Modal({ children, isOpen, onClose, closeOnOutsideClick = true }:
   return (
     <ModalContext.Provider value={contextValue}>
       <Overlay $isOpen={isOpen}>
-        <ModalContent ref={modalRef} tabIndex={-1}>
+        <ModalContent
+          ref={modalRef}
+          tabIndex={-1}
+          role={labelledBy ? "dialog" : undefined}
+          aria-modal={labelledBy ? true : undefined}
+          aria-labelledby={labelledBy}
+          aria-describedby={describedBy}
+        >
           {typeof children === "function" ? children(close) : children}
         </ModalContent>
       </Overlay>
