@@ -19,6 +19,7 @@ type Props = {
   volunteerId: Id;
   withdrawableOpportunityIds?: number[];
   listableOpportunityIds?: number[];
+  hoursEditableOpportunityIds?: number[];
   isListableLoading?: boolean;
 };
 
@@ -26,6 +27,7 @@ export default function VolunteerOpportunities({
   volunteerId,
   withdrawableOpportunityIds = [],
   listableOpportunityIds,
+  hoursEditableOpportunityIds,
   isListableLoading = false,
 }: Props) {
   const { t } = useTranslation();
@@ -76,6 +78,8 @@ export default function VolunteerOpportunities({
     ? visibleItems.filter(({ opportunityId }) => listableIdSet.has(Number(opportunityId)))
     : visibleItems;
 
+  const hoursEditableIdSet = hoursEditableOpportunityIds && new Set(hoursEditableOpportunityIds);
+
   const tabs = TAB_STATUS_ORDER.map((key, index) => ({
     label: t(`dashboard.volunteerProfile.opportunitiesSec.tabs.${key}`),
     count: tabCounts[index],
@@ -113,6 +117,7 @@ export default function VolunteerOpportunities({
                 key={opportunity.id}
                 opportunity={opportunity}
                 currentStatus={currentTabStatus}
+                canEditHours
                 onMatch={() => match(opportunity.id)}
                 emailNote={emailNoteFor(opportunity.id)}
                 onNotAMatch={() => handleNotAMatch(opportunity.id)}
@@ -124,6 +129,7 @@ export default function VolunteerOpportunities({
                 key={opportunity.id}
                 opportunity={opportunity}
                 currentStatus={currentTabStatus}
+                canEditHours={Boolean(hoursEditableIdSet?.has(Number(opportunity.opportunityId)))}
                 onWithdraw={
                   currentTabStatus === OpportunityVolunteerStatusType.PENDING &&
                   withdrawableOpportunityIds.includes(Number(opportunity.opportunityId))

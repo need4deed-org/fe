@@ -25,11 +25,13 @@ import { formatHours } from "./utils";
 type Props = {
   opportunityVolunteerId: number;
   readOnly?: boolean;
+  canManageEntries?: boolean;
 };
 
-export function ActivityLog({ opportunityVolunteerId, readOnly = false }: Props) {
+export function ActivityLog({ opportunityVolunteerId, readOnly = false, canManageEntries }: Props) {
   const { t, i18n } = useTranslation();
   const { isAuthorized } = useAuth();
+  const canModifyEntries = !readOnly && (canManageEntries ?? isAuthorized);
   const { entries, totalHours, isLoading, createEntry, isCreating, updateEntry, isUpdating, deleteEntry, isDeleting } =
     useActivityLog(opportunityVolunteerId);
 
@@ -78,7 +80,7 @@ export function ActivityLog({ opportunityVolunteerId, readOnly = false }: Props)
             <TableHeader>
               <TableHeaderCell>{t("dashboard.activityLog.date")}</TableHeaderCell>
               <TableHeaderCell>{t("dashboard.activityLog.hours")}</TableHeaderCell>
-              {!readOnly && isAuthorized && (
+              {canModifyEntries && (
                 <>
                   <TableHeaderCell $width="var(--communication-tracker-action-column-width)" />
                   <TableHeaderCell $width="var(--communication-tracker-action-column-width)" />
@@ -94,7 +96,7 @@ export function ActivityLog({ opportunityVolunteerId, readOnly = false }: Props)
                 >
                   <TableCell $noWrap>{formatDate(entry.date)}</TableCell>
                   <TableCell>{formatHours(Number(entry.hours), i18n.language)}</TableCell>
-                  {!readOnly && isAuthorized && (
+                  {canModifyEntries && (
                     <>
                       <ActionCell>
                         <ActionButton
@@ -127,7 +129,7 @@ export function ActivityLog({ opportunityVolunteerId, readOnly = false }: Props)
             <TotalCell>
               {t("dashboard.activityLog.hoursValue", { hours: formatHours(totalHours, i18n.language) })}
             </TotalCell>
-            {!readOnly && isAuthorized && (
+            {canModifyEntries && (
               <>
                 <TotalSpacer />
                 <TotalSpacer />

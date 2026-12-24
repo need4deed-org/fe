@@ -9,6 +9,7 @@ type Props = {
   opportunity: ApiOpportunityVolunteerGet;
   currentStatus: OpportunityVolunteerStatusType;
   onWithdraw?: () => void;
+  canEditHours?: boolean;
 } & AccordionActionProps;
 
 export default function OpportunityDetail({
@@ -20,13 +21,19 @@ export default function OpportunityDetail({
   onMarkAsActive,
   onMarkAsPast,
   onWithdraw,
+  canEditHours = false,
 }: Props) {
   const canShowActions = onMatch;
+  const isHoursEditable = canEditHours && currentStatus === OpportunityVolunteerStatusType.ACTIVE;
   return (
     <DetailContainer>
       {(currentStatus === OpportunityVolunteerStatusType.ACTIVE ||
         currentStatus === OpportunityVolunteerStatusType.PAST) && (
-        <ActivityLog opportunityVolunteerId={opportunity.id} readOnly />
+        <ActivityLog
+          opportunityVolunteerId={opportunity.id}
+          readOnly={!isHoursEditable}
+          canManageEntries={isHoursEditable}
+        />
       )}
       {canShowActions && (
         <StatusAccordionActions

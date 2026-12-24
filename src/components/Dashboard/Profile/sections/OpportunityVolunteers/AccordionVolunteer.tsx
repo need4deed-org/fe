@@ -27,6 +27,7 @@ type Props = {
   volunteer: ApiVolunteerOpportunityGet;
   currentStatus: OpportunityVolunteerStatusType;
   hasEditingRights: boolean;
+  canEditHours?: boolean;
   onMatch: MatchHandler;
   emailNote: EmailNoteControl;
   onNotAMatch: () => void;
@@ -62,6 +63,7 @@ export const AccordionVolunteer = ({
   volunteer,
   currentStatus,
   hasEditingRights,
+  canEditHours = hasEditingRights,
   onMatch,
   emailNote,
   onNotAMatch,
@@ -77,7 +79,7 @@ export const AccordionVolunteer = ({
   const isStaffViewer = viewer?.role === UserRole.COORDINATOR || viewer?.role === UserRole.ADMIN;
   const isHidden = isStaffViewer && isMaskedName(name);
   const displayName = isHidden ? t("dashboard.opportunities.otherNgoVolunteer") : name;
-  const canAddEntry = !isHidden && hasEditingRights && currentStatus === OpportunityVolunteerStatusType.ACTIVE;
+  const canAddEntry = !isHidden && canEditHours && currentStatus === OpportunityVolunteerStatusType.ACTIVE;
   const showBriefedCheck = isBriefedAccompanying(volunteeringTypes, communication);
 
   const handleGoToProfile = () => {
@@ -121,6 +123,7 @@ export const AccordionVolunteer = ({
             volunteer={volunteer}
             currentStatus={currentStatus}
             hasEditingRights={hasEditingRights}
+            canEditHours={canEditHours}
             onMatch={onMatch}
             emailNote={emailNote}
             onNotAMatch={onNotAMatch}
