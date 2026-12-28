@@ -516,6 +516,18 @@
     }
   },
   "dashboard": {
+    "profileSections": {
+      "overview": "Overview",
+      "volunteers": "Volunteers",
+      "network": "Network",
+      "comments": "Comments",
+      "commentsAndFeedback": "Comments & Feedback",
+      "activity": "Activity",
+      "manage": "Manage",
+      "navigation": "Profile sections",
+      "show": "Show",
+      "hide": "Hide"
+    },
     "projectPicker": {
       "label": "Project",
       "all": "All projects"
@@ -1532,6 +1544,7 @@
       "hours": "Hours",
       "total": "Total",
       "hoursValue": "{{hours}} hours",
+      "addHours": "Add hours",
       "addEntry": "Add entry",
       "editEntry": "Edit entry",
       "deleteEntry": "Delete entry",

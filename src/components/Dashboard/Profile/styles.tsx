@@ -62,3 +62,40 @@ export const ProfileNavigatorContainer = styled.div`
   gap: var(--profile-navigation-container-gap);
   cursor: pointer;
 `;
+
+export const ProfileSectionNavigation = styled.nav`
+  & {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-8);
+    padding: var(--spacing-8);
+    background: var(--color-white);
+  }
+
+  & button {
+    box-sizing: border-box;
+    flex: 1 0 auto;
+    padding: var(--spacing-8);
+    text-align: center;
+  }
+
+  & button span {
+    white-space: nowrap;
+  }
+
+  & button:focus-visible {
+    outline: 2px solid var(--color-midnight);
+    outline-offset: 2px;
+  }
+`;
+
+export const ProfileSectionPanel = styled.div`
+  &:not([hidden]) {
+    display: grid;
+    gap: var(--volunteer-profile-container-gap);
+  }
+`;

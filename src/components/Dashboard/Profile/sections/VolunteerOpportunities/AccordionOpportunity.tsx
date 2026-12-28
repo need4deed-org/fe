@@ -1,6 +1,9 @@
+import { useAuth } from "@/hooks/useAuth";
+import { apiPathOpportunity, cacheTTL } from "@/config/constants";
+import { useGetQuery } from "@/hooks";
 import { ROUTES } from "@/constants/routes";
-import { Heading4 } from "@/components/styled/text";
-import { ApiOpportunityVolunteerGet, OpportunityVolunteerStatusType } from "need4deed-sdk";
+import { Heading4, Paragraph } from "@/components/styled/text";
+import { ApiOpportunityGet, ApiOpportunityVolunteerGet, OpportunityVolunteerStatusType } from "need4deed-sdk";
 import { useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import { Accordion } from "../shared/Accordion";
@@ -17,6 +20,18 @@ type Props = {
 export default function AccordionOpportunity({ opportunity, currentStatus, ...actionProps }: Props) {
   const { t, i18n } = useTranslation();
   const router = useRouter();
+
+  const { isAuthorized } = useAuth();
+  const contactId = String(opportunity.opportunityId);
+  const { data: contactProfile } = useGetQuery<ApiOpportunityGet>({
+    queryKey: ["opportunity", contactId],
+    apiPath: `${apiPathOpportunity}/${contactId}`,
+    staleTime: cacheTTL,
+    enabled: isAuthorized,
+    toastOnError: false,
+  });
+  const contact = isAuthorized ? contactProfile?.contact : undefined;
+  const contactText = [contact?.name, contact?.email, contact?.phone].filter(Boolean).join(" · ");
 
   const handleGoToProfile = () => {
     router.push(ROUTES.opportunityDetail(i18n.language, opportunity.opportunityId));
@@ -35,6 +50,9 @@ export default function AccordionOpportunity({ opportunity, currentStatus, ...ac
   return (
     <Accordion
       headerLeft={headerLeft}
+      headerContact={
+        contactText ? <Paragraph style={{ overflowWrap: "anywhere", minWidth: 0 }}>{contactText}</Paragraph> : undefined
+      }
       subtitle={`${t(getDatePrefixKey(currentStatus))} ${new Date(opportunity.updatedAt).toLocaleDateString("de-DE")}`}
       onGoToProfile={handleGoToProfile}
     >

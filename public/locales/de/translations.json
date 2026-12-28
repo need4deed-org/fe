@@ -524,6 +524,18 @@
     }
   },
   "dashboard": {
+    "profileSections": {
+      "overview": "Übersicht",
+      "volunteers": "Freiwillige",
+      "network": "Netzwerk",
+      "comments": "Kommentare",
+      "commentsAndFeedback": "Kommentare & Feedback",
+      "activity": "Aktivität",
+      "manage": "Verwalten",
+      "navigation": "Profilbereiche",
+      "show": "Anzeigen",
+      "hide": "Ausblenden"
+    },
     "projectPicker": {
       "label": "Projekt",
       "all": "Alle Projekte"
@@ -1546,6 +1558,7 @@
       "hours": "Stunden",
       "total": "Gesamt",
       "hoursValue": "{{hours}} Stunden",
+      "addHours": "Stunden hinzufügen",
       "addEntry": "Eintrag hinzufügen",
       "editEntry": "Eintrag bearbeiten",
       "deleteEntry": "Eintrag löschen",

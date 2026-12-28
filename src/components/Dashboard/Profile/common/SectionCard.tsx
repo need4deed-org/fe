@@ -59,6 +59,7 @@ export interface SectionCardProps extends PropsWithChildren {
   title: string;
   headerButtonName?: string;
   headerButtonDisabled?: boolean;
+  headerButtonExpanded?: boolean;
   onHeaderButtonClick?: () => void;
   subComponent?: ReactNode;
 }
@@ -68,6 +69,7 @@ export const SectionCard = ({
   title,
   headerButtonName,
   headerButtonDisabled,
+  headerButtonExpanded,
   onHeaderButtonClick,
   subComponent,
 }: SectionCardProps) => {
@@ -87,6 +89,7 @@ export const SectionCard = ({
             textFontSize="var(--volunteer-profile-section-card-header-button-textFontSize)"
             padding="var(--volunteer-profile-section-card-header-button-padding)"
             disabled={headerButtonDisabled}
+            aria-expanded={headerButtonExpanded}
           />
         )}
       </CardHeader>

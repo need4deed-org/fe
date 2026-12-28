@@ -16,6 +16,7 @@ import {
 type AccordionProps = {
   headerLeft: ReactNode;
   headerAction?: ReactNode;
+  headerContact?: ReactNode;
   subtitle?: string;
   onGoToProfile?: () => void;
   children?: ReactNode;
@@ -25,6 +26,7 @@ type AccordionProps = {
 export const Accordion = ({
   headerLeft,
   headerAction,
+  headerContact,
   subtitle,
   onGoToProfile,
   children,
@@ -39,6 +41,7 @@ export const Accordion = ({
       <HeaderContainer>
         <HeaderInfoContainer>
           <HeaderInfoAvatarNameContainer>{headerLeft}</HeaderInfoAvatarNameContainer>
+          {headerContact}
           {subtitle && <Paragraph>{subtitle}</Paragraph>}
         </HeaderInfoContainer>
 

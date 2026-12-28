@@ -1,4 +1,6 @@
 "use client";
+
+import { FlexColumn } from "@/components/styled/FlexColumn";
 import { EntityType } from "@/components/Dashboard/Profile/types/types";
 import { useCreateComment } from "@/hooks/useCreateComment";
 import { useDeleteComment } from "@/hooks/useDeleteComment";
@@ -12,6 +14,7 @@ import { DeleteCommentDialog } from "./DeleteCommentDialog";
 import { useCommentDelete } from "./hooks/useCommentDelete";
 import { useCommentEdit } from "./hooks/useCommentEdit";
 import { useCommentMenu } from "./hooks/useCommentMenu";
+import { FormButtonRow } from "../../shared/styles";
 import { AddCommentButton, Container, NewCommentSection, TagOverlay, TextArea } from "./styles";
 import { useCommentTag } from "./hooks/useCommentTag";
 import Autocomplete from "./Autocomplete";
@@ -30,6 +33,8 @@ export function EntityComments({ entityId, entityType, comments, testId }: Props
   const { t } = useTranslation();
   const { mutate: createComment, isPending: isCreating } = useCreateComment(entityId, entityType);
   const [newCommentText, setNewCommentText] = useState("");
+  const [composerOpen, setComposerOpen] = useState(false);
+  const composerButton = useRef<HTMLDivElement>(null);
   const textAreaRef = useRef<HTMLTextAreaElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -56,6 +61,16 @@ export function EntityComments({ entityId, entityType, comments, testId }: Props
 
     return stopPinning;
   }, [scrollTo]);
+
+  useEffect(() => {
+    if (composerOpen) textAreaRef.current?.focus();
+  }, [composerOpen]);
+
+  const closeComposer = () => {
+    setComposerOpen(false);
+    setShowAutocomplete(false);
+    requestAnimationFrame(() => composerButton.current?.querySelector("button")?.focus());
+  };
 
   const edit = useCommentEdit();
   const deleteState = useCommentDelete();
@@ -109,6 +124,7 @@ export function EntityComments({ entityId, entityType, comments, testId }: Props
       {
         onSuccess: () => {
           setNewCommentText("");
+          closeComposer();
         },
       },
     );
@@ -201,38 +217,52 @@ export function EntityComments({ entityId, entityType, comments, testId }: Props
           }}
         />
       ))}
-      <NewCommentSection>
-        {showAutocomplete && (
-          <Autocomplete
-            handleTagAdd={handleTagAdd}
-            newCommentText={newCommentText}
-            textAreaRef={textAreaRef}
-            activeRowIndex={activeRowIndex}
-            setFilteredListLength={setFilteredListLength}
-            setOnSelectTrigger={setOnSelectTrigger}
-            users={users}
-          />
-        )}
-        <TagOverlay ref={overlayRef}>{renderHighlightedText()}</TagOverlay>
-        <TextArea
-          ref={textAreaRef}
-          placeholder={t("dashboard.commentsSection.placeholder")}
-          value={newCommentText}
-          onChange={(e) => setNewCommentText(e.target.value)}
-          onKeyPress={handleKeyPress}
-          onKeyDown={handleKeyDown}
-          data-testid="comment-textarea"
-          onScroll={handleScroll}
-          onClick={() => setShowAutocomplete(false)}
-        />
-      </NewCommentSection>
-      <AddCommentButton
-        onClick={handleAddComment}
-        disabled={!newCommentText.trim() || isCreating}
-        data-testid="add-comment-button"
-      >
-        {t("dashboard.commentsSection.addComment")}
-      </AddCommentButton>
+      <div ref={composerButton} hidden={composerOpen}>
+        <AddCommentButton onClick={() => setComposerOpen(true)} aria-expanded={false}>
+          {t("dashboard.commentsSection.addComment")}
+        </AddCommentButton>
+      </div>
+      {composerOpen && (
+        <FlexColumn $gap="var(--spacing-24)">
+          <NewCommentSection>
+            {showAutocomplete && (
+              <Autocomplete
+                handleTagAdd={handleTagAdd}
+                newCommentText={newCommentText}
+                textAreaRef={textAreaRef}
+                activeRowIndex={activeRowIndex}
+                setFilteredListLength={setFilteredListLength}
+                setOnSelectTrigger={setOnSelectTrigger}
+                users={users}
+              />
+            )}
+            <TagOverlay ref={overlayRef}>{renderHighlightedText()}</TagOverlay>
+            <TextArea
+              ref={textAreaRef}
+              placeholder={t("dashboard.commentsSection.placeholder")}
+              value={newCommentText}
+              onChange={(e) => setNewCommentText(e.target.value)}
+              onKeyPress={handleKeyPress}
+              onKeyDown={handleKeyDown}
+              data-testid="comment-textarea"
+              onScroll={handleScroll}
+              onClick={() => setShowAutocomplete(false)}
+            />
+          </NewCommentSection>
+          <FormButtonRow style={{ flexWrap: "wrap" }}>
+            <AddCommentButton
+              onClick={handleAddComment}
+              disabled={!newCommentText.trim() || isCreating}
+              data-testid="add-comment-button"
+            >
+              {t("dashboard.commentsSection.addComment")}
+            </AddCommentButton>
+            <AddCommentButton onClick={closeComposer} disabled={isCreating}>
+              {t("dashboard.commentsSection.cancelEdit")}
+            </AddCommentButton>
+          </FormButtonRow>
+        </FlexColumn>
+      )}
       <DeleteCommentDialog
         isOpen={deleteState.deleteDialogOpen}
         authorName={deleteState.deleteAuthorName}

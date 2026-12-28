@@ -1,11 +1,13 @@
+import { apiPathVolunteer, cacheTTL } from "@/config/constants";
+import { useGetQuery } from "@/hooks";
 import { ROUTES } from "@/constants/routes";
 import { EmailNoteControl, MatchHandler } from "../shared/types";
 import { CheckCircleIcon, Plus } from "@phosphor-icons/react";
-import { Heading4 } from "@/components/styled/text";
+import { Heading4, Paragraph } from "@/components/styled/text";
 import { defaultAvatarVolunteerProfile } from "@/config/constants";
 import { getImageUrl } from "@/utils";
 import { useActivityLog } from "@/hooks/useActivityLog";
-import { ApiVolunteerOpportunityGet, OpportunityVolunteerStatusType, UserRole } from "need4deed-sdk";
+import { ApiVolunteerGet, ApiVolunteerOpportunityGet, OpportunityVolunteerStatusType, UserRole } from "need4deed-sdk";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -80,6 +82,17 @@ export const AccordionVolunteer = ({
   const canAddEntry = !isHidden && hasEditingRights && currentStatus === OpportunityVolunteerStatusType.ACTIVE;
   const showBriefedCheck = isBriefedAccompanying(volunteeringTypes, communication);
 
+  const contactId = String(volunteerId);
+  const { data: contactProfile } = useGetQuery<ApiVolunteerGet>({
+    queryKey: ["volunteer", contactId],
+    apiPath: `${apiPathVolunteer}/${contactId}`,
+    staleTime: cacheTTL,
+    enabled: isStaffViewer && !isHidden,
+    toastOnError: false,
+  });
+  const contact = isStaffViewer && !isHidden ? contactProfile?.person : undefined;
+  const contactText = [contact?.email, contact?.phone].filter(Boolean).join(" · ");
+
   const handleGoToProfile = () => {
     router.push(ROUTES.volunteerDetail(i18n.language, volunteerId));
   };
@@ -105,11 +118,16 @@ export const AccordionVolunteer = ({
       <Accordion
         data-testid="volunteer-accordion"
         headerLeft={headerLeft}
+        headerContact={
+          contactText ? (
+            <Paragraph style={{ overflowWrap: "anywhere", minWidth: 0 }}>{contactText}</Paragraph>
+          ) : undefined
+        }
         headerAction={
           canAddEntry && (
             <AddEntryButton type="button" onClick={() => setIsDialogOpen(true)} data-testid="volunteer-row-add-entry">
-              <Plus size={20} weight="bold" />
-              {t("dashboard.activityLog.addEntry")}
+              <Plus size={20} weight="bold" aria-hidden="true" />
+              {t("dashboard.activityLog.addHours")}
             </AddEntryButton>
           )
         }
