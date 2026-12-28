@@ -1549,6 +1549,18 @@
       "deleteConfirmText": "The entry for {{date}} will be permanently deleted."
     },
     "profile": {
+      "deleteAccount": {
+        "action": "Delete account",
+        "title": "Delete your account?",
+        "cancel": "Cancel",
+        "message": "We’ll delete your account and remove personal details such as your name, email and phone. If your NGO and volunteer logins are linked to the same person record, both will close. This can’t be undone.",
+        "pending": "Deleting your account…",
+        "error": "We couldn’t confirm the deletion. Check your connection before trying again.",
+        "deletedTitle": "Account deleted",
+        "signingOut": "Your account has been deleted.",
+        "retrySignOut": "Finish signing out",
+        "signOutError": "We couldn’t finish signing you out. Try again."
+      },
       "loading": "Loading profile...",
       "notVolProfSetUp": "Your volunteer profile is not set up yet: please complete registration.",
       "notSetUp": "Your organisation profile isn't set up yet.",

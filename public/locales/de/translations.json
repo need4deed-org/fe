@@ -1563,6 +1563,18 @@
       "deleteConfirmText": "Der Eintrag vom {{date}} wird dauerhaft gelöscht."
     },
     "profile": {
+      "deleteAccount": {
+        "action": "Konto löschen",
+        "title": "Konto löschen?",
+        "cancel": "Abbrechen",
+        "message": "Wir löschen Dein Konto und entfernen persönliche Angaben wie Deinen Namen, Deine E-Mail-Adresse und Deine Telefonnummer. Sind Dein NGO-Zugang und Dein Freiwilligenzugang mit demselben Personeneintrag verknüpft, schließen wir beide. Die Löschung ist endgültig.",
+        "pending": "Dein Konto wird gelöscht…",
+        "error": "Wir konnten die Löschung nicht bestätigen. Prüfe Deine Verbindung, bevor Du es erneut versuchst.",
+        "deletedTitle": "Konto gelöscht",
+        "signingOut": "Dein Konto wurde gelöscht.",
+        "retrySignOut": "Abmeldung abschließen",
+        "signOutError": "Wir konnten Dich nicht vollständig abmelden. Versuche es erneut."
+      },
       "loading": "Profil wird geladen...",
       "notSetUp": "Dein Einrichtungsprofil ist noch nicht fertig.",
       "finishSetup": "Konto fertig einrichten",
