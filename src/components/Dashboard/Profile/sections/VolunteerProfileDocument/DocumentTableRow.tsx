@@ -8,40 +8,44 @@ import { ActionButtonWithTooltip } from "@/components/Dashboard/common/ActionBut
 type Props = {
   documentRow: DocumentRow;
   isLast: boolean;
+  columns: string;
   onUpload: () => void;
   onPreview: () => void;
   onDownload: () => void;
   onDelete: () => void;
   onToggleReceived: () => void;
-  isAuthorized: boolean;
+  canViewFiles: boolean;
+  canManageDocuments: boolean;
 };
 
 export function DocumentTableRow({
   documentRow,
   isLast,
+  columns,
   onUpload,
   onPreview,
   onDownload,
   onDelete,
   onToggleReceived,
-  isAuthorized,
+  canViewFiles,
+  canManageDocuments,
 }: Props) {
   const { t } = useTranslation();
   const { nameKey, isUploaded, isReceived, receivedAt, document } = documentRow;
 
   return (
-    <TableRow $isLast={isLast}>
+    <TableRow $isLast={isLast} $columns={columns}>
       <Cell>{t(`dashboard.documentSection.documentNames.${nameKey}`)}</Cell>
       <ReceivedCell>
         <ReceivedCheckbox
           checked={isReceived}
           onChange={onToggleReceived}
           aria-label={t("dashboard.documentSection.received")}
-          $isAuthorized={isAuthorized}
-          disabled={!isAuthorized}
+          $isEditable={canManageDocuments}
+          disabled={!canManageDocuments}
         />
       </ReceivedCell>
-      {isAuthorized && (
+      {canViewFiles && (
         <>
           <Cell $width="140px" $align="center">
             <StatusBadge $status={isUploaded || isReceived ? "uploaded" : "missing"}>
@@ -67,20 +71,22 @@ export function DocumentTableRow({
               <EmptyPlaceholder />
             )}
           </Cell>
-          <ActionCell>
-            <ActionButtonWithTooltip
-              tooltipText={
-                !isUploaded
-                  ? t("dashboard.documentSection.tooltips.upload")
-                  : t("dashboard.documentSection.tooltips.uploadUnavailable")
-              }
-              disabled={isUploaded}
-              onClick={onUpload}
-              ariaLabel="Upload document"
-            >
-              <UploadSimple size={24} weight="regular" />
-            </ActionButtonWithTooltip>
-          </ActionCell>
+          {canManageDocuments && (
+            <ActionCell>
+              <ActionButtonWithTooltip
+                tooltipText={
+                  !isUploaded
+                    ? t("dashboard.documentSection.tooltips.upload")
+                    : t("dashboard.documentSection.tooltips.uploadUnavailable")
+                }
+                disabled={isUploaded}
+                onClick={onUpload}
+                ariaLabel="Upload document"
+              >
+                <UploadSimple size={24} weight="regular" />
+              </ActionButtonWithTooltip>
+            </ActionCell>
+          )}
           <ActionCell>
             <ActionButtonWithTooltip
               tooltipText={
@@ -109,20 +115,22 @@ export function DocumentTableRow({
               <DownloadSimple size={24} weight="regular" />
             </ActionButtonWithTooltip>
           </ActionCell>
-          <ActionCell>
-            <ActionButtonWithTooltip
-              tooltipText={
-                !isUploaded
-                  ? t("dashboard.documentSection.tooltips.deleteUnavailable")
-                  : t("dashboard.documentSection.tooltips.delete")
-              }
-              disabled={!isUploaded}
-              onClick={onDelete}
-              ariaLabel="Delete document"
-            >
-              <Trash size={24} weight="regular" />
-            </ActionButtonWithTooltip>
-          </ActionCell>
+          {canManageDocuments && (
+            <ActionCell>
+              <ActionButtonWithTooltip
+                tooltipText={
+                  !isUploaded
+                    ? t("dashboard.documentSection.tooltips.deleteUnavailable")
+                    : t("dashboard.documentSection.tooltips.delete")
+                }
+                disabled={!isUploaded}
+                onClick={onDelete}
+                ariaLabel="Delete document"
+              >
+                <Trash size={24} weight="regular" />
+              </ActionButtonWithTooltip>
+            </ActionCell>
+          )}
         </>
       )}
     </TableRow>

@@ -5,9 +5,20 @@ import { OpportunityHeader } from "./opportunity";
 import { VolunteerHeader } from "./volunteer";
 import { OrganizationHeader } from "./organization";
 
-export const ProfileHeader = (props: ProfileEntityProps) => {
+type Props = ProfileEntityProps & {
+  canSeeFullName?: boolean;
+  canEditStatus?: boolean;
+};
+
+export const ProfileHeader = (props: Props) => {
   if ("volunteer" in props && props.volunteer) {
-    return <VolunteerHeader volunteer={props.volunteer} />;
+    return (
+      <VolunteerHeader
+        volunteer={props.volunteer}
+        canSeeFullName={props.canSeeFullName}
+        canEditStatus={props.canEditStatus}
+      />
+    );
   }
 
   if ("agent" in props && props.agent) {

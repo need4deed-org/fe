@@ -12,6 +12,7 @@ type Props = {
   opportunity: ApiOpportunityVolunteerGet;
   currentStatus: OpportunityVolunteerStatusType;
   onWithdraw?: () => void;
+  canEditHours?: boolean;
 } & AccordionActionProps;
 
 export default function AccordionOpportunity({ opportunity, currentStatus, ...actionProps }: Props) {
