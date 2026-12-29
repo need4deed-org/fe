@@ -27,3 +27,29 @@ export const DetailParagraph = styled.p`
   color: var(--color-midnight);
   margin: 0;
 `;
+
+export const EmailNoteList = styled.ul`
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+`;
+
+export const EmailNoteItem = styled.li`
+  display: flex;
+  flex-direction: column;
+`;
+
+export const EmailNoteMeta = styled.span`
+  font-size: var(--font-size-xs);
+  color: var(--color-grey-500);
+`;
+
+export const EmailNoteText = styled.p`
+  margin: 0;
+  color: var(--color-midnight);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+`;

@@ -124,6 +124,7 @@ export const AccordionVolunteer = ({
             currentStatus={currentStatus}
             hasEditingRights={hasEditingRights}
             canEditHours={canEditHours}
+            canSeeEmailNotes={isStaffViewer}
             onMatch={onMatch}
             emailNote={emailNote}
             onNotAMatch={onNotAMatch}

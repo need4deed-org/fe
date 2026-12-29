@@ -1462,7 +1462,8 @@
           "createdAt": "Created on"
         }
       },
-      "otherNgoVolunteer": "Volunteer of another organisation"
+      "otherNgoVolunteer": "Volunteer of another organisation",
+      "emailNotes": "Email notes"
     },
     "commentsSection": {
       "placeholder": "Comment",
@@ -2095,7 +2096,8 @@
       "today": "today",
       "futureDateError": "Date cannot be in the future",
       "contactTypeRequired": "Contact type is required",
-      "deletePermissionError": "You do not have permission to delete communication with id: {{id}}."
+      "deletePermissionError": "You do not have permission to delete communication with id: {{id}}.",
+      "note": "Email note"
     },
     "calendar": {
       "createEvent": "Create an event",

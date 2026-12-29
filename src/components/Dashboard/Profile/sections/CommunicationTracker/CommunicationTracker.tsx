@@ -22,7 +22,13 @@ import {
   ActionCell,
   ActionButton,
 } from "@/components/core/common/Table";
-import { CommunicationTableContainer, EmailSubject, TrackerActions } from "./styles";
+import {
+  CommunicationNote,
+  CommunicationNoteLabel,
+  CommunicationTableContainer,
+  EmailSubject,
+  TrackerActions,
+} from "./styles";
 import { formatDate, getDisplayLabel, getContactMethodLabel, getLoggedByLabel } from "./utils/translations";
 
 type Props = {
@@ -155,6 +161,12 @@ export const CommunicationTracker = forwardRef<CommunicationTrackerRef, Props>(f
                       ) : (
                         getDisplayLabel(t, entry.contactType, entry.communicationType)
                       )}
+                      {entry.note?.trim() ? (
+                        <CommunicationNote data-testid={`communication-note-${entry.id}`}>
+                          <CommunicationNoteLabel>{t("dashboard.communicationSection.note")}:</CommunicationNoteLabel>{" "}
+                          {entry.note}
+                        </CommunicationNote>
+                      ) : null}
                     </TableCell>
                     <TableCell $maxWidth="310px">{getContactMethodLabel(t, entry.contactMethod)}</TableCell>
                     <TableCell $width="152px" $noWrap>

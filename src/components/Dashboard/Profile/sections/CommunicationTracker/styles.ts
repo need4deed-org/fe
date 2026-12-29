@@ -145,3 +145,16 @@ export const EmailSubject = styled.span`
   color: var(--color-grey-500);
   overflow-wrap: anywhere;
 `;
+
+export const CommunicationNote = styled.span`
+  display: block;
+  margin-top: var(--spacing-4);
+  font-size: var(--font-size-xs);
+  color: var(--color-midnight);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+`;
+
+export const CommunicationNoteLabel = styled.span`
+  font-weight: var(--font-weight-bold);
+`;
