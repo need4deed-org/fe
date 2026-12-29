@@ -1416,7 +1416,8 @@
           "createdAt": "Erstellt am"
         }
       },
-      "otherNgoVolunteer": "Ehrenamtliche*r einer anderen Einrichtung"
+      "otherNgoVolunteer": "Ehrenamtliche*r einer anderen Einrichtung",
+      "emailNotes": "Texte zu den E-Mails"
     },
     "documentSection": {
       "title": "Dokumente",
@@ -2109,7 +2110,8 @@
       "today": "heute",
       "futureDateError": "Datum darf nicht in der Zukunft liegen",
       "contactTypeRequired": "Kontaktart ist erforderlich",
-      "deletePermissionError": "Du hast keine Berechtigung, die Kommunikation mit der ID: {{id}} zu löschen."
+      "deletePermissionError": "Du hast keine Berechtigung, die Kommunikation mit der ID: {{id}} zu löschen.",
+      "note": "Text zur E-Mail"
     },
     "calendar": {
       "createEvent": "Veranstaltung erstellen",

@@ -11,12 +11,14 @@ import { StatusAccordionActions } from "../shared/AccordionActions";
 import { DetailContainer, SplitContainer } from "../shared/accordionStyles";
 import { InfoSection } from "../shared/InfoSection";
 import { DetailParagraph } from "./styles";
+import { VolunteerEmailNotes } from "./VolunteerEmailNotes";
 
 type Props = {
   volunteer: ApiVolunteerOpportunityGet;
   currentStatus: OpportunityVolunteerStatusType;
   hasEditingRights: boolean;
   canEditHours?: boolean;
+  canSeeEmailNotes?: boolean;
   onMatch: MatchHandler;
   emailNote: EmailNoteControl;
   onNotAMatch: () => void;
@@ -77,6 +79,7 @@ export default function VolunteerDetail({
   currentStatus,
   hasEditingRights,
   canEditHours = hasEditingRights,
+  canSeeEmailNotes = false,
   onMatch,
   emailNote,
   onNotAMatch,
@@ -116,6 +119,10 @@ export default function VolunteerDetail({
       <InfoSection icon={MapPinIcon} title={t("dashboard.volunteers.preferredDistricts")}>
         <DetailParagraph>{districtsText}</DetailParagraph>
       </InfoSection>
+
+      {canSeeEmailNotes && (
+        <VolunteerEmailNotes volunteerId={volunteer.volunteerId} opportunityId={volunteer.opportunityId} />
+      )}
 
       {(currentStatus === OpportunityVolunteerStatusType.ACTIVE ||
         currentStatus === OpportunityVolunteerStatusType.PAST) && (
