@@ -23,7 +23,6 @@ import {
   ApiSearchSuggestion,
   ApiVolunteerListFilter,
   Lang,
-  LangPurpose,
   ProfileVolunteeringType,
   QueryParamsKeys,
   SearchScope,
@@ -44,6 +43,7 @@ import {
   applyMatchingPrefill,
   clearCommutePrefill,
   hasFilterParams,
+  prefillLanguages,
   PREFILLED_PARAM,
   withPrefilledMarker,
 } from "../common/CardsFilter/matchingPrefill";
@@ -284,11 +284,7 @@ export function Volunteers() {
     const isAccompanying = opportunityFilter.volunteerType === ProfileVolunteeringType.ACCOMPANYING;
     const needsRefugeeLanguage =
       isAccompanying || opportunityFilter.volunteerType === ProfileVolunteeringType.REGULAR_ACCOMPANYING;
-    const languages = opportunityFilter.languages.filter(({ purpose = LangPurpose.GENERAL }) =>
-      needsRefugeeLanguage
-        ? purpose === LangPurpose.RECIPIENT || purpose === LangPurpose.TRANSLATION
-        : purpose === LangPurpose.GENERAL,
-    );
+    const languages = prefillLanguages(opportunityFilter.languages, needsRefugeeLanguage);
     const prefilled = applyMatchingPrefill(
       withOptionFilters(volunteerFilterConfigs, defaultVolunteerCardsFilter, apiFilterOptions),
       {

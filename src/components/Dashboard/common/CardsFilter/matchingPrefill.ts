@@ -3,6 +3,7 @@ import {
   ApiAvailability,
   ApiLanguage,
   ByDay,
+  LangPurpose,
   OccasionalType,
   OptionItem,
   QueryParamsKeys,
@@ -39,6 +40,18 @@ const berlinWeekday = new Intl.DateTimeFormat("en-US", { weekday: "long", timeZo
 
 const titleOf = (options: OptionItem[] | undefined, id: number | undefined, fallback?: string) =>
   options?.find((option) => option.id === id)?.title ?? fallback;
+
+const RESIDENTS_LANGUAGE_PURPOSES = [LangPurpose.RECIPIENT, LangPurpose.TRANSLATION];
+
+export function prefillLanguages<L extends Pick<ApiLanguage, "purpose">>(
+  languages: L[],
+  needsRefugeeLanguage: boolean,
+) {
+  const purposes = needsRefugeeLanguage
+    ? RESIDENTS_LANGUAGE_PURPOSES
+    : [LangPurpose.GENERAL, ...RESIDENTS_LANGUAGE_PURPOSES];
+  return languages.filter(({ purpose = LangPurpose.GENERAL }) => purposes.includes(purpose));
+}
 
 export function applyMatchingPrefill<T extends PrefillableFilter>(
   filter: T,
