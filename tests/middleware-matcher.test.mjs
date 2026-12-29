@@ -13,6 +13,9 @@ test("app routes, including ones that only start like an excluded path, go throu
     "/",
     "/en",
     "/de/dashboard",
+    "/de/dashboard/example.mp4",
+    "/videos/other/example.mp4",
+    "/videos/meet-the-volunteers/chris.mp4/other",
     "/apiary",
     "/healthy",
     "/static",
@@ -51,6 +54,7 @@ test("api, health, static files and Next internals skip the middleware", () => {
     "/manifest.webmanifest",
     "/fonts/a.woff2",
     "/docs/terms.pdf",
+    "/videos/meet-the-volunteers/chris.mp4",
   ]) {
     assert.equal(matches(url), false, url);
   }
