@@ -117,11 +117,15 @@
       "empty": "Aktuell ist keine kommende Veranstaltung verfügbar."
     },
     "meetTheVolunteers": {
-      "title": "Meet the volunteers",
+      "title": "Lerne die Freiwilligen kennen",
       "notice": "Beim Anklicken werden Inhalte von Instagram geladen.",
-      "more": "Mehr auf Instagram",
+      "more": "Need4Deed auf Instagram besuchen",
       "load": "Instagram-Reel mit {{firstName}} laden",
-      "frameTitle": "Instagram-Reel mit {{firstName}}"
+      "frameTitle": "Instagram-Reel mit {{firstName}}",
+      "instagramHeading": "Mehr Geschichten von Freiwilligen auf Instagram",
+      "loadButton": "Instagram-Reel laden",
+      "play": "Video mit {{firstName}} abspielen",
+      "videoTitle": "Video mit {{firstName}}"
     },
     "volunteeringCategories": {
       "header": "So kannst Du Dich ehrenamtlich engagieren",

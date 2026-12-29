@@ -1,56 +1,106 @@
 "use client";
 
-import { PlayCircleIcon } from "@phosphor-icons/react";
-import { useId, useState } from "react";
+import { InstagramLogoIcon, PlayCircleIcon } from "@phosphor-icons/react";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { useTranslation } from "react-i18next";
-import { ReelCover, ReelCoverCaption, ReelCoverPlayIcon, ReelFrame, ReelPlaceholder, ReelViewport } from "./styles";
+import {
+  ReelCover,
+  ReelCoverCaption,
+  ReelLoadLabel,
+  LocalVideo,
+  ReelCoverPlayIcon,
+  ReelFrame,
+  ReelPlaceholder,
+  ReelPhoto,
+  ReelViewport,
+} from "./styles";
 
-type Props = { id: string; firstName: string; cover?: string };
+type Props = {
+  id: string;
+  firstName: string;
+  cover?: string;
+  coverPosition?: string;
+  video?: string;
+  noticeId?: string;
+  onInstagramActivate?: () => void;
+};
 
 function focusFrame(frame: HTMLIFrameElement | null) {
   frame?.focus();
 }
 
-export function ReelCard({ id, firstName, cover }: Props) {
+export function ReelCard({ id, firstName, cover, coverPosition, video, noticeId, onInstagramActivate }: Props) {
   const { t } = useTranslation();
-  const noticeId = useId();
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [isActive, setIsActive] = useState(false);
 
   const name = <strong>{firstName}</strong>;
-  const playIcon = <PlayCircleIcon size={48} aria-hidden="true" />;
-  const notice = <span id={noticeId}>{t("website.meetTheVolunteers.notice")}</span>;
+  const playIcon = video ? <PlayCircleIcon size={48} aria-hidden="true" /> : null;
+  const loadLabel = video ? null : (
+    <ReelLoadLabel>
+      <InstagramLogoIcon size={20} aria-hidden="true" />
+      {t("website.meetTheVolunteers.loadButton")}
+    </ReelLoadLabel>
+  );
+
+  function activate() {
+    if (!video) {
+      onInstagramActivate?.();
+      setIsActive(true);
+      return;
+    }
+
+    flushSync(() => setIsActive(true));
+    const player = videoRef.current;
+    player?.focus();
+    void player?.play().catch(() => {
+      // Native controls remain available if the browser rejects playback.
+    });
+  }
 
   return (
-    <ReelViewport>
+    <ReelViewport $playing={isActive}>
       {isActive ? (
-        <ReelFrame
-          ref={focusFrame}
-          src={`https://www.instagram.com/reel/${id}/embed/`}
-          title={t("website.meetTheVolunteers.frameTitle", { firstName })}
-          allow="autoplay; encrypted-media; picture-in-picture; clipboard-write"
-          allowFullScreen
-        />
+        video ? (
+          <LocalVideo
+            ref={videoRef}
+            src={video}
+            poster={cover}
+            aria-label={t("website.meetTheVolunteers.videoTitle", { firstName })}
+            controls
+            playsInline
+          />
+        ) : (
+          <ReelFrame
+            ref={focusFrame}
+            src={`https://www.instagram.com/reel/${id}/embed/`}
+            title={t("website.meetTheVolunteers.frameTitle", { firstName })}
+            allow="autoplay; encrypted-media; picture-in-picture; clipboard-write"
+            allowFullScreen
+          />
+        )
       ) : (
         <ReelPlaceholder
           type="button"
-          aria-label={t("website.meetTheVolunteers.load", { firstName })}
-          aria-describedby={noticeId}
-          onClick={() => setIsActive(true)}
+          aria-label={t(video ? "website.meetTheVolunteers.play" : "website.meetTheVolunteers.load", { firstName })}
+          aria-describedby={video ? undefined : noticeId}
+          onClick={activate}
         >
           {cover ? (
             <>
-              <ReelCover src={cover} alt="" fill unoptimized />
-              <ReelCoverPlayIcon>{playIcon}</ReelCoverPlayIcon>
-              <ReelCoverCaption>
-                {name}
-                {notice}
-              </ReelCoverCaption>
+              <ReelPhoto>
+                <ReelCover src={cover} alt="" fill unoptimized $position={coverPosition} />
+                {playIcon ? <ReelCoverPlayIcon>{playIcon}</ReelCoverPlayIcon> : null}
+                {loadLabel}
+              </ReelPhoto>
+              <ReelCoverCaption>{name}</ReelCoverCaption>
             </>
           ) : (
             <>
               {name}
               {playIcon}
-              {notice}
+              {loadLabel}
             </>
           )}
         </ReelPlaceholder>

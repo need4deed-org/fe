@@ -2,11 +2,13 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import i18next from "i18next";
+import { createElement } from "react";
+import { ServerStyleSheet } from "styled-components";
 import { renderToStaticMarkup } from "react-dom/server";
 import { loadModule } from "./helpers/load-module.mjs";
 
 const sectionPath = "src/components/MeetTheVolunteers/";
-const { REELS } = loadModule(sectionPath + "reels.ts");
+const { LOCAL_VIDEOS, REELS } = loadModule(sectionPath + "reels.ts");
 
 test("reel records match the supplied order and spelling", () => {
   assert.deepEqual(
@@ -15,19 +17,17 @@ test("reel records match the supplied order and spelling", () => {
       ["DdoY8XGNiR-", "Alex"],
       ["DaiuqkiNZbT", "Margrét"],
       ["DZJ6R1XNrck", "Dana"],
+      ["DQoBnrRCBTj", "Hesham"],
       ["DX9Jrd-tCFW", "Alena"],
       ["DUSrEe6De2f", "Ricardo"],
-      ["DSCcxPFDfJ3", "Anna"],
-      ["DQoBnrRCBTj", "Hesham"],
-      ["DOFwBhfDRQv", "Manar"],
     ],
   );
 });
 
-const expectedCoverFiles = ["alex", "margret", "dana", "alena", "ricardo", "anna", "hesham", "manar"];
+const expectedCoverFiles = ["alex", "margret", "dana", "hesham", "alena", "ricardo"];
 const expectedCoverPaths = expectedCoverFiles.map((name) => "/images/meet-the-volunteers/" + name + ".webp");
 
-test("all eight reels have the expected local WebP covers", () => {
+test("all six reels have the expected local WebP covers", () => {
   assert.deepEqual(
     REELS.map(({ cover }) => cover),
     expectedCoverPaths,
@@ -39,18 +39,48 @@ test("all eight reels have the expected local WebP covers", () => {
   }
 });
 
+test("local videos have the approved order and local media associations", () => {
+  const expected = [
+    ["mohsen", "Mohsen"],
+    ["chris", "Chris"],
+    ["manar", "Manar"],
+    ["anna", "Anna"],
+  ];
+  assert.deepEqual(
+    LOCAL_VIDEOS,
+    expected.map(([id, firstName]) => ({
+      id,
+      firstName,
+      cover: "/images/meet-the-volunteers/" + id + ".webp",
+      video: "/videos/meet-the-volunteers/" + id + ".mp4",
+    })),
+  );
+  for (const { cover, video } of LOCAL_VIDEOS) {
+    assert.equal(readFileSync(new URL("../public" + cover, import.meta.url)).toString("ascii", 8, 12), "WEBP");
+    assert.equal(readFileSync(new URL("../public" + video, import.meta.url)).toString("ascii", 4, 8), "ftyp");
+  }
+});
+
 const expected = {
   en: {
     title: "Meet the volunteers",
     notice: "Content is loaded from Instagram when you click.",
-    more: "More on Instagram",
+    more: "Visit Need4Deed on Instagram",
+    instagramHeading: "More volunteer stories on Instagram",
+    loadButton: "Load Instagram reel",
+    play: "Play video featuring {{firstName}}",
+    videoTitle: "Video featuring {{firstName}}",
     load: "Load Instagram reel featuring {{firstName}}",
     frameTitle: "Instagram reel featuring {{firstName}}",
   },
   de: {
-    title: "Meet the volunteers",
+    title: "Lerne die Freiwilligen kennen",
     notice: "Beim Anklicken werden Inhalte von Instagram geladen.",
-    more: "Mehr auf Instagram",
+    more: "Need4Deed auf Instagram besuchen",
+    instagramHeading: "Mehr Geschichten von Freiwilligen auf Instagram",
+    loadButton: "Instagram-Reel laden",
+    play: "Video mit {{firstName}} abspielen",
+    videoTitle: "Video mit {{firstName}}",
     load: "Instagram-Reel mit {{firstName}} laden",
     frameTitle: "Instagram-Reel mit {{firstName}}",
   },
@@ -67,16 +97,50 @@ for (const [lang, strings] of Object.entries(expected)) {
       interpolation: { escapeValue: false },
     });
     const translation = { useTranslation: () => ({ t: i18n.t.bind(i18n) }) };
+    const videoGrid = { current: null };
     const { MeetTheVolunteers } = loadModule(sectionPath + "MeetTheVolunteers.tsx", {
       "react-i18next": translation,
       "@/components/core/paginatedCards/PaginatedCards": { PaginatedCards: "carousel" },
       "@/components/styled/container": { FullWidthContainer: "div", SectionContainer: "section" },
-      "@/components/styled/text": { Heading2: "h2" },
+      "@/components/styled/text": { Heading2: "h2", Heading3: "shared-h3" },
       "@/config/constants": { ScreenTypes: { MOBILE: "mobile", TABLET: "tablet", DESKTOP: "desktop" } },
       "./ReelCard": { ReelCard: "reel-card" },
-      "./styles": { InstagramLink: "a" },
+      react: { useId: () => "notice", useRef: () => videoGrid },
+      "./styles": {
+        StoriesHeading: "h2",
+        InstagramLink: "a",
+        InstagramIntro: "div",
+        InstagramPanel: "section",
+        LocalVideoGrid: "div",
+      },
     });
-    const [heading, carousel, link] = MeetTheVolunteers().props.children.props.children;
+    const [heading, grid, panel] = MeetTheVolunteers().props.children.props.children;
+    const [intro, carousel] = panel.props.children;
+    const [subheading, privacy, link] = intro.props.children;
+    assert.equal(heading.type, "h2");
+    assert.equal(subheading.type, "shared-h3");
+    assert.equal(subheading.props.children, strings.instagramHeading);
+    assert.equal(privacy.props.children, strings.notice);
+    assert.deepEqual(
+      grid.props.children.map(({ key, props }) => ({ id: key, ...props })),
+      LOCAL_VIDEOS,
+    );
+    const paused = [];
+    const first = { paused: false, pause: () => paused.push("first") };
+    const second = { paused: false, pause: () => assert.fail("Current video paused") };
+    const idle = { paused: true, pause: () => assert.fail("Idle video paused") };
+    grid.props.onPlayCapture({
+      target: second,
+      currentTarget: {
+        querySelectorAll(selector) {
+          assert.equal(selector, "video");
+          return [first, second, idle];
+        },
+      },
+    });
+    assert.deepEqual(paused, ["first"]);
+    videoGrid.current = { querySelectorAll: () => [first, idle] };
+    paused.length = 0;
     assert.equal(heading.props.children, strings.title);
     assert.equal(link.props.href, "https://www.instagram.com/need4deed/");
     assert.equal(link.props.children, strings.more);
@@ -90,20 +154,38 @@ for (const [lang, strings] of Object.entries(expected)) {
     );
     assert.deepEqual(carousel.props.cardsPerPageMap, { mobile: 1, tablet: 2, desktop: 3 });
     const fallbackReel = { id: "fallback-test", firstName: "Fallback" };
-    const cards = [...REELS, fallbackReel];
+    const cards = [...REELS, fallbackReel, ...LOCAL_VIDEOS];
     const active = cards.map(() => false);
+    const refs = cards.map(() => ({ current: null }));
     let cardIndex;
+    const actions = [];
+    const player = {
+      focus: () => actions.push("focus"),
+      play: () => {
+        actions.push("play");
+        return Promise.resolve();
+      },
+    };
     const { ReelCard } = loadModule(sectionPath + "ReelCard.tsx", {
-      "@phosphor-icons/react": { PlayCircleIcon: "svg" },
+      "@phosphor-icons/react": { PlayCircleIcon: "svg", InstagramLogoIcon: "svg" },
       react: {
-        useId: () => `notice-${cardIndex}`,
+        useRef: () => refs[cardIndex],
         useState: () => {
           const index = cardIndex;
           return [active[index], (value) => (active[index] = value)];
         },
       },
+      "react-dom": {
+        flushSync: (update) => {
+          update();
+          render(cardIndex).props.ref.current = player;
+        },
+      },
       "react-i18next": translation,
       "./styles": {
+        LocalVideo: "video",
+        ReelLoadLabel: "span",
+        ReelPhoto: "span",
         ReelViewport: "div",
         ReelFrame: "iframe",
         ReelPlaceholder: "button",
@@ -114,38 +196,52 @@ for (const [lang, strings] of Object.entries(expected)) {
     });
     const render = (index) => {
       cardIndex = index;
-      return ReelCard(cards[index]).props.children;
+      return ReelCard({
+        ...cards[index],
+        noticeId: privacy.props.id,
+        onInstagramActivate: carousel.props.cards[index]?.props.onInstagramActivate,
+      }).props.children;
     };
 
-    cards.forEach(({ firstName }, index) => {
+    cards.forEach(({ firstName, video }, index) => {
       const placeholder = render(index);
       assert.equal(placeholder.type, "button");
       assert.equal(placeholder.props.type, "button");
-      assert.equal(placeholder.props["aria-label"], strings.load.replace("{{firstName}}", firstName));
+      assert.equal(
+        placeholder.props["aria-label"],
+        (video ? strings.play : strings.load).replace("{{firstName}}", firstName),
+      );
       const children = placeholder.props.children.props.children;
       let name, icon, notice;
-      if (expectedCoverPaths[index]) {
-        const [cover, play, caption] = children;
+      if (cards[index].cover) {
+        const [photo, caption] = children;
+        const [cover, play, load] = photo.props.children;
+        notice = load;
         assert.equal(cover.type, "img");
-        assert.equal(cover.props.src, expectedCoverPaths[index]);
+        assert.equal(cover.props.src, cards[index].cover);
         assert.equal(cover.props.alt, "");
-        assert.equal(play.type, "span");
+        assert.equal(
+          cover.props.$position,
+          { DaiuqkiNZbT: "center bottom", "DX9Jrd-tCFW": "center 25%" }[cards[index].id],
+        );
+        assert.equal(play?.type, video ? "span" : undefined);
         assert.equal(caption.type, "span");
-        icon = play.props.children;
-        [name, notice] = caption.props.children;
+        icon = play?.props.children;
+        name = caption.props.children;
       } else {
         [name, icon, notice] = children;
       }
       assert.equal(name.type, "strong");
-      assert.equal(icon.type, "svg");
-      assert.equal(notice.type, "span");
+      assert.equal(icon?.type, video ? "svg" : undefined);
       assert.equal(name.props.children, firstName);
-      assert.equal(icon.props["aria-hidden"], "true");
-      assert.equal(notice.props.id, placeholder.props["aria-describedby"]);
-      assert.equal(notice.props.children, strings.notice);
+      if (video) assert.equal(icon.props["aria-hidden"], "true");
+      assert.equal(placeholder.props["aria-describedby"], video ? undefined : privacy.props.id);
+      assert.equal(notice?.props.children[1], video ? undefined : strings.loadButton);
     });
 
+    assert.deepEqual(paused, []);
     render(0).props.onClick();
+    assert.deepEqual(paused, ["first"]);
     const iframe = render(0);
     const iframeHtml = renderToStaticMarkup(iframe);
     assert.match(iframeHtml, / allow="autoplay; encrypted-media; picture-in-picture; clipboard-write"/);
@@ -162,5 +258,59 @@ for (const [lang, strings] of Object.entries(expected)) {
     let focusCalls = 0;
     secondFrame.props.ref({ focus: () => focusCalls++ });
     assert.equal(focusCalls, 1);
+    const localIndex = REELS.length + 1;
+    render(localIndex).props.onClick();
+    const local = render(localIndex);
+    assert.equal(local.type, "video");
+    assert.equal(local.props.src, LOCAL_VIDEOS[0].video);
+    assert.equal(local.props.poster, LOCAL_VIDEOS[0].cover);
+    assert.equal(local.props.controls, true);
+    assert.equal(local.props.playsInline, true);
+    assert.equal(local.props.muted, undefined);
+    assert.equal(local.props["aria-label"], strings.videoTitle.replace("{{firstName}}", "Mohsen"));
+    assert.deepEqual(actions, ["focus", "play"]);
+    assert.equal(render(localIndex + 1).type, "button");
   });
 }
+
+test("cover reserves a square photo area and active media reserves a vertical viewport", () => {
+  const { ReelPhoto, ReelViewport, ReelPlaceholder, ReelCoverCaption, ReelCover } = loadModule(
+    sectionPath + "styles.ts",
+    {
+      "@/components/styled/container": { BaseCard: "div" },
+      "next/image": { default: "img" },
+      "@/components/styled/text": { Heading2: "h2", Heading3: "shared-h3" },
+      "@/config/constants": { screenSizeThresholds: { tablet: 768, desktop: 1440 } },
+    },
+  );
+  const sheet = new ServerStyleSheet();
+  try {
+    renderToStaticMarkup(
+      sheet.collectStyles(
+        createElement(
+          "div",
+          null,
+          createElement(
+            ReelViewport,
+            { $playing: false },
+            createElement(ReelPlaceholder, null, createElement(ReelPhoto), createElement(ReelCoverCaption)),
+          ),
+          createElement(ReelViewport, { $playing: true }),
+          createElement(ReelCover, { $position: "center bottom", alt: "" }),
+        ),
+      ),
+    );
+    const css = sheet.getStyleTags();
+    assert.match(css, /object-position:center bottom;/);
+    assert.match(css, /:focus-within:has\(> :is\(video, iframe\)\)\{outline:2px solid var\(--color-midnight\);/);
+    assert.match(css, /position:relative;display:block;width:100%;aspect-ratio:1;/);
+    assert.match(css, /aspect-ratio:9\/16;/);
+    assert.match(
+      css,
+      /@media \(width < 768px\)\{[^}]*:has\(> iframe\)\{--active-reel-width:min\(320px,[^;]+;width:var\(--active-reel-width\);flex-shrink:0;margin-inline:calc\(/,
+    );
+    assert.match(css, /display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;/);
+  } finally {
+    sheet.seal();
+  }
+});
