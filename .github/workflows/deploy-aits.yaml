@@ -14,7 +14,8 @@ permissions: {}
 
 # One deploy at a time; GitHub keeps only the newest pending run, older pending ones show as cancelled.
 concurrency:
-  group: deploy-aits
+  # Paused push runs get their own group so they can't displace a pending manual deploy.
+  group: ${{ github.event_name == 'push' && vars.DEPLOY_AITS_SKIP_PUSH != '' && format('deploy-aits-paused-{0}', github.run_id) || 'deploy-aits' }}
   cancel-in-progress: false
 
 jobs:
