@@ -23,19 +23,20 @@ type Props = {
   coverPosition?: string;
   video?: string;
   noticeId?: string;
+  onInstagramActivate?: () => void;
 };
 
 function focusFrame(frame: HTMLIFrameElement | null) {
   frame?.focus();
 }
 
-export function ReelCard({ id, firstName, cover, coverPosition, video, noticeId }: Props) {
+export function ReelCard({ id, firstName, cover, coverPosition, video, noticeId, onInstagramActivate }: Props) {
   const { t } = useTranslation();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isActive, setIsActive] = useState(false);
 
   const name = <strong>{firstName}</strong>;
-  const playIcon = <PlayCircleIcon size={48} aria-hidden="true" />;
+  const playIcon = video ? <PlayCircleIcon size={48} aria-hidden="true" /> : null;
   const loadLabel = video ? null : (
     <ReelLoadLabel>
       <InstagramLogoIcon size={20} aria-hidden="true" />
@@ -45,6 +46,7 @@ export function ReelCard({ id, firstName, cover, coverPosition, video, noticeId 
 
   function activate() {
     if (!video) {
+      onInstagramActivate?.();
       setIsActive(true);
       return;
     }
@@ -89,7 +91,7 @@ export function ReelCard({ id, firstName, cover, coverPosition, video, noticeId 
             <>
               <ReelPhoto>
                 <ReelCover src={cover} alt="" fill unoptimized $position={coverPosition} />
-                <ReelCoverPlayIcon $instagram={!video}>{playIcon}</ReelCoverPlayIcon>
+                {playIcon ? <ReelCoverPlayIcon>{playIcon}</ReelCoverPlayIcon> : null}
                 {loadLabel}
               </ReelPhoto>
               <ReelCoverCaption>{name}</ReelCoverCaption>

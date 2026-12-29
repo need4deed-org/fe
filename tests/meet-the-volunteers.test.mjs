@@ -74,7 +74,7 @@ const expected = {
     frameTitle: "Instagram reel featuring {{firstName}}",
   },
   de: {
-    title: "Meet the volunteers",
+    title: "Lerne die Freiwilligen kennen",
     notice: "Beim Anklicken werden Inhalte von Instagram geladen.",
     more: "Need4Deed auf Instagram besuchen",
     instagramHeading: "Mehr Geschichten von Freiwilligen auf Instagram",
@@ -97,14 +97,15 @@ for (const [lang, strings] of Object.entries(expected)) {
       interpolation: { escapeValue: false },
     });
     const translation = { useTranslation: () => ({ t: i18n.t.bind(i18n) }) };
+    const videoGrid = { current: null };
     const { MeetTheVolunteers } = loadModule(sectionPath + "MeetTheVolunteers.tsx", {
       "react-i18next": translation,
       "@/components/core/paginatedCards/PaginatedCards": { PaginatedCards: "carousel" },
       "@/components/styled/container": { FullWidthContainer: "div", SectionContainer: "section" },
-      "@/components/styled/text": { Heading2: "h2" },
+      "@/components/styled/text": { Heading2: "h2", Heading3: "shared-h3" },
       "@/config/constants": { ScreenTypes: { MOBILE: "mobile", TABLET: "tablet", DESKTOP: "desktop" } },
       "./ReelCard": { ReelCard: "reel-card" },
-      react: { useId: () => "notice" },
+      react: { useId: () => "notice", useRef: () => videoGrid },
       "./styles": {
         StoriesHeading: "h2",
         InstagramLink: "a",
@@ -116,6 +117,8 @@ for (const [lang, strings] of Object.entries(expected)) {
     const [heading, grid, panel] = MeetTheVolunteers().props.children.props.children;
     const [intro, carousel] = panel.props.children;
     const [subheading, privacy, link] = intro.props.children;
+    assert.equal(heading.type, "h2");
+    assert.equal(subheading.type, "shared-h3");
     assert.equal(subheading.props.children, strings.instagramHeading);
     assert.equal(privacy.props.children, strings.notice);
     assert.deepEqual(
@@ -136,6 +139,8 @@ for (const [lang, strings] of Object.entries(expected)) {
       },
     });
     assert.deepEqual(paused, ["first"]);
+    videoGrid.current = { querySelectorAll: () => [first, idle] };
+    paused.length = 0;
     assert.equal(heading.props.children, strings.title);
     assert.equal(link.props.href, "https://www.instagram.com/need4deed/");
     assert.equal(link.props.children, strings.more);
@@ -191,7 +196,11 @@ for (const [lang, strings] of Object.entries(expected)) {
     });
     const render = (index) => {
       cardIndex = index;
-      return ReelCard({ ...cards[index], noticeId: privacy.props.id }).props.children;
+      return ReelCard({
+        ...cards[index],
+        noticeId: privacy.props.id,
+        onInstagramActivate: carousel.props.cards[index]?.props.onInstagramActivate,
+      }).props.children;
     };
 
     cards.forEach(({ firstName, video }, index) => {
@@ -215,22 +224,24 @@ for (const [lang, strings] of Object.entries(expected)) {
           cover.props.$position,
           { DaiuqkiNZbT: "center bottom", "DX9Jrd-tCFW": "center 25%" }[cards[index].id],
         );
-        assert.equal(play.type, "span");
+        assert.equal(play?.type, video ? "span" : undefined);
         assert.equal(caption.type, "span");
-        icon = play.props.children;
+        icon = play?.props.children;
         name = caption.props.children;
       } else {
         [name, icon, notice] = children;
       }
       assert.equal(name.type, "strong");
-      assert.equal(icon.type, "svg");
+      assert.equal(icon?.type, video ? "svg" : undefined);
       assert.equal(name.props.children, firstName);
-      assert.equal(icon.props["aria-hidden"], "true");
+      if (video) assert.equal(icon.props["aria-hidden"], "true");
       assert.equal(placeholder.props["aria-describedby"], video ? undefined : privacy.props.id);
       assert.equal(notice?.props.children[1], video ? undefined : strings.loadButton);
     });
 
+    assert.deepEqual(paused, []);
     render(0).props.onClick();
+    assert.deepEqual(paused, ["first"]);
     const iframe = render(0);
     const iframeHtml = renderToStaticMarkup(iframe);
     assert.match(iframeHtml, / allow="autoplay; encrypted-media; picture-in-picture; clipboard-write"/);
@@ -268,7 +279,7 @@ test("cover reserves a square photo area and active media reserves a vertical vi
     {
       "@/components/styled/container": { BaseCard: "div" },
       "next/image": { default: "img" },
-      "@/components/styled/text": { Heading2: "h2" },
+      "@/components/styled/text": { Heading2: "h2", Heading3: "shared-h3" },
       "@/config/constants": { screenSizeThresholds: { tablet: 768, desktop: 1440 } },
     },
   );
@@ -294,6 +305,10 @@ test("cover reserves a square photo area and active media reserves a vertical vi
     assert.match(css, /:focus-within:has\(> :is\(video, iframe\)\)\{outline:2px solid var\(--color-midnight\);/);
     assert.match(css, /position:relative;display:block;width:100%;aspect-ratio:1;/);
     assert.match(css, /aspect-ratio:9\/16;/);
+    assert.match(
+      css,
+      /@media \(width < 768px\)\{[^}]*:has\(> iframe\)\{--active-reel-width:min\(320px,[^;]+;width:var\(--active-reel-width\);flex-shrink:0;margin-inline:calc\(/,
+    );
     assert.match(css, /display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;/);
   } finally {
     sheet.seal();

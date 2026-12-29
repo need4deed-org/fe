@@ -13,6 +13,16 @@ export const ReelViewport = styled(BaseCard)<{ $playing: boolean }>`
   background: var(--color-orchid-dark);
   border-radius: var(--border-radius-large);
 
+  @media (width < ${screenSizeThresholds.tablet}px) {
+    &:has(> iframe) {
+      /* Reclaim section and panel padding while keeping room for the focus outline. */
+      --active-reel-width: min(320px, calc(100% + 2 * (var(--spacing-20) + var(--spacing-16) - var(--spacing-4))));
+      width: var(--active-reel-width);
+      flex-shrink: 0;
+      margin-inline: calc((100% - var(--active-reel-width)) / 2);
+    }
+  }
+
   &:focus-within:has(> :is(video, iframe)) {
     outline: 2px solid var(--color-midnight);
     outline-offset: 2px;
@@ -54,9 +64,9 @@ export const ReelCover = styled(Image)<{ $position?: string }>`
   border-radius: inherit;
 `;
 
-export const ReelCoverPlayIcon = styled.span<{ $instagram?: boolean }>`
+export const ReelCoverPlayIcon = styled.span`
   position: absolute;
-  top: ${({ $instagram }) => ($instagram ? "43%" : "50%")};
+  top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   display: grid;
@@ -149,10 +159,6 @@ export const InstagramPanel = styled.section`
 `;
 
 export const StoriesHeading = styled(Heading2)`
-  font-size: clamp(2rem, 4vw, 3.5rem);
-  font-weight: 700;
-  line-height: 1.1;
-
   &::after {
     content: "";
     display: block;
@@ -169,13 +175,6 @@ export const InstagramIntro = styled.div`
   flex-direction: column;
   gap: var(--spacing-16);
   color: var(--color-midnight);
-
-  & > h3 {
-    margin: 0;
-    font-size: clamp(1.5rem, 2.5vw, 2rem);
-    line-height: 1.2;
-    font-weight: 700;
-  }
 
   & > p {
     margin: 0;
