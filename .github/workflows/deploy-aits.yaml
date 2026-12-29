@@ -19,6 +19,8 @@ concurrency:
 
 jobs:
   guard:
+    # Set repo variable DEPLOY_AITS_SKIP_PUSH to pause auto-deploys on develop merges.
+    if: github.event_name == 'workflow_dispatch' || vars.DEPLOY_AITS_SKIP_PUSH == ''
     runs-on: ubuntu-latest
     steps:
       - name: Manual runs must start from develop (pick the fe branch in the input)
