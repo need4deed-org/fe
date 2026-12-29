@@ -161,7 +161,7 @@ export const CommunicationTracker = forwardRef<CommunicationTrackerRef, Props>(f
                       ) : (
                         getDisplayLabel(t, entry.contactType, entry.communicationType)
                       )}
-                      {entry.note ? (
+                      {entry.note?.trim() ? (
                         <CommunicationNote data-testid={`communication-note-${entry.id}`}>
                           <CommunicationNoteLabel>{t("dashboard.communicationSection.note")}:</CommunicationNoteLabel>{" "}
                           {entry.note}

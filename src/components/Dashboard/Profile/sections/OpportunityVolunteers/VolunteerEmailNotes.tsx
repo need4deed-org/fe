@@ -16,7 +16,11 @@ type Props = {
 export function VolunteerEmailNotes({ volunteerId, opportunityId }: Props) {
   const { t } = useTranslation();
   const { queryKey, apiPath } = communicationsQuery("volunteer", volunteerId);
-  const { data: communications = [] } = useGetQuery<ApiCommunicationGet[]>({ queryKey, apiPath });
+  const { data: communications = [] } = useGetQuery<ApiCommunicationGet[]>({
+    queryKey,
+    apiPath,
+    toastOnError: false,
+  });
   const notes = getOpportunityEmailNotes(communications, opportunityId);
 
   if (notes.length === 0) return null;

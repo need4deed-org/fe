@@ -2097,7 +2097,7 @@
       "futureDateError": "Date cannot be in the future",
       "contactTypeRequired": "Contact type is required",
       "deletePermissionError": "You do not have permission to delete communication with id: {{id}}.",
-      "note": "Note"
+      "note": "Email note"
     },
     "calendar": {
       "createEvent": "Create an event",
