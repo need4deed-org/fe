@@ -1,5 +1,5 @@
-import { useGetCurrentAgent } from "@/hooks/useGetCurrentAgent";
 import { sortAgentOptions } from "@/utils/agent-options";
+import type { ApiAgentGet } from "need4deed-sdk";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import React, { useCallback } from "react";
 import ProfileLayout from "./ProfileLayout";
@@ -9,14 +9,15 @@ export const NGO_PROFILE_PARAM = "ngo";
 
 type Props = {
   agentIds: Array<number>;
+  currentAgents: Array<ApiAgentGet | undefined>;
   showList: boolean;
+  accountActions?: React.ReactNode;
 };
 
-export const MultipleProfilesController = ({ agentIds, showList }: Props) => {
+export const MultipleProfilesController = ({ agentIds, currentAgents, showList, accountActions }: Props) => {
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const router = useRouter();
-  const { currentAgents } = useGetCurrentAgent();
 
   const requestedId = Number(searchParams.get(NGO_PROFILE_PARAM));
   const currentIndex = Math.max(agentIds.indexOf(requestedId), 0);
@@ -46,5 +47,12 @@ export const MultipleProfilesController = ({ agentIds, showList }: Props) => {
 
   const profileNavigation: ProfileNavigation = { options, selectedId, onSelect, onStep };
 
-  return <ProfileLayout entityId={String(selectedId)} entityType="agent" profileNavigation={profileNavigation} />;
+  return (
+    <ProfileLayout
+      entityId={String(selectedId)}
+      entityType="agent"
+      profileNavigation={profileNavigation}
+      accountActions={accountActions}
+    />
+  );
 };

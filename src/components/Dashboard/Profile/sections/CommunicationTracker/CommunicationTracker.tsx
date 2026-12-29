@@ -1,7 +1,8 @@
 import { useCommunicationTracker } from "@/hooks/useCommunicationTracker";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
+import { canModifyVolunteerCommunication } from "@/utils/ngo-volunteer-access";
 import { EnvelopeSimple, PencilSimple, Trash } from "@phosphor-icons/react";
-import { ApiCommunicationGet, canModifyCommunication } from "need4deed-sdk";
+import { ApiCommunicationGet } from "need4deed-sdk";
 import { EntityType } from "@/components/Dashboard/Profile/types";
 import { forwardRef, useImperativeHandle, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -28,6 +29,7 @@ type Props = {
   entityId: number;
   entityType: EntityType;
   canEdit: boolean;
+  canWriteEmail?: boolean;
 };
 
 export type CommunicationTrackerRef = {
@@ -35,7 +37,7 @@ export type CommunicationTrackerRef = {
 };
 
 export const CommunicationTracker = forwardRef<CommunicationTrackerRef, Props>(function CommunicationTracker(
-  { entityId, entityType, canEdit },
+  { entityId, entityType, canEdit, canWriteEmail = false },
   ref,
 ) {
   const { t } = useTranslation();
@@ -45,7 +47,7 @@ export const CommunicationTracker = forwardRef<CommunicationTrackerRef, Props>(f
   const [deleteConfirmEntry, setDeleteConfirmEntry] = useState<ApiCommunicationGet | null>(null);
   const [isEmailDialogOpen, setIsEmailDialogOpen] = useState(false);
   const [openEmailId, setOpenEmailId] = useState<number | null>(null);
-  const canWriteEmail = canEdit && entityType === "volunteer";
+  const showWriteEmail = canWriteEmail && entityType === "volunteer";
 
   const { communications, createCommunication, updateCommunication, deleteCommunication, sendEmail, isSendingEmail } =
     useCommunicationTracker(entityId, entityType);
@@ -94,7 +96,7 @@ export const CommunicationTracker = forwardRef<CommunicationTrackerRef, Props>(f
 
   return (
     <SectionWrapper data-testid="communication-tracker-container" id={"communication-tracker-container"}>
-      {canWriteEmail && (
+      {showWriteEmail && (
         <TrackerActions>
           <Button
             text={t("dashboard.communicationSection.email.write")}
@@ -128,7 +130,7 @@ export const CommunicationTracker = forwardRef<CommunicationTrackerRef, Props>(f
             </TableHeader>
             <TableBody>
               {communications.map((entry, index) => {
-                const isModifiable = canModifyCommunication(entry, currentUser);
+                const isModifiable = canModifyVolunteerCommunication(entry, currentUser);
                 return (
                   <TableRow
                     key={entry.id}

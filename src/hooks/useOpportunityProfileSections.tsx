@@ -27,9 +27,10 @@ import { IconName } from "@/components/Dashboard/Profile/types";
 import { useDeleteOpportunity } from "@/hooks/useDeleteOpportunity";
 import { useGetVolunteer } from "@/hooks/useGetVolunteer";
 import { useSuggestVolunteerOpportunity } from "@/hooks/useSuggestVolunteerOpportunity";
+import { activeAgentIdsOf } from "@/utils/ngo-volunteer-access";
 import { AgentEngagementStatusType, ApiOpportunityGet, OpportunityVolunteerStatusType } from "need4deed-sdk";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "./useAuth";
 import { useGetVolunteerOpportunityLinked } from "./useGetVolunteerOpportunityLinked";
@@ -47,7 +48,8 @@ export const useOpportunityProfileSections = (opportunity: ApiOpportunityGet | u
   const searchParams = useSearchParams();
   const { isAuthorized, isOwnProfile, isUserLoaded, isAgent } = useAuth({ agentId: opportunity?.agent?.id });
   const currentUser = useCurrentUser();
-  const { currentAgents } = useGetCurrentAgent();
+  const { agentIds, currentAgents, isLoading: isAgentLoading } = useGetCurrentAgent();
+  const activeAgentIds = useMemo(() => activeAgentIdsOf(agentIds, currentAgents), [agentIds, currentAgents]);
   const isOwnNgoInactive =
     !isAuthorized &&
     currentAgents.find((agent) => agent?.id === opportunity?.agent?.id)?.statusEngagement ===
@@ -63,6 +65,11 @@ export const useOpportunityProfileSections = (opportunity: ApiOpportunityGet | u
       }),
   );
   const hasEditingRights = isAuthorized || isOwnProfile;
+  const canEditHours =
+    isAuthorized ||
+    (isOwnProfile &&
+      !isAgentLoading &&
+      Boolean(opportunity?.agent?.id && activeAgentIds.includes(opportunity.agent.id)));
 
   const opportunityContactDetailsRef = useRef<EditableSectionRef>(null);
   const accompanyingDetailsRef = useRef<EditableSectionRef>(null);
@@ -209,6 +216,7 @@ export const useOpportunityProfileSections = (opportunity: ApiOpportunityGet | u
             <OpportunityVolunteers
               opportunityId={opportunity.id}
               hasEditingRights={hasEditingRights}
+              canEditHours={canEditHours}
               isStaff={isAuthorized}
               isUserLoaded={isUserLoaded}
             />

@@ -16,6 +16,7 @@ type Props = {
   volunteer: ApiVolunteerOpportunityGet;
   currentStatus: OpportunityVolunteerStatusType;
   hasEditingRights: boolean;
+  canEditHours?: boolean;
   onMatch: MatchHandler;
   emailNote: EmailNoteControl;
   onNotAMatch: () => void;
@@ -75,6 +76,7 @@ export default function VolunteerDetail({
   volunteer,
   currentStatus,
   hasEditingRights,
+  canEditHours = hasEditingRights,
   onMatch,
   emailNote,
   onNotAMatch,
@@ -119,7 +121,8 @@ export default function VolunteerDetail({
         currentStatus === OpportunityVolunteerStatusType.PAST) && (
         <ActivityLog
           opportunityVolunteerId={volunteer.id}
-          readOnly={!hasEditingRights || currentStatus === OpportunityVolunteerStatusType.PAST}
+          readOnly={!canEditHours || currentStatus === OpportunityVolunteerStatusType.PAST}
+          canManageEntries={canEditHours && currentStatus === OpportunityVolunteerStatusType.ACTIVE}
         />
       )}
 
