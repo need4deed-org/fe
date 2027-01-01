@@ -1,4 +1,3 @@
-import { OPERATOR_MIN_CHARS } from "@/constants/operators";
 import { canonicalOperator } from "@/utils/match-operators";
 import { TypePLZ } from "@/components/forms/types";
 import { isEmptyOrValidPLZ } from "@/components/forms/utils";
@@ -36,8 +35,7 @@ export const createOrganisationDetailsSchema = (
     organizationType: z.string().min(1, required),
     operator: z
       .string()
-      .min(OPERATOR_MIN_CHARS, t(`${i18nPrefix}.operatorRequired`))
-      .refine((val) => Boolean(canonicalOperator(validOperators, val)), {
+      .refine((val) => !val.trim() || Boolean(canonicalOperator(validOperators, val)), {
         message: t(`${i18nPrefix}.operatorInvalid`),
       }),
     services: z.array(z.string()).min(1, required),

@@ -102,11 +102,20 @@ export const OrganisationDetails = forwardRef<EditableSectionRef, Props>(functio
     const serviceIds = values.services
       .map((title) => serviceMapping.titleToId[title])
       .filter((id): id is number => id !== undefined);
-    const operatorTitle = canonicalOperator(
-      organizations.map((org) => org.title),
-      values.operator,
-    );
-    const organizationId = operatorTitle ? organizationMapping.titleToId[operatorTitle] : undefined;
+    const trimmedOperator = values.operator.trim();
+    const operatorTitle = trimmedOperator
+      ? canonicalOperator(
+          organizations.map((org) => org.title),
+          trimmedOperator,
+        )
+      : undefined;
+    const organizationId = trimmedOperator
+      ? operatorTitle
+        ? organizationMapping.titleToId[operatorTitle]
+        : undefined
+      : dirtyFields.operator
+        ? null
+        : undefined;
 
     updateOrganization(
       {
